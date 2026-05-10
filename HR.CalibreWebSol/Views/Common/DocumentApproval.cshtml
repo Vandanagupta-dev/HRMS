@@ -1,0 +1,586 @@
+﻿
+@{
+    ViewBag.Title = "DocumentApproval";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.Common.DocumentModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Document for Approval</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("DocumentApproval", "Common", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form1" }))
+            {
+                @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateid" })
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Document Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.DocumentId, null, "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                        <div class="col col-md-3"><label class="form-control-label">Sub Document Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.SubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-12 Center">
+                            <input id="save" type="submit" class="btn btn-success" value="Search" />
+                        </div>
+                    </div>
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.DocumentfileLists != null && Model.DocumentfileLists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:18%;">Company<hr />Document Type</th>
+                                        <th class="Center" style="width:18%;">Sub Document Type<hr />Sub Sub Document Type</th>
+                                        <th class="Center" style="width:26%;">Employee<hr />Document For</th>
+                                        <th class="Center" style="width:10%;">Date </th>
+                                        <th class="Center" style="width:10%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.DocumentfileLists)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.ClientDetail<hr />@item.DocumentTypeName
+                                            </td>
+                                            <td>
+                                                @item.SubDocumentTypeName<hr />@item.SubSubDocumentTypeName
+                                            </td>
+                                            <td>
+                                                @item.EmpName<hr />@item.DocumentFor
+                                            </td>
+                                            <td class="Center">
+                                                @item.DocumentDate
+                                            </td>
+                                            <td class="Center">
+                                                <a style="text-decoration:none;color:blue;" class="Pointer" href="@item.DocumentFile" target="_blank">View</a>
+                                                |
+                                                <a style="text-decoration:none;color:blue;" class="Pointer" onclick="OpenPopupForUpdate(@item.Id,'Upload')">
+                                                    Edit/Approve
+                                                </a>
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+
+    </div>
+</div>
+
+<a data-target="#UploadDocumentDivPoup_1" data-toggle="modal" id="UploadDocumentDivPoupId_1"></a>
+<div class="modal fade" id="UploadDocumentDivPoup_1" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lblTitleHeading">Add New Document</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("Documentupload", "Common", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Updateform1" }))
+            {
+                    @Html.HiddenFor(m => m.UpdateDocumentType, new { id = "txtUpdateDocumentType_2", Value = "Upload" })
+                    @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateid_1" })
+                    <div style="margin-left:-1500px;">
+                        @Html.TextBoxFor(model => model.ClientId, new { style = "width:0px;height:0px;", required = "", id = "ClientId_1" })
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(model => model.ClientDetail, new { data_val = false, @class = "form-control", onkeypress = "getvalue_1(0);", onchange = "getvalue1_1(0);", id = "ClientDetail_1" })
+                                @Html.ValidationMessageFor(model => model.ClientId, "Please select Client")
+                                <span style="font-size: 9px;color:blue;">(Enter minimum 3 characters to search)</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Document Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.DocumentId, null, "--Select--", new { @class = "form-control", @required = "", id = "DocumentId_1" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Sub Document Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.SubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", @required = "", id = "SubDocumentId_1" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentId, "Please Select Document Type.")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.SubDocumentId, "Please Select Sub Document Type")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Sub Sub Document Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.SubSubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", id = "SubSubDocumentId_1" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label" id="LblSubSubSubDocumentType_1"></label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.QualificationTypeId, null, "--Select--", new { @class = "form-control", @data_val = "false", id = "QualificationTypeId_1" })
+                                @Html.DropDownListFor(x => x.OtherTypeId, null, "--Select--", new { @class = "form-control", @data_val = "false", id = "OtherTypeId_1" })
+                                @Html.DropDownListFor(x => x.AddressTypeId, null, "--Select--", new { @class = "form-control", @data_val = "false", id = "AddressTypeId_1" })
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AddressTypeId, "Please select", new { @id = "AddressTypeId_1Msg" })</small>
+                            </div>
+                        </div>   
+                        <div class="col-lg-12" style="padding-top:5px;">
+                            <div class="col col-md-2"><label class="form-control-label">Employee</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.EmpIdId, null, "--Select--", new { @class = "form-control", @data_val = "false", })
+                            </div>
+                            <div class="col col-md-2">&nbsp;</div>
+                            <div class="col-12 col-md-4">
+                                &nbsp;
+                            </div>
+                        </div>                      
+                        <div class="col-lg-12" style="padding-top:5px;">                            
+                            <div class="col col-md-2">Document For</div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.DocumentFor, "", new { @required = "", @placeholder = "Enter Document For", @class = "form-control", @maxlength = "100", @minlength = "2", id = "DocumentFor_1" })
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentFor, "Please enter Document For.")</small>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"> Select File</label></div>
+                            <div class="col-12 col-md-4">
+                                <input type="file" id="DocumentFile" name="DocumentFile" /><br />
+                                <span style="font-size: 12px;color:blue;">if you select document old document is replaced otherwise no change in document.</span>
+                            </div>
+                        </div>                        
+
+
+                    </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-12 Center">
+                                    <button id="BtnSave" type="submit" class="btn btn-success" value="Update">Update & Approved</button>
+                                </div>
+                            </div>
+
+                        </div>
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+<script src="~/Scripts/Inputmask.js"></script>
+<script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+<script>
+    $("#BtnSave").click(function (e) {
+        $("#AddressTypeId_1Msg").text("");
+            if ($("#SubSubDocumentId_1").val() == "1") {//Address Detail
+                if ($("#AddressTypeId_1").val() == "") {
+                    $("#AddressTypeId_1Msg").removeClass("field-validation-valid");
+                    $("#AddressTypeId_1Msg").addClass("field-validation-error");
+                    $("#AddressTypeId_1Msg").text("Please select Address Type");
+                    e.preventDefault();
+                }
+            }
+            if ($("#SubSubDocumentId_1").val() == "3") {//Other Detail
+                if ($("#OtherTypeId_1").val() == "") {
+                    $("#AddressTypeId_1Msg").removeClass("field-validation-valid");
+                    $("#AddressTypeId_1Msg").addClass("field-validation-error");
+                    $("#AddressTypeId_1Msg").text("Please select Other Type");
+                    e.preventDefault();
+                }
+            }
+            if ($("#SubSubDocumentId_1").val() == "4") {//Education Detail
+                if ($("#QualificationTypeId_1").val() == "") {
+                    $("#AddressTypeId_1Msg").removeClass("field-validation-valid");
+                    $("#AddressTypeId_1Msg").addClass("field-validation-error");
+                    $("#AddressTypeId_1Msg").text("Please select Education Type");
+                    e.preventDefault();
+                }
+            }        
+    });
+</script>
+<style>
+    .ui-autocomplete {
+        position: absolute;
+        cursor: default;
+        z-index: 4000 !important;
+    }
+</style>
+<style>
+    .ui-autocomplete {
+        max-height: 300px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        position: absolute;
+    }
+
+    * html .ui-autocomplete {
+        height: 100px;
+    }
+</style>
+<link href="~/Content/Smooth.css" rel="stylesheet" />
+<script>
+    $('#ClientDetail_1').autocomplete(
+                      {
+                          source: '@Url.Action("AutoCompleteClient", "Common")',
+                          select: function (event, ui) {
+                              if (ui.item) {
+
+
+                                  $('#ClientId_1').val(ui.item.id);
+
+                              }
+                          },
+                          minLength: 3
+                      });
+    function getvalue_1(id) {
+        $("#ClientId_1").val("");
+        $("#ClientDetail_1").text("");
+    }
+    function getvalue1(id) {
+        if ($("#ClientDetail_1").val() == "") {
+            $("#ClientId_1").val("");
+        }
+    }
+</script>
+    <script>
+        $("#DocumentId").change(function () {
+            var Da = $("#DocumentId").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubDocument?DocumentId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubDocumentId').html("");
+                    $('#SubDocumentId').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubDocumentId').html("");
+                $('#SubDocumentId').html(item1);
+            }
+        })
+    </script>
+<script>
+    $("#DocumentId_1").change(function () {
+        var Da = $("#DocumentId_1").val();
+        if (Da != "") {
+            $.getJSON('/Common/GetSubDocument?DocumentId=' + Da, function (data) {
+                var items = '<option value>--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SubDocumentId_1').html("");
+                $('#SubDocumentId_1').html(items);
+            })
+        }
+        else {
+            var item1 = '<option value>--Select--</option>';
+            $('#SubDocumentId_1').html("");
+            $('#SubDocumentId_1').html(item1);
+        }
+    })
+    $("#SubDocumentId_1").change(function () {
+        var Da = $("#SubDocumentId_1").val();
+        if (Da != "") {
+            $.getJSON('/Admin/GetSubSubDocument?SubDocumentId=' + Da, function (data) {
+                var items = '<option value=0>--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SubSubDocumentId_1').html("");
+                $('#SubSubDocumentId_1').html(items);
+            })
+        }
+        else {
+            var item1 = '<option value=0>--Select--</option>';
+            $('#SubSubDocumentId_1').html("");
+            $('#SubSubDocumentId_1').html(item1);
+        }
+    })
+    $("#SubSubDocumentId_1").change(function () {
+        $("#QualificationTypeId_1").val("");
+        $("#OtherTypeId_1").val("");
+        $("#AddressTypeId_1").val("");
+        var Da = $("#SubSubDocumentId_1").val();
+        if (Da == "1") {
+            $("#LblSubSubSubDocumentType_1").text("Address Type");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").show();
+        }
+        else if (Da == "2") {
+            $("#LblSubSubSubDocumentType_1").text("");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").hide();
+        }
+        else if (Da == "3") {
+            $("#LblSubSubSubDocumentType_1").text("Other Type");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").show();
+            $("#AddressTypeId_1").hide();
+        }
+        else if (Da == "4") {
+            $("#LblSubSubSubDocumentType_1").text("Education Type");
+            $("#QualificationTypeId_1").show();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").hide();
+        }
+        else {
+            $("#LblSubSubSubDocumentType_1").text("");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").hide();
+        }
+    })
+    function OpenPopupForUpdate(UploadDocumentId, UpdateDocumentType) {
+        $(".field-validation-error").addClass("field-validation-valid");
+        $(".field-validation-valid").removeClass("field-validation-error");
+
+        $(".input-validation-error").addClass("valid");
+        $(".valid").removeClass("input-validation-error");
+
+        $("#lblTitleHeading").text("Update Document")
+
+        var Da = $("#SubSubDocumentId_1").val();
+        if (Da == "1") {
+            $("#LblSubSubSubDocumentType_1").text("Address Type");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").show();
+        }
+        else if (Da == "2") {
+            $("#LblSubSubSubDocumentType_1").text("");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").hide();
+        }
+        else if (Da == "3") {
+            $("#LblSubSubSubDocumentType_1").text("Other Type");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").show();
+            $("#AddressTypeId_1").hide();
+        }
+        else if (Da == "4") {
+            $("#LblSubSubSubDocumentType_1").text("Education Type");
+            $("#QualificationTypeId_1").show();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").hide();
+        }
+        else {
+            $("#LblSubSubSubDocumentType_1").text("");
+            $("#QualificationTypeId_1").hide();
+            $("#OtherTypeId_1").hide();
+            $("#AddressTypeId_1").hide();
+        }
+
+        $.getJSON('/Common/GetUploadDocumentData?DocumentId=' + UploadDocumentId + '&UpdateDocumentType=' + UpdateDocumentType, function (data) {
+            $("#txtUpdateid_1").val(UploadDocumentId);
+
+            $("#ClientId_1").val(data.ClientId==0?"":data.ClientId);
+            $("#ClientDetail_1").val(data.ClientDetail);
+            $("#DocumentId_1").val(data.DocumentId==0?"":data.DocumentId);
+            var Da = $("#DocumentId_1").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubDocument?DocumentId=' + Da, function (data1) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data1, function (i, result) {
+                        if (result.Value == data.SubDocumentId)
+                        {
+                            items += "<option value='" + result.Value + "' selected>" + result.Text + "</option>";
+                        }
+                        else
+                        {
+                            items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                        }
+                    });
+                    $('#SubDocumentId_1').html("");
+                    $('#SubDocumentId_1').html(items);
+                    var Da_1 = $("#SubSubDocumentId_1").val();
+                    if (Da_1 == "1") {
+                        $("#LblSubSubSubDocumentType_1").text("Address Type");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").show();
+                        $("#AddressTypeId_1").val(data.AddressTypeId == 0 ? "" : data.AddressTypeId);
+                    }
+                    else if (Da_1 == "2") {
+                        $("#LblSubSubSubDocumentType_1").text("");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").hide();
+                    }
+                    else if (Da_1 == "3") {
+                        $("#LblSubSubSubDocumentType_1").text("Other Type");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").show();
+                        $("#AddressTypeId_1").hide();
+                        $("#OtherTypeId_1").val(data.OtherTypeId == 0 ? "" : data.OtherTypeId);
+                    }
+                    else if (Da_1 == "4") {
+                        $("#LblSubSubSubDocumentType_1").text("Education Type");
+                        $("#QualificationTypeId_1").show();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").hide();
+                        $("#QualificationTypeId_1").val(data.QualificationTypeId == 0 ? "" : data.QualificationTypeId);
+                    }
+                    else {
+                        $("#LblSubSubSubDocumentType_1").text("");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").hide();
+                    }
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubDocumentId_1').html("");
+                $('#SubDocumentId_1').html(item1);
+                $('#SubSubDocumentId_1').html("");
+                $('#SubSubDocumentId_1').html(item1);
+                $("#LblSubSubSubDocumentType_1").text("");
+                $("#QualificationTypeId_1").hide();
+                $("#OtherTypeId_1").hide();
+                $("#AddressTypeId_1").hide();
+            }
+
+            var Da1 = data.SubDocumentId == "0" ? "" : data.SubDocumentId;
+            if (Da1 != "") {
+                $.getJSON('/Admin/GetSubSubDocument?SubDocumentId=' + Da1, function (data2) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data2, function (i, result) {
+                        if (result.Value == data.SubSubDocumentId) {
+                            items += "<option value='" + result.Value + "' selected>" + result.Text + "</option>";
+                        }
+                        else {
+                            items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                        }
+                    });
+                    $('#SubSubDocumentId_1').html("");
+                    $('#SubSubDocumentId_1').html(items);
+                    var Da_1 = $("#SubSubDocumentId_1").val();
+                    if (Da_1 == "1") {
+                        $("#LblSubSubSubDocumentType_1").text("Address Type");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").show();
+                        $("#AddressTypeId_1").val(data.AddressTypeId == 0 ? "" : data.AddressTypeId);
+                    }
+                    else if (Da_1 == "2") {
+                        $("#LblSubSubSubDocumentType_1").text("");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").hide();
+                    }
+                    else if (Da_1 == "3") {
+                        $("#LblSubSubSubDocumentType_1").text("Other Type");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").show();
+                        $("#AddressTypeId_1").hide();
+                        $("#OtherTypeId_1").val(data.OtherTypeId == 0 ? "" : data.OtherTypeId);
+                    }
+                    else if (Da_1 == "4") {
+                        $("#LblSubSubSubDocumentType_1").text("Education Type");
+                        $("#QualificationTypeId_1").show();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").hide();
+                        $("#QualificationTypeId_1").val(data.QualificationTypeId == 0 ? "" : data.QualificationTypeId);
+                    }
+                    else {
+                        $("#LblSubSubSubDocumentType_1").text("");
+                        $("#QualificationTypeId_1").hide();
+                        $("#OtherTypeId_1").hide();
+                        $("#AddressTypeId_1").hide();
+                    }
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubSubDocumentId_1').html("");
+                $('#SubSubDocumentId_1').html(item1);
+            }
+
+            $("#DocumentFor_1").val(data.DocumentFor);
+            $("#EmpIdId").val(data.EmpIdId);
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+            $("#UploadDocumentDivPoupId_1")[0].click();
+        })
+
+    }
+</script>
+}
+
+
+
+
+
+
+
+
+
+
+
+

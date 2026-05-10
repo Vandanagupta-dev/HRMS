@@ -1,0 +1,363 @@
+﻿@{
+    ViewBag.Title = "RoleMapMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.RoleMapModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Role Map Master</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("RoleMapMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Role name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.DropDownListFor(model => model.RoleId, null, "--Select--", new { @data_val = "false", @class = "form-control", id = "RoleId3" })
+                        </div>
+
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#AddMenuMaster" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+</div>
+<div class="row">
+    &nbsp;
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.RoleMaplist != null && Model.RoleMaplist.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th>S. No.</th>
+                                        <th>Role Name</th>
+                                        <th>Employee Name</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.RoleMaplist)
+                                    {
+                                        <tr>
+                                            <td style="text-align: center; width: 5%">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td style="text-align: left; width: 10%">
+                                                @item.RoleName
+
+                                            </td>
+
+                                            <td style="text-align: left; width: 25%">
+                                                @item.EmpName
+                                            </td>
+                                            <td style="text-align: center; width: 10%">
+                                                @if (item.RoleName != "LeftJob")
+                                                {
+                                                    <span>
+                                                        <a class="RemoveValidationErrorEdit" data-toggle="modal" data-target="#EditMenuMaster" style="cursor:pointer;" onclick="GetRoleMasterDetail(@item.MapId)">Edit</a>&nbsp;/ &nbsp;<a style="cursor:pointer;" onclick="yesno(@item.MapId)">Remove</a>
+                                                    </span>
+                                                }
+                                            </td>
+
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    @Html.Partial("_NorecordAlertlPartial")
+                                                }
+
+    </div>
+</div>
+
+<div class="modal fade" id="AddMenuMaster" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Role Mapping</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("RoleMapMaster", "Admin", FormMethod.Post))
+                {@Html.ValidationSummary(true)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                                <div class="row">
+                                    <div class="col col-md-2"><label class="form-control-label">User Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        @Html.DropDownListFor(model => model.UserId, null, "--Select--", new { required = "", @class = "form-control dd", })
+
+                                    </div>
+                                    <div class="col col-md-2"><label class="form-control-label">Role</label></div>
+                                    <div class="col-12 col-md-4">
+                                        @Html.DropDownList("RoleId", Enumerable.Empty<SelectListItem>(), "--Select--", new { required = "", @style = "width:97%", @class = "form-control dd", id = "RoleId1" })
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col col-md-2"></div>
+                                    <div class="col-12 col-md-4">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.UserId, "Select User Name")</small>
+                                    </div>
+                                    <div class="col col-md-2"></div>
+                                    <div class="col-12 col-md-4">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleId, "Select Role")</small>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col col-md-12" style="text-align:center">
+                                        <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                                    </div>
+                                </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="EditMenuMaster" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Role</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("RoleMapMaster", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(model => model.MapId, new { @required = "", id = "txtMenuId", type = "hidden", @class = "form-control" })
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                                <div class="row">
+                                    <div class="col col-md-2"><label class="form-control-label">User Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        @Html.DropDownListFor(model => model.UserId, null, "--Select--", new { required = "", @class = "form-control", @id = "UserId1" })
+
+                                    </div>
+                                    <div class="col col-md-2"><label class="form-control-label">Role</label></div>
+                                    <div class="col-12 col-md-4">
+                                        @Html.DropDownListFor(model => model.RoleId, null, "--Select--", new { required = "", @class = "form-control", id = "RoleId2" })
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col col-md-2"></div>
+                                    <div class="col-12 col-md-4">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.UserId, "Select Employee Name")</small>
+                                    </div>
+                                    <div class="col col-md-2"></div>
+                                    <div class="col-12 col-md-4">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleId, "Select Role")</small>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col col-md-12" style="text-align:center">
+                                        <input type="submit" class="btn btn-success" name="fname" value="Update" />
+                                    </div>
+                                </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+<a data-toggle="modal" data-target="#ViewPopupYesNo" id="btnyesnopopup"></a>
+<div id="ViewPopupYesNo" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Confirmation</h5>
+
+            </div>
+            <div class="modal-body">
+                @Html.HiddenFor(m => m.MapId, new { @id = "txtdptid" })
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;" id="divmessage">
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-success" id="btnYes">
+                            YES
+                        </button>
+                        <button class="btn btn-danger" data-dismiss="modal">
+                            NO
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function GetRoleMasterDetail(id) {
+            //$('.loaderimg').show()
+            $.ajax({
+                type: "GET",
+                url: '/Home/EditRoleMaPMasterDetail',
+                data: { id: id },
+                dataType: "json",
+                success: function (data) {
+                    //var UserId = data.UserId;
+                    //var RoleId = data.RoleId;
+                    $("#txtMenuId").val(data.MapId);
+                    $("#UserId1").val(data.UserId);
+                    $("#RoleId2").val(data.RoleId);
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                    //$.getJSON('/Home/GetRoleId/' + UserId, function (data) {
+                    //    var items = '<option value>--Select--</option>';
+                    //    $.each(data, function (i, result) {
+                    //        if (result.Value == RoleId) {
+                    //            items += "<option value='" + result.Value + "' selected='" + RoleId + "'>" + result.Text + "</option>";
+                    //        }
+                    //        else {
+                    //            items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    //        }
+                    //    });
+                    //    $('#RoleId2').html("");
+                    //    $('#RoleId2').html(items);
+                    //})
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                    $('.loaderimg').hide()
+                }
+            });
+
+
+
+        }
+    </script>
+
+    <script>
+        function yesno(id) {
+            if (id != null) {
+                $('#txtdptid').val(id);
+                $("#divmessage").html("Are you sure want to un-mapped this role?");
+                $("#ViewPopupYesNo").show();
+                $('#btnyesnopopup')[0].click();
+
+            }
+
+
+        }
+        $('#btnYes').click(function (e) {
+            $("#ViewPopupYesNo").hide();
+            var Did = $('#txtdptid').val();
+            alert(Did);
+            $.getJSON('/Admin/DeleteRoleMapping?Id=' + Did, function (data) {
+                window.location.reload();
+            })
+
+
+        });
+    </script>
+
+    <script>
+        $('#UserId').change(function () {
+            if ($("#UserId").val() != "--Select--" && $("#UserId").val() != "") {
+                $.getJSON('/Admin/GetRoleId/' + $("#UserId").val(), function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+
+                    });
+                    $('#RoleId1').html("");
+                    $('#RoleId1').html(items);
+                })
+            }
+            else {
+                var items1 = '<option>--Select--</option>';
+                $("#RoleId1").empty();
+                $('#RoleId1').html(items1);
+            }
+        });
+
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+
+
+

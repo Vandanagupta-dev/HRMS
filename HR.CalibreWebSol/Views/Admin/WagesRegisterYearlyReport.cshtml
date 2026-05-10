@@ -1,0 +1,616 @@
+﻿@model HRModel.Admin.WagesRegisterModel
+@{
+    ViewBag.Title = "WagesRegisterYearlyReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Wages Register Yearly Report</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .form-control {
+        min-width: 65px;
+        font-size: 12px;
+        padding: 1px 1px;
+        text-align: right;
+    }
+
+    .table td, .table th {
+        padding: 1px;
+    }
+
+
+    select.form-control:not([size]):not([multiple]) {
+        height: unset !important;
+    }
+    .tbl td, .tbl th {
+        padding: 12px 0;
+        font-size:15px;
+        text-align: center;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("WagesRegisterYearlyReport", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-sm-1"><label for="text-input" class="form-control-label">Fin&nbsp;Year</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchFinYear, null, new { @required = "", @class = "form-control", id = "FinYearSearch" })
+                    </div>
+                    <div class="col-sm-2"><label for="text-input" class="form-control-label">Report Type</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.ReportType, null, new { data_val = false, @class = "form-control" })
+                    </div>
+                    <div class="col-md-3 centerdiv_500">
+                        <button type="submit" class="btn  btn-primary" name="BtnSearch" value="Search">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.BtnSearch == "Search")
+        {
+            if (Model.WagesRegisterYearlyReportList != null && Model.WagesRegisterYearlyReportList.Count != 0)
+            {
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-body" style="width:100%;">
+                            <div id="DivExport" style="text-align:right; @(Model.ReportType == 1?"display:none;":"")">
+                                <a onclick="ExportToExcel('ExporttoPDFDiv1', 'WagesRegisterMonthlyReport');" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>
+                                <a onclick="GeneratePDF('ExporttoPDFDiv', 'WagesRegisterMonthlyReport', '@Request.Url.Scheme://@Request.Url.Authority@Request.Url.AbsolutePath');" style="cursor:pointer;"><img src="~/images/pdf.jpg" width="25" height="25" /></a>
+                                <a id="PdfFileDownload" href="#" target="_blank" download></a>
+                            </div>
+                            <div id="DivExport" style="text-align:right; @(Model.ReportType == 2?"display:none;":"")">
+                                <a onclick="ExportToExcel('ExporttoPDFDiv2', 'WagesRegisterMonthlyReport');" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>
+                                <a onclick="GeneratePDF('ExporttoPDFDiv', 'WagesRegisterMonthlyReport', '@Request.Url.Scheme://@Request.Url.Authority@Request.Url.AbsolutePath');" style="cursor:pointer;"><img src="~/images/pdf.jpg" width="25" height="25" /></a>
+                                <a id="PdfFileDownload" href="#" target="_blank" download></a>
+                            </div>                          
+                            <div style="font-size:10px;" id="ExporttoPDFDiv">
+                                <div id="ExporttoPDFDiv1">
+                                    <table class="table table-bordered  table-striped" border="1" id="bootstrap-data-table1" style="@(Model.ReportType == 1?"display:none;":"")">
+                                        <thead>
+                                            <tr class="bg-light">
+                                                <th colspan="14" style="text-align:left;">Establishment : Calibre Websol Private Limited</th>
+                                                <th colspan="15" style="text-align:right;">
+                                                    @Html.Raw("Wages Period : Apr  " + ((IEnumerable<SelectListItem>)ViewBag.SearchFinYear).Where(x => x.Value == Model.SearchFinYear.ToString()).Select(x => x.Value).FirstOrDefault())
+                                                    @Html.Raw(" To  March  " + (Convert.ToInt32(((IEnumerable<SelectListItem>)ViewBag.SearchFinYear).Where(x => x.Value == Model.SearchFinYear.ToString()).Select(x => x.Value).FirstOrDefault()) + 1))
+                                                </th>
+                                            </tr>
+                                            <tr class="bg-warning">
+                                                <th colspan="3"></th>
+                                                <th colspan="11">Earning</th>
+                                                <th colspan="6">Deductions</th>
+                                                <th colspan="9"></th>
+                                            </tr>
+                                            <tr class="bg-warning">
+                                                <th>S.&nbsp;No</th>
+                                                <th>ID</th>
+                                                <th>Team Member</th>
+                                                <th>Basic</th>
+                                                <th>HRA</th>
+                                                <th>DA</th>
+                                                <th>Conveyance</th>
+                                                <th>Medical</th>
+                                                <th>Food Allowance</th>
+                                                <th>Additional Allowance</th>
+                                                <th>Monthly Incentive</th>
+                                                <th>Night Shift Allowance</th>
+                                                <th>Bonus</th>
+                                                <th>Total</th>
+                                                <th>Emp PF</th>
+                                                <th>Emp ESIC</th>
+                                                <th>Advance</th>
+                                                <th>TDS</th>
+                                                <th>Other</th>
+                                                <th>Total</th>
+                                                <th>Net Payable</th>
+                                                <th>Bank Name</th>
+                                                <th>IFSC</th>
+                                                <th>Bank A/C</th>
+                                                <th>Mode of Payment</th>
+                                                <th>Ref No</th>
+                                                <th>Date of Payment</th>
+                                                <th>PAN</th>
+                                                <th>UAN</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @{
+
+                                                int sno = 1;
+
+                                            }
+
+                                            @foreach (var item in Model.WagesRegisterYearlyReportList)
+                                            {
+                                                @Html.HiddenFor(m => Model.WagesRegisterYearlyReportList[sno - 1].EmpId, new { @class = "form-control" })
+                                                <tr>
+                                                    <td class="Center">@sno</td>
+                                                    <td>@item.EmpCode</td>
+                                                    <td>@Html.Raw(item.EmpName.Replace(" ", "&nbsp;"))</td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Basic) != 0)
+                                                        {
+                                                            @Html.Raw(item.Basic.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.HRA) != 0)
+                                                        {
+                                                            @Html.Raw(item.HRA.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.DA) != 0)
+                                                        {
+                                                            @Html.Raw(item.DA.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Conveyance) != 0)
+                                                        {
+                                                            @Html.Raw(item.Conveyance.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Medical) != 0)
+                                                        {
+                                                            @Html.Raw(item.Medical.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.FoodAllowance) != 0)
+                                                        {
+                                                            @Html.Raw(item.FoodAllowance.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.AdditionalAllowance) != 0)
+                                                        {
+                                                            @Html.Raw(item.AdditionalAllowance.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.MonthlyIncentive) != 0)
+                                                        {
+                                                            @Html.Raw(item.MonthlyIncentive.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.NightShiftAllowance) != 0)
+                                                        {
+                                                            @Html.Raw(item.NightShiftAllowance.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Bonus) != 0)
+                                                        {
+                                                            @Html.Raw(item.Bonus.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Total) != 0)
+                                                        {
+                                                            @Html.Raw(item.Total.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.EmpPF) != 0)
+                                                        {
+                                                            @Html.Raw(item.EmpPF.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.EmpESIC) != 0)
+                                                        {
+                                                            @Html.Raw(item.EmpESIC.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Advance) != 0)
+                                                        {
+                                                            @Html.Raw(item.Advance.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.TDS) != 0)
+                                                        {
+                                                            @Html.Raw(item.TDS.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.Other) != 0)
+                                                        {
+                                                            @Html.Raw(item.Other.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.DeductionsTotal) != 0)
+                                                        {
+                                                            @Html.Raw(item.DeductionsTotal.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>
+                                                        @if (Convert.ToDecimal(item.NetPayment) != 0)
+                                                        {
+                                                            @Html.Raw(item.NetPayment.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td>@item.BankName</td>
+                                                    <td>@item.IFSCcode</td>
+                                                    <td style="mso-number-format:#;">@item.AccountNo</td>
+                                                    @if (item.PaymentCount > 1)
+                                                    {
+                                                        <td>
+                                                            <a style="cursor:pointer; color:blue;" href="javascript:void(0)" onclick="showpaymentCount(@item.EmpId)">
+                                                                @(((IEnumerable<SelectListItem>)ViewBag.ModeOfPayment).Where(x => x.Value == item.ModeofPayment.ToString()).Select(x => x.Text).FirstOrDefault())
+                                                            </a>
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>@(((IEnumerable<SelectListItem>)ViewBag.ModeOfPayment).Where(x => x.Value == item.ModeofPayment.ToString()).Select(x => x.Text).FirstOrDefault())</td>
+                                                    }
+                                                    <td>@item.RefNo</td>
+                                                    <td>@item.DateofPayment</td>
+                                                    <td>@item.PanNo</td>
+                                                    <td style="mso-number-format:#;">@item.UAN_NO</td>
+                                                </tr>
+                                                sno++;
+
+                                            }
+                                            <tr class="bg-white">
+                                                <td colspan="3" class="Center"><b>Total</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Basic).ToString().Replace(".00", " ") </b> </td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.HRA).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.DA).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Conveyance).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Medical).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.FoodAllowance).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.AdditionalAllowance).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.MonthlyIncentive).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.NightShiftAllowance).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Bonus).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Total).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.EmpPF).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.EmpESIC).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Advance).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.TDS).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.Other).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.DeductionsTotal).ToString().Replace(".00", " ")</b></td>
+                                                <td><b>@Model.WagesRegisterYearlyReportList.Sum(x => x.NetPayment).ToString().Replace(".00", " ")</b></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div id="ExporttoPDFDiv2">
+                                    <table class="table table-bordered  table-striped tbl" border="1" id="bootstrap-data-table2" style="@(Model.ReportType == 2?"display:none;":"")">
+                                        <thead>
+                                            <tr class="bg-light">
+                                                <th colspan="7" style="font-size:15px; text-align:left;">Establishment : Calibre Websol Private Limited</th>
+                                                <th colspan="7" style="font-size:15px; text-align:right;">
+                                                    @Html.Raw("Wages Period : Apr  " + ((IEnumerable<SelectListItem>)ViewBag.SearchFinYear).Where(x => x.Value == Model.SearchFinYear.ToString()).Select(x => x.Value).FirstOrDefault())
+                                                    @Html.Raw(" To  March  " + (Convert.ToInt32(((IEnumerable<SelectListItem>)ViewBag.SearchFinYear).Where(x => x.Value == Model.SearchFinYear.ToString()).Select(x => x.Value).FirstOrDefault()) + 1))
+                                                </th>
+                                            </tr>
+                                            <tr class="bg-warning">
+                                                <th>S.&nbsp;No</th>
+                                                <th>ID</th>
+                                                <th>Team Member</th>
+                                                <th>Eraning</th>
+                                                <th>Deductions</th>
+                                                <th>Net Payable</th>
+                                                <th>Bank Name</th>
+                                                <th>IFSC</th>
+                                                <th>Bank A/C</th>
+                                                <th>Mode of Payment</th>
+                                                <th>Ref No</th>
+                                                <th>Date of Payment</th>
+                                                <th>PAN</th>
+                                                <th>UAN</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @{
+
+                                                int sno_1 = 1;
+
+                                            }
+
+                                            @foreach (var item in Model.WagesRegisterYearlyReportList)
+                                            {
+                                                @Html.HiddenFor(m => Model.WagesRegisterYearlyReportList[sno_1 - 1].EmpId, new { @class = "form-control" })
+                                                <tr>
+                                                    <td class="Center">@sno_1</td>
+                                                    <td style="text-align: left;">@item.EmpCode</td>
+                                                    <td style="text-align: left;">@Html.Raw(item.EmpName.Replace(" ", "&nbsp;"))</td>
+                                                    <td style="text-align: left;">
+                                                        @if (Convert.ToDecimal(item.Total) != 0)
+                                                        {
+                                                            @Html.Raw(item.Total.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td style="text-align: left;">
+                                                        @if (Convert.ToDecimal(item.DeductionsTotal) != 0)
+                                                        {
+                                                            @Html.Raw(item.DeductionsTotal.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td style="text-align: left;">
+                                                        @if (Convert.ToDecimal(item.NetPayment) != 0)
+                                                        {
+                                                            @Html.Raw(item.NetPayment.ToString().Replace(".00", ""))
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Raw("")
+                                                        }
+                                                    </td>
+                                                    <td style="text-align: left;">@item.BankName</td>
+                                                    <td style="text-align: left;">@item.IFSCcode</td>
+                                                    <td style="text-align: left;mso-number-format:#;">@item.AccountNo</td>
+                                                    @if (item.PaymentCount != 0)
+                                                    {
+                                                        <td style="text-align: left;">
+                                                            <a style="cursor:pointer; color:blue;" href="javascript:void(0)" onclick="showpaymentCount(@item.EmpId)">
+                                                                @(((IEnumerable<SelectListItem>)ViewBag.ModeOfPayment).Where(x => x.Value == item.ModeofPayment.ToString()).Select(x => x.Text).FirstOrDefault())
+                                                            </a>
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td style="text-align: left;">@(((IEnumerable<SelectListItem>)ViewBag.ModeOfPayment).Where(x => x.Value == item.ModeofPayment.ToString()).Select(x => x.Text).FirstOrDefault())</td>
+                                                    }
+                                                    <td style="text-align: left;">@item.RefNo</td>
+                                                    <td style="text-align: left;">@item.DateofPayment</td>
+                                                    <td style="text-align: left;">@item.PanNo</td>
+                                                    <td style="text-align: left;mso-number-format:#;">@item.UAN_NO</td>
+                                                </tr>
+                                                sno_1++;
+
+                                            }
+                                            <tr class="bg-white">
+                                                <td colspan="3" class="Center"><b>Total</b></td>
+                                                <td style="text-align: left;">@Model.WagesRegisterYearlyReportList.Sum(x => x.Total).ToString().Replace(".00", " ")</td>
+                                                <td style="text-align: left;">@Model.WagesRegisterYearlyReportList.Sum(x => x.DeductionsTotal).ToString().Replace(".00", " ")</td>
+                                                <td style="text-align: left;">@Model.WagesRegisterYearlyReportList.Sum(x => x.NetPayment).ToString().Replace(".00", " ")</td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+            else
+            {
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        No record found
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ModalShowPopup" id="ModalShowPopupID" data-backdrop="static"></a>
+<div class="modal fade" id="ModalShowPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:80%; " role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Payment Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mainbody wrap-col2">
+                    <div class="table-responsive">
+                        <table class="table table-bordered  table-striped tbl">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th>S. No.</th>
+                                    <th>Mode of Payment</th>
+                                    <th>Ref No</th>
+                                    <th>Amount Paid</th>
+                                    <th>Date of Payment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbllist"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger " data-dismiss="modal">
+                        &nbsp;Close
+                    </button>
+                    &nbsp;
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script>        
+        function showpaymentCount(grvid) {
+            $("#ModalShowPopupID")[0].click();
+            var ulr = "/Admin/GetPaymentCountDetailYearly?EmId=" + grvid + '&Fiyear=' +$("#FinYearSearch").val()+ "";
+            $.getJSON(ulr, function (resp) {
+                var tab = "";
+                var PaidPaymentSum = 0;
+                var num = 0;
+                for (var it in resp) {
+                    num = num + 1;
+                    PaidPaymentSum = parseFloat(PaidPaymentSum) + parseFloat(resp[it].PaidPayment);
+                    tab += "<tr>";
+                    tab += "<td class='Center'>" + num + "</td>";
+                    tab += "<td class='Center' style='vertical - align: middle;'>" + resp[it].ModeofPayment + "</td>";
+                    tab += "<td class='Center' style='vertical - align: middle;'>" + resp[it].RefNo + "</td>";
+                    tab += "<td class='Center' style='vertical - align: middle;'>" + resp[it].PaidPayment + "</td>";
+                    tab += "<td class='Center' style='vertical - align: middle;'>" + resp[it].DateofPayment + "</td>";
+                    tab += "</tr>";                  
+                }
+                tab += "<tr>";
+                tab += "<td class='Center' style='vertical - align: middle;' colspan='3'><b>Total</b></td>";
+                tab += "<td class='Center'>" + PaidPaymentSum + "</td>";
+                tab += "<td></td>";
+                tab += "</tr>";
+                $("#tbllist").html(tab);
+            })
+        } 
+    </script>
+<script>
+
+        var tableToExcel = (function () {
+            var uri = 'data:application/vnd.ms-excel;base64,'
+            ,template= '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+              , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+            return function (table, name) {
+                if (!table.nodeType) table = document.getElementById(table)
+                var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+                window.location.href = uri + base64(format(template, ctx))
+            }
+        })()
+        function GeneratePDF(ExportDiv, ReportName, UrL) {
+            $('.loaderimg').show();
+           var test = "<html><head><title></title><style>.table th, .table td {padding: unset!important; font-size: 12px;}.table {width: unset!important;}</style><link href='@Request.Url.Scheme://@Request.Url.Authority/assets/scss/bootstrap/bootstrap.css' rel='stylesheet' /></head><body><div style='text-align:center;'>" + $('#' + ExportDiv).html() + "</body></html>";
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: '/PDF/printpdf',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Id: test, ReportName: ReportName, UrL: UrL, Orientation: "Landscape" }),
+                dataType: "json",
+                success: function (data) {
+                    var a = document.getElementById('PdfFileDownload'); //or grab it by tagname etc
+                    a.href = data;
+                    $('#PdfFileDownload')[0].click();
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                }
+            });
+        }
+
+</script>
+
+}
+
+

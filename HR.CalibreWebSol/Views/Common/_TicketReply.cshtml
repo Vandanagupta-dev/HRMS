@@ -1,0 +1,110 @@
+﻿@model HRModel.Common.TicketModel
+@{ int c = 0;}
+@if (Model.TicketReplyEList != null)
+{
+    <div class="content mt-3">
+        <div class="animated fadeIn">
+            <div class="row">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <tr class="bg-warning">
+                                <th style="width:5%;">
+                                    S.&nbsp;No
+                                </th>
+                                <th style="width:55%;">
+                                    Description
+                                </th>
+                                <th style="width:10%;">
+                                    Attachment
+                                </th>
+                                <th style="width:30%;">
+                                    By
+                                </th>
+                               
+                            </tr>
+                            @foreach (var item1 in Model.TicketReplyEList)
+                {
+                                <tr>
+                                    <td class="Center" style="vertical-align:middle">
+                                        @{c = c + 1;}
+                                        @c
+                                    </td>
+                                    <td style="vertical-align:middle">
+                                        @item1.Description
+                                    </td>
+                                    <td style="vertical-align:middle;text-align:center;">
+                                        @if (!string.IsNullOrEmpty(item1.Attachment))
+                                        {
+                                            List<string> AttachmentList = new List<string>();
+                                            if (!string.IsNullOrEmpty(item1.Attachment))
+                                            {
+                                                string[] S_Attachment = item1.Attachment.Split(',');
+                                                foreach (string Attachment in S_Attachment)
+                                                {
+                                                    AttachmentList.Add(Attachment);
+                                                }
+                                            }
+                                            if (AttachmentList.Count == 1)
+                                            {
+                                                string AttachmentPath = HR.DBService.PhysicalFilePath.ActualPathName + HR.DBService.PhysicalFilePath.Folder_Ticket + "\\" + AttachmentList[0];
+                                                @Html.Raw("<a href=" + AttachmentPath + " style='color:blue;' target='_blank'>View</a>")
+                                            }
+                                            else
+                                            {
+                                                <a style="color:blue;cursor:pointer;" onclick="ShowMultipleFile1(@c)">
+                                                    View (Multiple)
+                                                </a>
+                                                    <div id="MultipleFileDivId1_@c" style="display:none;">
+                                                        @for (int x = 0; x <= AttachmentList.Count - 1; x++)
+                                                        {
+                                                            string AttachmentPath = HR.DBService.PhysicalFilePath.ActualPathName + HR.DBService.PhysicalFilePath.Folder_Ticket + "\\" + AttachmentList[x];
+                                                            @Html.Raw("<a href=" + AttachmentPath + " style='color:blue;' target='_blank'>View " + (x + 1) + "</a>&nbsp;&nbsp;&nbsp;")
+                                                        }
+                                                    </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            @Html.Raw("No File")
+                                        }
+                                    </td>
+                                    <td style="vertical-align:middle">
+                                        @Html.Raw(item1.ReplyBy+" on "+item1.ReplyOn)
+                                    </td>
+                                </tr>
+                                            }
+                        </table>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+}
+<a data-target="#AttachmentListShow1" data-toggle="modal" id="AttachmentListShowId1"></a>
+<div class="modal fade" id="AttachmentListShow1" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Attachment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="AttachmentListDivId1" style="text-align:center;">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+        function ShowMultipleFile1(Id)
+        {
+            $("#AttachmentListDivId1").html($("#MultipleFileDivId1_" + Id).html());
+            $("#AttachmentListShowId1")[0].click();
+        }
+</script>

@@ -1,0 +1,295 @@
+﻿@{
+    ViewBag.Title = "DailyWorkReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.ReportModal
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Work Report</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("DailyWorkReport", "Report", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"><label class="form-control-label">Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">Status</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(m => m.Status, null, new { @class = "form-control" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">Date</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(m => m.Status1, null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12" id="OnlyforCustom1" style="display:none">
+                        <div class="col col-md-1"><label class="form-control-label">Work Date</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(model => model.WorkDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control" })<br />
+                            @Html.ValidationMessageFor(model => model.WorkDate, "", new { @id = "WFromDatemsg" })
+                        </div>
+
+                    </div>
+                    <div class="col-lg-12" id="OnlyforCustom" style="display:none">
+                        <div class="col col-md-1"><label class="form-control-label">From</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(model => model.FromDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control" })<br />
+                            @Html.ValidationMessageFor(model => model.FromDate, "", new { @id = "FromDatemsg" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">To</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(model => model.ToDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control" })<br />
+                            @Html.ValidationMessageFor(model => model.ToDate, "", new { @id = "ToDatemsg" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12 Center">
+                        <div class="col col-md-5">
+
+                        </div>
+                        <div class="col col-md-2 Center">
+                            <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                        </div>
+                        <div class="col col-md-5">
+
+                        </div>
+
+
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.WorkReportOfUserList.Count != 0 && Model.WorkReportOfUserList[0].Name != null && Model.WorkReportOfUserList[0].Name != "")
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning" style="font-size:13px;">
+                                    <th rowspan="2"> S.No.</th>
+                                    <th> Module</th>
+                                    <th rowspan="2"> Page</th>
+                                    <th rowspan="2"> Date</th>
+                                    <th rowspan="2"> Name</th>
+                                    <th rowspan="2">Task Description</th>
+                                    <th>Date of Start</th>
+                                    <th rowspan="2"> Time Spent</th>
+                                    <th> Testing L1 Date</th>
+                                    <th> Testing L2 Date</th>
+                                    <th rowspan="2">Status</th>
+                                </tr>
+                                <tr class="bg-warning" style="font-size:13px;">
+                                    <th> Sub Module</th>
+                                    <th>Date of Completion<hr />Actual Date of Completion</th>
+                                    <th> Testing L1 By</th>
+                                    <th> Testing L2 By</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="bg-white">
+                                @foreach (var item in Model.WorkReportOfUserList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                {
+                                    <tr class="bg-white" style="font-size:12px;">
+                                        <td class="Center" rowspan="2" style="vertical-align:middle;">@item.Index</td>
+                                        <td style="vertical-align:middle;">@Html.Raw(item.Data.Module)</td>
+                                        <td rowspan="2" style="vertical-align:middle;">@Html.Raw(item.Data.Page)</td>
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Date)</td>
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Name)</td>
+                                        <td rowspan="2" style="vertical-align:middle;">@item.Data.Task_Description</td>
+                                        <td class="Center" style="vertical-align:middle;"> @item.Data.Date_and_Time_of_Start </td>
+
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@item.Data.Time_Spent</td>
+                                        <td class="Center" style="vertical-align:middle;">@item.Data.Testing_Level_1_Date</td>
+
+                                        <td class="Center" style="vertical-align:middle;">@item.Data.Testing_Level_2_Date</td>
+
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@item.Data.Status</td>
+
+                                    </tr>
+                                    <tr class="bg-white" style="font-size:12px;">
+
+                                        <td style="vertical-align:middle;">@Html.Raw(item.Data.Sub_Module)</td>
+                                        <td class="Center" style="vertical-align:middle;"> @item.Data.Date_and_Time_of_Completion<hr />@item.Data.Actual_Date_and_Time_of_Completion </td>
+
+                                        <td style="vertical-align:middle;">@item.Data.Testing_Level_1_By</td>
+
+                                        <td style="vertical-align:middle;">@item.Data.Testing_Level_2_By</td>
+
+
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        }
+        else
+        {
+            if (Model.SearchRecord == "No Record")
+            {
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        No record found
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            
+            if ($("#Status1").val() == 2) {
+                $("#OnlyforCustom1").hide();
+                $("#OnlyforCustom").Show();
+            }
+            else if ($("#Status1").val() == 1) {
+                $("#OnlyforCustom1").show();
+                $("#OnlyforCustom").hide();
+            }
+            else  {
+                $("#OnlyforCustom").hide();
+                $("#OnlyforCustom1").hide();
+            }
+        
+
+        });
+
+    </script>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $("#WorkDate").inputmask("dd/mm/yyyy");
+        $("#FromDate").inputmask("dd/mm/yyyy");
+        $("#ToDate").inputmask("dd/mm/yyyy");
+        
+    </script>
+    <script>
+        $("#Status1").change(function () {
+            
+            if ($("#Status1").val() == 2) {
+                $("#OnlyforCustom").show();
+                $("#OnlyforCustom1").hide();
+            }
+            else if ($("#Status1").val() == 1) {
+                $("#OnlyforCustom").hide();
+                $("#OnlyforCustom1").show();
+            }
+            else  {
+                $("#OnlyforCustom").hide();
+                $("#OnlyforCustom1").hide();
+            }
+        });
+    </script>
+    <script>
+        function isFutureDate(idate) {
+            var today = new Date().getTime(),
+                idate = idate.split("/");
+
+            idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+            return (today - idate) < 0 ? true : false;
+        }
+
+        $("#search").click(function (e) {
+            if ($("#Status1").val() == 1)
+            {
+                $("#WFromDatemsg").text("");
+                if ($("#WorkDate").val() != "") {
+                    if (isFutureDate($("#WorkDate").val())) {
+                        $("#WFromDatemsg").text("Future Date not Allowed");
+                        $("#WFromDatemsg").removeClass("field-validation-valid");
+                        $("#WFromDatemsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                }
+                else {
+                    $("#WFromDatemsg").removeClass("field-validation-valid");
+                    $("#WFromDatemsg").addClass("field-validation-error");
+                    $("#WFromDatemsg").text("Please enter Date");
+                }
+            }
+            if ($("#Status1").val() == 2) {
+                $("#FromDatemsg").text("");
+                if ($("#FromDate").val() != "") {
+                    if (isFutureDate($("#FromDate").val())) {
+                        $("#FromDatemsg").text("Future Date not Allowed");
+                        $("#FromDatemsg").removeClass("field-validation-valid");
+                        $("#FromDatemsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                }
+                else {
+                    $("#FromDatemsg").removeClass("field-validation-valid");
+                    $("#FromDatemsg").addClass("field-validation-error");
+                    $("#FromDatemsg").text("Please enter Date");
+                }
+            }
+            
+            
+        })
+        $("#search").click(function (e) {
+            if ($("#Status1").val() == 2) {
+                if($("#FromDate").val()!="")
+                {
+                    $("#ToDatemsg").text("");
+                    var startdate = $("#FromDate").val();
+                    var enddate = $("#ToDate").val();
+                    if (startdate > enddate) {
+                        $("#ToDatemsg").removeClass("field-validation-valid");
+                        $("#ToDatemsg").addClass("field-validation-error");
+                        $("#ToDatemsg").text("To Date must be greater than start date");
+                        e.preventDefault();
+                    }
+                    if ($("#ToDate").val() != "") {
+                        if (isFutureDate($("#ToDate").val())) {
+                            $("#ToDatemsg").text("Future Date not Allowed");
+                            $("#ToDatemsg").removeClass("field-validation-valid");
+                            $("#ToDatemsg").addClass("field-validation-error");
+                            e.preventDefault();
+                        }
+                    }
+                    else {
+                        $("#ToDatemsg").removeClass("field-validation-valid");
+                        $("#ToDatemsg").addClass("field-validation-error");
+                        $("#ToDatemsg").text("Please enter Date");
+                    }
+                }
+            }
+            })
+
+    </script>
+
+
+}

@@ -1,0 +1,218 @@
+﻿@model HRModel.Admin.MenuAccessModel
+@{
+    ViewBag.Title = "MenuAcessMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int i = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Menu Access Master</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("MenuAcessMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Role Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.RoleId, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-7 centerdiv_500">
+                        <button type="submit" class="btn btn-primary btn">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    @if (Model.MenuAccessDataList != null && Model.MenuAccessDataList.Count != 0)
+    {
+        <div class="animated fadeIn">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" style="font-size:13px">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th>S.&nbsp;No.</th>
+                                    <th>Menu Name</th>
+                                    <th>Sub Menu Name</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ var List = Model.MenuAccessDataList.Select(x => new { MenuName = x.MenuName, Level = x.Level, ParentId = x.ParentId, MenuId = x.MenuId }).Distinct().ToList();}
+                                @foreach (var item in List)
+                                {
+                                    if (item.Level == 1)
+                                    {
+                                        <tr>
+                                            <td class="text-left">
+                                                @{i = i + 1; }
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.MenuName
+                                            </td>
+                                            <td></td>
+                                            <td style="width:20%">
+                                                @{ var ListRole = Model.MenuAccessDataList.Where(x => x.MenuId == @item.MenuId).ToList();}
+                                                @foreach (var item1 in ListRole)
+                                                {
+                                                    foreach (var item2 in item1.RoleModelList)
+                                                    {
+                                                        <a style="color:blue;cursor:pointer" onclick="RemoveAccess(@item2.RoleId,@item.MenuId,'@item.MenuName')">@item2.RoleName</a>
+                                                        <span>,&nbsp;</span>
+                                                    }
+                                                }
+                                                <a style="color:blue;cursor:pointer" onclick="AddAccess(@item.MenuId,'@item.MenuName')">Add New</a>
+                                            </td>
+                                        </tr>
+                                                    var ChildMenu = Model.MenuAccessDataList.Where(x => x.ParentId == @item.MenuId).ToList();
+                                                    int sn = 0;
+                                                    foreach (var item1 in ChildMenu)
+                                                    {
+                                                        <tr>
+                                                            <td class="text-right" style="width:8%">
+                                                                @{sn = sn + 1; }
+                                                                @i.@sn
+                                                            </td>
+                                                            <td></td>
+                                                            <td>
+                                                                @item1.MenuName
+                                                            </td>
+                                                            <td style="width:20%">
+                                                                @{ var ListRole1 = Model.MenuAccessDataList.Where(x => x.MenuId == @item1.MenuId).ToList();}
+                                                                @foreach (var item3 in ListRole1)
+                                                                {
+                                                                    foreach (var item2 in item3.RoleModelList.Where(x => x.RoleName != null))
+                                                                    {
+                                                                        <a style="color:blue;cursor:pointer" onclick="RemoveAccess(@item2.RoleId,@item1.MenuId,'@item1.MenuName')">@item2.RoleName</a>
+                                                                        <span>,&nbsp;</span>
+                                                                    }
+                                                                }
+
+                                                                <a style="color:blue;cursor:pointer" onclick="AddAccess(@item1.MenuId,'@item1.MenuName')">Add New</a>
+                                                            </td>
+                                                        </tr>
+                                                                            }
+                                                                        }
+
+                                                                    }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+            </div>
+        </div><!-- .animated -->
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <div class="text-center">
+                                                                            <span>No record found</span>
+                                                                        </div>
+                                                                    }
+</div>
+<a data-target="#AddMenuAccess" data-toggle="modal" id="AddMenuAccessId"></a>
+<div class="modal fade" id="AddMenuAccess" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Menu Access</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("MenuAcessMaster", "Admin", FormMethod.Post))
+            {
+                @Html.TextBoxFor(x => x.MenuId_N, "", new { @style = "display:none" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-3"><label for="text-input" class="form-control-label">Menu Name</label></div>
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(x => x.MenuName, "", new { @readonly = "", @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3"><label for="text-input" class="form-control-label">Role Name</label></div>
+                    </div>
+                    <div id="BindRoleForMenuAccessId">
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-target="#RemoveMenuAccess" data-toggle="modal" id="RemoveMenuAccessId"></a>
+<div class="modal fade" id="RemoveMenuAccess" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Remove Menu Access</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("RemoveMenuAccess", "Admin", FormMethod.Post))
+            {@Html.TextBoxFor(x => x.MenuId_N, "", new { @id = "MenuId_U", @style = "display:none" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-3"><label for="text-input" class="form-control-label">Menu Name</label></div>
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(x => x.MenuName, "", new { @id = "MenuName_U", @readonly = "", @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3"><label for="text-input" class="form-control-label">Role Name</label></div>
+                        <div class="col-md-9">
+                            @Html.DropDownListFor(x => x.RoleId, null, new { @id = "RoleId_U", @readonly = "", @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Remove</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function AddAccess(MenuId, MenuName) {
+            $("#MenuName").val(MenuName)
+            $("#MenuId_N").val(MenuId)
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#AddMenuAccessId")[0].click();
+            $("#BindRoleForMenuAccessId").load('/Admin/BindRoleForMenuAccess?MenuId=' + MenuId)
+        }
+    </script>
+    <script>
+        function RemoveAccess(RoleId, MenuId, MenuName) {
+            $("#MenuName_U").val(MenuName)
+            $("#MenuId_U").val(MenuId)
+            $("#RoleId_U").val(RoleId)
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#RemoveMenuAccessId")[0].click();
+        }
+    </script>
+}

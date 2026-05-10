@@ -1,0 +1,234 @@
+﻿@model HRModel.Common.TaskRepositoryModel
+@{
+    ViewBag.Title = "PendingForRepository";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int id = 0;
+}
+@Html.TextBox("TodayDate", "", new { @Value = DateTime.Now.ToString("dd/MM/yyyy"), @style = "display:none" })
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pending for Repository</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.RepositoryDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+
+                    <div class="col-md-12">
+                        @if (Model.RepositoryDataList.Count != 0)
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered" style="font-size:13px">
+                                    <tr class="bg-warning">
+                                        <th style="width:8%;vertical-align:middle">
+                                            S. No.
+                                        </th>
+                                        <th style="width:20%;vertical-align:middle">
+                                            Module Name
+                                        </th>
+                                        <th style="width:10%;vertical-align:middle">
+                                            Version No
+                                        </th>
+                                        <th style="width:50%;vertical-align:middle">
+                                            Employee
+                                        </th>
+                                        <th style="width:10%;vertical-align:middle">
+                                            Action
+                                        </th>
+                                    </tr>
+                                    @foreach (var item in Model.RepositoryDataList)
+                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ id = id + 1;}
+                                                @id
+                                            </td>
+                                            <td>
+                                                @item.ModuleName<br />
+                                            </td>
+                                            <td class="Center">
+                                                @item.VersionNo
+                                            </td>
+                                            <td style="line-break:auto">
+                                                @{ int T = 0; var EmpID_EmpNameList = item.MultipleWorkId.Split(',');}
+                                                @foreach (var EmpID_EmpName_Data in EmpID_EmpNameList)
+                        {
+                                                    { T += 1; }
+                                                        var EmpID_EmpName = EmpID_EmpName_Data.Split('#');
+                                                        <a class="Pointer" style="text-decoration:none;color:blue" onclick="OpenNew(@EmpID_EmpName.GetValue(0),'@item.VersionNo',@item.ModuleId)">@EmpID_EmpName.GetValue(1)</a>
+                                                        if (T != EmpID_EmpNameList.Count())
+                                                        {
+                                                            @Html.Raw(" , ")
+                                                            }
+                                                        }
+                                            </td>
+                                            <td class="Center">
+                                                <a data-toggle="modal" data-target="#ActionId" style="cursor:pointer;text-decoration:none;color:blue" onclick="Open('@item.VersionNo',@item.LiveDate,@item.ModuleId)">Update</a>
+
+                                            </td>
+                                        </tr>
+                                                        }
+                                </table>
+                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    @Html.Partial("_NorecordAlertlPartial")
+                                                                </div>
+                                                            </div>
+                                                        }
+                    </div>
+
+                </div>
+            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="row">
+                                                                <div class="col-md-12 text-center">
+                                                                    No record found
+                                                                </div>
+                                                            </div>
+                                                        }
+    </div>
+</div>
+
+<div class="modal fade" id="ActionId" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("PendingForRepository", "Common", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.VersionNo)
+                @Html.HiddenFor(m => m.ModuleId)
+                @Html.Hidden("LiveDateCheck")
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12"><label for="text-input" class="form-control-label">Repository for this version done?</label></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4"><label for="text-input" class="form-control-label"> Repository Date</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.RepositoryDate, "", new {@Value=DateTime.Now.ToString("dd/MM/yyyy"),@readonly="", @class = "form-control", @required = "required", @placeholder = "Enter Repository Date" })
+                            @Html.ValidationMessageFor(m => m.RepositoryDate, "Please Enter Repository Date", new { @id = "RepositoryDate_Err" })
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnUpdate">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-target="#TaskInDetailShow" data-toggle="modal" id="TaskInDetailShowId"></a>
+<div class="modal fade" id="TaskInDetailShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Task Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+                <div class="modal-body">
+                    <div class="row" id="TaskInDetailId">
+                        @Html.Partial("_TaskInDetail")
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    @*<button type="submit" class="btn btn-success" id="btnUpdate">Submit</button>*@
+                </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<style>
+    .modal-lg
+    {
+        width:50%
+    }
+    </style>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#RepositoryDate").inputmask("dd/mm/yyyy");
+        });
+    </script>
+    <script>
+        function Open(VersionNo,LiveDate,ModuleId) {
+            $("#VersionNo").val(VersionNo)
+            $("#LiveDateCheck").val(LiveDate)
+            $("#ModuleId").val(ModuleId)
+        }
+    </script>
+    <script>
+        $("#btnUpdate").click(function (e) {
+
+            if ($("#form3").valid()) {
+                var Check = "ok";
+                var TodayDate = new Date($('#TodayDate').val().split("/")[2], $('#TodayDate').val().split("/")[1] - 1, $('#TodayDate').val().split("/")[0]);
+                var LiveDate = new Date($('#LiveDateCheck').val().split("/")[2], $('#LiveDateCheck').val().split("/")[1] - 1, $('#LiveDateCheck').val().split("/")[0]);
+                var RepositoryDate = new Date($('#RepositoryDate').val().split("/")[2], $('#RepositoryDate').val().split("/")[1] - 1, $('#RepositoryDate').val().split("/")[0]);
+                if (RepositoryDate > LiveDate)
+                {
+                    $("#RepositoryDate_Err").removeClass("field-validation-valid");
+                    $("#RepositoryDate_Err").addClass("field-validation-error");
+                    $("#RepositoryDate_Err").html("Repository Date cant be greater than Live date");
+                    Check = "no";
+                    e.preventDefault();
+                }
+                else if (RepositoryDate > TodayDate)
+                {
+
+                    $("#RepositoryDate_Err").removeClass("field-validation-valid");
+                    $("#RepositoryDate_Err").addClass("field-validation-error");
+                    $("#RepositoryDate_Err").html("Repository Date cant be greater than current date");
+                    Check = "no";
+                    e.preventDefault();
+                }
+                else if (RepositoryDate < TodayDate)
+                {
+
+                    $("#RepositoryDate_Err").removeClass("field-validation-valid");
+                    $("#RepositoryDate_Err").addClass("field-validation-error");
+                    $("#RepositoryDate_Err").html("Repository Date cant be less than current date");
+                    Check = "no";
+                    e.preventDefault();
+                }
+                if (Check == "no") {
+                    e.preventDefault();
+                }
+                else {
+                    return true;
+
+                }
+            }
+        })
+    </script>
+    <script>
+        function OpenNew(EmpID, VersionNo, ModuleId) {
+            VersionNo = VersionNo + '/' + EmpID;
+            $("#TaskInDetailId").load('/Common/GeTaskInDetailRepository?VersionNo=' + VersionNo+ '&ModuleId=' + ModuleId)
+            $("#TaskInDetailShowId")[0].click();
+        }
+    </script>
+}

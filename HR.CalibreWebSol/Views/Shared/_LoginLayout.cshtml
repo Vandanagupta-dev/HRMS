@@ -1,0 +1,301 @@
+﻿<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="">
+<!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    @*<meta http-equiv='cache-control' content='no-cache'>
+    <meta http-equiv='expires' content='0'>
+    <meta http-equiv='pragma' content='no-cache'>*@ 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>HR Calibre Websol</title>
+    <meta name="description" content="HR Calibre Websol Pvt. Ltd.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" href="apple-icon.png">
+    <link rel="shortcut icon" href="~/images/calibrelogo.ico">
+    <link rel="stylesheet" href="~/assets/css/normalize.css">
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/assets/css/themify-icons.css">
+    <link rel="stylesheet" href="~/assets/css/flag-icon.min.css">
+    <link rel="stylesheet" href="~/assets/css/cs-skin-elastic.css">
+    <!-- <link rel="stylesheet" href="assets/css/bootstrap-select.less"> -->
+    <link rel="stylesheet" href="~/assets/scss/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/html5shiv/3.7.3/html5shiv.min.js"></script> -->
+    <link rel="stylesheet" href="~/assets/css/MyStyle.css">
+    <script defer src="https://use.fontawesome.com/releases/v5.0.8/js/all.js"></script>
+</head>
+@*<body class="bg-dark">*@
+<body style="background-color:white;">
+    <div id="overlay">
+        <div class="preload-wrap"></div>
+        <img src="~/images/calibrelogo.png" style="width:100px;height:100px;top: 0;bottom: 0;right: 0;left: 0;position: absolute;        
+        margin: auto;
+        width: 5.0625rem;
+        height: 4.9375rem;
+        max-width: 100%;">
+    </div>
+    <div class="sufee-login d-flex align-content-center flex-wrap" id="MainPageDivId" style="display:none!important;">
+        <!--<div id="leftdivid" style="float:left;width:70%;background-image:url('../../images/WebSite.png');background-repeat: no-repeat;background-size: 100% 100%;cursor:pointer;margin-top:4.5%;margin-bottom:4.5%;" onclick="window.open('https://www.calibrewebsol.com','_blank')">-->
+        <div id="leftdivid" style="float:left;width:70%;background-image:url('../../images/HomePage.jpg');background-repeat: no-repeat;background-size: 100% 100%;cursor:pointer;margin-top:4.5%;margin-bottom:4.5%;" onclick="window.open('https://www.calibrewebsol.com','_blank')">
+        @*<a href="https://www.calibrewebsol.com" style="cursor:pointer;" target="_blank;">
+            <img id="WebImgId" src="~/images/WebSite.png">
+        </a>*@
+        @*;background-image:url('../../images/WebSite.png');background-repeat: no-repeat;background-size: 100% 100%;cursor:pointer;margin-top:4.5%;margin-bottom:4.5%;*@
+        @*<img data-toggle="magnify" src="~/images/WebSite.png" style="width: 100%;height: 100%;cursor:pointer;margin-top:4.5%;margin-bottom:4.5%" alt="">*@
+    </div>
+        <div id="rightdivid" style="border-left:1px solid black;float:left;width:30%;">
+            @RenderBody()
+        </div>
+
+
+    </div>
+
+    <div>
+        
+    </div>
+
+    <script src="~/assets/js/vendor/jquery-2.1.4.min.js"></script>
+    <script src="~/assets/js/popper.min.js"></script>
+    <script src="~/assets/js/plugins.js"></script>
+    <script src="~/assets/js/main.js"></script>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script>
+        $(window).load(function () {
+            $('#overlay').hide();
+            $('#MainPageDivId').show();
+        });
+    </script>
+    <style>
+        @@media (max-width: 1047px) {
+            .centermaters {
+                text-align: center !important;
+            }
+        }
+
+        @@media (max-width: 600px) {
+            .captchacss {
+                width: 100% !important;
+                float: unset !important;
+            }
+        }
+
+        @@media (min-width: 1000px) {
+            .shortpopupcss {
+                width: 30% !important;
+            }
+        }
+        @@media (max-width: 900px) {
+            #leftdivid {
+                display:none;
+            }
+            #rightdivid {
+                width:100%!important;
+            }
+        }
+    </style>
+    <script>
+
+        $(document).ready(function () {
+            $("#LogincontainerID").css("min-height", window.innerHeight - 88);
+            //$("#WebImgId").css("height", window.innerHeight - 0);
+            //$("#rightdivid").css("width", 414);
+        });
+
+    </script>
+    <style>
+
+
+
+#overlay {
+    background: #ffffff;
+    opacity: 1;
+    visibility: visible;
+    -webkit-transition: all .75s ease-out;
+    -o-transition: all .75s ease-out;
+    transition: all .75s ease-out;
+    z-index: 9999;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+
+    #overlay .preload-wrap {
+        position: absolute;
+        border-radius: 100%;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        margin: auto;
+        position: absolute;
+        width: 7.5rem;
+        height: 7.5rem;
+        border: 0.0625rem #f65b5f solid;
+        border-top: 0.25rem #f65b5f solid;
+        -webkit-animation: spin 1s infinite linear;
+        animation: spin 1s infinite linear;
+    }
+
+
+    /*#overlay img {
+        position: absolute;        
+        margin: auto;
+        width: 5.0625rem;
+        height: 4.9375rem;
+        max-width: 100%;
+    }*/
+
+@@-webkit-keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+
+    to {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+
+
+    </style>
+</body>
+</html>
+<style>
+    .loadingoverlay {
+        position: fixed;
+        z-index: 100;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        background: Black repeat;
+        filter: alpha(opacity=80);
+        opacity: 0.8;
+    }
+
+    .loadingoverlayContent {
+        z-index: 0;
+        margin: 250px auto;
+        font-size: 15px;
+        font-weight: bold;
+        color: White;
+    }
+
+    .loadingoverlay1 {
+        position: fixed;
+        z-index: 100;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        background: Black repeat;
+        filter: alpha(opacity=60);
+        opacity: 0.6;
+    }
+
+    .loadingoverlayContent1 {
+        z-index: 0;
+        margin: 200px auto;
+        font-size: 15px;
+        font-weight: bold;
+        color: White;
+    }
+
+    .center-div {
+        position: relative;
+        margin: auto;
+        margin-top: 5%;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: auto;
+        padding: 15px;
+    }
+</style>
+<div class="loaderimgmain" style="display:none" id="loader">
+    <div class="loadingoverlay">
+        <div class="loadingoverlayContent" style="text-align:center;">
+            <img src="~/images/loading.gif" id="Img1" alt="Processing..." style="height:250px;width:300px;">
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $(".modal-footer").prepend("<div class=loaderimgpopup style=display:none id=loader><div class=loadingoverlay1><div class=loadingoverlayContent1 style=text-align:center;><img src=/images/loading.gif id=Img1 alt=Processing... style=height:250px;width:300px;></div></div></div>");
+
+        if ($('*').hasClass('modal-body')) {
+            $(".modal-dialog form").append("<div class=showpopuploading style=display:none >Show</div>");
+        }
+    });
+</script>
+<script>
+    $(document).on('invalid-form.validate', 'form', function () {
+        var button = $(this).find('input[type="submit"]');
+        setTimeout(function () {
+            $('.loaderimgmain').hide();
+            $('.loaderimgpopup').hide();
+            button.removeAttr('disabled');
+        }, 1);
+    });
+    $(document).on('submit', 'form', function () {
+        //alert();
+        var button = $(this).find('input[type="submit"]');
+        if ($(this).find('.showpopuploading').first().text() == "Show") {
+            setTimeout(function () {
+                $('.loaderimgpopup').show();
+                $('.loaderimgmain').hide();
+                button.removeAttr('disabled');
+            }, 1);
+        }
+        else {
+            setTimeout(function () {
+                $('.loaderimgmain').show();
+                $('.loaderimgpopup').hide();
+                button.removeAttr('disabled');
+            }, 1);
+        }
+    });
+</script>
+<script>
+    $(document).bind("contextmenu", function (e) {
+        e.preventDefault();
+    });
+    $(document).keydown(function (e) {
+        if (e.which === 123) {
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey) {
+            return false;
+        }
+    });
+</script>
+<script src="~/Content/developertools.js"></script>
+@*<h2 id="devtools-state">no</h2>*@
+<script type="module">
+    @*const stateElement = document.querySelector('#devtools-state');*@
+
+    @*stateElement.textContent = window.devtools.isOpen ? 'yes' : 'no';*@
+    if(window.devtools.isOpen)
+    {
+       window.location.reload();
+    }
+    window.addEventListener('devtoolschange', event => {
+        @*stateElement.textContent = event.detail.isOpen ? 'yes' : 'no';*@
+        if(event.detail.isOpen)
+        {
+            window.location.reload();
+        }
+    });
+</script>

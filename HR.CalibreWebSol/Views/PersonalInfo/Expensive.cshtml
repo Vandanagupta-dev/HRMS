@@ -1,0 +1,804 @@
+﻿@model HRModel.Admin.ExpensiveModal
+@{
+    ViewBag.Title = "Expensive";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Expense/Purchase </h1>
+            </div>
+        </div>
+    </div>
+</div>
+@*<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block" id="DivUpdationForm">
+            @using (Ajax.BeginForm("Expensive", "PersonalInfo", new AjaxOptions {
+                                                              OnSuccess = "OnSuccess",
+                                                              OnFailure = "OnFailure",
+                                                              LoadingElementId = "loaderimgmain",
+                                                              InsertionMode = InsertionMode.InsertAfter
+                                                          }, new { enctype = "multipart/form-data", id = "UpdationForm1" }))
+            {
+                    <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Date</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(model => model.Date_Txt, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "dd/mm/yyyy" })
+                            @Html.ValidationMessageFor(x => x.Date_Txt, "Please enter Date", new { @id = "SalesDate_TxtMsg" })
+                        </div>
+                        <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Ref No. / Bill No.</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No. / Bill No.", new { @id = "RefrenceNo_TxtMsg" })
+                        </div>
+                        <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Account Head</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(x => x.AccountHeadId, null, "--Select--", new { @class = "form-control", @data_val = "false" })
+                            @Html.ValidationMessageFor(x => x.AccountHeadId, "Please enter Account Head", new { @id = "AccountHeadId_TxtMsg" })
+                        </div>
+                    </div>
+                </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Rate</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Rate_Per, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)" })
+                            </div>
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Amount</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Taxable_Value, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                                @Html.ValidationMessageFor(x => x.Taxable_Value, "Please enter Amount", new { @id = "Taxable_Value_TxtMsg" })
+                            </div>
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">IGST</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Integrated_Tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">                            
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">CGST</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Central_Tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                            </div>
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">SGST</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.State_UT_tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                            </div>
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Cess</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Cess, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">  
+                            <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                            <div class="col-12 col-md-3">
+                                &nbsp;
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                            <div class="col-12 col-md-3">
+                                &nbsp;
+                            </div>                          
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Total</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBox("Total", "", new { @class = "form-control", @readonly = "readonly", id = "Total_A" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Mode</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(x => x.ModeId, null, "--Select--", new { @class = "form-control", @required = "" })
+                                @Html.ValidationMessageFor(x => x.ModeId, "Please enter Mode", new { @id = "ModeId_TxtMsg" })
+                            </div>
+                            <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">From</label></div>
+                            <div class="col-12 col-md-6">
+                                @Html.HiddenFor(model => model.ClientId, new { data_val = false, style = "width:0px;height:0px;" })
+                                @Html.TextBoxFor(model => model.ClientDetail, new { data_val = false, @class = "form-control", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                                @Html.ValidationMessageFor(x => x.ClientDetail, "Please enter Seller", new { @id = "ClientId_TxtMsg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12" id="SaveRow">
+                            <div class="col col-md-12 Center">
+                                <button type="submit" class="btn btn-primary" name="btnsearch" value="Search" id="SubmitBtnID">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+            }
+        </div>
+    </div>
+</div>*@
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block" id="DivUpdationForm">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label"><b>Date from</b></label>
+                        </div>
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(model => model.Date_From, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "dd/mm/yyyy", id = "Date_From_Search" })
+                            @Html.ValidationMessageFor(x => x.Date_From, "Please enter Date from", new { @id = "Date_From_Msg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label"><b>to</b></label>
+                        </div>
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(model => model.Date_To, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "dd/mm/yyyy", id = "Date_To_Search" })
+                            @Html.ValidationMessageFor(x => x.Date_To, "Please enter Date to", new { @id = "Date_To_Msg" })
+                        </div>
+                        <div class="col-md-1">
+                            <button type="submit" class="btn btn-primary" name="btnsearch" value="Search" id="BtnSearch">
+                                Search
+                            </button>
+                        </div>
+                        <div class="col-md-1">
+                            <span class="btn btn-primary" style="cursor:pointer;color:white;" onclick="AddNew(0)">
+                                @Html.Raw("Add New")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+            <div class="row" id="ExpensiveListDiv">
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ADDUser" id="ADDUserId"></a>
+<div class="modal fade" id="ADDUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+            @using (Ajax.BeginForm("Expensive", "PersonalInfo", new AjaxOptions
+            {
+                OnSuccess = "OnSuccess",
+                OnFailure = "OnFailure",
+                LoadingElementId = "loaderimgmain",
+                InsertionMode = InsertionMode.InsertAfter
+            }, new { enctype = "multipart/form-data", id = "UpdationForm1" }))
+            {
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(m => m.ID_A, new { @id = "ID_EA" })
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="mediumModalLabel">Expense/Purchase</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="DivUpdationForm1">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Date</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(model => model.Date_Txt, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "dd/mm/yyyy" })
+                                    @Html.ValidationMessageFor(x => x.Date_Txt, "Please enter Date", new { @id = "SalesDate_TxtMsg" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Ref No. / Bill No.</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No. / Bill No.", new { @id = "RefrenceNo_TxtMsg" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Account Head</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.DropDownListFor(x => x.AccountHeadId, null, "--Select--", new { @class = "form-control", @data_val = "false" })
+                                    @Html.ValidationMessageFor(x => x.AccountHeadId, "Please enter Account Head", new { @id = "AccountHeadId_TxtMsg" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Rate</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.Rate_Per, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Amount</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.Taxable_Value, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                                    @Html.ValidationMessageFor(x => x.Taxable_Value, "Please enter Amount", new { @id = "Taxable_Value_TxtMsg" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">IGST</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.Integrated_Tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">CGST</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.Central_Tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">SGST</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.State_UT_tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Cess</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.Cess, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCalculate_A()" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                                <div class="col-12 col-md-3">
+                                    &nbsp;
+                                </div>
+                                <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                                <div class="col-12 col-md-3">
+                                    &nbsp;
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Total</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBox("Total", "", new { @class = "form-control", @readonly = "readonly", id = "Total_A" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">Mode</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.DropDownListFor(x => x.ModeId, null, "--Select--", new { @class = "form-control", @required = "" })
+                                    @Html.ValidationMessageFor(x => x.ModeId, "Please enter Mode", new { @id = "ModeId_TxtMsg" })
+                                </div>
+                                <div class="col col-md-2" style="text-align:center;"><label class="form-control-label">From</label></div>
+                                <div class="col-12 col-md-6">
+                                    @Html.HiddenFor(model => model.ClientId, new { data_val = false, style = "width:0px;height:0px;" })
+                                    @Html.TextBoxFor(model => model.ClientDetail, new { data_val = false, @class = "form-control", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                                    @Html.ValidationMessageFor(x => x.ClientDetail, "Please enter Seller", new { @id = "ClientId_TxtMsg" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 Center">
+                               <input type="submit" class="btn btn-success" value="Submit" id="SubmitBtnID" />
+                                <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="BtnPopupUpdateClosedID">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                       
+                    </div>
+              </div>
+            }
+               <div class="modal-footer">
+                   &nbsp;
+               </div>
+
+      </div>
+</div>
+
+<a data-toggle="modal" data-target="#UpdateUser" id="UpdateUserId"></a>
+<div class="modal fade" id="UpdateUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+      
+        @using (Ajax.BeginForm("ExpensiveUpdate", "PersonalInfo",
+                         new AjaxOptions
+                         {
+                             OnSuccess = "OnSuccessUpdate",
+                             OnFailure = "OnFailureUpdate",
+                             LoadingElementId = "loaderimgpopup",
+                             InsertionMode = InsertionMode.InsertAfter
+                         }, new { enctype = "multipart/form-data", id = "form3" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.ID, new { @id = "ID_C" })
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Update Expense/Purchase</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="DivUpdationForm1">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">Date</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(model => model.Date_Txt, new { @class = "form-control", required = "required", @placeholder = "dd/mm/yyyy", @id = "Date_Txt2" })
+                                @Html.ValidationMessageFor(x => x.Date_Txt, "Please enter Date", new { @id = "Date_Txt1" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Ref No. /Bill No.</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control", @id = "RefrenceNo_R" })
+                                @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No. / Bill No.", new { @id = "RefrenceNo_R_Msg" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Account Head</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.AccountHeadId, null, "--Select--", new { @class = "form-control", @data_val = "false", @id = "AccountHeadId_1" })
+                                @Html.ValidationMessageFor(x => x.AccountHeadId, "Please enter Account Head", new { @id = "AccountHeadId_1_Msg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">Rate</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.Rate_Per, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "Rate_Per_A" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label"> Amount</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.Taxable_Value, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "Taxable_Value_A", Onblur = "fnCalculate_B()" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">IGST</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.Integrated_Tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "Integrated_Tax_A", Onblur = "fnCalculate_B()" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">                            
+                            <div class="col col-md-1"><label class="form-control-label">CGST</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.Central_Tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "Central_Tax_A", Onblur = "fnCalculate_B()" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">SGST</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.State_UT_tax, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "State_UT_tax_A", Onblur = "fnCalculate_B(')" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Cess</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.Cess, "", new { @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "Cess_A", Onblur = "fnCalculate_B()" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                            <div class="col-12 col-md-3">
+                                &nbsp;
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                            <div class="col-12 col-md-3">
+                                &nbsp;
+                            </div>
+                            <div class="col col-md-1" style="text-align:left;"><label class="form-control-label">Total</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBox("Total", "", new { @class = "form-control", @readonly = "readonly", id = "Total_B" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">                            
+                            <div class="col col-md-1"><label class="form-control-label">Mode</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.ModeId, null, "--Select--", new { @class = "form-control", @required = "", @id = "ModeId_M" })
+                                @Html.ValidationMessageFor(x => x.ModeId, "Please enter Amount", new { @id = "ModeId_M_Msg" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">From</label></div>
+                            <div class="col-12 col-md-7">
+                                @Html.HiddenFor(model => model.ClientId, new { data_val = false, style = "width:0px;height:0px;", @id = "ClientId_C" })
+                                @Html.TextBoxFor(model => model.ClientDetail, new { data_val = false, @class = "form-control", onkeypress = "getvalue_C(0);", onchange = "getvalue1_C(0);", @id = "ClientDetail_C" })
+                                @Html.ValidationMessageFor(x => x.ClientDetail, "Please enter Seller", new { @id = "ClientDetail_C_Msg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                           
+
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="BtnPopupUpdateClosedID">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    &nbsp;
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <style>
+        .ui-autocomplete {
+            position: absolute;
+            cursor: default;
+            z-index: 4000 !important;
+        }
+    </style>
+    <style>
+        .ui-autocomplete {
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: absolute;
+        }
+
+        * html .ui-autocomplete {
+            height: 100px;
+        }
+    </style>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+    <script>
+        $("#ModeId").change(function () {
+            if ($('#ModeId').val() == "1") {
+                $("#ClientId_TxtMsg").addClass("field-validation-valid");
+                $("#ClientId_TxtMsg").removeClass("field-validation-error");
+            }
+            else {
+                $("#ClientId_TxtMsg").removeClass("field-validation-valid");
+                $("#ClientId_TxtMsg").addClass("field-validation-error");
+            }
+        });
+    </script>
+    <script>
+        $("#ModeId_M").change(function () {
+            if ($('#ModeId_M').val() == "1") {
+                $("#ClientDetail_C_Msg").addClass("field-validation-valid");
+                $("#ClientDetail_C_Msg").removeClass("field-validation-error");
+            }
+            else {
+
+                $("#ClientDetail_C_Msg").removeClass("field-validation-valid");
+                $("#ClientDetail_C_Msg").addClass("field-validation-error");
+            }
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#Date_Txt").inputmask("dd/mm/yyyy");
+            $("#Date_Txt2").inputmask("dd/mm/yyyy");
+            $("#Date_From_Search").inputmask("dd/mm/yyyy");
+            $("#Date_To_Search").inputmask("dd/mm/yyyy");
+            $("#ClientId_TxtMsg").addClass("field-validation-valid");
+            $("#ClientId_TxtMsg").removeClass("field-validation-error");
+        });
+        function isDecimalNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 46 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+        function isNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+        $('#SubmitBtnID').click(function (e) {
+            $("#DivUpdationForm .field-validation-error").addClass("field-validation-valid");
+            $("#DivUpdationForm .field-validation-valid").removeClass("field-validation-error");
+            if ($('#Date_Txt').val() == "") {
+                $("#SalesDate_TxtMsg").removeClass("field-validation-valid");
+                $("#SalesDate_TxtMsg").addClass("field-validation-error");
+                $("#SalesDate_TxtMsg").html("Please enter Date");
+                e.preventDefault();
+            }
+            else {
+                var ObjVal1 = $('#Date_Txt').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#SalesDate_TxtMsg").removeClass("field-validation-valid");
+                    $("#SalesDate_TxtMsg").addClass("field-validation-error");
+                    $("#SalesDate_TxtMsg").html("Date should be in dd/mm/yyyy format.");
+                    e.preventDefault();
+                }
+            }
+            if ($('#RefrenceNo').val() == "") {
+                $("#RefrenceNo_TxtMsg").removeClass("field-validation-valid");
+                $("#RefrenceNo_TxtMsg").addClass("field-validation-error");
+                $("#RefrenceNo_TxtMsg").html("Please enter Ref No. / Bill No.");
+                e.preventDefault();
+            }
+            if ($('#Taxable_Value').val() == "") {
+                $("#Taxable_Value_TxtMsg").removeClass("field-validation-valid");
+                $("#Taxable_Value_TxtMsg").addClass("field-validation-error");
+                $("#Taxable_Value_TxtMsg").html("Please enter Amount");
+                e.preventDefault();
+            }
+            if ($('#ModeId').val() == "") {
+                $("#ModeId_TxtMsg").removeClass("field-validation-valid");
+                $("#ModeId_TxtMsg").addClass("field-validation-error");
+                $("#ModeId_TxtMsg").html("Please enter Mode");
+                e.preventDefault();
+            }
+            if ($('#ClientDetail').val() == "" && $('#ModeId').val() != "1") {
+                $("#ClientId_TxtMsg").removeClass("field-validation-valid");
+                $("#ClientId_TxtMsg").addClass("field-validation-error");
+                $("#ClientId_TxtMsg").html("Please enter Seller");
+                e.preventDefault();
+            }
+        });
+    </script>
+    <script type="text/javascript">
+        function OnSuccess(response) {
+            $("#SalesDate_TxtMsg").html("");
+            if (response.MsgType == "Future_SalesDate") {
+                $("#SalesDate_TxtMsg").removeClass("field-validation-valid");
+                $("#SalesDate_TxtMsg").addClass("field-validation-error");
+                $("#SalesDate_TxtMsg").html("Future date not allowed.");
+                $(".loaderimgmain").hide();
+            }
+            if (response.MsgType == "Success") {
+                $(".loaderimgmain").hide();
+                window.location = response.URL;
+            }
+        }
+        function OnFailure(response) {
+            $(".loaderimgmain").hide();
+            alert("Error occured.");
+        }
+        function OnSuccessUpdate(response) {
+            $("#Date_Txt1").html("");
+            if (response.MsgType == "Future_SalesDate") {
+                $("#Date_Txt1").removeClass("field-validation-valid");
+                $("#Date_Txt1").addClass("field-validation-error");
+                $("#Date_Txt1").html("Future date not allowed.");
+                $(".loaderimgpopup").hide();
+            }
+            if (response.MsgType == "Success") {
+                $(".loaderimgpopup").hide();
+                $("#BtnPopupUpdateClosedID")[0].click();
+                $("#BtnSearch")[0].click();
+                $("#AlertInfoMsgDivID_ByJquery").html(response.Msg);
+                $("#OpenAlert_ByJquery")[0].click();
+            }
+        }
+        function OnFailureUpdate(response) {
+            $(".loaderimgpopup").hide();
+            alert("Error occured.");
+        }
+    </script>
+    <script>
+        $('#ClientDetail').autocomplete(
+        {
+            source: '@Url.Action("AutoCompleteClient", "PersonalInfo")',
+            select: function (event, ui) {
+                if (ui.item) {
+                    $('#ClientId').val(ui.item.id);
+                }
+            },
+            minLength: 3
+        });
+        function getvalue(id) {
+            $("#ClientId").val("");
+            $("#ClientDetail").text("");
+        }
+        function getvalue1(id) {
+            if ($("#ClientDetail").val() == "") {
+                $("#ClientId").val("");
+                $("#ClientDetail").text("");
+            }
+        }
+        $('#ClientDetail_C').autocomplete(
+        {
+            source: '@Url.Action("AutoCompleteClient", "PersonalInfo")',
+            select: function (event, ui) {
+                if (ui.item) {
+                    $('#ClientId_C').val(ui.item.id);
+                }
+            },
+            minLength: 3
+        });
+        function getvalue_C(id) {
+            $("#ClientId_C").val("");
+            $("#ClientDetail_C").text("");
+        }
+        function getvalue1_C(id) {
+            if ($("#ClientDetail_C").val() == "") {
+                $("#ClientId_C").val("");
+                $("#ClientDetail_C").text("");
+            }
+        }
+    </script>
+    <script>
+        function AddNew(ID_A) {
+            debugger;
+            $("#ID_EA").val(ID_A);
+            $("#Date_Txt").val();
+            $("#RefrenceNo").val("");
+            $("#AccountHeadId").val("");
+
+            $("#Rate_Per").val("");
+            $("#Taxable_Value").val("");
+            $("#Integrated_Tax").val("");
+            $("#Central_Tax").val("");
+            $("#State_UT_tax").val("");
+            $("#Cess").val("");
+            $("#Total_A").val("");
+
+            $("#ModeId").val("");
+            $("#ClientId").val("");
+            $("#ClientDetail").val("");
+          
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+         
+            $("#ADDUserId")[0].click();
+        }
+
+        function UpdateEmp(ID, Date, RefrenceNo, AccountHead, Rate_Per, Taxable_Value, Integrated_Tax, Central_Tax, State_UT_tax, Cess, MODE, CompanyName, ClientId) {
+            $("#ID_C").val(ID);
+            $("#Date_Txt2").val(Date);
+            $("#RefrenceNo_R").val(RefrenceNo);
+            $("#AccountHeadId_1").val(AccountHead);
+            
+            $("#Rate_Per_A").val(parseFloat(Rate_Per == null ? "" : Rate_Per == "" ? "" : Rate_Per) == 0 ? "" : Rate_Per);
+            $("#Taxable_Value_A").val(parseFloat(Taxable_Value == null ? "" : Taxable_Value == "" ? "" : Taxable_Value) == 0 ? "" : Taxable_Value);
+            $("#Integrated_Tax_A").val(parseFloat(Integrated_Tax == null ? "" : Integrated_Tax == "" ? "" : Integrated_Tax) == 0 ? "" : Integrated_Tax);
+            $("#Central_Tax_A").val(parseFloat(Central_Tax == null ? "" : Central_Tax == "" ? "" : Central_Tax) == 0 ? "" : Central_Tax);
+            $("#State_UT_tax_A").val(parseFloat(State_UT_tax == null ? "" : State_UT_tax == "" ? "" : State_UT_tax) == 0 ? "" : State_UT_tax);
+            $("#Cess_A").val(parseFloat(Cess == null ? "" : Cess == "" ? "" : Cess) == 0 ? "" : Cess);
+
+            $("#ModeId_M").val(MODE);
+            $("#ClientDetail_C").val(CompanyName);
+            $("#ClientId_C").val(ClientId);
+            fnCalculate_B();
+            
+          
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#UpdateUserId")[0].click();
+        }
+        $('#btnUpdate').click(function (e) {
+            $("#DivUpdationForm1 .field-validation-error").addClass("field-validation-valid");
+            $("#DivUpdationForm1 .field-validation-valid").removeClass("field-validation-error");
+            if ($('#Date_Txt2').val() == "") {
+                $("#Date_Txt1").removeClass("field-validation-valid");
+                $("#Date_Txt1").addClass("field-validation-error");
+                $("#Date_Txt1").html("Please enter Date");
+                e.preventDefault();
+            }
+            else {
+                var ObjVal1 = $('#Date_Txt').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#Date_Txt1").removeClass("field-validation-valid");
+                    $("#Date_Txt1").addClass("field-validation-error");
+                    $("#Date_Txt1").html("Date should be in dd/mm/yyyy format.");
+                    e.preventDefault();
+                }
+            }
+            if ($('#RefrenceNo_R').val() == "") {
+                $("#RefrenceNo_R_Msg").removeClass("field-validation-valid");
+                $("#RefrenceNo_R_Msg").addClass("field-validation-error");
+                $("#RefrenceNo_R_Msg").html("Please enter Ref No. / Bill No.");
+                e.preventDefault();
+            }
+            if ($('#Taxable_Value_A').val() == "") {
+                $("#Taxable_Value_A_Msg").removeClass("field-validation-valid");
+                $("#Taxable_Value_A_Msg").addClass("field-validation-error");
+                $("#Taxable_Value_A_Msg").html("Please enter Amount");
+                e.preventDefault();
+            }
+            if ($('#ModeId_M').val() == "") {
+                $("#ModeId_M_Msg").removeClass("field-validation-valid");
+                $("#ModeId_M_Msg").addClass("field-validation-error");
+                $("#ModeId_M_Msg").html("Please enter Mode");
+                e.preventDefault();
+            }
+            if ($('#ClientId_C').val() == "" && $('#ModeId_M').val() != "1") {
+                $("#ClientDetail_C_Msg").removeClass("field-validation-valid");
+                $("#ClientDetail_C_Msg").addClass("field-validation-error");
+                $("#ClientDetail_C_Msg").html("Please enter Seller");
+                e.preventDefault();
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#Date_From_Search,#Date_To_Search").keypress(function (event) {
+                if (event.keyCode == 13) {
+                    $("#BtnSearch")[0].click();
+                    return false;
+                }
+            });
+        });
+        $("#BtnSearch").click(function (e) {
+            var validation = "No";
+            $("#Date_From_Msg").html("");
+            $("#Date_To_Msg").html("");
+            if ($('#Date_From_Search').val() == "") {
+                $("#Date_From_Msg").removeClass("field-validation-valid");
+                $("#Date_From_Msg").addClass("field-validation-error");
+                $("#Date_From_Msg").html("Please enter Date from");
+                validation = "Yes";
+                $('#Date_From_Search').focus();
+            }
+            if ($('#Date_From_Search').val() != "") {
+                var ObjVal1 = $('#Date_From_Search').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#Date_From_Msg").removeClass("field-validation-valid");
+                    $("#Date_From_Msg").addClass("field-validation-error");
+                    $("#Date_From_Msg").html("Date should be in dd/mm/yyyy format.");
+                    validation = "Yes";
+                    $('#Date_From_Search').focus();
+                }
+            }
+            if ($('#Date_To_Search').val() == "") {
+                $("#Date_To_Msg").removeClass("field-validation-valid");
+                $("#Date_To_Msg").addClass("field-validation-error");
+                $("#Date_To_Msg").html("Please enter Date to");
+                validation = "Yes";
+                $('#Date_To_Search').focus();
+            }
+            if ($('#Date_To_Search').val() != "") {
+                var ObjVal1 = $('#Date_To_Search').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#Date_To_Msg").removeClass("field-validation-valid");
+                    $("#Date_To_Msg").addClass("field-validation-error");
+                    $("#Date_To_Msg").html("Date should be in dd/mm/yyyy format.");
+                    validation = "Yes";
+                    $('#Date_To_Search').focus();
+                }
+            }
+
+            if ($('#Date_From_Search').val() != "" && $('#Date_To_Search').val() != "")
+            {
+                var FromDate = new Date($('#Date_From_Search').val().split("/")[2], $('#Date_From_Search').val().split("/")[1] - 1, $('#Date_From_Search').val().split("/")[0]);
+                var ToDate = new Date($('#Date_To_Search').val().split("/")[2], $('#Date_To_Search').val().split("/")[1] - 1, $('#Date_To_Search').val().split("/")[0]);
+                if (FromDate > ToDate) {
+                    $("#Date_To_Msg").removeClass("field-validation-valid");
+                    $("#Date_To_Msg").addClass("field-validation-error");
+                    $("#Date_To_Msg").html("'To Date' should not be greater than 'From Date'.");
+                    validation = "Yes";
+                    $('#Date_To_Search').focus();
+                }
+            }            
+
+            if(validation == "No")
+            {
+                $(".loaderimgmain").show();                
+                $("#ExpensiveListDiv").load("/PersonalInfo/GetExpensiveList?Date_From=" + $("#Date_From_Search").val() + "&Date_To=" + $("#Date_To_Search").val(), function () {
+                    $(".loaderimgmain").hide();
+                });
+            }
+            else
+            {
+                $("#ExpensiveListDiv").html("");
+            }
+        });
+    </script>
+    <script>
+        function fnCalculate_A() {
+            var Total = 0;
+            Total += parseFloat($("#Taxable_Value").val() == "" ? "0" : $("#Taxable_Value").val());
+            Total += parseFloat($("#Integrated_Tax").val() == "" ? "0" : $("#Integrated_Tax").val());
+            Total += parseFloat($("#Central_Tax").val() == "" ? "0" : $("#Central_Tax").val());
+            Total += parseFloat($("#State_UT_tax").val() == "" ? "0" : $("#State_UT_tax").val());
+            Total += parseFloat($("#Cess").val() == "" ? "0" : $("#Cess").val());
+            $('#Total_A').val((Total == 0 ? "" : (parseFloat(Total).toFixed(2) == "NaN" ? "" : parseFloat(Total).toFixed(2))));
+        }
+        function fnCalculate_B() {
+            var Total = 0;
+            Total += parseFloat($("#Taxable_Value_A").val() == "" ? "0" : $("#Taxable_Value_A").val());
+            Total += parseFloat($("#Integrated_Tax_A").val() == "" ? "0" : $("#Integrated_Tax_A").val());
+            Total += parseFloat($("#Central_Tax_A").val() == "" ? "0" : $("#Central_Tax_A").val());
+            Total += parseFloat($("#Central_Tax_A").val() == "" ? "0" : $("#Central_Tax_A").val());
+            Total += parseFloat($("#Cess_A").val() == "" ? "0" : $("#Cess_A").val());
+            $('#Total_B').val((Total == 0 ? "" : (parseFloat(Total).toFixed(2) == "NaN" ? "" : parseFloat(Total).toFixed(2))));
+        }
+    </script>
+    
+}

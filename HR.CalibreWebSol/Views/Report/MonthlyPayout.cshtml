@@ -1,0 +1,544 @@
+﻿
+@{
+    ViewBag.Title = "MonthlyPayout";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@{ int i = 0;}
+@{ int count = 0;
+    }
+    @model HRModel.PayOutModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Monthly Attendance Work Report</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("MonthlyPayout", "Report", FormMethod.Get))
+            {
+                <div class="row">
+                    
+                    <div class="col-lg-12">
+                        @if (Convert.ToInt32(Model.IsAdmin) == 1)
+                        {
+                            <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                            </div>
+                        }
+                        <div class="col col-md-1"><label class="form-control-label">Year</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(m => m.DDYear, ViewBag.DDYear as SelectList, new { @class = "form-control", data_val = "false" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">Month</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(m => m.DDMonth, ViewBag.DDMonth as SelectList, new { @class = "form-control", data_val = "false" })
+                        </div>
+                        <div class="col col-md-1 centerdiv_500">
+                            <input id="save" type="submit" class="btn btn-success" value="Search" name="Search" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+       @if (Model.Search == "Search")
+       {
+           if (Model.MonthlyPayOutLists != null && Model.MonthlyPayOutLists.Count != 0)
+           {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table id="DataTableId" class="table table-bordered table-striped">
+                            <tbody>
+                                <tr class="bg-warning">
+                                    <td colspan="4" class="Center Bold">@Html.Raw("Attendance for the month of "+ Model.MonthlyPayOutLists[0].PayMonthName +" "+ Model.MonthlyPayOutLists[0].PayYear)</td>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <td class="left" style="width:35%;font-weight:bold;">Days in Month</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].DayinMonth</td>
+                                    <td class="left" style="width:35%;font-weight:bold;">Working Days</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].WorkingDay</td>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <td class="left" style="width:35%;font-weight:bold;">Approved Holiday</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].ApprovedHoliday</td>
+                                    <td class="left" style="width:35%;font-weight:bold;">Payable Days</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].PayableDays</td>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <td class="left" style="width:35%;font-weight:bold;">Time Required(Hr)</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].TimeRequired</td>
+                                    <td class="left" style="width:35%;font-weight:bold;">Time Spent(Hr)</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].OfficeTimeSpent</td>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <td class="left" style="width:35%;font-weight:bold;">Additional Time(Hr)</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].AdditionalTime</td>
+                                    <td class="left" style="width:35%;font-weight:bold;">Leave</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].Leave</td>
+
+                                </tr>
+                                <tr class="bg-warning">
+                                    <td class="left" style="width:35%;font-weight:bold;">Sort Time(Hr)</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].SortExeessTime</td>
+                                    <td class="left" style="width:35%;font-weight:bold;">LWP</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].LWP</td>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <td class="left" style="width:35%;font-weight:bold;">Work Spent Time(Hr)</td>
+                                    <td class="Center bg-white" style="width:15%;">@Model.MonthlyPayOutLists[0].WorkTimeSpent</td>
+                                    <td colspan="2">
+                                        <div class="col-lg-12">
+                                            <div class="col-md-6">
+                                                <a style="cursor:pointer;color:blue;text-decoration:none;"  data-toggle="modal" data-target="#AtendancePopup">Atendance Report</a>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <a style="cursor:pointer;color:blue;text-decoration:none;" data-toggle="modal" data-target="#WorkPopup">Work Report</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row">
+                @using (Html.BeginForm("MonthlyPayout", "Report", FormMethod.Post,new { @style="width:100%;"}))
+                {
+                    @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateId", @value = Model.MonthlyPayOutLists[0].Id })
+                    @Html.HiddenFor(m => m.EmpId, new { id = "txtEmpId", @value = Model.MonthlyPayOutLists[0].EmpId })
+                    @Html.HiddenFor(m => m.DDMonth, new { id = "txtMonth", @value = Model.MonthlyPayOutLists[0].PayMonth })
+                    @Html.HiddenFor(m => m.DDYear, new { id = "txtYear", @value = Model.MonthlyPayOutLists[0].PayYear })
+
+                    <div class="col-lg-12">
+                        @if (!string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].EmpComments))
+        {
+        <div class="col col-md-3"><label class="form-control-label">Comment By Employee</label></div>
+        <div class="col-12 col-md-9" style="color:green;">
+            @Html.HiddenFor(m => m.EmpComments, new { id = "txtEmpCommentsnew", @value = Model.MonthlyPayOutLists[0].EmpComments })
+            @Html.Raw(Model.MonthlyPayOutLists[0].EmpComments)
+        </div>
+        }
+        else if (string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].EmpComments) && Model.IsAdmin == 0)
+        {
+        <div class="col col-md-3"><label class="form-control-label">Comment By Employee</label></div>
+        <div class="col-12 col-md-9">
+            @Html.TextBoxFor(m => m.EmpComments, "", new { @placeholder = "Please Enter Employee Comment", @required = "", @class = "form-control" })
+        </div>
+
+        }
+                    </div>
+                    <div class="col-lg-12">
+                        @if (!string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].ApproverComments))
+                    {
+                    <div class="col col-md-3"><label class="form-control-label">Comment By Admin</label></div>
+                    <div class="col-12 col-md-9">
+                        @Html.Raw(Model.MonthlyPayOutLists[0].ApproverComments)
+                    </div>
+                    }
+                    else if (string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].ApproverComments) && Model.IsAdmin > 0)
+                    {
+                    <div class="col col-md-3"><label class="form-control-label">Comment By Admin</label></div>
+                    <div class="col-12 col-md-9">
+                        @Html.TextBoxFor(m => m.ApproverComments, "", new { @placeholder = "Please Enter Approver Comment", @required = "", @class = "form-control" })
+                    </div>
+
+                    }
+                    </div>
+                    if (Model.MonthlyPayOutLists[0].Id > 0 && Model.IsAdmin == 1 && !string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].EmpComments) && string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].ApproverComments))
+                    {
+                        <div class="col-lg-12">
+                            <div class="col col-md-12 Center">
+                                <input id="savecomment" type="submit" class="btn btn-success" value="Approve" name="Approve" />
+                            </div>
+                        </div>
+                    }
+                    else if (Model.MonthlyPayOutLists[0].Id == 0 && Model.IsAdmin == 0 && string.IsNullOrEmpty(Model.MonthlyPayOutLists[0].EmpComments))
+                    {
+                        <div class="col-lg-12">
+                            <div class="col col-md-12 Center">
+                                <input id="savecomment1" type="submit" class="btn btn-success" value="Submit" name="Submit" />
+                            </div>
+                        </div>
+                    }
+
+                }
+
+            </div>
+           }
+
+           else
+           {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+           }
+       }
+            
+
+                                                                                            
+    </div>
+                
+    <div class="modal fade" id="AtendancePopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="mediumModalLabel">Attendance Report</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div id="bodySection">
+                            <div class="content mt-3">
+                                @if (Model.AttendanceDataPayList!=null && Model.AttendanceDataPayList.Count != 0 && Model.AttendanceDataPayList[0].Name != null && Model.AttendanceDataPayList[0].Name != "")
+                                {
+
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-striped">
+                                                    <thead>
+                                                        <tr class="bg-warning" style="font-size:13px;">
+                                                            <th> S.No.</th>
+                                                            <th> Date of Work</th>
+                                                            <th> Name</th>
+                                                            <th>In Time Location</th>
+                                                            <th>In Time</th>
+                                                            <th> In Time Updation Date</th>
+                                                            <th>Out Time Location</th>
+                                                            <th>OutTime</th>
+                                                            <th> Out Time Updation Date</th>
+                                                            <th>Time Spent</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody class="bg-white">
+                                                        @foreach (var item in Model.AttendanceDataPayList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                                        {
+                                                            <tr class="bg-white" style="font-size:12px;">
+                                                                <td class="Center" style="vertical-align:middle;">@item.Index</td>
+                                                                <td style="vertical-align:middle;">@Html.Raw(item.Data.Date_of_Work)</td>
+                                                                <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Name)</td>
+                                                                <td class="Center" style="vertical-align:middle;"> @item.Data.In_Time_Location </td>
+                                                                <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.InTime)</td>
+                                                                <td class="Center" style="vertical-align:middle;">@item.Data.In_Time_Updation_Date</td>
+                                                                <td class="Center" style="vertical-align:middle;">@item.Data.Out_Time_Location</td>
+                                                                <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.OutTime)</td>
+                                                                <td class="Center" style="vertical-align:middle;">@item.Data.Out_Time_Updation_Date</td>
+                                                                <td class="Center" style="vertical-align:middle;">@item.Data.Time_Spent</td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+
+                                                </table>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                        <div class="row">
+                                            <div class="col-md-12 text-center">
+                                                No record found
+                                            </div>
+                                        </div>
+                                 }
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+    <div class="modal fade" id="WorkPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Work Report</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="bodySection">
+                        <div class="content mt-3">
+                            @if (Model.TaskDataPayList != null && Model.TaskDataPayList.Count != 0)
+                            {
+                                <div class="animated fadeIn">
+                                    
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-hover" style="font-size:13px">
+                                                    <tr class="bg-warning">
+                                                        <th style="vertical-align:middle;width:8%">
+                                                            S.&nbsp;No.
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:8%">
+                                                            Task&nbsp;Id
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:10%">
+                                                            Date
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:10%">
+                                                            Module <hr /> Sub Module
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:10%">
+                                                            Page Name
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:22%">
+                                                            Description of Work
+                                                        </th>
+                                                            <th style="vertical-align:middle;width:8%">
+                                                                Date of Start
+                                                                    <hr />@Html.Raw("Completion Date")
+                                                            </th>
+                                                        <th style="vertical-align:middle;width:8%">
+                                                            Status
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:8%">
+                                                            Expected Time <hr />@Html.Raw("Actual Time")
+                                                        </th>
+                                                        <th style="vertical-align:middle;width:20%;">
+                                                            Comment / Doc
+                                                        </th>
+                                                    </tr>
+                                                    @foreach (var item in Model.TaskDataPayList)
+                {
+                                                        <tr>
+                                                            <td class="Center" style="vertical-align:middle">
+
+                                                                @{ count = count + 1;}
+                                                                @count
+                                                                <div style="display:none">
+                                                                    <span id="ExpectedTime_@count">@item.ExpectedTime</span>
+                                                                </div>
+                                                            </td>
+                                                            <td style="vertical-align:middle">
+                                                                @item.TaskId
+                                                            </td>
+                                                            <td class="Center" style="vertical-align:middle">
+                                                                 @item.WorkDate
+                                                            </td>
+                                                            <td style="vertical-align:middle">
+                                                                @item.ModuleName
+                                                                <hr />
+                                                                @item.SubModuleName
+                                                            </td>
+                                                            <td style="vertical-align:middle">
+                                                                @if (!string.IsNullOrEmpty(item.PageFile))
+                                                                {
+                                                                    <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    @item.PageName
+                                                                }
+
+
+                                                            </td>
+                                                            <td style="vertical-align:middle">
+                                                                @item.Description
+                                                            </td>
+                                                                <td class="Center" style="vertical-align:middle">
+                                                                    @item.StartDate
+                                                                        <hr />@Html.Raw(item.CompletionDate)
+                                                                </td>
+                                                            
+                                                            <td style="vertical-align:middle">
+                                                                @item.Status
+                                                                @if (item.IsItWillbeLive == 2)
+                                                                {
+                                                                    if (item.IsTested != 2)
+                                                                    {
+                                                                        <span>but not In Testing</span>
+                                                                    }
+                                                                    else if (item.IsLive != 2)
+                                                                    {
+                                                                        <span>but not In Live</span>
+                                                                    }
+                                                                }
+                                                            </td>
+                                                            <td class="Center" style="vertical-align:middle">
+                                                                @item.ExpectedTime <hr /> @item.ActualTimeSpent
+                                                            </td>
+                                                            <td>
+                                                                @if (@item.LastComment != "")
+                                                                {
+                                                                    <span class="pull-left">@item.LastComment&nbsp;<br /></span>@*<a onclick="MoreComment(@item.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>*@
+                                                                }
+                                                                @if (item.DocumentLists.Count != 0)
+                                                                {<br />
+                                                                    int FileCOunt = 0;
+                                                                    foreach (var item1 in item.DocumentLists)
+                                                                    {
+                                                                        FileCOunt = FileCOunt + 1;
+                                                                        <a href="@item1.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                                        if (FileCOunt < item.DocumentLists.Count)
+                                                                        {
+                                                                            <span> | </span>
+                                                                        }
+                                                                    }
+                                                                }
+                                                            </td>
+                                                        </tr>
+                                                                    }
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <div class="row">
+                                                                            <div class="col-md-12 text-center">
+                                                                                No record found
+                                                                            </div>
+                                                                        </div>
+                                                                    }
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+    <div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="MoreCommentId">
+                        @Html.Partial("_MoreComment1")
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<a data-toggle="modal" data-target="#ViewPopupYesNo" id="btnyesnopopup"></a>
+<div id="ViewPopupYesNo" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Confirmation</h5>
+            </div>
+            <div class="modal-body">
+</div>
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;" id="divmessage">
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-success" id="btnYes">
+                            OK
+                        </button>
+                        
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+        function MoreComment(WorkId) {
+            $("#MoreCommentId").load('/Report/GetMoreCommentInDailyWork?WorkId=' + WorkId)
+            //$(".loaderimgpopup").show()
+            $("#MoreCommentShowId")[0].click();
+            //$(".loaderimgpopup").hide()
+        }
+</script>
+<script>
+    $("#btn1").click(function (e) {
+        if($("#ApproverComments").val()=="")
+        {
+            $("#divmessage").html("Please enter your comment.");
+            $("#ViewPopupYesNo").show();
+            $('#btnyesnopopup')[0].click();
+            e.preventDefault();
+            return false;
+            
+        }
+    })
+    $("#btn2").click(function (e) {
+        if ($("#EmpComments").val() == "") {
+            $("#divmessage").html("Please enter your comment.");
+            $("#ViewPopupYesNo").show();
+            $('#btnyesnopopup')[0].click();
+            e.preventDefault();
+            return false;
+        }
+    })
+    </script>
+}
+
+
+
+
+
+

@@ -1,0 +1,423 @@
+﻿
+@model HRModel.Admin.UpdateEmployeeAttendance
+@{
+    ViewBag.Title = "UpdateEmployeeAttendance";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int i = 0;
+    int j = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Update Attendance</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UpdateEmployeeAttendance", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col-md-1" style=" padding-left: 77px;"><label for="text-input" class="form-control-label">Active</label></div>
+                         <div class="col-md-1">
+                             @*@Html.DropDownListFor(x => x.Active, null, "--All--", new { @class = "form-control", data_val = "false" })*@
+                             @Html.DropDownListFor(x => x.Active, ViewBag.Active as SelectList, new { @class = "form-control", id = "Active" })
+
+                         </div>
+                        @*<div class="col-md-1"></div>*@
+                        <div class="col-md-1" style=" padding-left: 32px;"><label for="text-input" class="form-control-label">User Name</label></div>
+                        <div class="col-md-2">
+                            @*@Html.DropDownListFor(m => m.UEmpId, null, "--All--", new { @class = "form-control", data_val = "false" })*@
+                            @Html.DropDownListFor(x => x.UEmpId, ViewBag.UEmpId as SelectList, "--All--", new { @class = "form-control", id = "UEmpId", data_val = "false" })
+
+                        </div>
+                        <div class="col-md-1" style=" padding-left: 70px;"><label for="text-input" class="form-control-label">Status</label></div>
+                        <div class="col-md-1">
+                            @Html.DropDownListFor(x => x.Status, null, "--All--", new { @class = "form-control", data_val = "false" })
+                        </div>
+                        @*<div class="col-md-1"></div>*@
+                        @*</div>
+
+
+        </div>
+        <div class="row">
+            <div class="col-lg-12">*@
+                        @*<div class="col-md-1"></div>*@
+                        <div class="col-md-1" style=" padding-left: 77px;"><label for="text-input" class="form-control-label">Year</label></div>
+                        <div class="col-md-1">
+                            @Html.DropDownListFor(m => m.DDYear, ViewBag.DDYear as SelectList, "--Select--", new { @class = "form-control", required = "" })
+                        </div>
+                        <div class="col-md-1" style=" padding-left: 70px;"><label for="text-input" class="form-control-label">Month</label></div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(m => m.DDMonth, ViewBag.DDMonth as SelectList, "--Select--", new { @class = "form-control", required = "" })
+                        </div>
+                        @*<div class="col-md-1"></div>*@
+                    </div>
+                </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <button type="submit" class="btn btn-primary btn" name="Search" value="Search">
+                                Search
+                            </button>
+
+                        </div>
+
+                    </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.UpdateEmployeeAttendanceDataList != null && Model.UpdateEmployeeAttendanceDataList.Count != 0)
+        {
+            using (Html.BeginForm("UpdateEmployeeAttendance", "Admin", FormMethod.Post))
+            {
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered" style="font-size:12px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle">
+                                        S. No.
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Work Date
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Emp Name
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        In Time
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Out Time
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        System Time Spent
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Shift Time
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Actual Time Spent
+                                    </th>
+                                    @*<th style="vertical-align:middle">
+                                            Status
+                                        </th>*@
+                                    <th style="vertical-align:middle">
+                                        Select All <input id="ChildMainThChkId" type="checkbox" onchange="ChildcheckAll(this)" name="chk[]" />
+                                    </th>
+                                </tr>
+                                @foreach (var item in Model.UpdateEmployeeAttendanceDataList)
+                                {
+                                    <tr>
+                                        <td class="text-center" style="vertical-align:middle">
+                                            @{i = i + 1;}
+                                            @i
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.WorkDate<br />@item.DaysName
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.EmpName
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            <b>@item.InTimeLocation</b>
+                                            @if (!string.IsNullOrEmpty(item.InTime == "00.00" ? "" : item.InTime))
+                                            {
+                                                <b> /</b> @item.InTime<br />
+                                                @item.InTimeCurrentLocation
+                                            }
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            <b>@item.OutTimeLocation</b>
+                                            @if (item.OutTimeLocation != null)
+                                            {
+                                                if (!string.IsNullOrEmpty(item.OutTime == "00.00" ? "" : item.OutTime))
+                                                {
+                                                    <b> /</b> @item.OutTime<br />
+                                                    @item.OutTimeCurrentLocation
+                                                }
+                                            }
+                                        </td>
+
+                                        <th style="vertical-align:middle">
+                                            @item.SpentTime<br />@item.UpdatedStatus
+                                        </th>
+                                        <th style="vertical-align:middle">
+                                            @item.ShiftTiming
+                                        </th>
+                                        <th style="vertical-align:middle">
+                                            @item.ActualSpentTime
+                                        </th>
+                                        @*<td width="14%">
+                                                @if (item.UpdatedBy != null)
+                                                    {
+                                                    <b>@item.UpdatedStatus</b> <br />
+                                                    <span>Updated by - </span> @item.UpdatedBy
+                                                    }
+                                            </td>*@
+                                        <td style="vertical-align:middle" class="text-center">
+                                            @*@if (item.UpdatedById != 1)
+                                                {
+                                                    @Html.CheckBoxFor(x => Model.AttendanceReportList[i - 1].IsSelected)
+                                                }*@
+                                            @Html.CheckBoxFor(x => Model.AttendanceReportList[i - 1].IsSelected, new { @class = "ChildMainThChkId" })
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[i - 1].WorkDate, new { @Value = @item.WorkDate })
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[i - 1].EmpId, new { @Value = @item.EmpId })
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <div class="col-md-2">
+                            Select option
+                        </div>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(x => x.UpdateStatus, null, "--Select--", new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.UpdateStatus, "Please Select option")
+                        </div>
+                    </div>
+
+                </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-primary btn">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+
+
+
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.UpdatedEmployeeAttendanceDataList != null && Model.UpdatedEmployeeAttendanceDataList.Where(x => x.UpdatedById != 0).ToList().Count > 0)
+        { <div class="row">
+            <div class="col-md-12 text-center bg-success" style="color:white">
+                Updated List
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered" style="font-size:12px">
+                        <tr class="bg-warning">
+                            <th style="vertical-align:middle">
+                                S.No.
+                            </th>
+                            <th style="vertical-align:middle">
+                                Work Date
+                            </th>
+                            <th style="vertical-align:middle">
+                                Emp Name
+                            </th>
+                            <th style="vertical-align:middle">
+                                InTime
+                            </th>
+                            <th style="vertical-align:middle">
+                                OutTime
+                            </th>
+                            <th style="vertical-align:middle">
+                                System Time Spent
+                            </th>
+                            <th style="vertical-align:middle">
+                                Actual Time Spent
+                            </th>
+                            <th style="vertical-align:middle">
+                                Shift Time
+                            </th>
+                            <th style="vertical-align:middle">
+                                Status
+                            </th>
+
+                        </tr>
+                        @foreach (var item in Model.UpdatedEmployeeAttendanceDataList)
+                        {
+                            <tr>
+                                <td class="text-center" style="vertical-align:middle">
+                                    @{j = j + 1;}
+                                    @j
+                                </td>
+                                <td style="vertical-align:middle">
+                                    @item.WorkDate<br />@item.DaysName
+                                </td>
+                                <td style="vertical-align:middle">
+                                    @item.EmpName
+                                </td>
+                                <td style="vertical-align:middle">
+                                    <b>@item.InTimeLocation</b>
+                                    @if (!string.IsNullOrEmpty(item.InTime == "00.00" ? "" : item.InTime))
+                                    {
+                                        <b> /</b> @item.InTime<br />
+                                        @item.InTimeCurrentLocation
+                                    }
+                                </td>
+                                <td style="vertical-align:middle">
+                                    <b>@item.OutTimeLocation</b>
+                                    @if (item.OutTimeLocation != null)
+                                    {
+                                        if (!string.IsNullOrEmpty(item.OutTime == "00.00" ? "" : item.OutTime))
+                                        {
+                                            <b> /</b> @item.OutTime<br />
+                                            @item.OutTimeCurrentLocation
+                                        }
+                                    }
+                                </td>
+                                <th style="vertical-align:middle">
+                                    @item.SpentTime
+                                </th>
+                                
+                                <th style="vertical-align:middle">
+                                    @item.ActualSpentTime
+                                </th>
+                                <th style="vertical-align:middle">
+                                    @item.ShiftTiming
+                                </th>
+                                <td width="14%">
+                                    @if (item.UpdatedBy != null)
+                                    {
+                                        <b>@item.UpdatedStatus</b> <br />
+                                        <span>Updated by - </span> @item.UpdatedBy
+                                    }
+                                </td>
+
+                            </tr>
+                                        }
+                    </table>
+
+                </div>
+            </div>
+        </div>
+                                        }
+
+                                        else
+                                        {
+                                            if (Model.Search == "Search")
+                                            {
+                                                if (Model.UpdateEmployeeAttendanceDataList == null && Model.UpdateEmployeeAttendanceDataList.Count == 0)
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+                                            }
+                                        }
+
+
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+  
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@*<script>
+        $.ajax({
+    url: '@Url.Action("GetUsersByActiveStatus", "Admin")',
+    type: 'GET',
+    data: { active: selectedActive },
+    success: function (data) {
+        var $empDropdown = $('#UEmpId');
+        $empDropdown.empty();
+        $empDropdown.append($('<option></option>').val('').html('--All--'));
+        $.each(data, function (i, user) {
+            $empDropdown.append($('<option></option>').val(user.EmpId).html(user.EmpName));
+        });
+    },
+    error: function () {
+        alert('Error loading users.');
+    }
+});
+</script>*@
+
+
+    
+<script>
+    $(document).ready(function () {
+        $('#Active').change(function () {
+            var selectedActive = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetUsersByActiveStatus", "Admin")',
+                type: 'GET',
+                data: { active: selectedActive },
+                success: function (data) {
+                    var $empDropdown = $('#UEmpId');
+                    $empDropdown.empty();
+                    $empDropdown.append($('<option></option>').val('').html('--All--'));
+                    $.each(data, function (i, user) {
+                        $empDropdown.append($('<option></option>').val(user.EmpId).html(user.EmpName));
+                    });
+                },
+                error: function () {
+                    alert('Error loading users.');
+                }
+            });
+        });
+    });
+</script>
+    
+    
+    
+    
+    
+    <script>
+    function ChildcheckAll(ele) {
+        if (ele.checked) {
+            $(".ChildMainThChkId").prop('checked', true)
+        }
+        else
+        {
+            $(".ChildMainThChkId").prop('checked', false)
+        }
+    }
+    </script>
+    <script>
+        $("#DDYear").change(function(){
+            var Months = ["January", "Febuary", "March","April","May","June","July","August","September","October","November","December"];
+            var loop;
+            var month = @DateTime.Now.Month;
+            var year = @System.DateTime.Now.Year;
+            var items;
+            if($("#DDYear").val() < year)
+            {
+                loop = 12
+            }
+            else
+            {
+                loop = month;
+            }
+            for(i= 0; i <= loop-1; i++)
+            {
+                items += "<option value='" + (i+1) + "'>" + Months[i] + "</option>";
+            }
+            $("#DDMonth").html("")
+            $("#DDMonth").html(items)
+        })
+
+    </script>
+}

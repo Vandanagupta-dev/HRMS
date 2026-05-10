@@ -1,0 +1,427 @@
+﻿
+@{
+    ViewBag.Title = "UpdatePendingOutTime";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.OuttimeModel
+
+<link href="~/Content/table-responsive.css" rel="stylesheet" />
+<label id="lblgoogleapikey" style="display:none;">@HR.DBService.PhysicalFilePath.GoogleApiKey</label>
+<script src="~/assets/js/geolocation.js"></script>
+<div id="map-canvas"></div>
+
+@if (Convert.ToString(Session["PendingOuttimeCount"]) == "1")
+{
+    <style>
+        .open .right-panel {
+            margin-left: 0px !important;
+        }
+    </style>
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pending Out Time</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @using (Html.BeginForm("SkipPendingOutTime", "Attendance", FormMethod.Post))
+        {
+            <center><button type="submit" class="btn btn-success">Skip Pending Out Time</button></center>
+        }
+        @using (Html.BeginForm("UpdatePendingOutTime", "Attendance", FormMethod.Post, new { @id = "OutTimeForm" }))
+        {
+            @Html.HiddenFor(model => model.gUILocation, new { @class = "textbox", style = "width:100%;" })
+            @Html.HiddenFor(model => model.gUILatitude, new { @class = "textbox" })
+            @Html.HiddenFor(model => model.gUILongitude, new { @class = "textbox" })
+            @Html.AntiForgeryToken()
+            if (Model.OutTimePendingList != null && Model.OutTimePendingList.Count != 0)
+            {
+                if (ViewBag.CheckOutTimeP != null || ViewBag.CheckOutTime != 0)
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped" style="width:100%;" id="OutPendingtbl">
+                                        <thead>
+                                            <tr class="bg-warning">
+                                                <th class="Center" style="width:5%;">S.&nbsp;No.</th>
+                                                <th class="Center" style="width:30%;">Location</th>
+                                                <th class="Center" style="width:5%;">In Time</th>
+                                                <th class="Center" style="width:10%;">Work Date</th>
+                                                <th class="Center" style="width:50%;">Out Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (int i = 0; i < Model.OutTimePendingList.Count; i++)
+                                            {
+                                                <tr>
+                                                    <td data-label="S. No." class="Center">
+                                                        @(i + 1)
+                                                    </td>
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].ID)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].EmpId)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].InTime)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].InTimeLocationId)
+                                                    <td data-label="Location">
+                                                        @Html.DisplayFor(modelItem => modelItem.OutTimePendingList[i].InTimeLocation)
+                                                    </td>
+                                                    <td data-label="In Time" class="Center">
+                                                        @Html.Raw(Model.OutTimePendingList[i].InTime)
+                                                        @Html.HiddenFor(x => Model.OutTimePendingList[i].InTime, new { @class = "form-control" })
+                                                    </td>
+                                                    <td data-label="Work Date" class="Center">
+                                                        @Html.Raw(Model.OutTimePendingList[i].WrkDate)
+                                                        @Html.HiddenFor(x => Model.OutTimePendingList[i].WrkDate, new { @class = "form-control" })
+                                                    </td>
+                                                    <td data-label="Out Time" class="Center">
+                                                        <div class="row" style="margin-right:unset!important;">
+                                                            <div class="col-md-12">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTimeLocationId", (SelectList)ViewBag.OutTimeLocationId, "Select Location", new { @class = "form-control oldddl", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTimeLocationId, "*")
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" style="margin-right:unset!important;">
+                                                            <div class="col-md-4" style="padding-top:10px;">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTime_HH", (SelectList)ViewBag.OutTime_HH, "HH", new { @class = "form-control oldddl", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTime_HH, "*")
+                                                            </div>
+                                                            <div class="col-md-4" style="padding-top:10px;">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTime_MM", (SelectList)ViewBag.OutTime_MM, "MM", new { @class = "form-control oldddl", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTime_MM, "*")
+                                                            </div>
+                                                            <div class="col-md-4" style="padding-top:10px;">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTime_TT", (SelectList)ViewBag.OutTime_TT, "TT", new { @class = "form-control oldddl", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTime_TT, "*")
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            No record found
+                        </div>
+                    </div>
+                }
+                <div class="col-md-12">
+                    <center style="display:none;"><button type="submit" class="btn btn-success" value="PendingOuttime" name="cmd" id="newtbnUpdate">Update</button></center>
+                    <center><button type="submit" class="btn btn-success" id="restrictionRegionPopup">Update</button></center>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#PendingOuttime" id="PendingOuttimeId"></a>
+<div id="PendingOuttime" class="modal  fade" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 style="color:black">Alert</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 Center">
+                        <span style="color:red;">Your out time has been updated successfully.</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 Center">
+                        <center><button type="submit" class="btn btn-success" data-dismiss="modal" onclick="location.href='@Url.Action("Landing", "Home")'">OK</button></center>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Model popup Restriction Region -->
+<a data-toggle="modal" data-target="#ModalShowPopup" id="ModalShowPopupID" data-backdrop="static"></a>
+<div class="modal fade" id="ModalShowPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:40%" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Restriction Region</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mainbody wrap-col2">
+                    <div class="row" id="RestrictionDiv_1">
+                        <div class="col-md-12" style="text-align:left;">
+                            @Html.Raw("<span id='RestrictionMsg_1' style='color: red'></span>")
+                        </div>
+                    </div>
+                    <div class="row" id="Div_Region_1">
+                        <label id="Lbl_Region_1" style="display:none;"></label>
+                        <div class="col-md-2">
+                            <label>Reason<strong style="color:red;">*</strong></label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Region_1, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row" id="RestrictionDiv_2">
+                        <div class="col-md-12" style="text-align:left;">
+                            @Html.Raw("<span id='RestrictionMsg_2' style='color: red'></span>")
+                        </div>
+                    </div>
+                    <div class="row" id="RestrictionDiv_3">
+                        <div class="col-md-12" style="text-align:left;">
+                            @Html.Raw("<span id='RestrictionMsg_3' style='color: red'></span>")
+                        </div>
+                    </div>
+                    <div class="row" id="RestrictionDiv_4">
+                        <div class="col-md-12" style="text-align:left;">
+                            @Html.Raw("<span id='RestrictionMsg_4' style='color: red'></span>")
+                        </div>
+                    </div>
+                    <div class="row" id="RestrictionDiv_5">
+                        <div class="col-md-12" style="text-align:left;">
+                            @Html.Raw("<span id='RestrictionMsg_5' style='color: red'></span>")
+                        </div>
+                    </div>                    
+                    <div class="row" id="Div_Region_2">
+                        <label id="Lbl_Region_2" style="display:none;"></label>
+                        <div class="col-md-2">
+                            <label>Reason<strong style="color:red;">*</strong></label>
+                        </div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Region_2, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div style="text-align:center;">
+                        <button class="btn btn-primary" onclick="AddresRegion();" id="BtnContinue">
+                            Continue
+                        </button>
+                        <button type="button" class="btn btn-danger " data-dismiss="modal" id="popupId">
+                            &nbsp;Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        var GOOGLE_MAP_KEY = $("#lblgoogleapikey").text();
+        function loadScript() {
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://maps.googleapis.com/maps/api/js?' + '&key=' + GOOGLE_MAP_KEY + '&sensor=true';
+            document.body.appendChild(script);
+        }
+        window.onload = loadScript();
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            geoFindMe();
+        });
+    </script>
+    <script>
+        function SetDetail(date) {
+            $.ajax({
+                type: "GET",
+                url: '/Admin/GetPendingOutTimeDateWise',
+                data: { date: date },
+                dataType: "json",
+                success: function (data) {
+                    var row = "";
+                    $.each(data, function (index, item) {
+                        var sno = index + 1;
+                        if (item.InTimeLocation != null) {
+                            row += "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.InTimeLocation + "</td><td style='text-align:center'>" + item.InTime + "</td><td style='text-align:left'>" + (item.OutTime == null ? "" : item.OutTime) + "</td><td style='text-align:left'>" + item.WrkDate + "</td></tr>";
+                        }
+                        else {
+                            row += "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.InTimeLocation + "</td><td style='text-align:center'>" + item.InTime + "</td><td style='text-align:left'>" + (item.OutTime == null ? "" : item.OutTime) + "</td><td style='text-align:left'>" + item.WrkDate + "</td></tr>";
+                        }
+                    });
+                    $("#AttchComment").html(row);
+                },
+                error: function (result) {
+                    alert("Error");
+                }
+            });
+        }
+    </script>
+    @if (Convert.ToString(TempData["Message"]) == "Yes")
+    {
+        { TempData["Msg"] = null; }
+        <script>
+            $(document).ready(function () {
+                $('#PendingOuttimeId')[0].click();
+            });
+        </script>
+    }
+    <script type="text/javascript">
+        $(document).keydown(function (e) {
+            if (e.keyCode == 27 || e.keyCode == 13)
+                return false;
+        })
+    </script>
+    <script>
+
+        function AddresRegion()
+        {
+            if($("#Region_1").val()=="" && $("#Lbl_Region_1").text()=="1")
+            {
+                alert("Please enter Reason");
+                $("#Region_1").focus();
+            }
+            else  if($("#Region_2").val()=="" && $("#Lbl_Region_2").text()=="1")
+            {
+                alert("Please enter Reason");
+                $("#Region_2").focus();
+            }
+            else
+            {
+                $(".loaderimgpopup").show();
+                $.post("/Attendance/AddRestrictionRegion?Region_1="+$("#Region_1").val()+"&Region_2="+$("#Region_2").val()+"&WrkDate="+$("#OutTimePendingList_0__WrkDate").val(), function (resp) {
+                    if (resp == "ok") {
+                        $('#popupId')[0].click();
+                        $("#newtbnUpdate")[0].click();
+                    }
+                })
+            }
+        }
+        $("#restrictionRegionPopup").click(function (e) {
+            if ($("#OutTimeForm").valid()) {
+                if ($("#OutTimePendingList_0__OutTimeLocationId").val() == "") {
+                    alert("Please select Location");
+                    $("#OutTimePendingList_0__OutTimeLocationId").focus();
+                }
+                else if ($("#OutTimePendingList_0__OutTime_HH").val() == "") {
+                    alert("Please select HH");
+                    $("#OutTimePendingList_0__OutTime_HH").focus();
+                }
+                else if ($("#OutTimePendingList_0__OutTime_MM").val() == "") {
+                    alert("Please select MM");
+                    $("#OutTimePendingList_0__OutTime_MM").focus();
+                }
+                else if ($("#OutTimePendingList_0__OutTime_TT").val() == "") {
+                    alert("Please select TT");
+                    $("#OutTimePendingList_0__OutTime_TT").focus();
+                }
+                else {
+                    $(".loaderimgmain").show();
+                    var datewrk = $("#OutTimePendingList_0__WrkDate").val();
+                    var OutTime_HH = $("#OutTimePendingList_0__OutTime_HH").val();
+                    var OutTime_MM = $("#OutTimePendingList_0__OutTime_MM").val();
+                    var OutTime_TT = $("#OutTimePendingList_0__OutTime_TT").val();
+                    $.get("/Attendance/CheckRestriction?Date=" + datewrk+"&OutTime_HH="+OutTime_HH+"&OutTime_MM="+OutTime_MM+"&OutTime_TT="+OutTime_TT, function (resp) {
+                        debugger;
+                        if (resp.Restriction == "0") {
+                            $("#newtbnUpdate")[0].click();
+                        }
+                        else {
+                            if (resp.Restriction == "1") {
+                                $("#ModalShowPopupID")[0].click();
+                                $(".loaderimgmain").hide();
+                                $("#BtnContinue").show();
+
+                                if(resp.Message_1!="")
+                                {
+                                    $("#Div_Region_1").show();
+                                    $("#Lbl_Region_1").text("1");
+                                }
+                                else
+                                {
+                                    $("#Div_Region_1").hide();
+                                    $("#Lbl_Region_1").text("0");
+                                }
+
+                                if(resp.Message_5!="")
+                                {
+                                    $("#Div_Region_2").show();
+                                    $("#Lbl_Region_2").text("1");
+                                }
+                                else
+                                {
+                                    $("#Div_Region_2").hide();
+                                    $("#Lbl_Region_2").text("0");
+                                }
+                            }
+                            else if (resp.Restriction == "2") {
+                                $("#ModalShowPopupID")[0].click();
+                                $(".loaderimgmain").hide();
+                                $("#BtnContinue,#Div_Region_1,#Div_Region_2").hide();
+                            }
+
+                            if (resp.Restriction == "1")
+                            {
+                                $("#RestrictionMsg_1").text("");
+                                $("#RestrictionDiv_1").hide();
+                                if (resp.Message_1 != "") {
+                                    $("#RestrictionMsg_1").text(resp.Message_1);
+                                    $("#RestrictionDiv_1").show();
+                                }
+                                $("#RestrictionMsg_5").text("");
+                                $("#RestrictionDiv_5").hide();
+                                if (resp.Message_5 != "") {
+                                    $("#RestrictionMsg_5").text(resp.Message_5);
+                                    $("#RestrictionDiv_5").show();
+                                }
+                            }
+                            if (resp.Restriction == "2")
+                            {
+                                $("#RestrictionMsg_2").text("");
+                                $("#RestrictionDiv_2").hide();
+                                if (resp.Message_2 != "") {
+                                    $("#RestrictionMsg_2").text(resp.Message_2);
+                                    $("#RestrictionMsg_2").html($("#RestrictionMsg_2").text().replace("2222222222", "<a style='color:blue;cursor:pointer;' onclick=GotoUrl('/Common/Taskmaster?SelectEmpId=" + $("#OutTimePendingList_0__EmpId").val() + "&StatusSearch=1&IsPendingOutTime=1&PendingDay=" + resp.Message_2_Day + "')>Click here to update</a>"));
+                                    $("#RestrictionDiv_2").show();
+                                }
+
+                                $("#RestrictionMsg_3").text("");
+                                $("#RestrictionDiv_3").hide();
+                                if (resp.Message_3 != "") {
+                                    $("#RestrictionMsg_3").text(resp.Message_3);
+                                    $("#RestrictionMsg_3").html($("#RestrictionMsg_3").text().replace("3333333333", "<a style='color:blue;cursor:pointer;' onclick=GotoUrl('/Common/PendingForUploadTesting?IsPendingOutTime=1&PendingDay=" + resp.Message_3_Day + "')>Click here to update</a>"));
+                                    $("#RestrictionMsg_3").html($("#RestrictionMsg_3").html().replace("5555555555", "<a style='color:blue;cursor:pointer;' onclick=GotoUrl('/Common/PendingForSentLive?IsPendingOutTime=1')>Click here to update</a>"));
+                                    $("#RestrictionDiv_3").show();
+                                }
+
+                                $("#RestrictionMsg_4").text("");
+                                $("#RestrictionDiv_4").hide();
+                                if (resp.Message_4 != "") {
+                                    $("#RestrictionMsg_4").text(resp.Message_4);
+                                    $("#RestrictionMsg_4").html($("#RestrictionMsg_4").html().replace("4444444444", "<a style='color:blue;cursor:pointer;' onclick=GotoUrl('/Common/Taskmaster?SelectEmpId=" + $("#OutTimePendingList_0__EmpId").val() + "&StatusId=2&IsPendingOutTime=1&PendingDay=" + resp.Message_4_Day + "')>Click here to update</a>"));                                    
+                                    $("#RestrictionMsg_4").html($("#RestrictionMsg_4").html().replace("6666666666", "<a style='color:blue;cursor:pointer;' onclick=GotoUrl('/Common/Taskmaster?SelectEmpId=" + $("#OutTimePendingList_0__EmpId").val() + "&StatusId=2&IsPendingOutTime=1')>Click here to update</a>"));
+                                    $("#RestrictionDiv_4").show();
+                                }
+                            }                                                       
+                        }
+                    })
+                }
+                e.preventDefault();
+            }
+        });
+        function GotoUrl(Url)
+        {
+            $('.loaderimgpopup').show();
+            window.location = Url;
+        }
+    </script>
+}

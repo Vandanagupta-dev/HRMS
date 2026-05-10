@@ -1,0 +1,472 @@
+﻿
+@{
+    ViewBag.Title = "UserHoliDayE";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.UserHolidayModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>User Holiday Manual</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body card-block">
+                @using (Html.BeginForm("UserHoliDayE", "Attendance", FormMethod.Get))
+            {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">Year</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(m => m.DDYear, ViewBag.DDYear as SelectList, new { @class = "form-control", data_val = "false" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Month</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(m => m.DDMonth, ViewBag.DDMonth as SelectList, new { @class = "form-control", data_val = "false" })
+                            </div>
+                            <div class="col col-md-5 centerdiv_500">
+                                <input id="save" type="submit" class="btn btn-success" value="Search" name="Search" />
+                            </div>
+                        </div>
+                        @*<div class="col-lg-12">
+                            <div class="col col-md-12 Center">
+                                <input id="save" type="submit" class="btn btn-success" value="Search" name="Search" />
+                            </div>
+                        </div>*@
+                    </div>
+
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.Search == "Search")
+        {
+            using (Html.BeginForm("UserHoliDayE", "Attendance", FormMethod.Post))
+            {
+                if (Model.ListOfEmpHolidays != null && Model.ListOfEmpHolidays.Count != 0)
+                {
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="DataTableId" class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr class="bg-warning">
+                                                <th class="Center" style="width:8%;">S. No.</th>
+                                                <th class="Center" style="width:15%;">Emp Name</th>
+                                                <th class="Center" style="width:65%;">Emp Name</th>
+                                                <th style="width:12%;" class="Th_Item_E">
+                                                    Select All <input id="ChildMainThChkId" type="checkbox" onchange="ChildcheckAll(this)" name="chk[]" />
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (int j = 0; j < Model.ListOfEmpHolidays.Count; j++)
+                                            {
+
+                                                @Html.HiddenFor(x => Model.ListOfEmpHolidays[j].EmpId)
+                                                @Html.HiddenFor(x => Model.ListOfEmpHolidays[j].EmpName)
+
+                                                <tr>
+                                                    <td class="Center">
+                                                        @{ i = 1 + i;}
+                                                        @i
+                                                    </td>
+                                                    <td class="Center">
+                                                        @Html.DisplayFor(modelItem => modelItem.ListOfEmpHolidays[j].EmpCode)
+                                                    </td>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => modelItem.ListOfEmpHolidays[j].EmpName)
+                                                    </td>
+                                                    <td class="Center">
+                                                        @Html.CheckBoxFor(x => Model.ListOfEmpHolidays[j].SelectedEmpId, new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + @j, @onchange = "ChildSingleCheck(this)" })
+
+                                                    </td>
+                                                </tr>
+                                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Pertain To</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.Pertainto, ViewBag.Pertainto as SelectList, "--Select--", new { @class = "form-control", data_val = "true" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Holiday</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.HolidayId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", data_val = "true" })
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12" id="divother" style="display:none;">
+                            <div class="col col-md-2"><label class="form-control-label">Holiday Date</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(x => x.OtherHolidayDate, "", new { @placeholder = "dd/mm/yyyy", @required = "", @class = "form-control" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Holiday</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.Remarks, "", new { @style = "width:100%", @required = "", @class = "form-control", @placeholder = "Holiday Remarks" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="=row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-12 Center">
+                                <button type="submit" id="btnSaveAll" class="btn btn-success" name="SaveAll" value="saveall">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                                                        }
+
+                                                        else
+                                                        {
+                                                            <div class="row">
+                                                                <div class="col-md-12 text-center">
+                                                                    No record found
+                                                                </div>
+                                                            </div>
+                                                            }
+
+                                                        }
+                                                        }
+        
+    </div>
+</div>
+
+
+<a data-toggle="modal" data-target="#ViewPopupMessage" id="btnmessagepopup"></a>
+<div id="ViewPopupMessage" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center; color:red;" id="divmessage">
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <div style="text-align:center;">
+                            <button class="btn btn-primary" id="btnYes" data-dismiss="modal">
+                                OK
+                            </button>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+<script type="text/javascript">
+        $(document).ready(function () {
+         
+            $("#OtherHolidayDate").inputmask("dd/mm/yyyy");
+        });
+
+</script>
+    <script>
+        $('#btnSaveAll').click(function (e) {
+            if ($("#Pertainto").val() != "" && $("#Pertainto").val() != "--Select--") {
+                $("#divmessage").html("Please select Pertain To");
+                $("#ViewPopupYesNo").show();
+                $('#btnyesnopopup')[0].click();
+                e.preventDefault();
+                return false;
+            }
+            else if ($("#HolidayId").val() != "" && $("#HolidayId").val() != "--Select--") {
+                $("#divmessage").html("Please Select Holiday.");
+                $("#ViewPopupYesNo").show();
+                $('#btnyesnopopup')[0].click();
+                e.preventDefault();
+                return false;
+            }
+            else if ($("#OtherHolidayDate").val() != "" && $("#OtherHolidayDate").val() != "dd/MM/yyyy" && $("#HolidayId").val() =="100") {
+                $("#divmessage").html("Please enter Holiday date.");
+                $("#ViewPopupYesNo").show();
+                $('#btnyesnopopup')[0].click();
+                e.preventDefault();
+                return false;
+            }
+            else if ($("#Remarks").val() != "" && $("#HolidayId").val() =="100") {
+                $("#divmessage").html("Please enter Remarks.");
+                $("#ViewPopupYesNo").show();
+                $('#btnyesnopopup')[0].click();
+                e.preventDefault();
+                return false;
+            }
+        })
+    </script>
+    <script>
+    function checkAll(ele) {
+        var checkboxes = document.getElementsByClassName('innercheckbox');
+        if (ele.checked) {
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    checkboxes[i].checked = true;
+                }
+            }
+        } else {
+            for (var i = 0; i < checkboxes.length; i++) {
+                console.log(i)
+                if (checkboxes[i].type == 'checkbox') {
+                    checkboxes[i].checked = false;
+                }
+            }
+        }
+    }
+
+    function ChildcheckAll(ele) {
+        if (ele.checked) {
+            $(".ChildMainThChkId").prop('checked', true)
+        }
+        else
+        {
+            $(".ChildMainThChkId").prop('checked', false)
+        }
+    }
+    function ChildSingleCheck(ele) {
+        var TableRowCount = $('#DataTableId tbody').find("tr").length;
+        var Count = TableRowCount - 1;
+        var Count1 = 0;
+        for (var i = 0; i < Count; i++) {
+            if($("#ChkBoxID_"+i).is(':checked'))
+            {
+                Count1 += 1;
+            }
+        }
+        if(Count1 != (TableRowCount-1))
+        {
+            $("#ChildMainThChkId").prop('checked', false)
+        }
+        if (Count1 == (TableRowCount - 1))
+        {
+            $("#ChildMainThChkId").prop('checked', true)
+        }
+    }
+    function AllCheck(countid) {
+
+        var SkillId = countid == "" ? 0 : parseInt(countid)
+        if ($("#AllCheckBox").is(':checked')) {
+            var CheckCount = $("input:checkbox").size()
+            if (CheckCount == 1) {
+                $("#AllCheckBox").attr('checked', false)
+            }
+            else {
+                $("input:checkbox").attr('checked', true)
+                for (var i = 0; i <= SkillId; i++) {
+                    $("#Item_E_" + i + "_Check").attr('checked', true)
+                }
+
+            }
+        }
+        else {
+            $("input:checkbox").attr('checked', false)
+
+        }
+    }
+        function CheckboxClicked(Id) {
+            var TableRowCount = $('#MBList_Table_Id tbody').find("tr").length;
+            var AllChecked = "";
+
+            if ($("#Item_E_" + Id + "_Check").is(':checked')) {
+                $("#Item_E_" + Id + "_Check").attr('checked', true)
+            }
+            else {
+                AllChecked = "No";
+                $("#Item_E_" + Id + "_Check").attr('checked', false)
+            }
+            if (AllChecked == "Yes") {
+                $("#AllCheckBox").attr('checked', true)
+            }
+            else {
+                $("#AllCheckBox").attr('checked', false)
+            }
+
+        }
+    </script>
+    <script>
+        $("#btnSaveAll").click(function (e) {
+            $('.loaderimg').show();
+            var check_Box = "No";
+
+            var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    if (checkboxes[i].checked == true) {
+                        if (checkboxes[i].value != "on") {
+                            check_Box = "Yes";
+                            var fields = checkboxes[i].value.split('/');
+                        }
+                    }
+                }
+            }
+            if (check_Box == "No") {
+                e.preventDefault();
+                $("#divmessage").html("Please select atleast one record form list");
+                $('#btnmessagepopup')[0].click();
+
+                $('.loaderimg').hide();
+            }
+            if (check_Box == "Yes") {
+
+            }
+
+        });
+    </script>
+    <script type="text/javascript">
+        var tableToExcel = (function () {
+            var uri = 'data:application/vnd.ms-excel;base64,'
+              , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns=""><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+              , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+              , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+            return function (table, name) {
+                if (!table.nodeType) table = document.getElementById(table)
+                var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+                window.location.href = uri + base64(format(template, ctx))
+            }
+        })()
+    </script>
+<script>
+    
+    $("#HolidayId").change(function () {
+        var SubModuleId = $("#HolidayId").val()
+        if (SubModuleId != "" && SubModuleId == "100") {
+            $('#divother').show();
+            
+        }
+        else {
+            $('#divother').hide();
+        }
+
+    })
+    $("#Pertainto").change(function () {
+        var SubModuleId = $("#Pertainto").val()
+        if (SubModuleId != "" && SubModuleId != "100") {
+            $('#divother').hide();
+            
+        }
+        
+
+    })
+    $("#Pertainto").change(function () {
+        var SubModuleId = $("#Pertainto").val();
+        var DDMonth = $("#DDMonth").val();
+        var DDYear = $("#DDYear").val();
+        //alert(SubModuleId);
+        if (SubModuleId != "" && SubModuleId != "100") {
+            $.getJSON('/Attendance/GetHolidayIdName?SubModuleId=' + SubModuleId+'&DDMonth='+DDMonth+'&DDYear='+DDYear, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    items += "<option value='100'>Other</option>";
+                    $('#HolidayId').html("");
+                    $('#HolidayId').html(items);
+                })
+            }
+        else {
+            //alert(SubModuleId);
+                var item1 = '<option value>--Select--</option>';
+                item1 += "<option value='100'>Other</option>";
+                $('#HolidayId').html("");
+                $('#HolidayId').html(item1);
+            }
+
+        })
+</script>
+    <script>
+        $("#DDYear").change(function(){
+            var Months = ["January", "Febuary", "March","April","May","June","July","August","September","October","November","December"];
+            var loop;
+            var month = @DateTime.Now.Month;
+            var year = @System.DateTime.Now.Year;
+            var items;
+            if($("#DDYear").val() < year)
+            {
+                loop = 12
+            }
+            else
+            {
+                loop = month;
+            }
+            for(i= 0; i <= loop-1; i++)
+            {
+                items += "<option value='" + (i+1) + "'>" + Months[i] + "</option>";
+            }
+            $("#DDMonth").html("")
+            $("#DDMonth").html(items)
+        })
+
+    </script>
+    <script type="text/javascript">
+        function GeneratePDF(ExportDiv, ReportName, UrL) {
+            $('.loaderimg').show();
+            var test = "<html><head><title></title><meta http-equiv='Content-Type' content='text/html; charset=utf-8' /></head><body><div style='text-align:center;'>" +$('#' + ExportDiv).html() + "</body></html>";
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: '/PDF/printpdf',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Id: test, ReportName: ReportName, UrL: UrL }),
+
+                dataType: "json",
+
+                success: function (data) {
+                    var a = document.getElementById('PdfFileDownload'); //or grab it by tagname etc
+                    a.href = data;
+                    $('#PdfFileDownload')[0].click();
+
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+
+                }
+            });
+        }
+    </script>
+
+}

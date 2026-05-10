@@ -1,0 +1,562 @@
+﻿@{
+    ViewBag.Title = "RelivePendance";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@model HRModel.Admin.RelivePendance
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Releave Pendency</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("RelivePendance", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2" style="text-align:left;"><label class="form-control-label">Team Member</label></div>
+                        <div class="col-12 col-md-4" style="text-align:right;">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control dd" })
+
+                        </div>
+                        <div class="col-12 col-md-4 centerdiv_500">
+                            <input type="submit" class="btn btn-primary" name="btnsearch" value="Search" />
+                            <input type="button" class="btn btn-success RemoveValidationErrorAdd" data-toggle="modal" data-target="#AddData" value="Add New" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.RelivePendanceModalDetails != null && Model.RelivePendanceModalDetails.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S. No.</th>
+                                        <th class="Center" style="width:15%;">Team Member</th>
+                                        <th class="Center" style="width:10%;">Attendance Missing</th>
+                                        <th class="Center" style="width:10%;">Monthly Report</th>
+                                        <th class="Center" style="width:10%;">Live Acceptance</th>
+                                        <th class="Center" style="width:10%;">Live Acceptance Fail</th>
+                                        <th class="Center" style="width:10%;">Pending Repository</th>
+                                        <th class="Center" style="width:10%;">Repository Fail</th>
+                                        <th class="Center" style="width:10%;">Task Fail</th>
+                                        <th class="Center" style="width:10%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.RelivePendanceModalDetails)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="left">
+                                                @item.EmpName
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Missing_Attendance == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Monthly_Report == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Live_Acceptance == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Fail_Live_Acceptance == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Pending_Repository == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Fail_Repository == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                @Html.Raw(item.Task_Fail == 0 ? "<span style='color:green;'>Not Required</span>" : "<span style='color:red;'>Required</span>")
+                                            </td>
+                                            <td class="Center">
+                                                <span id="EmpNameDetail_ID_@item.ID" style="display:none;">@item.EmpName</span>
+                                                <a class="Pointer RemoveValidationErrorEdit" style="color:blue;"
+                                                   onclick="UpdateData('@item.ID','@item.EmpId','@item.Missing_Attendance','@item.Monthly_Report','@item.Live_Acceptance','@item.Fail_Live_Acceptance','@item.Pending_Repository','@item.Fail_Repository','@item.Task_Fail')">Update</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:40%;">
+        @using (Html.BeginForm("RelivePendance", "Admin", FormMethod.Post, new { id = "forminput", onsubmit = "return AjaxPost(this)" }))
+        {
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add New</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="border-bottom: 1px solid black;">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-4" style="text-align:left;"><label class="form-control-label">Team Member</label></div>
+                            <div class="col-12 col-lg-8" style="text-align:left;">
+                                @Html.DropDownListFor(x => x.EmpId_2, null, "--Select--", new { @class = "form-control", @data_val = "", @required = "", @id = "Employee_1" })
+                                @Html.ValidationMessageFor(m => m.EmpId_2, "Please Select Team Member")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Missing_Attendance, new { @Value = "0", id = "Missing_Attendance_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Missing_Attendance_1") <span>&nbsp;</span>Missing Attendance</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Monthly_Report, new { @Value = "0", id = "Monthly_Report_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Monthly_Report_1") <span>&nbsp;</span>Monthly Report</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Live_Acceptance, new { @Value = "0", id = "Live_Acceptance_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Live_Acceptance_1") <span>&nbsp;</span>Live Acceptance</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Fail_Live_Acceptance, new { @Value = "0", id = "Fali_Live_Acceptance_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Fali_Live_Acceptance_1") <span>&nbsp;</span>Fali Live Acceptance</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Pending_Repository, new { @Value = "0", id = "Pending_Repository_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Pending_Repository_1") <span>&nbsp;</span>Pending Repository</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Fail_Repository, new { @Value = "0", id = "Fail_Repository_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Fail_Repository_1") <span>&nbsp;</span>Fail Repository</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid black;">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Task_Fail, new { @Value = "0", id = "Task_Fail_11" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Task_Fail_1") <span>&nbsp;</span>Task Fail</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top:20px;">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit" />
+                                <input type="submit" class="btn btn-primary" name="Submit" value="Submit" id="btnSubmit1" style="display:none;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#UpdateUser" id="UpdateUserId"></a>
+<div class="modal fade" id="UpdateUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="width:40%;">
+        @using (Html.BeginForm("RelivePendance", "Admin", FormMethod.Post, new { id = "formupdate", onsubmit = "return AjaxPost(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.ID, new { @id = "ID_C" })
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Update</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="border-bottom: 1px solid black;">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-4" style="text-align:left;"><label class="form-control-label">Team Member</label></div>
+                            <div class="col-12 col-lg-8" style="text-align:left;">
+                                @Html.HiddenFor(m => m.EmpId, new {id = "Employee_22" })
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control",@id = "Employee_2" , disabled = "disabled" })
+                                @Html.ValidationMessageFor(m => m.EmpId, "Please Select Team Member")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-lg-10" style="text-align:left;">
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-12" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Missing_Attendance, new { @Value = "0", id = "Missing_Attendance_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Missing_Attendance_2") <span>&nbsp;</span>Missing Attendance</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-5" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Monthly_Report, new { @Value = "0", id = "Monthly_Report_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Monthly_Report_2") <span>&nbsp;</span>Monthly Report</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-5" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Live_Acceptance, new { @Value = "0", id = "Live_Acceptance_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Live_Acceptance_2") <span>&nbsp;</span>Live Acceptance</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-5" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Fail_Live_Acceptance, new { @Value = "0", id = "Fali_Live_Acceptance_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Fali_Live_Acceptance_2") <span>&nbsp;</span>Fali Live Acceptance</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-5" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Pending_Repository, new { @Value = "0", id = "Pending_Repository_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Pending_Repository_2") <span>&nbsp;</span>Pending Repository</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-5" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Fail_Repository, new { @Value = "0", id = "Fail_Repository_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Fail_Repository_2") <span>&nbsp;</span>Fail Repository</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="border-bottom: 1px solid black;">
+                        <div class="col-lg-12">
+                            <div class="col-12 col-lg-5" style="text-align:left;">
+                                @Html.HiddenFor(m => m.Task_Fail, new { @Value = "0", id = "Task_Fail_22" })
+                                <label style="height:38px;cursor:pointer;">@Html.CheckBox("Task_Fail_2") <span>&nbsp;</span>Task Fail</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="BtnPopupUpdateClosedID">Cancel</button>
+                                <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<label id="YetToStartBox_Y1" style="display:none;"></label>
+<label id="Per_RequiredBox_P1" style="display:none;"></label>
+<label id="PendingForTestingBox_P1" style="display:none;"></label>
+<label id="InProgressBox_I1" style="display:none;"></label>
+<label id="PendingForLiveBox_P1" style="display:none;"></label>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+    <script type="text/javascript">
+        function isDecimalNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 46 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+    </script>
+    <script type="text/javascript">
+        $(function () {
+
+           ////ADDNew
+
+            $('#Missing_Attendance_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Missing_Attendance_11').val(1)
+                }
+                else {
+                    $('#Missing_Attendance_11').val(0)
+                }
+            });
+            $('#Monthly_Report_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Monthly_Report_11').val(1)
+                }
+                else {
+                    $('#Monthly_Report_11').val(0)
+                }
+            });
+            $('#Live_Acceptance_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Live_Acceptance_11').val(1)
+                }
+                else {
+                    $('#Live_Acceptance_11').val(0)
+                }
+            });
+            $('#Fali_Live_Acceptance_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Fali_Live_Acceptance_11').val(1)
+                }
+                else {
+                    $('#Fali_Live_Acceptance_11').val(0)
+                }
+            });
+            $('#Pending_Repository_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Pending_Repository_11').val(1)
+                }
+                else {
+                    $('#Pending_Repository_11').val(0)
+                }
+            });
+            $('#Fail_Repository_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Fail_Repository_11').val(1)
+                }
+                else {
+                    $('#Fail_Repository_11').val(0)
+                }
+            });
+            $('#Task_Fail_1').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Task_Fail_11').val(1)
+                }
+                else {
+                    $('#Task_Fail_11').val(0)
+                }
+            });
+
+           ///UPDATION
+
+            $('#Missing_Attendance_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Missing_Attendance_22').val(1)
+                }
+                else {
+                    $('#Missing_Attendance_22').val(0)
+                }
+            });
+            $('#Monthly_Report_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Monthly_Report_22').val(1)
+                }
+                else {
+                    $('#Monthly_Report_22').val(0)
+                }
+            });
+            $('#Live_Acceptance_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Live_Acceptance_22').val(1)
+                }
+                else {
+                    $('#Live_Acceptance_22').val(0)
+                }
+            });
+            $('#Fali_Live_Acceptance_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Fali_Live_Acceptance_22').val(1)
+                }
+                else {
+                    $('#Fali_Live_Acceptance_22').val(0)
+                }
+            });
+            $('#Pending_Repository_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Pending_Repository_22').val(1)
+                }
+                else {
+                    $('#Pending_Repository_22').val(0)
+                }
+            });
+            $('#Fail_Repository_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Fail_Repository_22').val(1)
+                }
+                else {
+                    $('#Fail_Repository_22').val(0)
+                }
+            });
+            $('#Task_Fail_2').click(function () {
+                if ($(this).is(":checked")) {
+                    $('#Task_Fail_22').val(1)
+                }
+                else {
+                    $('#Task_Fail_22').val(0)
+                }
+            });
+
+
+        });
+    </script>
+    <script>
+        function UpdateData(ID, EmpId, Missing_Attendance, Monthly_Report, Live_Acceptance, Fail_Live_Acceptance, Pending_Repository, Fail_Repository, Task_Fail) {
+            debugger;
+            $("#ID_C").val(ID);
+            $("#Employee_22").val(EmpId);
+            $("#Employee_2").val(EmpId);
+
+            $("#Missing_Attendance_22").val(Missing_Attendance);
+            if (Missing_Attendance == "1") {
+                $("#Missing_Attendance_2").prop("checked", true);
+            }
+            else {
+                $("#Missing_Attendance_2").prop("checked", false);
+            }
+
+            $("#Monthly_Report_22").val(Monthly_Report);
+            if (Monthly_Report == "1") {
+                $("#Monthly_Report_2").prop("checked", true);
+            }
+            else {
+                $("#Monthly_Report_2").prop("checked", false);
+            }
+
+            $("#Live_Acceptance_22").val(Live_Acceptance);
+            if (Live_Acceptance == "1") {
+                $("#Live_Acceptance_2").prop("checked", true);
+            }
+            else {
+                $("#Live_Acceptance_2").prop("checked", false);
+            }
+
+            $("#Fali_Live_Acceptance_22").val(Fail_Live_Acceptance);
+            if (Fail_Live_Acceptance == "1") {
+                $("#Fali_Live_Acceptance_2").prop("checked", true);
+            }
+            else {
+                $("#Fali_Live_Acceptance_2").prop("checked", false);
+            }
+
+            $("#Pending_Repository_22").val(Pending_Repository);
+            if (Pending_Repository == "1") {
+                $("#Pending_Repository_2").prop("checked", true);
+            }
+            else {
+                $("#Pending_Repository_2").prop("checked", false);
+            }
+
+            $("#Fail_Repository_22").val(Fail_Repository);
+            if (Fail_Repository == "1") {
+                $("#Fail_Repository_2").prop("checked", true);
+            }
+            else {
+                $("#Fail_Repository_2").prop("checked", false);
+            }
+
+            $("#Task_Fail_22").val(Task_Fail);
+            if (Task_Fail == "1") {
+                $("#Task_Fail_2").prop("checked", true);
+            }
+            else {
+                $("#Task_Fail_2").prop("checked", false);
+            }
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#UpdateUserId")[0].click();
+        }
+    </script>
+    <script>
+        function AjaxPost(formData) {
+            if ($("#" + $(formData).attr('id')).valid()) {
+                $.ajax({
+                    type: "POST",
+                    url: $(formData).attr('action'),
+                    data: new FormData(formData),
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        if (data.MsgType == "Success") {
+                            window.location = data.Url;
+                        }
+                        else {
+                            alert(data.SuccessMsg);
+                            $(".loaderimgpopup").hide();
+                        }
+                    },
+                    error: function (jqXHR, exception) {
+                        $(".loaderimgpopup").hide();
+                        alert("Error Please try again.");
+                    }
+                });
+            }
+            return false;
+        }
+    </script>
+}

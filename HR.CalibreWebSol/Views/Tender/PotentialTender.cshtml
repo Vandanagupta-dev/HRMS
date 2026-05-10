@@ -1,0 +1,332 @@
+﻿
+
+@model HRModel.Tbl_PotentialTenderReview
+@{
+    ViewBag.Title = "PotentialTender";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Potential Tender</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Search Row -->
+@using (Html.BeginForm("PotentialTender", "Tender", FormMethod.Get))
+{
+    <div class="row mb-3">
+
+        <div class="col-md-2">
+            <label>Team Member</label>
+            @Html.DropDownList("UserId",
+                ViewBag.EmpId as SelectList,
+                "-- Select Employee --",
+                new { @class = "form-select" })
+        </div>
+
+        <div class="col-md-2">
+            <label>Tender ID</label>
+            @Html.DropDownList("TenderId",
+                ViewBag.TenderList as IEnumerable<SelectListItem>,
+                "-- Select Tender Id --",
+                new { @class = "form-control" })
+        </div>
+        <div class="col-md-2">
+            <label>State</label>
+            @Html.DropDownList("StateId",
+                ViewBag.States as SelectList,
+                "-- Select State --",
+                new { @class = "form-control" })
+        </div>
+        <div class="col-md-2">
+            <label>Status</label>
+            @Html.DropDownList("TenderType",
+                ViewBag.TenderStatus as SelectList,
+                "-- Select Status --",
+                new { @class = "form-select" })
+        </div>
+
+
+
+        <div class="col-md-4 mt-4">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="@Url.Action("PotentialTender")" class="btn btn-secondary">Reset</a>
+        </div>
+
+    </div>
+}
+
+
+<button class="btn btn-success mb-2"
+        data-bs-toggle="collapse"
+        data-bs-target="#addTenderForm">
+    ➕ Add Tender
+</button>
+
+
+<div class="container-fluid">
+    <div class="collapse" id="addTenderForm">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body card-block">
+
+                        <form method="post" action="/Tender/PotentialTender">
+
+                            <!-- ROW 1 -->
+                            <div class="row mt-2">
+
+                                <!-- Date -->
+                                <div class="col-3">
+                                    <label class="form-label">Date</label>
+                                    @{
+                                        string displayDate = DateTime.Now.ToString("dd/MM/yyyy");
+                                        string serverDate = DateTime.Now.ToString("yyyy-MM-dd");
+                                    }
+                                    <input type="hidden" name="ReviewDate" value="@serverDate" />
+                                    <input type="text" class="form-control" value="@displayDate" readonly />
+                                </div>
+
+                                <!-- Name -->
+                                <div class="col-3">
+                                    <label class="form-label">Name</label>
+                                    <input type="text"
+                                           name="Name"
+                                           value="@Session["UserName"]"
+                                           class="form-control"
+                                           @(Convert.ToInt32(Session["UserID"]) == 1 ? "" : "readonly") />
+                                </div>
+
+                                <!-- State -->
+                                <div class="col-3">
+                                    <label class="form-label">State</label>
+                                    <select class="form-select" name="State" id="StateDropdown" required>
+                                        <option value="">Select State</option>
+                                        @if (ViewBag.States != null)
+                                        {
+                                            foreach (var state in (SelectList)ViewBag.States)
+                                            {
+                                                <option value="@state.Value">@state.Text</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Portal -->
+                                <div class="col-3">
+                                    <label class="form-label">Tender Portal</label>
+                                    <select class="form-select" name="Portal" id="PortalDropdown" required>
+                                        <option value="">Select Portal</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <!-- ROW 2 -->
+                            <div class="row mt-3">
+
+                                <div class="col-2">
+                                    <label class="form-label">Tender Id</label>
+                                    <input type="text"
+                                           name="TenderId"
+                                           id="txtTenderId"
+                                           class="form-control"
+                                           required />
+                                    <span id="TenderIdError" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-2">
+                                    <label class="form-label">Publishing Date</label>
+                                    <input type="date" name="PublishingDate" class="form-control" required />
+                                </div>
+
+                                <div class="col-2">
+                                    <label class="form-label">Pre Bid Date</label>
+                                    <input type="date" name="PrebidDate" class="form-control" />
+                                </div>
+
+                                <div class="col-2">
+                                    <label class="form-label">Closing Date</label>
+                                    <input type="datetime-local" name="ClosingDate" class="form-control" required />
+                                </div>
+
+                                <div class="col-2">
+                                    <label class="form-label">Opening Date</label>
+                                    <input type="datetime-local" name="OpeningDate" class="form-control" required />
+                                </div>
+
+                                <div class="col-2 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-outline-primary w-100" id="txtsave">
+                                        Save
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 mx-auto shadow">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-light">
+                    <tr style="background-color:#b5aa8c !important;">
+                        <th style="width:70px;">S. No</th>
+                        <th style="width:110px"> Date</th>
+                        <th style="width:150px">Name</th>
+                        <th>State</th>
+                        @*<th>Portal</th>*@
+                        <th>Tender Id</th>
+                        <th>Publishing Date</th>
+                        <th>Pre Bid Date</th>
+                        <th>Closing Date</th>
+                        <th>Opening Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @if (Model.PotentialTenderList != null && Model.PotentialTenderList.Count > 0)
+                    {
+                        int sr = 1;
+                        foreach (var item in Model.PotentialTenderList)
+                        {
+                            <tr style="text-align:center;">
+                                <td>@sr</td>
+                                @*@if (@item.ReviewDate != null)
+                                        {@item.ReviewDate
+
+                                        //string formatedDate = @item.ReviewDate.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture);
+                                        <td>@formatedDate</td>
+                                    }*@
+                                <td>
+                                    @(item.ReviewDate.HasValue
+        ? item.ReviewDate.Value.ToString("dd/MM/yyyy")
+        : "-")
+                                </td>
+
+
+                                <td style="text-align:left">@item.Name</td>
+                                <td style="text-align:left">
+                                    <a href="@item.Portal" target="_blank" style="color: dodgerblue; ">@item.StateName</a>
+                                </td>
+
+                                @*<td style="text-align:left">@item.Portal</td>*@
+                                <td style="text-align:left">@item.TenderId</td>
+
+                                @if (item.PublishingDate != null)
+                                {
+                                    string formattedPublishDate = item.PublishingDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture);
+                                    string formattedPreBidDate = item.PreBidDate.HasValue
+                                        ? item.PreBidDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)
+                                        : "-";
+                                    string formattedClosingDate = item.ClosingDateTime.HasValue
+                                        ? item.ClosingDateTime.Value.ToString("dd'/'MM'/'yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)
+                                        : "-";
+                                    string formattedOpeningDate = item.OpeningDateTime.HasValue
+                                        ? item.OpeningDateTime.Value.ToString("dd'/'MM'/'yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)
+                                        : "-";
+
+                                    <td>@formattedPublishDate</td>
+                                    <td>@formattedPreBidDate</td>
+                                    <td>@formattedClosingDate</td>
+                                    <td>@formattedOpeningDate</td>
+                                }
+
+                            </tr>
+                            sr++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center">No data found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#StateDropdown').change(function () {
+            var stateId = $(this).val();
+
+            if (stateId) {
+                $.ajax({
+                    url: '/Tender/GetPortalsByState',
+                    type: 'GET',
+                    data: { stateId: stateId },
+                    success: function (data) {
+                        var portalDropdown = $('#PortalDropdown');
+                        portalDropdown.empty();
+
+
+                        $.each(data, function (i, portal) {
+                            portalDropdown.append($('<option>', {
+                                value: portal.Portal,
+                                text: portal.Portal
+                            }));
+                        });
+                    },
+                    error: function () {
+                        alert('Error fetching portals.');
+                    }
+                });
+            } else {
+                $('#PortalDropdown').empty().append('<option value="">-- Select Portal --</option>');
+            }
+        });
+    });
+
+    $(document).ready(function () {
+
+        $("#txtTenderId").on("input", function () {
+            var tenderId = $(this).val().trim();
+
+            if (tenderId.trim() == "") {
+                $("#TenderIdError").text("");
+                return;
+            }
+
+            $.ajax({
+                url: "/Tender/CheckTenderIdExists",
+                type: "GET",
+                data: { tenderId: tenderId },
+                success: function (response) {
+
+                    if (response.exists) {
+                        $("#TenderIdError").text("This Tender ID already exists!");
+                        $("#txtsave").prop("disabled", true);
+                    } else {
+                        $("#TenderIdError").text("");
+                        $("#txtsave").prop("disabled", false);
+                    }
+                }
+            });
+        });
+
+    });
+
+
+</script>
+

@@ -1,0 +1,167 @@
+﻿@model HRModel.Admin.DepartmentGovtModel
+@{
+    ViewBag.Title = "DepartmentGovt";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int i = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Department / Government</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("DepartmentGovt", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Department</label></div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(x => x.DeptName, "", new { @placeholder = "Enter Department Name", @class = "form-control" })
+                    </div>
+                    <div class="col-md-1">
+                        <button type="submit" class="btn btn-primary btn">
+                            Submit
+                        </button>
+
+                    </div>
+                    <div class="col-md-1 centerdiv_500">
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddData">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.HolidayTypeDataList!=null && Model.HolidayTypeDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <tr class="bg-warning">
+                                    <th style="width:8%;">
+                                        S.No.
+                                    </th>
+                                    <th style="width:82%;">
+                                        Department Name
+                                    </th>
+                                    <th style="width:10%;">
+                                        Action
+                                    </th>
+                                </tr>
+                                @foreach (var item in Model.HolidayTypeDataList)
+                                {
+                                    <tr>
+                                        <td class="text-center">
+                                            @{i = i + 1;}
+                                            @i
+                                        </td>
+                                        <td>
+                                            @item.DeptName
+                                        </td>
+                                        <td class="text-center">
+                                            <a style="cursor:pointer;color:blue" onclick="Edit(@item.TypeId,'@item.DeptName')">Edit</a>
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="row">
+                                                    <div class="col-md-12 text-center">
+                                                        No record found
+                                                    </div>
+                                                </div>
+                                            }
+    </div>
+</div>
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Add Department</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("DepartmentGovt", "Admin", FormMethod.Post, new { @id = "Form2" }))
+            { 
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Department</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.DeptNameAdd, "", new { @class = "form-control", @required = "", @maxlength = "100" })
+                            @Html.ValidationMessageFor(model => model.DeptNameAdd, "Please Enter Department")
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<a data-toggle="modal" data-target="#EditData" id="EditDataId"></a>
+<div class="modal fade" id="EditData" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Update Department</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UpdateDepartmentGovt", "Admin", FormMethod.Post, new { @id = "Form1" }))
+            { @Html.HiddenFor(x => x.TypeId)
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Department</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(x => x.DeptNameAdd, "", new { @class = "form-control", @required = "", @id = "DeptNameAdd_U", @maxlength = "100" })
+                            @Html.ValidationMessageFor(model => model.DeptNameAdd, "Please Enter Department")
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <style>
+        .modal-lg
+        {
+            width:60%
+        }
+    </style>
+    <script>
+        function Edit(TypeId, DepartmentName) {
+            $("#TypeId").val(TypeId);
+            $("#DeptNameAdd_U").val(DepartmentName);
+            $("#EditDataId")[0].click();
+        }
+    </script>
+}

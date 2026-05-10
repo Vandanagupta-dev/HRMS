@@ -1,0 +1,324 @@
+﻿
+@{
+    ViewBag.Title = "UserFamilyDetail";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.FamilyDetail
+<div class="breadcrumbs" style="width:95%;">
+    <div class="col-sm-6">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Employee Family Detail</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 right">
+        @if (!string.IsNullOrEmpty(Convert.ToString(@Session["ProfileViewBack"])))
+        {
+            <a style="cursor:pointer;color:blue;" href="@Session["ProfileViewBack"]">Back to search</a>
+        }
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UserFamilyDetail", "PersonalInfo", FormMethod.Get))
+            {@Html.ValidationSummary(true)
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Emp Name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                        <div class="col col-md-6 centerdiv_500">
+                            <input type="submit" class="btn btn-info" value="Search" name="Search" />
+                            <input type="button" class="btn btn-success" value="Add New" onclick="ShowAddPopup(0,@Model.EmpId)" />
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.Search != null)
+        {
+            if (Model.FamilyDetailList.Count != 0)
+            {
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:15%;">Relation</th>
+                                        <th class="Center" style="width:50%;">Name</th>
+                                        <th class="Center" style="width:12%;">Mobile No</th>
+                                        <th class="Center" style="width:15%;">Aadhaar No</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.FamilyDetailList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                <a class="Pointer" style="color:blue;" onclick="UpdateIt('@item.FamilyId','@item.EmpId','@item.Relation','@item.FamilyName','@item.MobileNo','@item.AdharNo')">
+                                                    @item.Relation
+                                                </a>                                                
+                                            </td>
+                                            <td>
+                                                @item.FamilyName
+                                            </td>
+                                            <td>
+                                                @item.MobileNo
+                                            </td>
+                                            <td>
+                                                @item.AdharNo
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                        }
+                                                    }
+    </div>
+</div>
+        
+
+<a data-toggle="modal" data-target="#AddDesignation" id="AddDesignationID"></a>
+        <div class="modal fade" id="AddDesignation" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+            <div class="modal-dialog modal-lg" role="document">
+                @using (Html.BeginForm("UserFamilyDetail", "PersonalInfo", FormMethod.Post, new { @id = "form2" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(x => x.FamilyId, new { @Value="0" })
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="mediumModalLabel">Add Family Detail</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="col col-md-2"><label class="form-control-label">Emp&nbsp;Name</label></div>
+                                    <div class="col-12 col-md-3">
+                                        @Html.DropDownListFor(x => x.UEmpId, null, "--Select--", new { @class = "form-control", @required = "" })
+                                    </div>
+                                    <div class="col col-md-2"><label class="form-control-label">Relation </label></div>
+                                    <div class="col-12 col-md-3">
+                                        @Html.DropDownListFor(x => x.FamilyDDId, null, "--Select--", new { @class = "form-control", @required = "", })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" id="UpdateDataRow">
+
+                                <div class="col-lg-12">
+                                    <div class="col col-md-2"><label class="form-control-label"><span id="NameOfFamily"></span> Name</label></div>
+                                    <div class="col-12 col-md-3">
+                                        @Html.TextBoxFor(m => m.FamilyMemberName, "", new { @class = "form-control", @maxlength = "100", @required = "", @placeholder = "Enter name here" })
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        @Html.TextBoxFor(m => m.FamilyMemberMobile, "", new { @class = "form-control OnlyNumber", @maxlength = "10", @minlength = "10", @placeholder = "Enter mobile no here", onkeypress = "return isNumber(event)" })
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        @Html.TextBoxFor(m => m.FamilyMemberAdhar, "", new { @class = "form-control OnlyNumber", @maxlength = "12", @minlength = "12", @placeholder = "Enter Aadhaar no here", onkeypress = "return isNumber(event)" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="col col-md-2"></div>
+                                    <div class="col-12 col-md-3">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberName, "Please Insert Name")</small>
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberMobile, "Please Insert Valid Mobile Number")</small>
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberAdhar, "Please Insert  Valid Aadhaar Number")</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnAdd" />
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+<a data-toggle="modal" data-target="#EditDesignation" id="EditDesignationID"></a>
+<div class="modal fade" id="EditDesignation" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("UserFamilyDetail", "PersonalInfo", FormMethod.Post, new { @id = "form2" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(x => x.FamilyId, new { @Value = "0",id= "Txt_FamilyId" })
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Edit Family Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Emp&nbsp;Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.UEmpId, null, "--Select--", new { @class = "form-control", @required = "",id= "Txt_UEmpId" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Relation </label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.FamilyDDId, null, "--Select--", new { @class = "form-control", @required = "",id= "Txt_FamilyDDId" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="U_UpdateDataRow">
+
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"><span id="Txt_NameOfFamily"></span> Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.FamilyMemberName, "", new { @class = "form-control", @maxlength = "100", @required = "", @placeholder = "Enter name here",id= "Txt_FamilyMemberName" })
+                            </div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.FamilyMemberMobile, "", new { @class = "form-control OnlyNumber", @maxlength = "10", @minlength = "10", @placeholder = "Enter mobile no here", onkeypress = "return isNumber(event)",id= "Txt_FamilyMemberMobile" })
+                            </div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.FamilyMemberAdhar, "", new { @class = "form-control OnlyNumber", @maxlength = "12", @minlength = "12", @placeholder = "Enter Aadhaar no here", onkeypress = "return isNumber(event)",id= "Txt_FamilyMemberAdhar" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberName, "Please Insert Name")</small>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberMobile, "Please Insert Valid Mobile Number")</small>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberAdhar, "Please Insert  Valid Aadhaar Number")</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-success" value="Update" />
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+        @section Scripts {
+            @Scripts.Render("~/bundles/jqueryval")
+            <script>
+                function isNumber(evt) {
+                    evt = (evt) ? evt : window.event;
+                    var charCode = (evt.which) ? evt.which : evt.keyCode;
+                    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                        return false;
+                    }
+                    return true;
+                }
+                $("#FamilyDDId").change(function () {
+                    if ($("#FamilyDDId").val() != "") {
+                        $("#UpdateDataRow").addClass("Show").removeClass("Hide")
+                        var Name = $("#FamilyDDId option:selected").text();
+                        $("#NameOfFamily").text(Name)
+                    }
+                    else {
+                        $("#UpdateDataRow").addClass("Hide").removeClass("Show")
+                    }
+
+                })
+                $("#Txt_FamilyDDId").change(function () {
+                    if ($("#Txt_FamilyDDId").val() != "") {
+                        $("#U_UpdateDataRow").addClass("Show").removeClass("Hide")
+                        var Name = $("#Txt_FamilyDDId option:selected").text();
+                        $("#Txt_NameOfFamily").text(Name)
+                    }
+                    else {
+                        $("#U_UpdateDataRow").addClass("Hide").removeClass("Show")
+                    }
+
+                })
+            </script>
+<script>
+    function UpdateIt(FamilyId,EmpId,Relation,FamilyName,MobileNo,AdharNo) {
+        $('#Txt_FamilyId').val(FamilyId);
+        $('#Txt_UEmpId').val(EmpId);
+        $('#Txt_FamilyDDId').val(Relation == "Father" ? "1" : Relation == "Mother" ? "2" : Relation == "Husband" ? "3" : Relation == "Wife" ? "4" : Relation == "Brother" ? "5" : Relation == "Sister" ? "6" : "7");
+
+        if ($("#Txt_FamilyDDId").val() != "") {
+            $("#U_UpdateDataRow").addClass("Show").removeClass("Hide")
+            var Name = $("#Txt_FamilyDDId option:selected").text();
+            $("#Txt_NameOfFamily").text(Name)
+        }
+        else {
+            $("#U_UpdateDataRow").addClass("Hide").removeClass("Show")
+        }
+
+        $('#Txt_FamilyMemberName').val(FamilyName);
+        $('#Txt_FamilyMemberMobile').val(MobileNo);
+        $('#Txt_FamilyMemberAdhar').val(AdharNo);
+
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+        $("#EditDesignationID")[0].click();
+    }
+
+    function ShowAddPopup(FamilyId, EmpId) {
+        $('#FamilyId').val(FamilyId);
+        $('#UEmpId').val(EmpId);
+        $('#FamilyDDId').val("");
+
+        $('#FamilyMemberName').val("");
+        $('#FamilyMemberMobile').val("");
+        $('#FamilyMemberAdhar').val("");
+
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+        $("#AddDesignationID")[0].click();
+    }
+</script>
+        }
+
+
+
+
+
+

@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewBag.Title = "PendingEmpMonthAList";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.PayOutModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pending Monthly Attendance for Approval</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.MonthlyPayOutLists != null && Model.MonthlyPayOutLists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" style="font-size:13px">
+                            <tr style="text-align:center;" class="bg-warning">
+                                <th style="vertical-align:middle;width:8%;">S.No.</th>
+                                <th style="vertical-align:middle">Year</th>
+                                <th style="vertical-align:middle">Month</th>
+                                <th style="vertical-align:middle;width:30%;">Emp Name</th>
+                                <th style="vertical-align:middle;width:30%;">Comment By Emp.</th>
+                            </tr>
+                            @{int i = 0;}
+                            @foreach (var item in Model.MonthlyPayOutLists)
+                {
+                                <tr>
+                                    <td class="Center" style="vertical-align:middle;">
+                                        @{i = 1 + i;}
+                                        @i
+                                    </td>
+                                    <td class="Center" style="vertical-align:middle;">
+                                        @item.PayYear
+                                    </td>
+                                    <td class="Center" style="vertical-align:middle;">
+                                        @item.PayMonthName
+                                    </td>
+                                    <td class="Center" style="vertical-align:middle;">
+                                        <a style="cursor:pointer;color:blue;" href="@Url.Action("MonthlyPayout", "Report",new {Search="Search",DDYear=item.PayYear, DDMonth=item.PayMonth,EmpId=item.EmpId })">@item.EmpName</a>
+</td>
+                                    <td class="left" style="vertical-align:middle;min-width:250px;max-width:250px;word-wrap:break-word">
+                                        @item.EmpComments
+                                    </td>
+
+                                    
+                                </tr>
+                                            }
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+                                            }
+                                            else
+                                            {
+                                                <div class="row">
+                                                    <div class="col-md-12 text-center">
+                                                        No record found
+                                                    </div>
+                                                </div>
+                                            }
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+
+

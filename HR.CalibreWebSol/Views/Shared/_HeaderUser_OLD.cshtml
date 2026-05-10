@@ -1,0 +1,143 @@
+﻿@using HR.SharedService
+<header id="header" class="header">
+    <div class="header-menu">
+        <div class="col-sm-4 centerdiv_500 removefloatleft">
+            @if (Convert.ToInt32(Session["PendingOuttimeCount"]) == 0 && Convert.ToString(Session["LoadMatchPassword"]) != "1")
+            {
+                <a id="menuToggle" class="menutoggle pull-left"><i class="fa fa fa-tasks"></i></a>
+                    <b style="font-size:12px; color:black;"><label id="timeSpent"></label></b>
+            }
+        </div>
+        <div class="col-sm-4 centerdiv_500 removefloatleft" style="text-align:center;font-weight:bold;">
+            Welcome&nbsp;@Session["WelcomeName"]
+            @if (Convert.ToString(Session["ChangeUserLink"]) == "Yes" && Convert.ToInt32(Session["MainUserID"]) != Convert.ToInt32(Session["UserID"]))
+            {
+                @Html.Raw(" (<a onclick=LoadOwnUser(" + Session["MainUserID"] + ",'loaderimgmain') style=text-decoration:underline;text-decoration-color:blue;color:blue;cursor:pointer; target=_parent><u>Own</u></a>)")
+            }
+            @if (Convert.ToString(Session["ChangeUserLink"]) == "Yes")
+            {
+                @Html.Raw("<a onclick=OpenChangeUserPopup() style=text-decoration:underline;text-decoration-color:blue;color:blue;cursor:pointer; target=_parent><u>Change User</u></a>")
+            }            
+        </div>
+        <div class="col-sm-3 centerdiv_500 removefloatleft" style="text-align:center;font-weight:bold;">
+            <label style="font-size:12px;color:black;" id="currenttime"></label>
+        </div>
+        <div class="col-sm-1 centerdiv_500 removefloatleft">
+            <div class="user-area removefloatleft">
+                @*<a style="cursor:pointer;display:none;" id="GoToBackId">
+                    <img class="rounded-circle" src="~/images/Back.png" alt="Pic" style="width: 20px;height: 20px;">
+                </a>*@
+                <a href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    @if (Convert.ToString(Session["UserImage"]) == "NO")
+                    {
+                        <img class="rounded-circle" src="~/images/DP.png" alt="Pic" style="width: 50px;height: 50px;">
+                    }
+                    else
+                    {
+                        <img class="rounded-circle" src="@Session["UserImage"]" alt="Pic" onerror="if (this.src != '/images/error.png') this.src = '/images/error.png';" style="width: 50px;height: 50px;">
+                    }
+                </a>
+                <div class="user-menu dropdown-menu bg-warning" style="border-radius: 10px;">
+                    @if (Convert.ToString(Session["UserType"]) == "C")
+                    {
+                        if (Convert.ToString(Session["LoadMatchPassword"]) != "1" && Convert.ToString(Session["PendingOuttimeCount"]) != "1")
+                        {
+                            <a class="nav-link" href="/PersonalInfo/MyProfile"><i class="fa fa- user"></i>My Profile</a>
+                            <a class="nav-link" href="/PersonalInfo/ChangePassword"><i class="fa fa -cog"></i>Change Password</a>
+                        }
+                        <a class="nav-link" style="cursor:pointer;" data-toggle="modal" data-target="#LogOutPopupDiv"><i class="fa fa-power -off"></i>Logout</a>
+                    }
+                    else
+                    {
+                        if (Convert.ToString(Session["LoadMatchPassword"]) != "1" && Convert.ToString(Session["PendingOuttimeCount"]) != "1")
+                        {
+                            <a class="nav-link" href="/PersonalInfo/VProfile"><i class="fa fa- user"></i>My Profile</a>
+                            <a class="nav-link" href="/PersonalInfo/ChangePassword"><i class="fa fa -cog"></i>Change Password</a>
+                        }
+                        <a class="nav-link" style="cursor:pointer;" data-toggle="modal" data-target="#LogOutPopupDiv"><i class="fa fa-power -off"></i>Logout</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+@if (Convert.ToString(Session["LoadMatchPassword"]) != "1" && Convert.ToString(Session["PendingOuttimeCount"]) != "1")
+{
+    <header class="header">
+        <div class="header-menu">
+            <div class="col-sm-12 centerdiv_500 removefloatleft">
+                <a href="@Url.Action("CommunicationPendency","Common")" style="color:blue;text-decoration:underline;">Communication Pendency</a>
+            </div>
+        </div>
+    </header>
+}
+
+<div id="LogOutPopupDiv" class="modal  fade" data-backdrop="static">
+    <div class="modal-dialog modal-lg Center" role="document">
+        <div class="modal-content">
+            <div class="modal-header Center">
+                <div class="Center">
+                    <h4 class="modal-title">Alert!</h4>
+                </div>
+            </div>
+            <div class="modal-body Center">
+                <div style="color:green;font-size:large;text-align:center;">
+                    Application Signoff
+                </div>
+                <div style="color:black;font-size:small;text-align:center;">
+                    Are you sure you wish to logout this session?
+                </div>
+                <div>
+                    &nbsp;
+                </div>
+                <div class="Center">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button id="okbtn" type="button" class="btn btn-success" onclick="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("Logout", "Home")'">Logout</button>
+                </div>
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Convert.ToString(Session["ChangeUserLink"]) == "Yes")
+{
+    <a data-toggle="modal" data-target="#ChangeUserPopup" id="ChangeUserPopupID"></a>
+    <div id="ChangeUserPopup" class="modal  fade" data-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header Center">
+                    <div class="Center">
+                        <h4 class="modal-title">Change User</h4>
+                    </div>
+                </div>
+                <div class="modal-body Center">                    
+                       <div class="row">
+                           <div class="col-lg-12">
+                               <div class="col col-md-2"><label class="form-control-label">User</label></div>
+                               <div class="col-12 col-md-10">
+                                   @Html.DropDownList("ChangeUserEmpId", (IEnumerable<SelectListItem>)Session["ChangeUserEmpId"], "--All--", new { @class = "form-control SearchableDropdown", @required = "" })                   
+                               </div>
+                           </div>
+                           <div class="col-lg-12">
+                               <div class="col-12 col-md-10">
+                                   <small class="form-text text-muted">@Html.ValidationMessage("ChangeUserEmpId", "Please select User",new { @id= "ChangeUserEmpIdMsg" })</small>
+                               </div>
+                           </div>
+                           <div class="col-lg-12">
+                               <div class="col col-md-12 Center">
+                                   <button type="button" class="btn btn-primary" id="Btn_ChangeUser">Submit</button>
+                                   <button class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                               </div>
+                           </div>
+                       </div>
+                </div>
+                <div class="modal-footer" style="text-align:center;">
+                    &nbsp;
+                </div>
+            </div>
+        </div>
+    </div>
+}

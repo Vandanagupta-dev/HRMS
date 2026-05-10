@@ -1,0 +1,340 @@
+﻿@model HRModel.Admin.WagesRegisterModel
+@{
+    ViewBag.Title = "PendingForPayment";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pending for Payment</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.PendingForPayment != null && Model.PendingForPayment.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered  table-striped  ">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th>S.&nbsp;No.</th>
+                                        <th>Employee</th>
+                                        <th>Total&nbsp;Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int sno = 1;
+                                    }
+                                    @foreach (var item in Model.PendingForPayment)
+                                    {
+                                        <tr>
+                                            <td class="Center">@sno</td>
+                                            <td class="left" style="vertical-align:middle;">@item.EmpName</td>
+                                            <td class="Center" style="vertical-align:middle;">@item.BalancePayment</td>
+                                            <td class="Center" style="vertical-align:middle;">
+                                                @if (@item.BalancePayment > 0)
+                                                {
+                                                    <a style="cursor:pointer;color:blue;" onclick="PendPayment(@item.EmpId,'@item.EmpName')">Payment</a>
+                                                }
+                                                else
+                                                {
+                                                    <a style="color:black;">Payment</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                        sno++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+
+    <a data-toggle="modal" data-target="#PendingPaymentPop" id="PendingPaymentId"></a>
+    <div class="modal fade" id="PendingPaymentPop" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="max-width: 93%;" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Pending Payment</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    @using (Html.BeginForm("PendingForPaymentPost", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "Updationform1", onsubmit = "return AjaxPost(this)" }))
+                    {
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-1" style="text-align:left;padding: 0 0 0 0;"><label class="form-control-label">Date</label></div>
+                                        <div class="col-12 col-md-2">
+                                            @Html.TextBoxFor(x => x.Date_Txt, new { @placeholder = "dd/mm/yyyy", @class = "form-control", @required = "", @id = "FillDate_Date" })
+                                            @Html.ValidationMessageFor(x => x.Date_Txt, "Please enter date", new { @id = "Date_Txtmsg" })
+                                        </div>
+                                        <div class="col col-md-1"><label class="form-control-label">Mode</label></div>
+                                        <div class="col-12 col-md-2">
+                                            @Html.DropDownListFor(x => x.ModeId, null, "--Select--", new { @class = "form-control", @required = "" })
+                                            @Html.ValidationMessageFor(x => x.ModeId, "Please enter Mode", new { @id = "ModeId_TxtMsg" })
+                                        </div>
+                                        <div class="col col-md-1" style="text-align:left; padding: 0 0 0 0;"><label class="form-control-label">Paid To</label></div>
+                                        <div class="col-12 col-md-5">
+                                              @*@Html.HiddenFor(model => model.ClientId, new { data_val = false })
+                                                @Html.HiddenFor(model => model.Type, new { data_val = false })
+                                                @Html.TextBoxFor(model => model.ClientDetail, new { required = "", @placeholder = "Team Member / Vendor ", data_val = false, @class = "form-control", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                                                @Html.ValidationMessageFor(x => x.ClientDetail, "Please enter Paid To", new { @id = "ClientId_TxtMsg" })*@
+                                            @Html.HiddenFor(model => model.EmpId, new { data_val = false, id = "EmpId_1" })
+                                            @Html.TextBoxFor(model => model.EmpName, new { @placeholder = "Team Member", data_val = false, @class = "form-control", id = "EmpName_Id", @readonly = "readonly", style = "width:100%;background-color:silver;" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" id="BankDetailDivId">
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-1" style="text-align:left; padding: 0 0 0 0;"><label class="form-control-label">Bank To</label></div>
+                                        <div class="col-12 col-md-2">
+                                            @Html.DropDownListFor(m => m.EmpBankId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control" })
+                                        </div>
+                                        <div style="display:none;" id="Box_OtherBank">
+                                            <div class="col col-md-1" style="text-align:left; padding: 0 0 0 0;"><label class="form-control-label">Other Bank</label></div>
+                                            <div class="col-12 col-md-2">
+                                                @Html.TextBoxFor(m => m.OtherBank, "", new { @required = "", @class = "form-control", id = "OtherBank_Id" })
+                                                @Html.ValidationMessageFor(x => x.OtherBank, "Please enter Other Bank.", new { @id = "OtherBank_Msg" })
+                                            </div>
+                                        </div>
+                                        <div id="RefNo_Box_1" style="display:none;">
+                                            <div class="col col-md-1"><label class="form-control-label">Ref No.</label></div>
+                                            <div class="col-12 col-md-2">
+                                                @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", maxlength = "6", @class = "form-control" })
+                                                @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No.", new { @id = "RefrenceNo_R_Msg" })
+                                            </div>
+                                        </div>
+                                        <div id="RefNo_Box">
+                                            <div class="col col-md-1"><label class="form-control-label">Ref No.</label></div>
+                                            <div class="col-12 col-md-2">
+                                                @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control", id = "RefrenceNo1" })
+                                                @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No.", new { @id = "RefrenceNo_R_Msg" })
+                                            </div>
+                                        </div>
+                                        <div class="col col-md-1" style="text-align:left; padding: 0 0 0 0;"><label class="form-control-label">Bank From</label></div>
+                                        <div class="col-12 col-md-2">
+                                            @Html.DropDownList("FromBankId", null, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-1" style="text-align:left; padding: 0 0 0 0;"><label class="form-control-label">Amount</label></div>
+                                        <div class="col-12 col-md-2">
+                                            @Html.TextBoxFor(m => m.Amount_Txt, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)" })
+                                            @Html.ValidationMessageFor(x => x.Amount_Txt, "Please enter amount", new { @id = "Amount_TxtMsg" })
+                                        </div>
+                                        <div class="col col-md-1" style="text-align:left; padding: 0 0 0 0;"><label class="form-control-label">Account of</label></div>
+                                        <div class="col-12 col-md-8">
+                                            @Html.TextBoxFor(m => m.OnAccountOff, "", new { @class = "form-control", id = "OnAccountOff1" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding-bottom:0px;">
+                                    <div class="col-lg-12">
+                                        <div class="col col-lg-12 Center">
+                                            <button id="btnCancel" type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                            <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    &nbsp;
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+
+    <style>
+        .ui-autocomplete {
+            position: absolute;
+            cursor: default;
+            z-index: 4000 !important;
+        }
+    </style>
+    <style>
+        .ui-autocomplete {
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: absolute;
+        }
+
+        * html .ui-autocomplete {
+            height: 100px;
+        }
+    </style>
+    <style>
+        .card {
+            margin-bottom: 0;
+        }
+
+        .card-body {
+            padding: 0;
+        }
+    </style>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+   
+    <script>
+        $(function () {
+            $('#EmpBankId').change(function () {
+                if ($('#EmpBankId').val() == "0") {
+                    $("#Box_OtherBank").show();
+                }
+                else {
+                    $("#Box_OtherBank").hide();
+                }
+            });
+        });
+    </script>
+    @*<script>
+        $("#btnCancel").click(function () {
+            debugger;
+            $('#EmpName_Id').val("");
+            $("#ModeId").val("");
+            $("#Amount_Txt").val("");
+            $("#RefrenceNo").val("");
+            $("#RefrenceNo1").val("");
+            $("#EmpBankId").val(0);
+            $("#FromBankId").val(0);
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+        })
+    </script>*@
+    <script>
+        $(document).ready(function () {
+            $("#ModeId").change(function () {
+                if ($("#ModeId").val() == "1") {
+                    $("#RefNo_Box").hide()
+                    $("#RefNo_Box_1").hide()
+                }
+                else if ($("#ModeId").val() == "3") {
+                    $("#RefNo_Box_1").show()
+                    $("#RefNo_Box").hide()
+                }
+                else {
+                    $("#RefNo_Box").show()
+                    $("#RefNo_Box_1").hide()
+                }
+                if ($("#ModeId").val() == "2" || $("#ModeId").val() == "3") {
+                    $("#BankDetailDivId").show();
+                }
+                else {
+                    $("#BankDetailDivId").hide();
+                }
+            })
+        })
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#FillDate_Date").inputmask("dd/mm/yyyy");
+        });
+        function isDecimalNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 46 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+        function isNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+        function isFutureDate(idate) {
+            var today = new Date().getTime(),
+                idate = idate.split("/");
+
+            idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+            return (today - idate) <= 0 ? true : false;
+        }
+    </script>
+    <script>
+            $("#btnSubmit").click(function (e) {
+                if ($("#ModeId").val() == "2") {
+                    $("#RefrenceNo").val($("#RefrenceNo1").val())
+                }
+                if ($("#FillDate_Date").val() != "") {
+                    if (isFutureDate($("#FillDate_Date").val())) {
+                        $("#Date_Txtmsg").text("Future date not allowed");
+                        $("#Date_Txtmsg").removeClass("field-validation-valid");
+                        $("#Date_Txtmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                }
+                else {
+                    $("#Date_Txtmsg").removeClass("field-validation-valid");
+                    $("#Date_Txtmsg").addClass("field-validation-error");
+                    $("#Date_Txtmsg").text("Please enter Date");
+                }
+            })
+        </script>
+    <script>
+        function PendPayment(EmpId,EmpName) {
+            debugger;
+            $('#EmpId_1').val(EmpId);
+            $('#EmpName_Id').val(EmpName);
+
+            $.getJSON('/Admin/GetEmpBankList?EmpId=' + EmpId, function (data) {
+                debugger;
+                var items = "";
+                $.each(data, function (i, result) {
+                    if (result.IsActive == 1) {
+                        items += "--Select--<option value='" + result.Id + "' Selected>" + result.BankName + " - " +  result.AccountNo +"</option>";
+                    }
+                    else {
+                        items += "<option value='" + result.Id + "'>" + result.BankName + " - " +  result.AccountNo +"</option>";
+                    }
+                });
+                items += "<option value='0'>Other Bank</option>";
+
+                $('#EmpBankId').html(items);
+            })
+
+            //$("#ModeId").val("");
+            $("#Amount_Txt").val("");
+            $("#RefrenceNo").val("");
+            $("#RefrenceNo1").val("");
+            
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+            $("#PendingPaymentId")[0].click();
+        }
+    </script>
+}

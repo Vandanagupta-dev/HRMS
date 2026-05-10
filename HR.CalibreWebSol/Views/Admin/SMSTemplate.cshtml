@@ -1,0 +1,380 @@
+﻿@model HRModel.Admin.SMSTemplateModule
+@{
+    ViewBag.Title = "SMSTemplate";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h6>SMS Template</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("SMSTemplate", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">SMS Text</label></div>
+                        <div class="col-12 col-md-4" style="text-align:right;">
+                            @*<input aria-haspopup="true" class="form-control" id="SMSTemplate_Search" name="SMSTemplate_Search" data_val = false, type="text" />*@
+                            @Html.TextBoxFor(model => model.SMSTemplate_Search, new { data_val = false, @class = "form-control" })
+                        </div>
+                        <div class="col-12 col-md-4 centerdiv_500">
+                            <input type="submit" class="btn btn-primary" name="btnsearch" value="Search" />
+                            <input type="button" class="btn btn-success RemoveValidationErrorAdd" data-toggle="modal" data-target="#AddSmsText" value="Add New" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.SMSTemplateDetailList != null && Model.SMSTemplateDetailList.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th>S.&nbsp;No.</th>
+                                        <th>ID</th>
+                                        <th>SMS Text</th>
+                                        <th>Module Type</th>
+                                        <th>Module Name</th>
+                                        <th>Template Type</th>
+                                        <th>Registered TSP</th>
+                                        <th>Entity Id</th>
+                                        <th>Template Id</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.SMSTemplateDetailList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                    {
+                                    <tr>
+                                        <td style="text-align:center;width:5%">
+                                            @item.Index
+                                        </td>
+                                        <td style="text-align:center;width:5%">
+                                            @item.Data.ID
+                                        </td>
+                                        <td style="text-align:left;width:30%">
+                                            @Html.DisplayFor(modelItem => item.Data.SMSTemplate)
+                                        </td>
+                                        <td style="text-align:left;width:20%">
+                                            @Html.DisplayFor(modelItem => item.Data.ClientName)
+                                        </td>
+                                        <td style="text-align:center;width:10%">
+                                            @Html.DisplayFor(modelItem => item.Data.Module_Id)
+                                        </td>
+                                        <td style="text-align:center;width:10%">
+                                            @Html.DisplayFor(modelItem => item.Data.Template_Type)
+                                        </td>
+                                        <td style="text-align:center;width:10%">
+                                            @Html.DisplayFor(modelItem => item.Data.Resistered_TSP)
+                                        </td>
+                                        <td style="text-align:left;width:10%">
+                                            @Html.DisplayFor(modelItem => item.Data.Entity_Id)
+                                        </td>
+                                        <td style="text-align:left;width:5%">
+                                            @Html.DisplayFor(modelItem => item.Data.Template_Id)
+                                        </td>
+                                        <td class="Center">
+                                            @if (item.Data.IsActive == 1)
+                                            {
+                                                <span class="RemoveValidationErrorEdit" style="cursor:pointer;color:green" onclick="StatusChange(@item.Data.ID,@item.Data.IsActive)">Active</span>
+                                            }
+
+                                            else
+                                            {
+                                                <span class="RemoveValidationErrorEdit" style="cursor:pointer;color:#ff6a00" onclick="StatusChange(@item.Data.ID,@item.Data.IsActive)">InActive</span>
+                                            }
+                                        </td>
+                                        <td style="text-align:center;width:5%">
+                                            <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="GetDepartmentMaster(@item.Data.ID)">
+                                                Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="AddSmsText" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:75%;">
+        @using (Html.BeginForm("SMSTemplatepost", "Admin", FormMethod.Post, new { id = "SmsTextForm1", onsubmit = "return AjaxPost(this)" }))
+        {
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add New</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">SMS&nbsp;Text</label></div>
+                            <div class="col-12 col-lg-10">
+                                <textarea id="SMSTemplate" name="SMSTemplate" type="text" class="form-control" style="height:50px;" required=""></textarea>
+                                @Html.ValidationMessage("SMSTemplate", "Please Enter SMS Text")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Module Name</label></div>
+                            <div class="col-12 col-lg-4">
+                                @{var ModuleList = new SelectList(new[] {
+                                                               new SelectListItem { Text = "Account", Value = "1" },
+                                                               new SelectListItem { Text = "Complaint", Value = "2" },
+                                                               new SelectListItem { Text = "General", Value = "3" },
+                                                               new SelectListItem { Text = "Inventory", Value = "4" },
+                                                               new SelectListItem { Text = "Litigation", Value = "5" },
+                                                               new SelectListItem { Text = "Other Complaint", Value = "6" },
+                                                               new SelectListItem { Text = "Secretariat", Value = "7" },
+                                                               new SelectListItem { Text = "Venue", Value = "8" },
+                                                               new SelectListItem { Text = "VIP", Value = "9" },
+                                                               new SelectListItem { Text = "Works", Value = "10" },
+                                                           }, "Value", "Text", new { });}
+                                @Html.DropDownListFor(model => model.ModuleID, ModuleList, "-- Select --", new { @class = "form-control", required = "" })
+                                @Html.ValidationMessageFor(model => model.ModuleID, "Please select Module Name")
+                            </div>
+                            <div class="col col-lg-2"><label class="form-control-label">Entity Id</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.EntityId, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Template Type</label></div>
+                            <div class="col-12 col-lg-4">
+                                @{var ModuleList1 = new SelectList(new[] {
+                                                               new SelectListItem { Text = "Promotional", Value = "1" },
+                                                               new SelectListItem { Text = "Transactional", Value = "2" },
+                                                               new SelectListItem { Text = "Service Implicit", Value = "3" },
+                                                               new SelectListItem { Text = "Service Explicit", Value = "4" },
+                                                           }, "Value", "Text", new { });}
+                                @Html.DropDownListFor(model => model.TemplateType, ModuleList1, "-- Select --", new { @class = "form-control", required = "" })
+                                @Html.ValidationMessageFor(model => model.TemplateType, "Please select Template Type")
+                            </div>
+                            <div class="col col-lg-2"><label class="form-control-label">Registered TSP</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.ResisteredId, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Template ID</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.TemplateId, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                            <div class="col col-lg-2"><label class="form-control-label">Client Name</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.ClientName, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="padding-top:20px;">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                @*<input type="submit" class="btn btn-success" value="Save" id="btnSubmit" />*@
+                                <button type="submit" class="btn btn-success" value="Save">&nbsp;Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+
+
+
+<a data-toggle="modal" data-target="#EditSMSTemplate" id="EditSMSTemplateId"></a>
+<div class="modal fade" id="EditSMSTemplate" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="width:75%;">
+        @using (Html.BeginForm("SMSTemplatepost", "Admin", FormMethod.Post, new { id = "SmsTextForm2", onsubmit = "return AjaxPost(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Edit SMS Text</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">SMS&nbsp;Text</label></div>
+                            <div class="col-12 col-lg-10">
+                                <textarea id="SMSTemplate_Edit" name="SMSTemplate_Edit" type="text" class="form-control" style="height:50px;" required=""></textarea>
+                                @Html.ValidationMessageFor(model => model.SMSTemplate_Edit, "Please enter SMS Text")
+                                @Html.HiddenFor(model => model.ID, new { @style = "width:80%", id = "SMSTemplate_Edit_Id" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Module Name</label></div>
+                            <div class="col-12 col-lg-4">
+                                @{var ModuleList = new SelectList(new[] {
+                                                               new SelectListItem { Text = "Account", Value = "1" },
+                                                               new SelectListItem { Text = "Complaint", Value = "2" },
+                                                               new SelectListItem { Text = "General", Value = "3" },
+                                                               new SelectListItem { Text = "Inventory", Value = "4" },
+                                                               new SelectListItem { Text = "Litigation", Value = "5" },
+                                                               new SelectListItem { Text = "Other Complaint", Value = "6" },
+                                                               new SelectListItem { Text = "Secretariat", Value = "7" },
+                                                               new SelectListItem { Text = "Venue", Value = "8" },
+                                                               new SelectListItem { Text = "VIP", Value = "9" },
+                                                               new SelectListItem { Text = "Works", Value = "10" },
+                                                           }, "Value", "Text", new { });}
+                                @Html.DropDownListFor(model => model.ModuleID_Edit, ModuleList, "-- Select --", new { @class = "form-control", required = "" })
+                                @Html.ValidationMessageFor(model => model.ModuleID_Edit, "Please select Module Name")
+                            </div>
+                            <div class="col col-lg-2"><label class="form-control-label">Entity Id</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.EntityId_Edit, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Template Type</label></div>
+                            <div class="col-12 col-lg-4">
+                                @{var ModuleList1 = new SelectList(new[] {
+                                                               new SelectListItem { Text = "Promotional", Value = "1" },
+                                                               new SelectListItem { Text = "Transactional", Value = "2" },
+                                                               new SelectListItem { Text = "Service Implicit", Value = "3" },
+                                                               new SelectListItem { Text = "Service Explicit", Value = "4" },
+                                                           }, "Value", "Text", new { });}
+                                @Html.DropDownListFor(model => model.TemplateType_Edit, ModuleList1, "-- Select --", new { @class = "form-control", required = "" })
+                                @Html.ValidationMessageFor(model => model.TemplateType_Edit, "Please select Template Type")
+                            </div>
+                            <div class="col col-lg-2"><label class="form-control-label">Registered TSP</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.ResisteredId_Edit, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Template ID</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.TemplateId_Edit, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                            <div class="col col-lg-2"><label class="form-control-label">Client Name</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.ClientName_Edit, new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="BtnPopupUpdateClosedID">Cancel</button>
+                                <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+
+    <script>
+        function GetDepartmentMaster(id) {
+            //$('.loaderimg').show()
+            $.ajax({
+                type: "GET",
+                url: '/Admin/EditSMSTemplate',
+                data: { ID: id },
+                dataType: "json",
+                success: function (data) {
+                    debugger;
+                    $("#SMSTemplate_Edit_Id").val(data.ID);
+                    $("#SMSTemplate_Edit").val(data.SMSTemplate);
+                    $("#ModuleID_Edit").val(data.Module_Id);
+                    $("#EntityId_Edit").val(data.Entity_Id);
+                    $("#TemplateType_Edit").val(data.Template_Type);
+                    $("#ResisteredId_Edit").val(data.Resistered_TSP);
+                    $("#TemplateId_Edit").val(data.Template_Id);
+                    $("#ClientName_Edit").val(data.ClientName);
+                    $("#EditSMSTemplateId")[0].click();
+                    //  $('.loaderimg').hide()
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgpopup").hide();
+                    alert("Error Please try again.");
+                }
+            });
+        }
+    </script>
+    <script>
+        function StatusChange(id, Status) {
+            var ab = "";
+            if (Status == 1)
+                ab = "Deactivate"
+            else
+                ab = "Activate"
+            var re = confirm("Are you sure want to " + ab)
+            if (re == true) {
+                $.getJSON('/Admin/SMSTemplateStatus?ID=' + id, function (data) {
+                    if (data == "ok") {
+                        window.location.reload();
+                    }
+                })
+            }
+        }
+    </script>
+}
+

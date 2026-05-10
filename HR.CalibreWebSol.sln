@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HR.CalibreWebSol", "HR.CalibreWebSol\HR.CalibreWebSol.csproj", "{663820A6-8736-4B66-852D-1398F24637C8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HR.DataBase", "HR.DataBase\HR.DataBase.csproj", "{2B4C35C4-64DD-4E64-8D0D-38051357553B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HRModel", "HRModel\HRModel.csproj", "{29152A8E-7BD8-4CD7-856D-057BDB29B0D0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HR.DBService", "HR.DBService\HR.DBService.csproj", "{52C80037-1948-4601-B76E-1E802CA149CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HR.SharedService", "HR.SharedService\HR.SharedService.csproj", "{AAB76AFE-248C-44EE-9FFC-FBCA233FEFB7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{663820A6-8736-4B66-852D-1398F24637C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{663820A6-8736-4B66-852D-1398F24637C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{663820A6-8736-4B66-852D-1398F24637C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{663820A6-8736-4B66-852D-1398F24637C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B4C35C4-64DD-4E64-8D0D-38051357553B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B4C35C4-64DD-4E64-8D0D-38051357553B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B4C35C4-64DD-4E64-8D0D-38051357553B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B4C35C4-64DD-4E64-8D0D-38051357553B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29152A8E-7BD8-4CD7-856D-057BDB29B0D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29152A8E-7BD8-4CD7-856D-057BDB29B0D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29152A8E-7BD8-4CD7-856D-057BDB29B0D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29152A8E-7BD8-4CD7-856D-057BDB29B0D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52C80037-1948-4601-B76E-1E802CA149CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52C80037-1948-4601-B76E-1E802CA149CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52C80037-1948-4601-B76E-1E802CA149CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52C80037-1948-4601-B76E-1E802CA149CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AAB76AFE-248C-44EE-9FFC-FBCA233FEFB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AAB76AFE-248C-44EE-9FFC-FBCA233FEFB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AAB76AFE-248C-44EE-9FFC-FBCA233FEFB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AAB76AFE-248C-44EE-9FFC-FBCA233FEFB7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,298 @@
+﻿@model HRModel.Common.UnAssignTaskModel
+@{
+    ViewBag.Title = "UnAssignTask";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int c = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Unassign Task</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UnAssignTask", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Module Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.ModuleId, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-5 centerdiv_500">
+                        <button type="submit" class="btn btn-primary btn">
+                            Submit
+                        </button>
+                        <button type="button" class="btn btn-info btn" data-toggle="modal" data-target="#AddNewTask" name="btnAdd" id="btnAdd1">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                @if (Model.UnAssignTaskDataList.Count != 0)
+            {
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" style="font-size:13px">
+                            <tr class="bg-warning">
+                                <th style="vertical-align:middle">
+                                    S.&nbsp;No
+                                </th>
+
+                                <th style="vertical-align:middle">
+                                    Module
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Sub Module
+                                </th>
+                                <th style="vertical-align:middle;width:31%">
+                                    Description of Work
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Create Date
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Action
+                                </th>
+                            </tr>
+
+                            @foreach (var item in Model.UnAssignTaskDataList)
+                {
+                                <tr>
+                                    <td class="text-center">
+                                        @{ c = c + 1;}
+                                        @c
+                                    </td>
+                                    <td>
+                                        @item.ModuleName
+                                    </td>
+                                    <td>
+                                        @item.SubModuleName
+                                    </td>
+                                    <td>
+                                        @item.TaskDescription
+                                    </td>
+                                    <td class="text-center">
+                                        @item.CreateDate
+                                    </td>
+                                    <td class="text-center">
+                                        <a style="color:blue;cursor:pointer" onclick="EditTask(@item.UnAssignTaskId,@item.ModuleId,@item.SubModuleId,'@item.TaskDescription')">Update</a>
+                                    </td>
+                                </tr>
+                                            }
+                        </table>
+                    </div>
+                                            }
+                                            else
+                                            {
+                                                <div>
+                                                    No record found
+                                                </div>
+                                            }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="AddNewTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Add Unassign Task</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UnAssignTask", "Common", FormMethod.Post, new { @id = "Form1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Emp Name</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.EmpId, null, "--Select--", new { @id = "EmpId_A", @class = "form-control", })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.ModuleId, null, "--Select--", new { @id = "ModuleId_A", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.ModuleId, "Please Select Module")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.SubModuleId, null, "--Select--", new { @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.SubModuleId, "Please Select Sub Module")
+                        </div>
+                        <div class="col-md-2 WhenUserSelect"><label for="text-input" class="form-control-label">Page Name</label></div>
+                        <div class="col-md-4 WhenUserSelect">
+                            @Html.DropDownListFor(m => m.PageNameId, null, "--Select--", new { @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.PageNameId, "Please Select Page Name")
+                        </div>
+                    </div>
+                    <div class="row WhenUserSelect">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Expected Time</label></div>
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-btn" style="width:50%">
+                                    @Html.TextBoxFor(m => m.ExpectedTime, "", new { @style = "width:100%", @required = "", @class = "form-control", @placeholder = "Time in minute" })
+                                </span>
+                                @Html.TextBoxFor(m => m.ExpectedTimeInHR, "", new { @disabled = "disabled", @required = "", @class = "form-control", @placeholder = "Time in hour" })
+                                @Html.ValidationMessageFor(x => x.ExpectedTime, "Please Enter Time")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Description </label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.TaskDescription, new { @required = "", @class = "form-control", @placeholder = "Enter task description" })
+                            @Html.ValidationMessageFor(x => x.TaskDescription, "Please Enter description")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<a data-target="#UpdateAddNewTask" data-toggle="modal" id="UpdateAddNewTaskId"></a>
+<div class="modal fade" id="UpdateAddNewTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Add Unassign Task</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UpdateUnAssignTask", "Common", FormMethod.Post, new { @id = "Form2" }))
+            {@Html.HiddenFor(x => x.UnAssignTaskId)
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.ModuleId, null, "--Select--", new { @id = "ModuleId_U", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.ModuleId, "Please Select Module")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.SubModuleId, null, "--Select--", new { @id = "SubModuleId_U", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.SubModuleId, "Please Select Sub Module")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Description </label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.TaskDescription, new { @id = "TaskDescription_U", @required = "", @class = "form-control", @placeholder = "Enter task description" })
+                            @Html.ValidationMessageFor(x => x.TaskDescription, "Please Enter description")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#ModuleId_A").change(function () {
+            var Da = $("#ModuleId_A").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubModuleId').html("");
+                    $('#SubModuleId').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubModuleId').html("");
+                $('#SubModuleId').html(item1);
+            }
+        })
+    </script>
+    <script>
+        $("#ModuleId_U").change(function () {
+            var Da = $("#ModuleId_U").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubModuleId_U').html("");
+                    $('#SubModuleId_U').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubModuleId').html("");
+                $('#SubModuleId').html(item1);
+            }
+        })
+    </script>
+    <script>
+        function EditTask(UnAssignTaskId, ModuleId, SubModuleId, TaskDescription) {
+            $("#ModuleId_U").val(ModuleId)
+            $("#TaskDescription_U").val(TaskDescription)
+            $("#UnAssignTaskId").val(UnAssignTaskId)
+            $.getJSON('/Common/GetSubModule?ModuleId=' + ModuleId, function (data) {
+                var items = '<option value>--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SubModuleId_U').html("");
+                $('#SubModuleId_U').html(items);
+                $("#SubModuleId_U").val(SubModuleId)
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+                $("#UpdateAddNewTaskId")[0].click();
+            })
+        }
+    </script>
+    <script>
+        $("#EmpId_A").change(function () {
+            var EmpId_A = $("#EmpId_A").val();
+            if (EmpId_A != "") {
+                $(".WhenUserSelect").show();
+            }
+            else
+            {
+                $(".WhenUserSelect").hide();
+            }
+        })
+    </script>
+    <script>
+        $('#ExpectedTime').keyup(function (e) {
+            var hours = Math.trunc($("#ExpectedTime").val() / 60);
+            var minutes = $("#ExpectedTime").val() % 60;
+            console.log(hours + ":" + minutes);
+            var total = (hours + ":" + minutes);
+            $("#ExpectedTimeInHR").val(total);
+        });
+    </script>
+    <script>
+        $("#btnAdd1").click(function () {
+            $(".WhenUserSelect").hide();
+        })
+    </script>
+}

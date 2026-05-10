@@ -1,0 +1,272 @@
+﻿
+@{
+    ViewBag.Title = "PendingForRepositoryAccept";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+@model HRModel.Common.VersionPendingForRepositoryModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Version Pending For Repository</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.VersionPendingForRepositoryList != null && Model.VersionPendingForRepositoryList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+
+                    <div class="col-md-12">
+                        @using (Html.BeginForm("PendingForRepositoryAcceptPost", "Common", FormMethod.Post))
+                        {
+                            if (Model.VersionPendingForRepositoryList.Count != 0)
+                            {                                
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered" style="font-size:13px">
+                                    <tr class="bg-warning">
+                                        <th style="width:8%;vertical-align:middle">
+                                            S. No.
+                                        </th>
+                                        <th style="width:8%;vertical-align:middle">
+                                            Select
+                                        </th>
+                                        <th style="width:32%;vertical-align:middle">
+                                            Emp Name
+                                        </th>
+                                        <th style="width:30%;vertical-align:middle">
+                                            Module Name
+                                        </th>
+                                        <th style="width:10%;vertical-align:middle">
+                                            Version No
+                                        </th>
+                                        <th style="width:10%;vertical-align:middle">
+                                            Live Date
+                                        </th>
+                                        <th style="width:10%;vertical-align:middle">
+                                            Action
+                                        </th>
+                                    </tr>
+                                    @foreach (var item in Model.VersionPendingForRepositoryList)
+                                    {                                        
+                                        <tr>
+                                            <td class="Center">
+                                                @{ ++count;}
+                                                @count                                                
+                                            </td>
+                                            <td class="Center">
+                                                @Html.CheckBoxFor(x => Model.VersionPendingForRepositoryList[count - 1].SelectRow, new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + (count - 1) })
+                                                @Html.Hidden("VersionPendingForRepositoryList[" + (count - 1) + "].Version", Model.VersionPendingForRepositoryList[count - 1].Version)
+                                                @Html.Hidden("VersionPendingForRepositoryList[" + (count - 1) + "].ModuleId", Model.VersionPendingForRepositoryList[count - 1].ModuleId)
+                                                @Html.Hidden("VersionPendingForRepositoryList[" + (count - 1) + "].EmpId", Model.VersionPendingForRepositoryList[count - 1].EmpId)
+                                            </td>
+                                            <td>
+                                                @item.EmpName
+                                            </td>
+                                            <td>
+                                                @item.ModuleName
+                                            </td>
+                                            <td class="Center">
+                                                @item.Version
+                                            </td>
+                                            <td class="Center">
+                                                @item.LiveDate
+                                            </td>
+                                            <td class="Center">
+                                                <a class="Pointer" data-toggle="modal" data-target="#ActionId" style="color:blue;" onclick="Action('@item.Version',@item.EmpId,@item.ModuleId)">Update</a>
+                                            </td>
+                                        </tr>
+                                                    }
+                                </table>
+                            </div>
+                            <div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="col-md-2"><label for="text-input" class="form-control-label">Status </label></div>
+                                        <div class="col-md-10">
+                                            @Html.DropDownListFor(m => m.Action, null, "--Select--", new { @required = "", @class = "form-control", id = "Action_1" })
+                                            @Html.ValidationMessageFor(x => x.Action, "Please Select Status", new { @id = "ActionMsg_1" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" id="divreject_1" style="display:none;">
+                                        <div class="col-md-2"><label for="text-input" class="form-control-label">Reason </label></div>
+                                        <div class="col-md-10">
+                                            @Html.TextBoxFor(m => m.RejectReason, new { @required = "", @class = "form-control", @placeholder = "Enter reject reason", id = "RejectReason_1" })
+                                            @Html.ValidationMessageFor(x => x.RejectReason, "Please enter Reason", new { @id = "RejectReasonMsg_1" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="submit" class="btn btn-success" value="Submit" id="btnaccept_1" />
+                                    </div>
+                                </div>
+                            </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    }
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+    </div>
+</div>
+
+<div class="modal fade" id="ActionId" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Action</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("PendingForRepositoryAccept", "Common", FormMethod.Post))
+            {
+                @Html.ValidationSummary(true)
+                <div class="modal-body">
+                    @Html.HiddenFor(x => x.Version)
+                    @Html.HiddenFor(x => x.ModuleId)
+                    @Html.HiddenFor(x => x.EMpId)
+                    <div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-2"><label for="text-input" class="form-control-label">Action </label></div>
+                                <div class="col-md-10">
+                                    @Html.DropDownListFor(m => m.Action, null, "--Select--", new { @required = "", @class = "form-control", })
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-2"></div>
+                                <div class="col-md-10" id="divmsg1">
+
+                                </div>
+                            </div>
+                            <div class="col-md-12" id="divreject" style="display:none;">
+                                <div class="col-md-2"><label for="text-input" class="form-control-label">Reason </label></div>
+                                <div class="col-md-10">
+                                    @Html.TextAreaFor(m => m.RejectReason, new { @required = "", @class = "form-control", @placeholder = "Enter reject reason" })
+
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-2"></div>
+                                <div class="col-md-10" id="divmsg2">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnaccept" />
+                    <input type="button" class="btn btn-warning" data-dismiss="modal" value="Cancel" />
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#divreject").hide();
+
+        });
+    </script>
+
+    <script>
+        function Action(Version, EmpId, ModuleId) {
+            $("#Version").val(Version);
+            $("#ModuleId").val(ModuleId);
+            $("#EMpId").val(EmpId);
+        }
+
+    </script>
+    <script>
+        $('#btnaccept').click(function (e) {
+            $("#divmsg2").html("");
+            $("#divmsg1").html("");
+            if ($("#Action").val() == "" || $("#Action").val() == "--Select--") {
+                $("#divmsg1").html("Please select Action");
+                e.preventDefault();
+                return false;
+            }
+            else if ($("#Action").val() == "Reject" && $("#RejectReason").val() == "") {
+                $("#divmsg2").html("Please enter reason of rjection");
+                e.preventDefault();
+                return false;
+            }
+        })
+        $('#btnaccept_1').click(function (e) {
+            $("#ActionMsg_1").html("");
+            $("#RejectReasonMsg_1").html("");
+            if ($("#Action_1").val() == "" || $("#Action_1").val() == "--Select--") {
+                $("#ActionMsg_1").removeClass("field-validation-valid");
+                $("#ActionMsg_1").addClass("field-validation-error");
+                $("#ActionMsg_1").html("Please select Action");
+                e.preventDefault();
+                return false;
+            }
+            else if ($("#Action_1").val() == "Reject" && $("#RejectReason_1").val() == "") {
+                $("#RejectReasonMsg_1").removeClass("field-validation-valid");
+                $("#RejectReasonMsg_1").addClass("field-validation-error");
+                $("#RejectReasonMsg_1").html("Please enter reason of rjection");
+                e.preventDefault();
+                return false;
+            }
+            var check_Box = "No";
+
+            var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    if (checkboxes[i].checked == true) {
+                        if (checkboxes[i].value != "on") {
+                            check_Box = "Yes";
+                        }
+                    }
+                }
+            }
+            if (check_Box == "No") {
+                alert("Please select atleast one data");
+                e.preventDefault();
+            }
+        })
+    </script>
+    <script>
+        $("#Action").change(function () {
+            var SubModuleId = $("#Action").val()
+            if (SubModuleId != "" && SubModuleId == "Reject") {
+                $("#divreject").show();
+            }
+            else {
+                $("#divreject").hide();
+            }
+        })
+        $("#Action_1").change(function () {
+            var SubModuleId = $("#Action_1").val()
+            if (SubModuleId != "" && SubModuleId == "Reject") {
+                $("#divreject_1").show();
+            }
+            else {
+                $("#divreject_1").hide();
+            }
+        })
+    </script>
+}
+

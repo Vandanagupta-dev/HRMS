@@ -1,0 +1,305 @@
+﻿@model HRModel.Admin.OffsetModel
+@{
+    ViewBag.Title = "Offset";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Reconciliation</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("Offset", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Fin&nbsp;Year</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchFinYear, null, new { @required = "", @class = "form-control", id = "FinYearSearch" })
+                    </div>                   
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Team&nbsp;Member</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchEmployee, null, "--Select One--", new {data_val = false, @class = "form-control" , @required = "" })                      
+                    </div>
+                    <div class="col-md-2 centerdiv_500">
+                        <button type="submit" class="btn  btn-primary" name="BtnSearch" value="Search" id="BtnSearchNewId">
+                            Search
+                        </button>                                            
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    @using (Html.BeginForm("AddOffset", "Admin", FormMethod.Post))
+    {
+        <div class="content mt-3">
+    @if (Model.ExtratListNew != null && Model.SalarytListNew != null)
+    {
+        <div class="card-body" style="font-size:13px;">
+                      
+            <div  style="color:red;text-align:right;border-radius:4px;width:100%;">
+                <span>Amount in Rs.</span>
+            </div>
+            
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr style="background-color:#004b8e;">
+                                        <th colspan="6" style="color:white">Payment</th>
+                                    </tr>
+                                    <tr class="bg-warning">
+                                        <th>S. No.</th>
+                                        <th>Date</th>
+                                        <th>Mode </th>
+                                        <th>Ref No</th>
+                                        <th>Amount</th>
+                                        <th>Offset Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.ExtratListNew.Count == 0)
+                                    {
+                                        <tr>
+                                            <td colspan="6" style="text-align:center;">
+                                                @Html.Raw("No Data found!")
+                                            </td>
+                                        </tr>
+                                    }
+                                    @{
+                                        int sno = 1;
+                                    }
+                                    @foreach (var item in Model.ExtratListNew)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @Html.HiddenFor(model => model.ExtratListNew[sno - 1].Id)
+                                                <input type="radio" name="IdRedioExtra" value="@Model.ExtratListNew[sno - 1].Id" onclick="RedioClickRemoveValidation1(@sno-1)">
+                                            </td>
+                                            <td>
+                                                @Html.HiddenFor(model => model.ExtratListNew[sno - 1].Payment_Date)
+                                            @item.Payment_Date
+                                        </td>
+                                        <td style="width: 12%;">
+                                            @Html.HiddenFor(model => model.ExtratListNew[sno - 1].ModePayment)
+                                            @item.ModeofPayment
+                                        </td>
+                                        <td style="width: 18%;">
+                                            @Html.HiddenFor(model => model.ExtratListNew[sno - 1].RefNo)
+                                            @item.RefNo
+                                        </td>
+                                        <td>
+                                            @Html.HiddenFor(model => model.ExtratListNew[sno - 1].ExtraAmount)
+                                            @item.ExtraAmount
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(x => x.ExtraPayment, new { @class = "form-control Extraoffsetw", onkeypress = "javascript:return isNumber(event)", @onblur = "fncalculate1(" + (sno - 1) + ")", id = "ExtraPayment_" + (sno - 1), @disabled = "disabled", style = "text-align:right;" })
+                                            @Html.ValidationMessage("ExtraPayment_" + (sno - 1), "Please enter Offset.", new { @id = "ExtraPaymentMsg_" + (sno - 1) })
+                                        </td>
+                                    </tr>
+                                        sno++;
+                                    }
+                                </tbody>
+                                <tr>
+                                    <td colspan="4" class="Center"><b>Total</b></td>
+                                    <td>@Model.ExtratListNew.Sum(x => x.ExtraAmount).ToString().Replace(".00", " ")</td>
+                                    <td id="ExtraPaymentTotal" class="Center"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped" id="WRTableId">
+                                <thead>
+                                    <tr style="background-color:#004b8e;">
+                                        <th colspan="4" style="color:white">Due</th>
+                                    </tr>
+                                    <tr class="bg-warning">
+                                        <th>S. No.</th>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                        <th>Offset Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.SalarytListNew.Count == 0)
+                                    {
+                                        <tr>
+                                            <td colspan="4" style="text-align:center;">
+                                                @Html.Raw("No Data found!")
+                                            </td>
+                                        </tr>
+                                    }
+                                    @{
+                                        int C = 1;
+                                    }
+                                    @foreach (var item in Model.SalarytListNew)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @Html.HiddenFor(model => model.SalarytListNew[C - 1].WRId)
+                                                <input type="radio" name="WRIdRedio" value="@Model.SalarytListNew[C - 1].WRId" onclick="RedioClickRemoveValidation2(@C - 1)" id="@Model.SalarytListNew[C - 1].WRId">
+                                            </td>
+                                            <td>@item.MonthSrNo</td>
+                                            <td>
+                                                @Html.HiddenFor(model => model.SalarytListNew[C - 1].ActuaAmount)
+                                                @item.ActuaAmount
+                                            </td>
+                                            <td style="width:38%">
+                                                @Html.TextBoxFor(x => x.WROffset, new { @class = "form-control offsetw", onkeypress = "javascript:return isNumber(event)", @onblur = "fncalculate(" + (C - 1) + ")", id = "WROffset_" + (C - 1), @disabled = "disabled", style = "text-align:right;" })
+                                                @Html.ValidationMessage("WROffset_" + (C - 1), "Please enter Offset.", new { @id = "WROffsetMsg_" + (C - 1) })
+                                            </td>
+                                        </tr>
+                                        C++;
+                                    }
+                                    <tr>
+                                        <td colspan="2" class="Center"><b>Total</b></td>
+                                        <td>@Model.SalarytListNew.Sum(x => x.ActuaAmount).ToString().Replace(".00", " ")</td>
+                                        <td id="WROffsetTotal" class="Center"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 centerdiv_500 Center">
+                        <button type="submit" class="btn  btn-primary" value="Submit" id="BtnSubmitId">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+</div>
+                                    }
+                                    else
+                                    {
+            <div class="">
+                @if (Model.BtnSearch == "Search")
+                {
+                    <div class="col-md-3 text-center">
+                        No record found
+                    </div>
+                }
+            </div>
+            }
+        </div>
+                                        }
+    </div>
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+<script>   
+    $("#FinYearSearch").change(function () {
+        $.getJSON('/Admin/GetWagesRegisterEmployeeNew?FinYear=' + $("#FinYearSearch").val(), function (data) {
+            var items = '<option value="0">--All--</option>';
+            $.each(data, function (i, result) {
+                items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+            });
+            $('#SearchEmployee').html("");
+            $('#SearchEmployee').html(items);
+        })
+    });
+ </script>
+<script>
+        function isNumber(evt) {
+            var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+            if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+                return false;
+            return true;
+        }
+</script>
+ <script>
+         $("#BtnSubmitId").click(function (e) {
+             if ($("input[name='IdRedioExtra']:checked").val() == undefined) {
+                 alert("Please select atleast one radio button.");
+                 e.preventDefault();
+             }
+             else if ($("input[name='WRIdRedio']:checked").val() == undefined) {
+                 alert("Please select atleast one radio button.");
+                 e.preventDefault();
+             }
+             else
+             {                
+                 if ($("#ExtraPayment_" + $("#Lbl_IdRedioExtra").text()).val() == "") {
+                     $("#ExtraPaymentMsg_" + $("#Lbl_IdRedioExtra").text()).removeClass("field-validation-valid");
+                     $("#ExtraPaymentMsg_" + $("#Lbl_IdRedioExtra").text()).addClass("field-validation-error");
+                     $("#ExtraPaymentMsg_" + $("#Lbl_IdRedioExtra").text()).html("Please enter Offset.");
+                     e.preventDefault();
+                 }
+                 if ($("#WROffset_" + $("#Lbl_WRIdRedio").text()).val() == "") {
+                     $("#WROffsetMsg_" + $("#Lbl_WRIdRedio").text()).removeClass("field-validation-valid");
+                     $("#WROffsetMsg_" + $("#Lbl_WRIdRedio").text()).addClass("field-validation-error");
+                     $("#WROffsetMsg_" + $("#Lbl_WRIdRedio").text()).html("Please enter Offset.");
+                     e.preventDefault();
+                 }
+                 var S = $("#WROffsetTotal").text();
+                 var Erta = $("#ExtraPaymentTotal").text();
+                 if (parseFloat(Erta == "" ? "0" : Erta) != parseFloat(S == "" ? "0" : S))
+                 {
+                     alert("Extra offset must be equal salary offset");
+                     e.preventDefault();
+                 }
+
+             }
+
+                         
+         })       
+</script>
+ <script>
+        function fncalculate(x)
+        {
+           $("#WROffsetTotal").html($("#WROffset_" + x).val());                  
+        }
+        function fncalculate1(x) {
+            $("#ExtraPaymentTotal").html($("#ExtraPayment_" + x).val());
+
+            if(parseFloat($("#ExtraPayment_" + x).val()) > parseFloat($("#ExtratListNew_" + x + "__ExtraAmount").val()))
+            {
+                alert("Amount  cannot have value greater than offset amount.");
+                $("#ExtraPayment_" + x).val($("#ExtratListNew_" + x + "__ExtraAmount").val()).trigger("blur");
+            }
+        }
+ </script>
+    <label id="Lbl_IdRedioExtra" style="display:none;"></label>
+<label id="Lbl_WRIdRedio" style="display:none;"></label>
+<script>
+    function RedioClickRemoveValidation1(x) {
+        $("#Lbl_IdRedioExtra").text(x);
+        $("#ExtraPayment_" + x).removeAttr("disabled");
+        var len = $(".Extraoffsetw").length;
+        for (y = 0; y <= len; y++) {
+            if (x != y) {
+                $("#ExtraPayment_" + y).val(" ");
+                $("#ExtraPayment_" + y).attr("disabled", "disabled");
+
+            }
+        }
+        $("#ExtraPayment_" + x).val($("#ExtratListNew_" + x + "__ExtraAmount").val()).trigger("blur");
+    }
+    function RedioClickRemoveValidation2(x) {
+        $("#Lbl_WRIdRedio").text(x);
+        $("#WROffset_" + x).removeAttr("disabled");
+        var len = $(".offsetw").length;      
+        for(y=0;y<=len;y++)
+        {
+            if (x != y)
+            {
+               
+                $("#WROffset_" + y).attr("disabled", "disabled");
+                $("#WROffset_" + y).val("").trigger("blur");
+               
+            }            
+        }
+        $("#WROffset_" + x).val($("#SalarytListNew_" + x + "__ActuaAmount").val()).trigger("blur");
+    }
+</script>
+
+}

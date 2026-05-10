@@ -1,0 +1,584 @@
+﻿@{
+    ViewBag.Title = "EducationDetailA";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.ProfileInfo.EducationModel
+<div class="breadcrumbs" style="width:95%;">
+    <div class="col-sm-6">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Education Detail</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 right">
+        @if (!string.IsNullOrEmpty(Convert.ToString(@Session["ProfileViewBack"])))
+        {
+            <a style="cursor:pointer;color:blue;" href="@Session["ProfileViewBack"]">Back to search</a>
+        }
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("EducationDetailA", "PersonalInfo", FormMethod.Get))
+            {   <div class="row">
+                <div class="col-lg-12">
+                    <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                    <div class="col-12 col-md-4">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @required = "", })
+                    </div>
+                    <div class="col col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                    </div>
+                    <div class="col-12 col-md-4 centerdiv_500">
+                        <button type="button" class="btn btn-success" onclick="OpenAddPopup()">Add New</button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+@if (Model.Search == "Search")
+{
+    <div id="bodySection">
+        <div class="content mt-3">
+            @if (Model.EducationList != null && Model.EducationList.Count != 0)
+            {
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning">
+                                            <th class="Center">S.No.</th>
+                                            <th class="Center">Education Type</th>
+                                            <th class="Center">Qalification</th>
+                                            <th class="Center">Stream</th>
+                                            <th class="Center">Marks</th>
+                                            <th class="Center">Passing Year</th>
+                                            <th class="Center">Ins. Name</th>
+                                            <th class="Center">Document </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.EducationList)
+                                        {
+                                            <tr>
+                                                <td class="Center">
+                                                    @{ i = 1 + i;}
+                                                    @i
+                                                </td>
+                                                <td>
+                                                    <a class="Pointer" style="text-decoration:none;color:blue;" onclick="UpdateIt(@item.EDId,@item.EducationTypeId,@item.QualificationId,'@item.Stream',@item.Marks,'@item.FullMarks',@item.PassingYear,'@item.InstituteName',@item.EmPid)">@item.EducationType</a>
+                                                </td>
+                                                <td>
+                                                    @item.Qualification
+                                                </td>
+                                                <td>
+                                                    @item.Stream
+                                                </td>
+                                                <td class="Center">
+                                                    @item.Marks<span>/</span>@item.FullMarks
+                                                </td>
+                                                <td class="Center">
+                                                    @item.PassingYear
+                                                </td>
+                                                <td>
+                                                    @item.InstituteName
+                                                </td>
+                                                <td class="Center">
+                                                    @if (item.Document != null)
+                                                    {
+                                                        <a class="Pointer" style="color:blue;" href="@item.DocumentLoc" target="_blank">View</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="Pointer RemoveValidationErrorEdit" style="text-decoration:none;color:blue;" data-toggle="modal" data-target="#UploadDoc" onclick="UpdateFile(@item.EDId)">Upload</a>
+                                                    }
+                                                </td>
+                                            </tr>
+                                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+
+
+        </div>
+    </div>
+                                                    }
+
+<a data-toggle="modal" data-target="#AddBankDetailMD" id="AddBankDetailMDID"></a>
+<div class="modal fade" id="AddBankDetailMD" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:70%;">
+        @using (Html.BeginForm("EducationDetailA", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form12" }))
+        {@Html.ValidationSummary(true)
+        
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Upload Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Employee Name</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.UEmpId,null, "--Select--", new {  @class = "form-control", @required = "" })
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.UEmpId, "Please Select Employee name")</small>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Education Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.EducationType, null, "--Select--", new { @class = "form-control", @required = "" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Qualification</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.Qualification, null, "--Select--", new { @class = "form-control", @required = "" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.EducationType, "Please Select Education Type")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Qualification, "Please Select Qualification")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Stream</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.Stream, "", new { @class = "form-control", @data_val = "false", @maxlength = "100", @placeholder = "Enter Stream here" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Marks</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Marks, "", new { @class = "form-control OnlyDecimal", @data_val = "false", @Value = "", @maxlength = "4", @placeholder = "Obtain Marks" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Out of</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.FullMarks, "", new { @class = "form-control OnlyDecimal", @data_val = "false", @Value = "", @maxlength = "4", @placeholder = "Full Marks" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Stream, "Please Enter Stream")</small>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Marks, "Enter Marks", new { @id = "obtMark1" })</small>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Marks, "Enter out of Marks")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Passing Year</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.PassingYear, "", new { @class = "form-control OnlyNumber", @required = "", @Value = "", @maxlength = "4", @placeholder = "Enter passing year here" })
+                                <label id="passyear1" style="display:none">@System.DateTime.Now.Year</label>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Document if any?</label></div>
+                            <div class="col-12 col-md-4">
+                                <input type="file" name="EduFileA" id="EduFileA" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.PassingYear, "", new { @id = "passingMsg1" })</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"></small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Institute Name</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.InstituteName, "", new { @style = "width:90%", @class = "form-control", @required = "", @maxlenth = "100", @placeholder = "Enter Institue name here" })
+
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-10">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.InstituteName, "", new { @id = "Enter Institue Name" })</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="save1" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#updatepopup" id="updatepopupID"></a>
+<div class="modal fade" id="updatepopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:60%;">
+        @using (Html.BeginForm("EducationDetailAU", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form11" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.UpdateEduId)
+            @Html.HiddenFor(m => m.UEmpId,new{@id= "txtUEmpId" })
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Education Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Education Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.EducationType, null, "--Select--", new {@id= "EducationType1", @class = "form-control", @required = "" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Qualification</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.Qualification, null, "--Select--", new {@id= "Qualification1", @class = "form-control", @required = "" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.EducationType, "Please Select Education Type")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Qualification, "Please Select Qualification")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Stream</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.Stream, "", new {@id= "txtStream", @class = "form-control", @data_val = "false", @maxlength = "100", @placeholder = "Enter Stream here" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Marks</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Marks, "", new {@id= "txtMarks", @class = "form-control OnlyDecimal", @data_val = "false", @Value = "", @maxlength = "4", @placeholder = "Obtain Marks" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Out of</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.FullMarks, "", new {@id= "txtFullMarks", @class = "form-control OnlyDecimal", @data_val = "false", @Value = "", @maxlength = "4", @placeholder = "Full Marks" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Stream, "Please Enter Stream")</small>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Marks, "Enter Marks", new { @id = "obtMark" })</small>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Marks, "Enter out of Marks")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Passing Year</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.PassingYear, "", new {@id= "txtPassingYear", @class = "form-control OnlyNumber", @required = "", @Value = "", @maxlength = "4", @placeholder = "Enter passing year here" })
+                                <label id="passyear" style="display:none">@System.DateTime.Now.Year</label>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Document if any?</label></div>
+                            <div class="col-12 col-md-4">
+                                <input type="file" name="EduFileU" id="EduFileU" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.PassingYear, "", new { @id = "passingMsg" })</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"></small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Institute Name</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.InstituteName, "", new {@id= "txtInstituteName", @style = "width:90%", @class = "form-control", @required = "", @maxlenth = "100", @placeholder = "Enter Institue name here" })
+
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-10">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.InstituteName, "", new { @id = "Enter Institue Name" })</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btnCancel">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="save" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="UploadDoc" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        @using (Html.BeginForm("UploadEduDocA", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form1" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.EduId)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Upload Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Select File</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="EduFile" id="EduFile" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("EduFile", "Please Select File")</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+        $("#EducationType").change(function () {
+
+            EId = $("#EducationType").val();
+            if (EId > 0) {
+                $.getJSON('/PersonalInfo/GetQualification?EId=' + EId, function (data) {
+                    var items = '<option value=>--Select--</option>';
+                    $.each(data, function (i, ofc) {
+                        items += "<option value='" + ofc.QId + "'>" + ofc.Qualification + "</option>";
+                    })
+                    $('#Qualification').html(items);
+
+                })
+            }
+            else {
+                var items = '<option value=>--Select--</option>';
+                $('#Qualification').html(items);
+            }
+        })
+        $("#EducationType1").change(function () {
+
+            EId = $("#EducationType1").val();
+            if (EId > 0) {
+                $.getJSON('/PersonalInfo/GetQualification?EId=' + EId, function (data) {
+                    var items = '<option value=>--Select--</option>';
+                    $.each(data, function (i, ofc) {
+                        items += "<option value='" + ofc.QId + "'>" + ofc.Qualification + "</option>";
+                    })
+                    $('#Qualification1').html(items);
+
+                })
+            }
+            else {
+                var items = '<option value=>--Select--</option>';
+                $('#Qualification1').html(items);
+            }
+        })
+</script>
+<script>
+        $('#save1').click(function (e) {
+            if ($("#form12").valid()) {
+
+                var year = $('#passyear1').text();
+                var passyear = $('#PassingYear').val();
+                var marks = $('#Marks').val();
+                var fullmarks = $('#FullMarks').val();
+                if (parseInt(marks) > parseInt(fullmarks)) {
+                    $("#obtMark1").text("Obtained marks cannot be greater than full marks");
+                    $("#obtMark1").removeClass("field-validation-valid");
+                    $("#obtMark1").addClass("field-validation-error");
+                    //$("#EducationType").addClass("field-validation-error");
+                    return false;
+                    e.preventDefault();
+                }
+                if (passyear == "") {
+                    $("#passingMsg1").text("Enter passing year");
+                    $("#passingMsg1").removeClass("field-validation-valid");
+                    $("#passingMsg1").addClass("field-validation-error");
+                    $("#EducationType").addClass("field-validation-error");
+                    return false;
+                    e.preventDefault();
+                }
+                else if (passyear > year) {
+                    $("#passingMsg1").text("Passing year can't be greater than current year");
+                    $("#passingMsg1").removeClass("field-validation-valid");
+                    $("#passingMsg1").addClass("field-validation-error");
+                    return false;
+                    e.preventDefault();
+                }
+            }
+
+        });
+
+</script>
+<script>
+        $('#save').click(function (e) {
+            if ($("#form11").valid()) {
+
+                var year = $('#passyear').text();
+                var passyear = $('#txtPassingYear').val();
+                var marks = $('#txtMarks').val();
+                var fullmarks = $('#txtFullMarks').val();
+                if (parseInt(marks) > parseInt(fullmarks)) {
+                    $("#obtMark").text("Obtained marks cannot be greater than full marks");
+                    $("#obtMark").removeClass("field-validation-valid");
+                    $("#obtMark").addClass("field-validation-error");
+                    //$("#EducationType").addClass("field-validation-error");
+                    return false;
+                    e.preventDefault();
+                }
+                if (passyear == "") {
+                    $("#passingMsg").text("Enter passing year");
+                    $("#passingMsg").removeClass("field-validation-valid");
+                    $("#passingMsg").addClass("field-validation-error");
+                    $("#EducationType1").addClass("field-validation-error");
+                    return false;
+                    e.preventDefault();
+                }
+                else if (passyear > year) {
+                    $("#passingMsg").text("Passing year can't be greater than current year");
+                    $("#passingMsg").removeClass("field-validation-valid");
+                    $("#passingMsg").addClass("field-validation-error");
+                    return false;
+                    e.preventDefault();
+                }
+            }
+
+        });
+
+</script>
+<script>
+        function UpdateFile(Id)
+        {
+            $("#EduId").val(Id)
+        }
+
+</script>
+    <script>
+        function UpdateIt(EduId, EducationTypeId, QualificationId, Stream, Marks, FullMarks, PassingYear, InsName, EmpId) {
+            $.getJSON('/PersonalInfo/GetQualification?EId=' + EducationTypeId, function (data) {
+                var items = '<option value=>--Select--</option>';
+                $.each(data, function (i, ofc) {
+                    items += "<option value='" + ofc.QId + "'>" + ofc.Qualification + "</option>";
+                })
+                $('#Qualification1').html(items);
+                $("#EducationType1").val(EducationTypeId)
+                $("#Qualification1").val(QualificationId)
+                $("#txtStream").val(Stream)
+                $("#txtMarks").val(Marks)
+                $("#txtFullMarks").val(FullMarks)
+                $("#txtPassingYear").val(PassingYear)
+                $("#txtInstituteName").val(InsName)
+                $("#UpdateEduId").val(EduId)
+                $("#txtUEmpId").val(EmpId)
+
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+                $("#updatepopupID")[0].click();
+            
+            })
+        }
+</script>
+<script>
+        $("#btnCancel").click(function () {
+            $("#EducationType1").val(null)
+            $("#Qualification1").val(null)
+            $("#txtStream").val("")
+            $("#txtMarks").val("")
+            $("#txtFullMarks").val("")
+            $("#txtPassingYear").val("")
+            $("#txtInstituteName").val("")
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#updatepopupID")[0].click();
+        })
+
+</script>
+
+<script>
+    function OpenAddPopup()
+    {
+        $("#UEmpId").val($("#EmpId").val());
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+        $("#AddBankDetailMDID")[0].click();
+    }
+</script>
+
+}
+
+
+
+
+
+
+
+

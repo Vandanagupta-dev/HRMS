@@ -1,0 +1,379 @@
+﻿@model HRModel.Home.ModelLanding
+@{
+    ViewBag.Title = "Landing";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<!-- .content -->
+<div class="content mt-3" id="FetchingDataDivId">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="col-lg-12" style="margin-bottom:10px;margin-top:10px;">
+                    <div class="col col-md-12" style="margin-bottom:10px;margin-top:10px;">
+                        <span style="color:green">Fetching your data</span><img src="~/images/loadg.gif" height="100" style="padding-top:5px" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="LoadLandingDataDivId"></div>
+
+<a data-toggle="modal" data-target="#BirthdayPopUp" id="BirthdayPopUpID"></a>
+<div class="modal fade" id="BirthdayPopUp" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Birthday</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img id="HappyBirthdayImg" src="~/images/HappyBirthday.jpg" style="width:100%;height:100%;display:none;" />
+                <img id="HappyBelatedBirthdayImg" src="~/images/HappyBelatedBirthday.jpg" style="width:100%;height:100%;display:none;" />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+
+        <script src="~/Scripts/Inputmask.js"></script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                //$("#FromDate_LocationUpdate").inputmask("dd/mm/yyyy");
+            });
+        </script>
+        <script>
+            function test(EmpId, Sno, Date) {
+                $('.loaderimgpopup').show();
+                var LocationIdUpdate = $("#DDLLocation_" + Sno).val();
+                var flag = $("#sendFlag").val();
+                var date = Date;
+                var LocationId = $("#previousLocation").val()
+                $("#DivAdminNewCalender").load('/Home/UpdateLocation?EmpId=' + EmpId + "&LocationId=" + LocationIdUpdate + "&date=" + Date + "&flag=" + flag + "&DateType=" + $("#DateType").val(), function (data) {
+                    if (flag == 0) {
+
+                        BindGridData(LocationId, Date, flag);
+                    }
+                    else if (flag == 2 || flag == 1) {
+                        $.getJSON('/Home/GetAttendanceList?LocationId=' + LocationId + "&Date=" + Date + "&flag=" + flag, function (data) {
+                            var header = $("#headerattach");
+                            header.html("");
+                            var head = "";
+                            head += " <tr  class='bg-warning'><th style='color:black;width:5%;text-align:center'>S.&nbsp;No.</th><th style='color:black;width:40%;text-align:center'>Employee Name</th></tr>";
+                            header.append(head);
+                            var dvTable = $("#AttchComment");
+                            dvTable.html("");
+                            var row = "";
+                            $.each(data.Data, function (index, item) {
+                                var sno = index + 1;
+                                row = "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.EmpName + "</td></tr>";
+                                dvTable.append(row);
+                            });
+                        })
+                    }
+                    $('.loaderimgpopup').hide();
+                })
+
+            }
+            function ChildcheckAll_111(ele) {
+                if (ele.checked) {
+                    $(".ChildMainThChkId_111").prop('checked', true)
+                }
+                else {
+                    $(".ChildMainThChkId_111").prop('checked', false)
+                }
+            }
+            function BindGridData(LocationId, Date, flag) {
+                $.getJSON('/Home/GetAttendanceList?LocationId=' + LocationId + "&Date=" + Date + "&flag=" + flag, function (data) {
+
+                    var header = $("#headerattach");
+                    header.html("");
+                    var head = "";
+                    head += " <tr class='bg-warning'><th style='color:black;width:5%;text-align:center'>S.&nbsp;No.</th><th style='color:black;width:10%;text-align:center'><input id='ChildMainThChkId_111' type='checkbox' onchange='ChildcheckAll_111(this)' name='chk[]' />All</th><th style='color:black;width:40%;text-align:center'>Employee Name</th><th style='color:black;width:40%;text-align:center'>Location</th><th style=color:black;width:5%;text-align:center>Action</th></tr>";
+                    header.append(head);
+                    var dvTable = $("#AttchComment");
+                    dvTable.html("");
+                    var row = "";
+                    $.each(data.Data, function (index, item) {
+                        var sno = index + 1;
+                        row = "";
+                        row += "<tr>";
+                        row += "<td style='text-align:center'>" + sno + "</td>";
+                        row += "<td style='text-align:center'><input type='checkbox' class='innercheckbox ChildMainThChkId_111' id=ChkBoxID_" + sno + " Value=" + item.EmpId + "," + sno + ",'" + item.Date + "'," + $("#sendFlag").val() + "></td>";
+                        row += "<td style='word-break:break-word;text-align:left;min-width:200px;'>" + item.EmpName + "</td>";
+                        row += "<td style='word-break:break-word;text-align:left'><select class='form-control SearchableDropdown' style='min-width:400px;' id=DDLLocation_" + sno + " disabled></select></td>";
+                        //row += "<td class='text-center'><a style='cursor:pointer;color:white' class='btn btn-primary' onclick=test(" + item.EmpId + "," + sno + ",'" + item.Date + "')>Change</a></td>";
+                        row += "<td class='text-center'>&nbsp;</td>";
+
+                        row += "</tr>";
+                        if (data.Data.length == sno) {
+                            row += "<tr>";
+                            row += "<td style='text-align:center'>&nbsp;</td>";
+                            row += "<td style='text-align:center'>&nbsp;</td>";
+                            row += "<td style='word-break:break-word;text-align:right'><b>Location</b></td>";
+                            row += "<td style='word-break:break-word;text-align:left'><select class='form-control SearchableDropdown' style='min-width:400px;' id=DDLLocation_Below></select></td>";
+                            row += "<td class='text-left'><a style='cursor:pointer;color:white' class='btn btn-primary' onclick=FnBtnUpdateAtOnceID('" + item.Date + "'," + $("#sendFlag").val() + ")>Submit</a></td>";
+                            row += "</tr>";
+                        }
+                        dvTable.append(row);
+                        var items = "";
+                        items += "<option value='1000'> Leave </option>";
+                        items += "<option value='1001'> Holiday </option>";
+                        $.each(data.Data1, function (i, result) {
+                            if (item.DefaultWorkLocId == result.LocationId) {
+                                items += "<option value='" + result.LocationId + "' selected='" + item.DefaultWorkLocId + "'>" + result.LocationName + "</option>";
+                            }
+                            else {
+                                items += "<option value='" + result.LocationId + "'>" + result.LocationName + "</option>";
+                            }
+                        });
+                        items += "<option value='0'> UnAssigned Employee </option>";
+
+                        $('#DDLLocation_' + sno).html("");
+                        $('#DDLLocation_' + sno).html(items);
+
+                        var items_1 = "";
+                        items_1 += "<option value='0'>--Select One--</option>";
+                        items_1 += "<option value='1000'> Leave </option>";
+                        items_1 += "<option value='1001'> Holiday </option>";
+                        $.each(data.Data1, function (i, result) {
+                            items_1 += "<option value='" + result.LocationId + "'>" + result.LocationName + "</option>";
+                        });
+                        items_1 += "<option value='0'> UnAssigned Employee </option>";
+
+                        $('#DDLLocation_Below').html("");
+                        $('#DDLLocation_Below').html(items_1);
+
+                        try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+                    });
+
+                })
+            }
+            function FnBtnUpdateAtOnceID(Date11, flag11) {
+                if ($("#DDLLocation_Below").val() == "0") {
+                    alert("Please select Location");
+                    $("#DDLLocation_Below").focus()
+                }
+                else {
+                    $('.loaderimgpopup').show();
+                    var check_Box = "No";
+                    var checkboxes = document.getElementsByClassName('innercheckbox');
+                    var fields = "";
+                    for (var i = 0; i < checkboxes.length; i++) {
+                        if (checkboxes[i].type == 'checkbox') {
+                            if (checkboxes[i].checked == true) {
+                                if (checkboxes[i].value != "on") {
+                                    check_Box = "Yes";
+                                    var fields1 = checkboxes[i].value.split(',');
+                                    var EmpId = fields1[0];
+                                    var sno = fields1[1];
+                                    var LocationIdUpdate = $("#DDLLocation_Below").val();
+                                    var Date = fields1[2];
+                                    var Flag = fields1[3];
+                                    fields += (EmpId + "," + LocationIdUpdate + "," + Date + "," + Flag + "M");
+                                }
+                            }
+                        }
+                    }
+                    if (check_Box == "No") {
+                        alert("Please select atleast one checkbox");
+                        $('.loaderimgpopup').hide();
+                    }
+                    if (check_Box == "Yes") {
+                        $("#DivAdminNewCalender").load("/Home/UpdateLocationAtOnce?AllParameters=" + fields + "&DateType=" + $("#DateType").val(), function (responseTxt, statusTxt, xhr) {
+                            BindGridData($("#previousLocation").val(), Date11, flag11)
+                            $('.loaderimgpopup').hide();
+                        });
+                    }
+                }
+            }
+            function getPresentDetail(LocationId, Date, flag) {
+                $("#sendFlag").val(flag)
+                $("#previousLocation").val(LocationId)
+
+                if (flag == 0) {
+                    BindGridData(LocationId, Date, flag);
+                }
+                else if (flag == 2 || flag == 1 || flag == 3) {
+                    $.getJSON('/Home/GetAttendanceList?LocationId=' + LocationId + "&Date=" + Date + "&flag=" + flag, function (data) {
+                        var header = $("#headerattach");
+                        header.html("");
+                        var head = "";
+                        head += " <tr  class='bg-warning'><th style='color:black;width:5%;text-align:center'>S.&nbsp;No.</th><th style='color:black;width:40%;text-align:center'>Employee Name</th></tr>";
+                        header.append(head);
+                        var dvTable = $("#AttchComment");
+                        dvTable.html("");
+                        var row = "";
+                        $.each(data.Data, function (index, item) {
+                            var sno = index + 1;
+                            row = "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.EmpName + "</td></tr>";
+                            dvTable.append(row);
+
+                        });
+                    })
+                }
+            }
+            function getUpdateEmployee(LocationId, Date, flag) {
+
+                if (flag == 0) {
+
+                    $.getJSON('/Home/UnAssignedEmployee?LocationId=' + LocationId + "&Date=" + Date + "&flag=5", function (data) {
+                        var dvTable = $("#AttchEmployeee");
+                        dvTable.html("");
+                        var row = "";
+                        row = "<tr ><td style='word-break:break-word;text-align:left'><select class='form-control SearchableDropdown' style='width:100%;' id=DDEmployee required></td><td class='text-center'><a style='cursor:pointer;color:white' class='btn btn-primary' onclick=SendLocationMap('" + Date + "')>Map</a></td></tr>";
+                        dvTable.append(row);
+                        var items = "<option value=''>--Select--</option>";
+                        $.each(data, function (i, result) {
+                            items += "<option value='" + result.EmpId + "'>" + result.EmpName + "</option>";
+                        });
+                        $('#DDEmployee').html("");
+                        $('#DDEmployee').html(items);
+
+                        try { $(".SearchableDropdown").select2(); } catch (err) { }
+                    })
+                }
+                else if (flag == 4) {
+                    $.getJSON('/Home/GetAttendanceList?LocationId=' + LocationId + "&Date=" + Date + "&flag=" + flag, function (data) {
+                        var header = $("#headerattach");
+                        header.html("");
+                        var head = "";
+                        head += " <tr  class='bg-warning'><th style='color:black;width:5%;text-align:center'>S.&nbsp;No.</th><th style='color:black;width:40%;text-align:center'>Employee Name</th></tr>";
+                        header.append(head);
+                        var dvTable = $("#AttchComment");
+                        dvTable.html("");
+                        var row = "";
+                        $.each(data.Data, function (index, item) {
+                            var sno = index + 1;
+                            row = "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.EmpName + "</td></tr>";
+                            dvTable.append(row);
+
+                        });
+                    })
+                }
+                else if (flag == 2 || flag == 1) {
+                    //$.getJSON('/Home/GetAttendanceList?LocationId=' + LocationId + "&Date=" + Date + "&flag=" + flag, function (data) {
+                    //    var header = $("#headerattach");
+                    //    header.html("");
+                    //    var head = "";
+                    //    head += " <tr><th style='color:black;width:5%;text-align:center'>S.No.</th><th style='color:black;width:40%;text-align:center'>Employee Name</th></tr>";
+                    //    header.append(head);
+                    //    var dvTable = $("#AttchComment");
+                    //    dvTable.html("");
+                    //    var row = "";
+                    //    $.each(data.Data, function (index, item) {
+                    //        var sno = index + 1;
+                    //        row = "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.EmpName + "</td></tr>";
+                    //        dvTable.append(row);
+
+                    //    });
+                    //})
+                }
+            }
+            function NextAdminCalender(DateType) {
+                $('.loaderimgmain').show();
+                $("#DivAdminNewCalender").load("/Home/BindAdminCalender?DateType=" + DateType, function (responseTxt, statusTxt, xhr) {
+                    $('.loaderimgmain').hide();
+                });
+            }
+            function LoadAdminCalendarData(id) {
+                if($("#DivAdminNewCalender").html().trim()=="")
+                {
+                    $('.loaderimgmain').show();
+                    $("#DivAdminNewCalender").load("/Home/BindAdminCalender?DateType=", function (responseTxt, statusTxt, xhr) {
+                        $('.loaderimgmain').hide();
+                        $("#" + id).hide();
+                        $('#Link_AdminNewCalender1').show();
+                        $('#DivAdminNewCalender').show();
+                    });
+                }
+                else
+                {
+                    $("#" + id).hide();
+                    $('#Link_AdminNewCalender1').show();
+                    $('#DivAdminNewCalender').show();
+                }
+            }
+        </script>
+        <script>
+            function SendLocationMap(Date) {
+                var employeeId = $('#DDEmployee').val();
+                $("#EmpId_U").val(employeeId)
+                $("#EmpId_LocationUpdate").val(employeeId)
+                $("#FromDate_LocationUpdate").val(Date)
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+                $("#MapUnassignId")[0].click();
+            }
+        </script>
+        <script>
+            function NextMonthCalender() {
+                $("#CalenderId").load('/Home/NextMonthCalender')
+            }
+            function PrevMonthCalender() {
+                $("#CalenderId").load('/Home/PrevMonthCalender')
+            }
+        </script>
+        <script>
+            function GetMonthAttendanceforthemonth(AttendanceForTheMonth_Type) {
+                $("#AttendanceforthemonthDivId").load('/Home/GetAttendanceForTheMonth?AttendanceForTheMonth_Type=' + AttendanceForTheMonth_Type)
+            }
+        </script>
+        <script>
+            function OpenDateDetail(count, CellNo) {
+                $("#Date_Popup").text("Date: " + $("#Date_" + CellNo).text());
+                if ($("#InTime_" + CellNo).text() != "NIT") {
+                    $("#WorlLocation_Popup").text("Location: " + $("#WorlLocation_" + CellNo).text());
+                    $("#InTime_Popup").text("In Time: " + $("#InTime_" + CellNo).text());
+                }
+                else {
+                    $("#WorlLocation_Popup").text($("#WorlLocation_" + CellNo).text());
+                    $("#InTime_Popup").text("");
+                }
+                if ($("#OutTime_" + CellNo).text() != "NOT") {
+                    $("#OutTime_Popup").text("Out Time: " + $("#OutTime_" + CellNo).text());
+                }
+                else {
+                    $("#OutTime_Popup").text("");
+                }
+                $("#OpenDateDetailPopupID")[0].click();
+            }
+        </script>
+<script>
+    $(document).ready(function () {
+        $("#LoadLandingDataDivId").load('/Home/BindLandingPagePendency', function (data) {
+            $("#CommunicationDDlStatus").val("1");
+            SearchableDropdown();
+            $("#FetchingDataDivId").hide();
+        });
+    });
+</script>
+@if (Convert.ToInt32(TempData["ShowBirthDay"]) == 1)
+{
+    <script>
+        $(document).ready(function () {
+            $("#HappyBirthdayImg").show();
+            $("#HappyBelatedBirthdayImg").hide();
+            $("#BirthdayPopUpID")[0].click();
+        });
+    </script>
+}
+else if (Convert.ToInt32(TempData["ShowBelatedBirthday"]) == 1)
+{
+    <script>
+        $(document).ready(function () {
+            $("#HappyBirthdayImg").hide();
+            $("#HappyBelatedBirthdayImg").show();
+            $("#BirthdayPopUpID")[0].click();
+        });
+    </script>
+}
+}

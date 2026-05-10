@@ -1,0 +1,223 @@
+﻿@{
+    ViewBag.Title = "UploadDocument";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.Common.DocumentModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Upload Document</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UploadDocument", "Common", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form1" }))
+            {
+                @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateid" })
+                @Html.HiddenFor(m => m.UpdateDocumentType, new { id = "txtUpdateDocumentType_2", Value = "Upload" })
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Document Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.DocumentId, null, "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                        <div class="col col-md-3"><label class="form-control-label">Sub Document Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.SubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentId, "Please Select Document Type.")</small>
+                        </div>
+                        <div class="col col-md-3"></div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.SubDocumentId, "Please Select Sub Document Type")</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Sub Sub Document Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.SubSubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control" })
+                        </div>
+                        <div class="col col-md-3"><label class="form-control-label">Document For</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.DocumentFor, "", new { @required = "", @placeholder = "Enter Document For", @class = "form-control", @maxlength = "100", @minlength = "2" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">&nbsp;</small>
+                        </div>
+                        <div class="col col-md-3"></div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.SubDocumentId, "Please enter Document For")</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label"> Select File</label></div>
+                        <div class="col-12 col-md-3">
+                            <input type="file" id="DocumentFile" name="DocumentFile" required="" />
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentFile, "Please Select File")</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-12 Center">
+                            <input id="save" type="submit" class="btn btn-success" value="Save" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.DocumentfileLists != null && Model.DocumentfileLists.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S.No.</th>
+                                        <th class="Center" style="width:40%;">Document Type<hr />Sub Document Type</th>
+                                        <th class="Center" style="width:35%;">Sub Sub Document Type<hr />Document For</th>
+                                        <th class="Center" style="width:10%;">Date </th>
+                                        <th class="Center" style="width:10%;">Document</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.DocumentfileLists)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.DocumentTypeName<hr />@item.SubDocumentTypeName
+                                            </td>
+                                            <td>
+                                                @item.SubSubDocumentTypeName<hr />@item.DocumentFor
+                                            </td>
+                                            <td class="Center">
+                                                @item.DocumentDate
+                                            </td>
+                                            <td class="Center">
+                                                @if (!string.IsNullOrEmpty(item.DocumentFile))
+                                                {
+                                                    <a style="text-decoration:none;color:blue;" class="Pointer" href="@item.DocumentFile" target="_blank">View</a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("No File")
+                                                }
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#DocumentId").change(function () {
+            var Da = $("#DocumentId").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubDocument?DocumentId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubDocumentId').html("");
+                    $('#SubDocumentId').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubDocumentId').html("");
+                $('#SubDocumentId').html(item1);
+            }
+        })
+        $("#SubDocumentId").change(function () {
+            var Da = $("#SubDocumentId").val();
+            if (Da != "") {
+                $.getJSON('/Admin/GetSubSubDocument?SubDocumentId=' + Da, function (data) {
+                    var items = '<option value=0>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubSubDocumentId').html("");
+                    $('#SubSubDocumentId').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value=0>--Select--</option>';
+                $('#SubSubDocumentId').html("");
+                $('#SubSubDocumentId').html(item1);
+            }
+        })
+        $("#DocumentFirstType").change(function () {
+            var DeptId = $("#DocumentFirstType").val();
+            $("#divOtherId").addClass("Hide").removeClass("Show")
+            $("#divEmpId").addClass("Hide").removeClass("Show")
+            $("#divVEmpId").addClass("Hide").removeClass("Show")
+            $("#divtitle").addClass("Hide").removeClass("Show")
+            if (DeptId == 1) {
+                $("#divEmpId").addClass("Show").removeClass("Hide")
+                $("#divVEmpId").addClass("Hide").removeClass("Show")
+                $("#divOtherId").addClass("Hide").removeClass("Show")
+                $("#divtitle").addClass("Show").removeClass("Hide")
+                $("#divtitle1").html("Employee");
+            }
+            else if (DeptId == 2) {
+                $("#divVEmpId").addClass("Show").removeClass("Hide")
+                $("#divEmpId").addClass("Hide").removeClass("Show")
+                $("#divOtherId").addClass("Hide").removeClass("Show")
+                $("#divtitle").addClass("Show").removeClass("Hide")
+                $("#divtitle1").html("Vender");
+            }
+            else if (DeptId == 3) {
+                $("#divOtherId").addClass("Show").removeClass("Hide")
+                $("#divEmpId").addClass("Hide").removeClass("Show")
+                $("#divVEmpId").addClass("Hide").removeClass("Show")
+                $("#divtitle").addClass("Show").removeClass("Hide")
+                $("#divtitle1").html("Other");
+            }
+            else {
+                $("#divOtherId").addClass("Hide").removeClass("Show")
+                $("#divEmpId").addClass("Hide").removeClass("Show")
+                $("#divVEmpId").addClass("Hide").removeClass("Show")
+                $("#divtitle").addClass("Hide").removeClass("Show")
+                $("#divtitle1").html("");
+            }
+        })
+    </script>
+}

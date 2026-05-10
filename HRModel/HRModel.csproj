@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{29152A8E-7BD8-4CD7-856D-057BDB29B0D0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HRModel</RootNamespace>
+    <AssemblyName>HRModel</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.WebPages">
+      <HintPath>..\HR.CalibreWebSol\bin\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admin\AccountHeadMasterModel.cs" />
+    <Compile Include="Admin\AccountHeadTypeMasterModel.cs" />
+    <Compile Include="Admin\AddUserModel.cs" />
+    <Compile Include="Admin\AmountLagerWithfinancialyearModel.cs" />
+    <Compile Include="Admin\ApkMessageModel.cs" />
+    <Compile Include="Admin\AppAuthenticationDataModel.cs" />
+    <Compile Include="Admin\CategoryMasterModel.cs" />
+    <Compile Include="Admin\ChangeIntimeOuttimeModal.cs" />
+    <Compile Include="Admin\ChangeLocationModal.cs" />
+    <Compile Include="Admin\CompanyModel.cs" />
+    <Compile Include="Admin\DepartmentGovtModel.cs" />
+    <Compile Include="Admin\DepartmentModel.cs" />
+    <Compile Include="Admin\DesignationModel.cs" />
+    <Compile Include="Admin\DocumentTypeModel.cs" />
+    <Compile Include="Admin\EducationTypeModel.cs" />
+    <Compile Include="Admin\EmailCredentialModel.cs" />
+    <Compile Include="Admin\EmployeeTypeModel.cs" />
+    <Compile Include="Admin\MobileAppVersionTrackModel.cs" />
+    <Compile Include="Admin\PeriodMasterModel.cs" />
+    <Compile Include="Admin\ReceiptModal.cs" />
+    <Compile Include="Admin\PaymentModal.cs" />
+    <Compile Include="Admin\ExtraPaymentModal.cs" />
+    <Compile Include="Admin\HolidayMasterModel.cs" />
+    <Compile Include="Admin\LocationMappingModel.cs" />
+    <Compile Include="Admin\MApkModel.cs" />
+    <Compile Include="Admin\MenuAccessModel.cs" />
+    <Compile Include="Admin\MenuMasterModel.cs" />
+    <Compile Include="Admin\OffsetModel.cs" />
+    <Compile Include="Admin\OrderBookModel.cs" />
+    <Compile Include="Admin\OutTimeRuleModal.cs" />
+    <Compile Include="Admin\PhysicalPathEModel.cs" />
+    <Compile Include="Admin\ProjectDocumentModal.cs" />
+    <Compile Include="Admin\QualificationModel.cs" />
+    <Compile Include="Admin\QuantityTypeModel.cs" />
+    <Compile Include="Admin\RelivePendance.cs" />
+    <Compile Include="Admin\RoleMapModel.cs" />
+    <Compile Include="Admin\RoleMasterModel.cs" />
+    <Compile Include="Admin\SalaryMasterModel.cs" />
+    <Compile Include="Admin\SendSmsModel.cs" />
+    <Compile Include="Admin\SMSCredentialModel.cs" />
+    <Compile Include="Admin\OtherInfoModel.cs" />
+    <Compile Include="Admin\SMSTemplateModule.cs" />
+    <Compile Include="Admin\StateModel.cs" />
+    <Compile Include="Admin\StateOfSupplyModel.cs" />
+    <Compile Include="Admin\SubSubDocumentTypeModel.cs" />
+    <Compile Include="Admin\SubDocumentTypeModel.cs" />
+    <Compile Include="Admin\SubTypeMasterModel.cs" />
+    <Compile Include="Admin\TaskTypeModel.cs" />
+    <Compile Include="Admin\TypeMasterModel.cs" />
+    <Compile Include="Admin\UpdateEmployeeAttendance.cs" />
+    <Compile Include="Admin\UpdateEmpResignationModel.cs" />
+    <Compile Include="Admin\UpdateTaskModel.cs" />
+    <Compile Include="Admin\WagesRegisterModel.cs" />
+    <Compile Include="Admin\WorkLocationMappingModel.cs" />
+    <Compile Include="Admin\WorkLocationModel.cs" />
+    <Compile Include="Attendance\AdditionalTimeModel.cs" />
+    <Compile Include="Attendance\AttReportModel.cs" />
+    <Compile Include="Attendance\OuttimeModel.cs" />
+    <Compile Include="Attendance\PayOutModel.cs" />
+    <Compile Include="Attendance\UserHolidayModel.cs" />
+    <Compile Include="Common\AppIssueReport.cs" />
+    <Compile Include="Common\DeleteTaskModel.cs" />
+    <Compile Include="Common\DocumentModel.cs" />
+    <Compile Include="Common\HistoryLeave.cs" />
+    <Compile Include="Common\LeaveModel.cs" />
+    <Compile Include="Common\LedgerModel.cs" />
+    <Compile Include="Common\MonthEndAttendanceReportModel.cs" />
+    <Compile Include="Common\MonthlyReportModel.cs" />
+    <Compile Include="Common\PendingForRepositoryModel.cs" />
+    <Compile Include="Common\PickTaskModel.cs" />
+    <Compile Include="Common\RepositoryAcceptModel.cs" />
+    <Compile Include="Common\ReviewTaskModel.cs" />
+    <Compile Include="Common\SalesBookModel.cs" />
+    <Compile Include="Common\SubmissionOfWorkModel.cs" />
+    <Compile Include="Common\TaskDropDownMasterModel.cs" />
+    <Compile Include="Common\PageForUploadModel.cs" />
+    <Compile Include="Common\TeamWorkModel.cs" />
+    <Compile Include="Common\TicketModel.cs" />
+    <Compile Include="Common\TaskModel.cs" />
+    <Compile Include="Common\TaskPendingForAcceptanceModel.cs" />
+    <Compile Include="Common\TaskReportForAdminModel.cs" />
+    <Compile Include="Common\TaskRepositoryModel.cs" />
+    <Compile Include="Common\UnAssignTaskModel.cs" />
+    <Compile Include="Common\WorkRewportModel.cs" />
+    <Compile Include="GSTR\ClaimDetailsModal.cs" />
+    <Compile Include="GSTR\GSTRTypeModel.cs" />
+    <Compile Include="GSTR\GSTR_LinK_Modal.cs" />
+    <Compile Include="GSTR\UploadModel.cs" />
+    <Compile Include="Home\ModelLanding.cs" />
+    <Compile Include="Invest\AssetMgmtCompanyViewModel.cs" />
+    <Compile Include="Invest\InvestTransctionViewModel.cs" />
+    <Compile Include="JDReport\JDReportVM.cs" />
+    <Compile Include="JDReport\JDTMMappingModel.cs" />
+    <Compile Include="JDReport\JobDescriptionModel.cs" />
+    <Compile Include="Login\LandingModel.cs" />
+    <Compile Include="Login\LoginModel.cs" />
+    <Compile Include="ProfileInfo\BankModel.cs" />
+    <Compile Include="ProfileInfo\ChangePassword.cs" />
+    <Compile Include="ProfileInfo\EducationModel.cs" />
+    <Compile Include="ProfileInfo\EmploymentServiceModel.cs" />
+    <Compile Include="ProfileInfo\ExpensePurchaseModel.cs" />
+    <Compile Include="ProfileInfo\ExpensiveModal.cs" />
+    <Compile Include="ProfileInfo\FamilyDetail.cs" />
+    <Compile Include="ProfileInfo\LeaveModal.cs" />
+    <Compile Include="ProfileInfo\ProfileModel.cs" />
+    <Compile Include="ProfileInfo\RestrictINTIME.cs" />
+    <Compile Include="ProfileInfo\UpdateAutoEmployee.cs" />
+    <Compile Include="ProfileInfo\UserAddressModel.cs" />
+    <Compile Include="ProfileInfo\UserOtherDetailModel.cs" />
+    <Compile Include="Project\ProjectModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\AdhocWorkReportModal.cs" />
+    <Compile Include="Report\AppIssueCorrectionReport.cs" />
+    <Compile Include="Report\MonthEndAttendanceReportModel.cs" />
+    <Compile Include="Report\ReportModal.cs" />
+    <Compile Include="Report\TMDailyReportModel.cs" />
+    <Compile Include="Tender\HttpPostedFileBase.cs" />
+    <Compile Include="Tender\PotentialTenderModel.cs" />
+    <Compile Include="Tender\TenderModel.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,170 @@
+﻿@model HRModel.GSTR.GSTRTypeModel
+@{
+    ViewBag.Title = "GSTRTypeMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("GSTRTypeMaster", "GSTR", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">GSTR Type</label></div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(x => x.GSTRTypeS, "", new { @placeholder = "Enter GSTR Type", @class = "form-control" })
+                    </div>
+                    <div class="col-md-7">
+                        <button type="submit" class="btn btn-primary">
+                            Submit
+                        </button>
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddGSTRType">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.GSTRTypeList!=null && Model.GSTRTypeList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                @{int i = 0; }
+                                @if (Model.GSTRTypeList.Count != 0)
+                                {
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%">
+                                            S.&nbsp;No.
+                                        </th>
+                                        <th class="Center" style="width:70%">
+                                            GSTR Type
+                                        </th>
+                                        <th class="Center" width=":10%">
+                                            Action
+                                        </th>
+                                    </tr>
+
+                                    foreach (var item in Model.GSTRTypeList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{i = 1 + i; }
+                                                @i
+                                            </td>
+                                            <td class="left">
+                                                @item.GSTRType
+                                            </td>
+                                            <td class="Center">
+                                                <a class="RemoveValidationErrorEdit" data-toggle="modal" data-target="#EditWorkGSTRType" style="cursor:pointer;color:blue" onclick="EditData(@item.GSTRTypeId)">Edit</a>
+                                            </td>
+                                        </tr>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.Partial("_NorecordAlertlPartial")
+                                                    }
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+    </div>
+</div>
+<div class="modal fade" id="AddGSTRType" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">GSTR Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("GSTRTypeMaster", "GSTR", FormMethod.Post, new { @id = "Form1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">GSTR Type</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.GSTRType, new { @class = "form-control txt", @maxlength = "100", @placeholder = "Enter GSTR Type",@data_val="true", @data_val_required = "" })
+                            @Html.ValidationMessageFor(m => m.GSTRType, "Please Enter GSTR Type")
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="EditWorkGSTRType" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Update GSTR Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UpdateGSTRType", "GSTR", FormMethod.Get, new { @id = "Form2" }))
+            {@Html.HiddenFor(m => m.GSTRTypeId, new { @id = "HiddGSTRTypeId" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">GSTR Type</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.GSTRType, new { @class = "form-control", @maxlength = "100", @id = "txtGSTRTypeEdit", @placeholder = "Enter GSTR Type",required="" })
+                            @Html.ValidationMessageFor(m => m.GSTRType, "Please Enter GSTR Type")
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function EditData(GSTRTypeId) {
+            $.ajax({
+                type: "GET",
+                url: '/GSTR/EditGSTRType',
+                data: { GSTRTypeId: GSTRTypeId },
+                dataType: "json",
+                success: function (data) {
+                    $("#HiddGSTRTypeId").val(data.GSTRTypeId);
+                    $("#txtGSTRTypeEdit").val(data.GSTRType);
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                    $('.loaderimg').hide()
+                }
+            });
+        }
+    </script>
+}

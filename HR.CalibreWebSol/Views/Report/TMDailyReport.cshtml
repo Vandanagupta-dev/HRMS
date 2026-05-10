@@ -1,0 +1,734 @@
+﻿@model HRModel.Report.TMDailyReportModel
+@{
+    ViewBag.Title = "TMDailyReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@using System.Globalization;
+@{CultureInfo cultureInfo = new CultureInfo("hi-IN");}
+
+<div class="breadcrumbs">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h1>Daily Report</h1>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12" style=" margin-bottom: -34px;">
+    <div class="card">
+        <div class="card-body card-block" style="margin-bottom: -16px;">
+            @using (Html.BeginForm("TMDailyReport", "Report", FormMethod.Get))
+            {
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        @if (Model.Admin == 1)
+                        {
+
+                            <div class="col-1" style="text-align: left; padding-left: 74px;"><label class="form-control-label">Name</label></div>
+                            <div class="col-md-2" @*style="text-align:right;"*@>
+                                @*@Html.LabelFor(m => m.EmpId, "Team Member")*@
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control dd" })
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-1" style="text-align: left; padding-left: 74px;"><label class="form-control-label">Name</label></div>
+                            <div class="col-md-2" @*style="text-align:right;"*@>
+                                @*@Html.LabelFor(m => m.EmpId, "Team Member")*@
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control dd", disabled = "disabled" })
+                            </div>
+                        }
+
+                        <div class="col-md-1" style="text-align: left; padding-left: 74px; "><label class="form-control-label">Date</label></div>
+                        <div class="col-md-2" @*style="text-align:right;"*@>
+
+                            @Html.TextBoxFor(model => model.Date, new { @class = "form-control", placeholder = "dd/mm/yyyy", required = "" })
+
+                        </div>
+                        <div class="col-md-4" @*style="margin-top: 29px;"*@>
+                            <input type="submit" class="btn btn-primary" name="btnsearch" value="Search" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="breadcrumbs">
+    <div class="page-header Center">
+        <div class="page-title">
+            <h1 class="text-center">Daily Report : @Model.Date.ToString()</h1>
+            @if (Model.TMDailyReports == null && (Model.TMDailyReports2 != null && Model.TMDailyReports.Any()))
+            {
+                if (Model.CheckDate2 == Model.CheckDate.ToString())
+                {
+                    <h6 style="margin-top: -14px; color: #eb2f1c;">Data for the selected date is already submitted.</h6>
+                }
+            }
+
+        </div>
+    </div>
+</div>
+
+@if (Model.TMDailyReports != null || Model.TMDailyReports2 != null)
+{
+    using (Html.BeginForm("TMDailyReport", "Report", FormMethod.Post, new { id = "dailyReportForm" })) 
+   // using (Html.BeginForm("TMDailyReport", "Report", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        if (Model.TMDailyReports != null && Model.TMDailyReports.Any())
+        {
+            <table class="table table-bordered table-responsive" style="margin-bottom: 1px;">
+                <thead style="background-color: #c0ab90;">
+                    <tr>
+                        <th style="width:5%">S.No</th>
+                        <th style="width:25%">Activity</th>
+                        <th style="width:15%">Module</th>
+                        <th style="width:15%">PageName</th>
+                        <th style="width:15%">Status</th>
+                        <th style="width:5%">Number</th>
+                        <th style="width:35%">Remarks</th>
+                        <th style="width:10%">Time Spent (min)</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.TMDailyReports != null && Model.TMDailyReports.Any())
+                    {
+                        for (int i = 0; i < Model.TMDailyReports.Count; i++)
+                        {
+                            var item = Model.TMDailyReports[i];
+
+                            @Html.HiddenFor(m => m.TMDailyReports[i].TeamMemberId_fk)
+                            @Html.HiddenFor(m => m.TMDailyReports[i].ActivityId_fk)
+                            @Html.HiddenFor(m => m.TMDailyReports[i].Activity)
+
+                            <tr>
+                                <td style="text-align:center">@(i + 1)</td>
+                                <td>@item.Activity</td>
+                                <td>
+                                    @Html.DropDownListFor(m => m.TMDailyReports[i].ModuleId, ViewBag.Module as SelectList,
+                                        "--Select--", new { @class = "form-control" })
+                                </td>
+                                <td>
+                                    @Html.TextBoxFor(m => m.TMDailyReports[i].PageName, new { @class = "form-control", @placeholder = "Enter Page Name" })
+                                </td>
+                                <td>
+                                    @if (item.Statuslist == "Yes")
+                                    {
+                                        @Html.DropDownListFor(x => x.TMDailyReports[i].Status, ViewBag.allStatus as SelectList, "--Select--", new { @class = "form-control " })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].Status, new { @maxlength = 200, @class = "form-control", disabled = "disabled" })
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.Numberlist == "Yes")
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].Number, new { Style = "min-width: 86px", @maxlength = 8, @class = "form-control", onkeypress = "allowOnlyNumeric(event)" })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].Number, new { Style = "min-width: 86px", @maxlength = 8, @class = "form-control", disabled = "disabled" })
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.AnyOther == "Yes")
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].Remarks, new { @maxlength = 200, @class = "form-control", style = "width:100%" })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].Remarks, new { @maxlength = 200, @class = "form-control", disabled = "disabled", style = "width:100%" })
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.TimeSpentlist == "Yes")
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].TimeSpent, new { Style = "min-width: 86px", @maxlength = 5, @class = "form-control ", onkeypress = "allowOnlyNumeric(event)" })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(m => m.TMDailyReports[i].TimeSpent, new { Style = "min-width: 86px", @maxlength = 5, @class = "form-control", disabled = "disabled" })
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">No records found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="row g-2" style="padding-bottom: 3px;">
+                <div class="col-md-12 text-center">
+                    <button class="btn btn-success update-btnn" style="min-width:120px;" name="Action" value="AddInList" type="submit">Add in List</button>
+                    <button type="button" class="btn btn-primary ms-2" style="min-width:120px;" data-bs-toggle="modal" data-bs-target="#addMoreModal">Add More </button>
+                </div>
+            </div>
+        }
+
+        if (Model.TMDailyReports2 != null && Model.TMDailyReports2.Any())
+        {
+            <table class="table table-bordered table-responsive">
+                <thead style="background-color: #c0ab90;">
+                    <tr>
+                        <th style="width:5%">S. No.</th>
+                        <th style="width:20%">Activity</th>
+                        <th style="width:15%">Module</th>
+                        <th style="width:15%">PageName</th>
+                        <th style="width:10%">Status</th>
+                        <th style="width:5%">Number</th>
+                        <th style="width:40%">Remarks</th>
+                        <th style="width:10%">Time Spent (min)</th>
+
+
+                        @if (Model.TMDailyReports != null && Model.TMDailyReports.Any())
+                        {
+                            if (Model.CheckDate2 == Model.CheckDate.ToString())
+                            {
+
+                                <th style="width:5%">Action</th>
+                            }
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.TMDailyReports2.Count; i++)
+                    {
+                        var item = Model.TMDailyReports2[i];
+
+                        // Hidden fields for all properties to ensure they are posted
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].TMDRId_Pk)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].TeamMemberId_fk)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].ActivityId_fk)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].Activity)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].ModuleId)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].PageName)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].Statuslist)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].Numberlist)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].Remarks)
+                        @Html.HiddenFor(m => m.TMDailyReports2[i].TimeSpentlist)
+                        // Add any other missing hidden fields as needed
+
+                        <tr>
+                            <td style="text-align:center">@(i + 1)</td>
+                            <td>@item.Activity</td>
+                            <td>
+                                @item.ModuleName
+                            </td>
+                            <td>
+                                @item.PageName
+                            </td>
+                            <td>@item.Statuslist</td>
+                            <td style="text-align:center">@item.Numberlist</td>
+                            <td>@item.Remarks</td>
+                            <td style="text-align:center">@item.TimeSpentlist</td>
+                            @if (Model.TMDailyReports != null && Model.TMDailyReports.Any())
+                            {
+                                //if (Model.CheckDate2 == Model.CheckDate.ToString())
+                                //{
+
+                                <td style="color: green; text-align:center; width:5%;">
+                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop" onclick="getdata( '@item.TMDRId_Pk','@item.ActivityId_fk', '@item.Activity', '@item.TeamMemberId_fk','@item.ModuleId','@item.PageName', '@item.Statuslist', '@item.Numberlist', '@item.Remarks', '@item.TimeSpentlist' )">
+                                        <i class="fa fa-pencil-square-o"></i> Edit
+                                    </button>
+                                </td>
+
+
+                            }
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        if ((Model.TMDailyReports2 != null && Model.TMDailyReports2.Any()) && (Model.TMDailyReports != null && Model.TMDailyReports.Any()))
+        {
+            <div class="row g-2" style="padding-bottom: 3px;">
+                <div class="col-md-12 text-center">
+                    <button class="btn btn-success update-btn" style="min-width:120px;" name="Action" value="Submit" type="submit">
+                        Submit
+                    </button>
+                </div>
+            </div>
+
+
+        }
+    }
+}
+@*else
+{
+    <p style="padding-left: 32px;">No Record Found</p>
+}*@
+
+@* Code by Vandana  *@
+@if (Model.TMDailyProgressReport != null && Model.TMDailyProgressReport.Any())
+{<div class="breadcrumbs">
+    <div class="page-header Center">
+        <div class="page-title">
+
+            <h1 class="text-center">Progress Report</h1>
+        </div>
+    </div>
+</div>
+    using (Html.BeginForm("TMDailyReportProgress", "Report", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <table class="table table-bordered table-responsive" style="margin-bottom: 1px;">
+            <thead style="background-color: #c0ab90;">
+                <tr>
+                    <th>S.No</th>
+                    <th>Activity</th>
+                    <th>Module</th>
+                    <th>PageName</th>
+                    <th>Status</th>
+                    <th>Number</th>
+                    <th>Remarks</th>
+                    <th>Time Spent (min)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.TMDailyProgressReport.Count; i++)
+                {
+                    var item = Model.TMDailyProgressReport[i];
+
+                    @Html.HiddenFor(m => m.TMDailyProgressReport[i].TMDRId_Pk)
+                    @Html.HiddenFor(m => m.TMDailyProgressReport[i].TeamMemberId_fk)
+                    @Html.HiddenFor(m => m.TMDailyProgressReport[i].ActivityId_fk)
+
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>@item.Activity</td>
+
+                        @*<td>
+                                @Html.DropDownListFor(
+                                    m => m.TMDailyProgressReport[i].ModuleId,
+                                    ViewBag.Module as SelectList,
+                                    "--Select--",
+                                    new { @class = "form-control" })
+                            </td>*@
+                        <td>
+                            @Html.TextBoxFor(
+                                m => m.TMDailyProgressReport[i].ModuleName,
+                                new { @class = "form-control" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(
+                                m => m.TMDailyProgressReport[i].PageName,
+                                new { @class = "form-control" })
+                        </td>
+
+                        <td>
+                            @Html.DropDownListFor(
+                                m => m.TMDailyProgressReport[i].Statuslist,
+                                new SelectList(
+                                    ViewBag.allStatus,
+                                    "Value",
+                                    "Text",
+                                    item.Statuslist),
+                                "--Select Status--",
+                                new { @class = "form-control" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(
+                                m => m.TMDailyProgressReport[i].Number,
+                                new { @class = "form-control", onkeypress = "allowOnlyNumeric(event)" })
+                        </td>
+
+                        <td>
+                            @Html.TextBoxFor(
+                                m => m.TMDailyProgressReport[i].Remarks,
+                                new { @class = "form-control" })
+                        </td>
+                        <td>
+                            @Html.TextBoxFor(
+                                m => m.TMDailyProgressReport[i].TimeSpentlist,
+                                new { @class = "form-control" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-center">
+            <button class="btn btn-success" type="submit">
+                Submit
+            </button>
+        </div>
+    }
+}
+
+
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width: 59%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Edit</h5>
+                @*<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>*@
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("TMDailyReportEdit", "Report", FormMethod.Post, new { id = "yourForm", @onsubmit = "return validate()" }))
+                {
+                    @Html.HiddenFor(model => model.TMDRId_Pk, new { id = "TMDRId_PkId", @class = "form-control" })
+                    @Html.HiddenFor(model => model.ActivityId_fk, new { id = "ActivityId_fkId", @class = "form-control" })
+                    @Html.HiddenFor(model => model.TeamMemberId_fk, new { id = "TeamMemberId_fkId", @class = "form-control" })
+
+                    <div class="row">
+                        <div class="col-md-4 col-12 ">
+                            <style>
+                                .Validation-massage {
+                                    color: red;
+                                }
+                            </style>
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>Activity</span></div>
+                                @Html.TextBoxFor(model => model.Activity, new { @maxlength = 200, id = "ActivityE", @class = "form-control", disabled = "disabled" })
+
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>Module</span></div>
+                                @Html.DropDownListFor(model => model.ModuleId, (IEnumerable<SelectListItem>)ViewBag.Module, "--Select--", new { id = "dllModule", @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>PageName</span></div>
+                                @Html.TextBoxFor(model => model.PageName, new { @maxlength = 50, id = "txtPageName", @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 col-12">
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>Status</span></div>
+                                @Html.DropDownListFor(model => model.Status, ViewBag.allStatus as SelectList, "--Select--", new { id = "StatusE", @class = "form-control " })
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12 ">
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>Number</span></div>
+                                @Html.TextBoxFor(model => model.Number, new { @maxlength = 2, id = "NumberE", @class = "form-control", onkeypress = "allowOnlyNumeric(event)" })
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>TimeSpent (Min)</span></div>
+                                @Html.TextBoxFor(model => model.TimeSpent, new { @maxlength = 8, id = "TimeSpentE", @class = "form-control", onkeypress = "allowOnlyNumeric(event)" })
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-12 ">
+                            <div class="field-wrapper">
+                                <div class="field-placeholder"><span>Remarks</span></div>
+                                @Html.TextAreaFor(model => model.Remarks, new { @maxlength = 200, id = "RemarksE", @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class=" text-center col-12">
+                        <button class="btn btn-success update-btnt" style="min-width:150px;" name="Update" value="Update" type="submit">
+                            Update
+                        </button>
+                        <button type="button" class="btn btn-Close " id="EditClosebtn" data-bs-dismiss="modal" style="min-width:150px;">Close</button>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!----AddMore Modal Pop Up Start-->
+<div class="modal fade" id="addMoreModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width: 59%;">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Add More Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                @using (Html.BeginForm("AddMoreReport", "Report", FormMethod.Post))
+                {@*@Html.HiddenFor(m => m.TeamMemberId_fk)
+                        @Html.HiddenFor(m => m.ActivityId_fk)*@
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Activity</label>
+                        @*@Html.TextBoxFor(m => m.Activity, new { @class = "form-control" })*@
+                        @Html.DropDownListFor(m => m.ActivityId_fk, ViewBag.Activitylist as SelectList, "--Select--", new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Module</label>
+                        @*@Html.DropDownListFor(m => m.ModuleId, ViewBag.ModuleId as SelectList, "--Select--", new { @class = "form-control" })*@
+                        @Html.DropDownListFor(model => model.ModuleId, (IEnumerable<SelectListItem>)ViewBag.Module, "--Select--", new { id = "dllModule", @class = "form-control" })
+
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Page Name</label>
+                        @Html.TextBoxFor(m => m.PageName, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-4">
+                        <label>Status</label>
+                        @Html.DropDownListFor(m => m.Status, ViewBag.allStatus as SelectList, "--Select--", new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Number</label>
+                        @Html.TextBoxFor(m => m.Number, new { @class = "form-control", onkeypress = "allowOnlyNumeric(event)" })
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Time Spent</label>
+                        @Html.TextBoxFor(m => m.TimeSpent, new { @class = "form-control", onkeypress = "allowOnlyNumeric(event)" })
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <label>Remarks</label>
+                        @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            }
+            </div>
+
+
+
+        </div>
+    </div>
+</div>
+<script>console.log(team)</script>
+<!----AddMore Modal Pop Up End-->
+<div class="modal fade" id="confirmSubmitModal" tabindex="-1" aria-labelledby="confirmSubmitLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmSubmitLabel">Confirm Submission</h5>
+            </div>
+            <div class="modal-body">
+                Please note, data once submitted, can't be changed.
+                Are You sure?
+            </div>
+            <div class="modal-footer justify-content-center">
+                <div class="text-center">
+                    <button type="button" class="btn btn-primary" id="confirmYes">Yes</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                </div>
+            </div>
+
+            @*<div class="modal-footer ">
+                    <div class="text-center" style="padding-left:376px">
+                        <button type="button" class="btn btn-primary" id="confirmYes">Yes</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+
+                    </div>
+
+                </div>*@
+        </div>
+    </div>
+</div>
+
+
+
+
+<style>
+    .readonly-disabled {
+        background-color: #f0f0f0;
+        color: #999;
+        cursor: not-allowed;
+    }
+</style>
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery-3.7.1.min.js")
+    @Scripts.Render("~/Scripts/jquery.validate.min.js")
+    @Scripts.Render("~/Scripts/jquery.validate.unobtrusive.min.js")
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            // Attach click event to the Submit button (which has class 'update-btn')
+            $('.update-btn').click(function (e) {
+                e.preventDefault(); // Prevent immediate form submission
+                $('#confirmSubmitModal').modal('show'); // Show the confirmation modal
+            });
+            // If "Yes" is clicked in the modal, submit the form
+            $('#confirmYes').click(function () {
+                $('#confirmSubmitModal').modal('hide'); // Hide the modal
+               // $('form').submit(); // Submit the form (this will POST to TMDailyReport action with Action="Submit")
+                $('#dailyReportForm').submit();
+            });
+        });
+    </script>
+
+    @*<script>
+            $(document).ready(function () {
+                $('#update-btnn').submit(function (e) {
+                    console.log('Form submit triggered'); // डीबग: यह लॉग कंसोल में दिखेगा
+                    var isValid = true;
+                    var errorMessage = '';
+
+                    // हर टेबल रो को चेक करें
+                    $('.table tbody tr').each(function (index) {
+                        var statusSelect = $(this).find('select[name*="Status"]'); // Status dropdown
+                        var timeSpentInput = $(this).find('input[name*="TimeSpent"]'); // TimeSpent textbox
+
+                        var statusValue = statusSelect.val(); // सेलेक्टेड वैल्यू (e.g., "In Progress")
+                        var timeSpentValue = timeSpentInput.val().trim(); // TimeSpent वैल्यू (trimmed)
+
+                        console.log('Row ' + (index + 1) + ': Status=' + statusValue + ', TimeSpent=' + timeSpentValue); // डीबग: हर रो के वैल्यूज लॉग करें
+
+                        // अगर Status सेलेक्ट है (और "--Select--" नहीं) और TimeSpent खाली है
+                        if (statusValue && statusValue !== "" && (!timeSpentValue || timeSpentValue === '')) {
+                            isValid = false;
+                            errorMessage = 'please enter atimespent'; // आपका मैसेज
+                            timeSpentInput.css('border', '1px solid red'); // हाइलाइट करें
+                            return false; // लूप ब्रेक
+                        } else {
+                            timeSpentInput.css('border', ''); // रीसेट
+                        }
+                    });
+
+                    if (!isValid) {
+                        e.preventDefault(); // सबमिट रोकें – यह लाइन सबमिट रोकती है!
+                        alert(errorMessage);
+                        $('html, body').animate({ scrollTop: $('.table').offset().top }, 500);
+                    }
+                    // अगर isValid true है, तो सबमिट हो जाएगा (नॉर्मल फ्लो)
+                });
+            });
+        </script>*@
+
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('button[name="Action"][value="AddInList"]').click(function (e) {
+
+                var showAlert = false;
+
+                $('.table tbody tr').each(function () {
+
+                    var statusSelect = $(this).find('select[name*="Status"]');
+                    var timeSpentInput = $(this).find('input[name*="TimeSpent"]');
+                    var moduleSelect = $(this).find('select[name*="ModuleId"]');
+
+                    var statusValue = statusSelect.val();
+                    var timeSpentValue = timeSpentInput.val().trim();
+                    var moduleValue = moduleSelect.val();
+
+                    // reset borders
+                    timeSpentInput.css('border', '');
+                    moduleSelect.css('border', '');
+
+                    // validation
+                    if (statusValue && (!timeSpentValue || !moduleValue)) {
+
+                        showAlert = true;
+
+                        if (!timeSpentValue) {
+                            timeSpentInput.css('border', '1px solid red');
+                        }
+
+                        if (!moduleValue) {
+                            moduleSelect.css('border', '1px solid red');
+                        }
+
+                        return false; // break loop
+                    }
+                });
+
+                //if (showAlert) {
+                //    e.preventDefault();
+
+                //    alert('Please select Module and enter Time Spent');
+
+                //    $('html, body').animate({
+                //        scrollTop: $('.table').offset().top
+                //    }, 500);
+                //}
+            });
+        });
+
+    </script>
+
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $("#Date").inputmask("dd/mm/yyyy");
+
+        });
+    </script>
+
+    <script>
+        // Function to allow only numeric input
+        function allowOnlyNumeric(event) {
+            var charCode = event.which || event.keyCode;
+            if (charCode < 48 || charCode > 57) {
+                event.preventDefault();
+            }
+        }
+    </script>
+
+    <script>
+        function getdata(TMDRId_Pk, ActivityId_fk, Activity, TeamMemberId_fk, ModuleId, PageName, Status, Number, Remarks, TimeSpent) {
+            // Hidden
+            $("#TMDRId_PkId").val(TMDRId_Pk);
+            $("#ActivityId_fkId").val(ActivityId_fk);
+            $("#TeamMemberId_fkId").val(TeamMemberId_fk);
+
+            // Inputs
+            $("#ActivityE").val(Activity);
+            $("#txtPageName").val(PageName);
+            $("#NumberE").val(Number);
+            $("#RemarksE").val(Remarks);
+            $("#TimeSpentE").val(TimeSpent);
+
+            // Dropdowns (🔥 FIXED)
+            $("#dllModule").val(ModuleId.toString()).trigger("change");
+            $("#StatusE").val(Status.toString()).trigger("change");
+
+            // Readonly logic
+            if (parseInt(Number) === 0) {
+                $("#NumberE").prop("readonly", true).addClass("readonly-disabled");
+            } else {
+                $("#NumberE").prop("readonly", false).removeClass("readonly-disabled");
+            }
+        }
+    </script>
+
+
+
+}

@@ -1,0 +1,376 @@
+﻿
+@model HRModel.ClientAccountDetailModel
+
+@{
+    ViewBag.Title = "ClientAccountDetail";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Client Account Details</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12 border shadow p-2">
+
+    @using (Html.BeginForm("ClientAccountDetail", "Investment", FormMethod.Get))
+    {
+        @*<div class="row g-2 align-items-end">
+
+                <div class="col-md-3">
+                    <label>Assets Mgmt Co</label>
+                    <select name="AssetMgmtCompId" class="form-control">
+                        <option value="">--All--</option>
+                        @foreach (var item in (IEnumerable<SelectListItem>)ViewBag.CompanyList)
+                        {
+                            <option value="@item.Value"
+                                    @(Request["AssetMgmtCompId"] == item.Value ? "selected" : "")>
+                                @item.Text
+                            </option>
+                        }
+
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Client Id</label>
+                    <input type="text" name="Account_ClientId" class="form-control"
+                           value="@Request["Account_ClientId"]" />
+                </div>
+
+                <div class="col-md-3">
+                    <label> Account Code</label>
+                    <input type="text" name="FolioNo_AccountCode" class="form-control"
+                           value="@Request["FolioNo_AccountCode"]" />
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-success w-50">
+                        🔍 Search
+                    </button>
+                </div>
+
+            </div>*@
+
+
+    <div class="row g-3 align-items-center">
+        <div class="col-md-3">
+            <div class="d-flex align-items-center">
+                <label class="me-2" style="white-space:nowrap; min-width: 120px;">Assets Mgmt Co</label>
+                <select name="AssetMgmtCompId" class="form-control">
+                    <option value="">--All--</option>
+                    @foreach (var item in (IEnumerable<SelectListItem>)ViewBag.CompanyList)
+                    {
+                        <option value="@item.Value" @(Request["AssetMgmtCompId"] == item.Value ? "selected" : "")>
+                            @item.Text
+                        </option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="d-flex align-items-center">
+                <label class="me-2" style="white-space:nowrap; min-width: 70px;">Client Id</label>
+                <input type="text" name="Account_ClientId" class="form-control" value="@Request["Account_ClientId"]" />
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="d-flex align-items-center">
+                <label class="me-2" style="white-space:nowrap; min-width: 100px;">Account Code</label>
+                <input type="text" name="FolioNo_AccountCode" class="form-control" value="@Request["FolioNo_AccountCode"]" />
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success">🔍 Search</button>
+        </div>
+    </div>
+    }
+</div>
+
+<div class="col-md-12 mt-2 border shadow p-3">
+
+    @using (Html.BeginForm("ClientAccountDetail", "Investment", FormMethod.Post, new { id = "frmAccount" }))
+    {
+     
+        @*<div class="row g-3">
+            <div class="col-md-3">
+                <div class="d-flex align-items-center mb-2">
+                    <label class="me-2" style="white-space:nowrap; min-width: 100px;">Company</label>
+                    <select id="dllCompId" name="AssetMgmtCompId" class="form-control" required>
+                        <option value="">--Select--</option>
+                        @foreach (var item in (IEnumerable<SelectListItem>)ViewBag.CompanyList)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="d-flex align-items-center mb-2">
+                    <label class="me-2" style="white-space:nowrap; min-width: 100px;">Acc Holder</label>
+                    <input type="text" name="AccountHolder" id="txtAccountHolder" class="form-control" />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="d-flex align-items-center mb-2">
+                    <label class="me-2" style="white-space:nowrap; min-width: 100px;">Client Id</label>
+                    <input type="text" name="Account_ClientId" id="txtClientId" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="d-flex align-items-center mb-2">
+                    <label class="me-2" style="white-space:nowrap; min-width: 100px;">Ac Manager</label>
+                    <select name="AssetMgmtSubCompid_fk" class="form-control" id="ddlAcctM">
+                        <option value="">--Select--</option>
+                        @foreach (var m in (IEnumerable<dynamic>)ViewBag.SubCompanyList)
+                        {
+                            <option value="@m.AssetMgmtSubCompid_Pk">@m.CompName</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="d-flex align-items-center mb-2">
+                    <label class="me-2" style="white-space:nowrap; min-width: 100px;">Folio/Ac Code</label>
+                    <input type="text" name="FolioNo_AccountCode" id="txtAccountCode" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="d-flex align-items-center mb-2">
+                    <label class="me-2" style="white-space:nowrap; min-width: 130px;">Comment</label>
+                    <textarea name="Comment" id="txtComment" class="form-control" style="height: 38px; resize: none;"></textarea>
+                </div>
+            </div>
+
+            <div class="col-md-3 text-center mt-1">
+                <button type="submit" class="btn btn-primary px-5">💾 Save</button>
+            </div>
+        </div>*@
+    <div class="row g-3">
+        <input type="hidden" name="AcctClientId_Pk" id="hfPk" />
+        <div class="col-md-3">
+            <label>Company Name</label>
+            <select id="dllCompId" name="AssetMgmtCompId" class="form-control" required>
+                <option value="">--Select--</option>
+                @foreach (var item in (IEnumerable<SelectListItem>)ViewBag.CompanyList)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label>Account Holder</label>
+            <input type="text" name="AccountHolder" id="txtAccountHolder"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+            <label> Client Id</label>
+            <input type="text" name="Account_ClientId" id="txtClientId"
+                   class="form-control" required />
+        </div>
+
+        <div class="col-md-3">
+            <label>Account Manager</label>
+            <select name="AssetMgmtSubCompid_fk" class="form-control" id="ddlAcctM">
+                <option value="">--Select--</option>
+                @foreach (var m in ViewBag.SubCompanyList)
+                {
+                    <option value="@m.AssetMgmtSubCompid_Pk">@m.CompName</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label>Folio No /Account Code</label>
+            <input type="text" name="FolioNo_AccountCode"
+                   id="txtAccountCode" class="form-control" required />
+        </div>
+
+        <div class="col-md-3">
+            <label>Comment</label>
+            <textarea name="Comment" id="txtComment"
+                      class="form-control"
+                      style="height: 60px; resize: none;"></textarea>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-50">
+                💾 Save
+            </button>
+        </div>
+
+    </div>
+    }
+</div>
+
+
+<div class="col-lg-12 mx-auto shadow mt-2">
+    <div class="card">
+        <div class=" card-block">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" id="tblAccountList">
+                    <thead class="table-light">
+                        <tr style="background-color:#b5aa8c !important;">
+                            <th style="width:70px;">S. No</th>
+                            <th>Company Name</th>
+                            <th> Account Client Id</th>
+                            <th>Account Code</th>
+                            <th>Account Holder</th>
+                            <th>Account Manager</th>
+                            <th style="width:100px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @if (Model.AccountList != null && Model.AccountList.Count > 0)
+                        {
+                            int sr = 1;
+                            foreach (var item in Model.AccountList)
+                            {
+                                <tr style="text-align:center;">
+                                    <td>@sr</td>
+                                    <td>@item.AssetMgmtCompName</td>
+                                    <td>@item.Account_ClientId</td>
+                                    <td>@item.FolioNo_AccountCode</td>
+                                    <td>@item.AccountHolder</td>
+                                    <td>@item.AccountManagerName</td>
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-light btn-sm btnEdit"
+                                                data-id="@item.AcctClientId_Pk">
+                                            <i class="fa fa-edit"></i> Edit
+                                        </button>
+                                    </td>
+                                </tr>
+                                sr++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="10" class="text-center">No data found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-danger {
+        font-size: 13px !important;
+    }
+
+    td {
+        height: 40px !important;
+    }
+
+    .form-control-label {
+        font-size: 14px;
+    }
+
+    #tblAccountList {
+        font-size: 14px !important;
+    }
+</style>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<script type="text/javascript">
+
+$(document).on('click', '.btnEdit', function () {
+var id = $(this).data('id');
+EditAccount(id);
+});
+
+function EditAccount(id) {
+$.ajax({
+url: '@Url.Action("EditAccountDetail", "Investment")',
+type: 'GET',
+data: { id: id },
+success: function (response) {
+if (response.success) {
+var data = response.data;
+$('#hfPk').val(data.AcctClientId_Pk);
+$('#txtClientId').val(data.Account_ClientId);
+$('#txtAccountCode').val(data.FolioNo_AccountCode);
+$('#dllCompId').val(data.AssetMgmtCompId_fk);
+$('#dllCompName').val(data.CompanyName);
+
+ $('#txtComment').val(data.Comment);
+ $('#txtAccountHolder').val(data.AccountHolder);
+$('#dllCompId').trigger('change');
+    $('#ddlAcctM')
+        .val(data.AssetMgmtSubCompid_fk)
+        .trigger('change');
+$('html, body').animate({
+scrollTop: $("#dllCompId").offset().top - 100
+}, 500);
+}
+else {
+alert(response.message);
+}
+},
+error: function () {
+alert('Error fetching data!');
+}
+});
+}
+
+$('#btnSave').click(function (e) {
+e.preventDefault();
+if (validateForm()) {
+$('#frmAccount').submit();
+}
+});
+
+function validateForm() {
+var isValid = true;
+$('#errorCompany').text('');
+$('#errorClientId').text('');
+$('#errorFolioNo').text('');
+
+if ($('#dllCompId').val() === '') {
+$('#errorCompany').text('Please select company');
+isValid = false;
+}
+
+if ($.trim($('#txtClientId').val()) === '') {
+    $('#errorClientId').text('Please enter account client id');
+isValid = false;
+}
+
+if ($.trim($('#txtAccountCode').val()) === '') {
+    $('#errorFolioNo').text('Please enter folioNo account code');
+isValid = false;
+}
+
+return isValid;
+}
+
+// Set hidden company name
+$('#dllCompId').on('change', function () {
+var selectedText = $("#dllCompId option:selected").text();
+$('#dllCompName').val(selectedText);
+});
+
+</script>
+
+

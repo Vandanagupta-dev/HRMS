@@ -1,0 +1,402 @@
+﻿@model HRModel.Common.LeaveModel
+@{
+    ViewBag.Title = "ApplyLeave";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Apply Leave</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            <div class="row">
+                <div class="col-md-12 text-right">
+                    <button type="button" class="btn btn-success" data-toggle="modal" data-target="#ApplyLeave">
+                        Apply Leave
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.LeaveDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="font-size:13px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle">
+                                        S.&nbsp;No
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Leave Date
+                                    </th>
+                                    <th style="vertical-align:middle;width:8%">
+                                        Leave For
+                                    </th>
+                                    <th style="vertical-align:middle;width:8%">
+                                        Leave Type
+                                    </th>
+                                    <th style="vertical-align:middle;width:32%">
+                                        Comment
+                                    </th>
+                                    <th>
+                                        Applied Date
+                                    </th>
+
+                                    <th style="vertical-align:middle;width:8%">
+                                        Action Date
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Status
+                                    </th>
+
+                                </tr>
+                                @foreach (var item in Model.LeaveDataList)
+                {
+                                    <tr>
+                                        <td class="text-center">
+                                            @{ count = count + 1;}
+                                            @count
+                                        </td>
+                                        <td class="text-center">
+                                            @item.LeaveDate
+                                        </td>
+                                        <td>
+                                            @item.LeaveFor
+                                        </td>
+                                        <td>
+                                            @item.LeaveType
+                                        </td>
+                                        <td>
+                                            @item.LeaveRemark
+                                        </td>
+                                        <td class="text-center">
+                                            @item.AppliedDate
+                                        </td>
+                                        <td>
+                                            @item.ActionDate
+                                        </td>
+                                        <td>
+                                            @if (item.StatusId == 1)
+                                            {
+                                                <a style="color:blue;cursor:pointer" onclick="Withdraw('@item.LeaveDate',@item.LeaveId)">@item.Status</a>
+                                            }
+                                            else
+                                            {
+                                                @item.Status
+                                            }
+
+
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+<div class="modal fade" id="ApplyLeave" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Apply Leave</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("ApplyLeave", "Common", FormMethod.Post, new { @id = "Form1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Levae For</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(x => x.LeaveFor, null, "--Select--", new { @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.LeaveFor, "Please Select Leave For")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Leave Type</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.LeaveType, null, "--Select--", new { @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.LeaveType, "Please Select Leave Type")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">From</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.LeaveFrom, "", new { @placeholder = "dd/mm/yyyy", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.LeaveFrom, "Please Select Leave From", new { @id = "FromDateId" })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">To</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.LeaveTo, "", new { @placeholder = "dd/mm/yyyy", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.LeaveTo, "Please Select Leave To", new { @id = "ToDateId" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Total Days</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.TotalDays, "", new { @disabled = "", @style = "width:100%", @required = "", @class = "form-control", @placeholder = "Leave days count" })
+                        </div>
+                        <div class="col-md-2 Hide" id="SunDayShow" style="color:green">
+                            Sunday :- &nbsp;&nbsp;<span id="SundayCount"></span>
+                        </div>
+                        <div id="HolidayShow" class="Hide" style="color:green">
+                            <div class="col-md-1">
+                                <span>|</span>
+                            </div>
+                            <div class="col-md-3">
+                                Holiday :- &nbsp;&nbsp;<span id="HolidayCount"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Remark</label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.LeaveRemerk, new { @required = "", @class = "form-control", @placeholder = "Enter Remarks" })
+                            @Html.ValidationMessageFor(x => x.LeaveRemerk, "Please Enter Remarks")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer Center">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<a data-target="#LeaveWithDraw" data-toggle="modal" id="LeaveWithDrawId"></a>
+<div class="modal fade" id="LeaveWithDraw" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Withdraw Leave</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("LeaveWithDraw", "Common", FormMethod.Post, new { @id = "Form2" }))
+            {
+                <div class="modal-body">
+                    @Html.Hidden("LeaveIdUpdate")
+                    <div class="row">
+                        <div class="col-md-12">
+                            <span>Are you sure want to withdraw the leave dated on :-  <b id="DateOnLeave"></b></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Reason</label></div>
+                            <div class="col-md-10">
+                                @Html.TextArea("WithDrawResaon", new {@placeholder="Enter Reason", @required = "", @class = "form-control txt", @style = "max-width:100%;max-height:60px;min-height:60px;min-width:100%", })
+                                @Html.ValidationMessage("WithDrawResaon", "Please Insert Reason")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#LeaveFrom").inputmask("dd/mm/yyyy");
+            $("#LeaveTo").inputmask("dd/mm/yyyy");
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#LeaveFrom").datepicker({ minDate: -30, dateFormat: "dd/mm/yy" })
+            $("#LeaveTo").datepicker({ minDate: -30, dateFormat: "dd/mm/yy" })
+        });
+
+    </script>
+    @*<script>
+            $("#LeaveFrom").click(function () {
+                $("#LeaveTo").val("");
+                $("#LeaveTo").addClass("field-validation-valid")
+                $("#LeaveTo").removeClass("field-validation-error")
+
+                })
+        </script>*@
+    <script>
+        $("#LeaveFrom").change(function () {
+            var From = $("#LeaveFrom").val();
+            if (From != null) {
+
+                $("#FromDateId").addClass("field-validation-valid")
+                $("#FromDateId").removeClass("field-validation-error")
+                $("#LeaveFrom").removeClass("input-validation-error")
+                $("#LeaveFrom").addClass("valid")
+            }
+        })
+    </script>
+    <script>
+        $("#LeaveTo").change(function () {
+            var To = $("#LeaveTo").val();
+            if (To != null) {
+
+                $("#ToDateId").addClass("field-validation-valid")
+                $("#ToDateId").removeClass("field-validation-error")
+                $("#LeaveTo").removeClass("valid")
+                $("#LeaveTo").addClass("input-validation-error")
+            }
+        })
+    </script>
+    <script>
+        $("#LeaveTo").change(function () {
+            var LevaeFor = $("#LeaveFor").val();
+            var from = $("#LeaveFrom").val().split("/");
+            var f = new Date(from[2], from[1] - 1, from[0]);
+            var To = $("#LeaveTo").val().split("/");
+            var t = new Date(To[2], To[1] - 1, To[0]);
+
+            if (t >= f) {
+
+                $.getJSON('/Common/LeaveCount?dateFrom=' + $("#LeaveFrom").val() + '&dateTo=' + $("#LeaveTo").val(), function (data) {
+                    if (LevaeFor == 2 || LevaeFor == 3) {
+                        $("#TotalDays").val(data.Finalcount / 2);
+                    }
+                    else {
+                        $("#TotalDays").val(data.Finalcount);
+                    }
+
+                    if (data.SundayCount > 0) {
+
+                        $("#SunDayShow").addClass("Show").removeClass("Hide");
+                        $("#SundayCount").text(data.SundayCount);
+                    }
+                    else {
+                        $("#SunDayShow").addClass("Hide").removeClass("Show");
+                    }
+                    if (data.HoliDayCount > 0) {
+                        $("#HolidayShow").addClass("Show").removeClass("Hide");
+                        $("#HolidayCount").text(data.HoliDayCount);
+                    }
+                    else {
+                        $("#HolidayShow").addClass("Hide").removeClass("Show");
+                    }
+                    $("#ToDate").removeClass("input-validation-error")
+                    $("#ToDateId").addClass("valid")
+                });
+            }
+            else {
+                $("#ToDateId").removeClass("field-validation-valid")
+                $("#ToDateId").addClass("field-validation-error")
+                $("#ToDateId").text("To Date cant't be of Past")
+            }
+        })
+    </script>
+    <script>
+        $("#btnAdd").click(function (e) {
+            if ($("#Form1").valid()) {
+                var from = $("#LeaveFrom").val().split("/");
+                var f = new Date(from[2], from[1] - 1, from[0]);
+                var To = $("#LeaveTo").val().split("/");
+                var t = new Date(To[2], To[1] - 1, To[0]);
+                var TotalDays = $("#TotalDays").val();
+                if (TotalDays == 0) {
+                    alert("Days Count is 0")
+                    e.preventDefault();
+
+                }
+                else if (t >= f) {
+
+
+                }
+                else {
+                    $("#ToDateId").removeClass("field-validation-valid")
+                    $("#ToDateId").addClass("field-validation-error")
+                    $("#ToDateId").text("To Date cant't be Past")
+                    e.preventDefault();
+                }
+            }
+            else
+                e.preventDefault();
+        })
+    </script>
+    <script>
+        function Withdraw(Date, LeaveIdUpdate) {
+            $("#DateOnLeave").text(Date)
+            $("#LeaveIdUpdate").val(LeaveIdUpdate)
+            $("#LeaveWithDrawId")[0].click();
+        }
+    </script>
+    <script>
+        $("#LeaveFor").change(function () {
+            var LevaeFor = $("#LeaveFor").val();
+
+            var from = $("#LeaveFrom").val().split("/")
+            var to = $("#LeaveTo").val().split("/")
+            if (from != "" && to != "") {
+                var f = new Date(from[2], from[1] - 1, from[0]);
+                var t = new Date(to[2], to[1] - 1, to[0]);
+                if (t >= f) {
+
+                    $.getJSON('/Common/LeaveCount?dateFrom=' + $("#LeaveFrom").val() + '&dateTo=' + $("#LeaveTo").val(), function (data) {
+                        if (LevaeFor == 2 || LevaeFor == 3) {
+                            $("#TotalDays").val(data.Finalcount / 2);
+                        }
+                        else {
+                            $("#TotalDays").val(data.Finalcount);
+                        }
+
+                        if (data.SundayCount > 0) {
+
+                            $("#SunDayShow").addClass("Show").removeClass("Hide");
+                            $("#SundayCount").text(data.SundayCount);
+                        }
+                        else {
+                            $("#SunDayShow").addClass("Hide").removeClass("Show");
+                        }
+                        if (data.HoliDayCount > 0) {
+                            $("#HolidayShow").addClass("Show").removeClass("Hide");
+                            $("#HolidayCount").text(data.HoliDayCount);
+                        }
+                        else {
+                            $("#HolidayShow").addClass("Hide").removeClass("Show");
+                        }
+                        $("#LeaveTo").removeClass("input-validation-error")
+                        $("#ToDateId").addClass("valid")
+                    });
+                }
+
+            }
+
+        })
+
+    </script>
+
+}

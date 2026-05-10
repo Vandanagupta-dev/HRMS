@@ -1,0 +1,251 @@
+﻿@model HRModel.JDReport.JobDescriptionModel
+@{
+    ViewBag.Title = "JobDescription";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h1>Job Description</h1>
+        </div>
+    </div>
+</div>
+@using (Html.BeginForm("JobDescription", "JDReport", FormMethod.Post, new
+{
+    @class = "form-horizontal"@*onsubmit = "return validateForm();"*@ }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.JobDescId_Pk)
+
+    <div class="card shadow p-2" style=" margin-bottom: -9px;">
+        <div class="row " style=" padding-left: 26px; padding-bottom: 0px;">
+            <div class="col-md-0.5"><label for="text-input" class="form-control-label">Heading</label></div>
+            <div class="col-md-2">
+                @*@Html.LabelFor(m => m.JDHeading, "Heading")*@
+                @Html.TextBoxFor(m => m.JDHeading, new { @class = "form-control", id = "JDHeading" })
+                @*<span id="headingError" class="text-danger" style="display: none;">Please enter heading</span>*@
+                @*<span id="headingError" class="text-danger d-none">Please enter heading</span>*@
+                @Html.ValidationMessageFor(a => a.JDHeading, "", new { @class = "text-danger" })
+
+            </div>
+            <div class="col-md-0.5"><label for="text-input" class="form-control-label">Description</label></div>
+            <div class="col-md-3">
+                @*@Html.LabelFor(m => m.JDDetailed, "Description")*@
+                @Html.TextBoxFor(m => m.JDDetailed, new { @class = "form-control", id = "JDDetailed" })
+                @*<span id="detailedError" class="text-danger" style="display: none;">Please enter Description</span>*@
+                @*<span id="detailedError" class="text-danger d-none">Please enter Description</span>*@
+                @Html.ValidationMessageFor(a => a.JDDetailed, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-3">
+                <div class="" >
+                    <button type="submit" class="btn btn-outline-primary w-25" id="btnSave">Save</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">Reset</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+<div class="breadcrumbs">
+    <div class="page-header Center">
+        <div class="page-title">
+            <h1 class="text-center">Job Description List</h1>
+        </div>
+    </div>
+</div>
+@*<hr />
+<h4 class="text-center">Job Description List</h4>*@
+<table class="table table-bordered">
+    <thead class="table-dark" style="background-color: #b5aa8c !important;">
+        <tr>
+            <th style="width:5%">S. No.</th>
+            <th style="width:20%">Job Heading</th>
+            <th style="width:70%">Job Description</th>
+            <th style="width:5%">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.JobDescriptionLists != null && Model.JobDescriptionLists.Any())
+        {
+            int i = 1;
+            foreach (var item in Model.JobDescriptionLists)
+            {
+                <tr >
+                    <td style="text-align: center; padding: 0px;">@i</td>
+                    <td style="padding: 0px;">@item.JDHeading</td>
+                    <td style="padding: 0px;">@item.JDDetailed</td>
+
+                    <td style="padding: 0px; text-align: center;">
+                        @*<button class="btn btn-sm btn-outline-success btn-edit"
+                                data-id="@item.JobDescId_Pk"
+                                data-heading="@item.JDHeading"
+                                data-detailed="@item.JDDetailed">
+                            Edit
+                        </button>*@
+                        <a class="btn btn-sm  btn-edit"
+                                data-id="@item.JobDescId_Pk"
+                                data-heading="@item.JDHeading"
+                                data-detailed="@item.JDDetailed">
+                            Edit
+                        </a>
+                        <!--<button class="btn btn-sm btn-outline-success btn-edit"-->
+                        @*<button class="btn btn-sm btn-outline-success btn-edit"*@
+                        <!--data-id="@item.JobDescId_Pk"
+            data-heading="@item.JDHeading"
+            data-detailed="@item.JDDetailed">
+
+        Edit
+    </button>-->
+                    </td>
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr><td colspan="14" class="text-center">No records found</td></tr>
+        }
+    </tbody>
+</table>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@*<script>
+        // Edit button functionality - WITH DEBUGGING
+        $(document).on('click', '.btn-edit', function () {
+            console.log('=== EDIT BUTTON CLICKED ===');
+
+            // Get all data attributes
+            var JobDescId_Pk = $(this).data('id') || 0;
+            /*  console.log('JobDesc ID:', JobDescId_Pk);*/
+            $('#JobDescId_Pk').val(JobDescId_Pk);
+            $('#JDHeading').val($(this).data('heading') || '');
+            $('#JDDetailed').val($(this).data('detailed') || '');
+
+
+
+
+
+            // Change button text to indicate update mode
+            $('#btnSave').text('Update');
+
+            // Visual feedback
+            $('.btn-edit').removeClass('btn-success').addClass('btn-outline-success');
+            $(this).removeClass('btn-outline-success').addClass('btn-success');
+
+            // Highlight the form
+            $('.card').css('border', '2px solid #28a745');
+            setTimeout(function () {
+                $('.card').css('border', '');
+            }, 2000);
+
+
+
+            // Scroll to form
+            $('html, body').animate({
+                scrollTop: $(".card").offset().top
+            }, 500);
+        });
+
+        // Reset form for new entry
+        function resetForm() {
+            $('#JobDescId_Pk').val(0);
+            $('#btnSave').text('Save');
+            $('form')[0].reset();
+            $('#txtTotalValue').val('');
+
+
+    </script>*@
+
+<script>
+    // Edit button functionality - WITH DEBUGGING
+    $(document).on('click', '.btn-edit', function () {
+        console.log('=== EDIT BUTTON CLICKED ===');
+
+        // Get all data attributes
+        var JobDescId_Pk = $(this).data('id') || 0;
+        var heading = $(this).data('heading') || '';
+        var detailed = $(this).data('detailed') || '';
+
+        console.log('JobDesc ID:', JobDescId_Pk);
+        console.log('Heading from data:', heading);
+        console.log('Detailed from data:', detailed);
+
+        // Set values in form fields
+        $('#JobDescId_Pk').val(JobDescId_Pk);
+        $('#JDHeading').val(heading);
+        $('#JDDetailed').val(detailed);
+
+        // Verify if values are set
+        console.log('JDHeading set to:', $('#JDHeading').val());
+        console.log('JDDetailed set to:', $('#JDDetailed').val());
+
+        // Change button text to indicate update mode
+        $('#btnSave').text('Update');
+
+        // Visual feedback
+        $('.btn-edit').removeClass('').addClass('');
+        $(this).removeClass('').addClass('');
+
+        // Highlight the form
+        $('.card').css('border', '2px solid #28a745');
+        setTimeout(function () {
+            $('.card').css('border', '');
+        }, 2000);
+
+        // Scroll to form
+        $('html, body').animate({
+            scrollTop: $(".card").offset().top
+        }, 500);
+    });
+
+    // Reset form for new entry
+    function resetForm() {
+        console.log('=== RESET FORM CALLED ===');
+        $('#JobDescId_Pk').val(0);
+        $('#JDHeading').val('');
+        $('#JDDetailed').val('');
+        $('#btnSave').text('Save');
+        // Visual feedback reset
+        $('.btn-edit').removeClass('').addClass('');
+        console.log('Form reset done');
+    }
+</script>
+@section Scripts {
+    @*@Scripts.Render("~/Scripts/jquery-3.7.1.min.js")*@
+    @Scripts.Render("~/Scripts/jquery.validate.min.js")
+    @Scripts.Render("~/Scripts/jquery.validate.unobtrusive.min.js")
+
+
+
+    @*<script>
+            // Validation function - runs on form submit
+            function validateForm() {
+                var heading = $('#JDHeading').val().trim();
+                var detailed = $('#JDDetailed').val().trim();
+
+                var isValid = true;
+                if (heading === '') {
+                    $('#headingError').removeClass('d-none');  // Show error
+                    isValid = false;
+                } else {
+                    $('#headingError').addClass('d-none');  // Hide error
+                }
+                if (detailed === '') {
+                    $('#detailedError').removeClass('d-none');  // Show error
+                    isValid = false;
+                } else {
+                    $('#detailedError').addClass('d-none');  // Hide error
+                }
+                return isValid;  // If false, form won't submit
+            }
+            // Hide errors on input (fixed selector)
+            $(document).on('input', '#JDHeading, #JDDetailed', function () {
+                var value = $(this).val().trim();
+                if (value !== '') {
+                    $('#headingError').addClass('d-none');
+                    $('#detailedError').addClass('d-none');
+                }
+            });
+        </script>*@
+}

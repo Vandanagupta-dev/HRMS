@@ -1,0 +1,160 @@
+﻿@model List<HRModel.InvestSecurityTypeModel>
+@{
+    ViewBag.Title = "Invest Security Type";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int i = 0;
+}
+
+<div class="breadcrumbs">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h4>Invest Security Type</h4>
+        </div>
+    </div>
+</div>
+
+<!-- 🔍 SEARCH -->
+@using (Html.BeginForm("InvestSecurityType", "Investment", FormMethod.Get))
+{
+    <div class="row mb-3 " style="padding-left:20px;">
+        <div class="col-md-4">
+            <input type="text" name="SecurityType"
+                   value="@ViewBag.SecurityType"
+                   class="form-control"
+                   placeholder="Search Security Type" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="@Url.Action("InvestSecurityType","Investment")"
+               class="btn btn-secondary">Show All</a>
+        </div>
+    </div>
+}
+
+<!-- 📝 FORM (Family style – Upar) -->
+<div class="card mb-3">
+    <div class="card-body">
+        @using (Html.BeginForm("InvestSecurityType", "Investment", FormMethod.Post))
+        {
+            @Html.Hidden("InvestSecurityTypeId_Pk", "", new { id = "InvestSecurityTypeId_Pk" })
+
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Security Type (Full) <span class="text-danger">*</span></label>
+                    <input type="text" name="SecurityTypeFull" id="SecurityTypeFull"
+                           class="form-control" required />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Security Type (Short)</label>
+                    <input type="text" name="SecurityTypeShort" id="SecurityTypeShort"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Description</label>
+                    <input type="text" name="Description" id="Description"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-3 mt-4">
+                    <button type="submit" id="btnSave" class="btn btn-success">Save</button>
+                    <button type="button" id="btnClear"
+                            class="btn btn-secondary d-none ms-2">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- 📋 TABLE (Niche – Family style) -->
+<div class="card">
+    <div class="card-body">
+        <h4 class="text-center">Invest Security Type List</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="bg-warning">
+                    <tr>
+                        <th style="width:8%" class="Center">S. No.</th>
+                        <th>Security Type (Full)</th>
+                        <th>Security Type (Short)</th>
+                        <th>Description</th>
+                        <th style="width:10%" class="Center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            i++;
+                            <tr>
+                                <td class="Center">@i</td>
+                                <td>@item.SecurityTypeFull</td>
+                                <td>@item.SecurityTypeShort</td>
+                                <td>@item.Description</td>
+                                <td class="Center">
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            onclick="editSecurityType(@item.InvestSecurityTypeId_Pk)">
+                                        Edit
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center">No record found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+    function editSecurityType(id) {
+        $.get('@Url.Action("EditInvestSecurityType", "Investment")',
+            { id: id },
+            function (res) {
+                if (res.success) {
+                    $("#InvestSecurityTypeId_Pk").val(res.data.InvestSecurityTypeId_Pk);
+                    $("#SecurityTypeFull").val(res.data.SecurityTypeFull);
+                    $("#SecurityTypeShort").val(res.data.SecurityTypeShort);
+                    $("#Description").val(res.data.Description);
+
+                    $("#btnSave").text("Update")
+                                 .removeClass("btn-success")
+                                 .addClass("btn-warning");
+
+                    $("#btnClear").removeClass("d-none");
+
+                    // 🔽 Scroll to form
+                    $('html, body').animate({
+                        scrollTop: $(".card:first").offset().top
+                    }, 500);
+                }
+            });
+    }
+
+    $("#btnClear").click(function () {
+        $("#InvestSecurityTypeId_Pk").val("");
+        $("#SecurityTypeFull").val("");
+        $("#SecurityTypeShort").val("");
+        $("#Description").val("");
+
+        $("#btnSave").text("Save")
+                     .removeClass("btn-warning")
+                     .addClass("btn-success");
+
+        $("#btnClear").addClass("d-none");
+    });
+    </script>
+}

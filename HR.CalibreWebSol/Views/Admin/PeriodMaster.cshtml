@@ -1,0 +1,295 @@
+﻿@model HR.CalibreWebSol.PeriodMasterModel
+@{
+    ViewBag.Title = "PeriodMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int i = 0;
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Period Master </h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("PeriodMaster", "Admin", FormMethod.Get))
+            {
+                
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Period Master </label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.MonthYear, "", new { @class = "form-control", @placeholder = "Type here to search" })
+                        </div>
+
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <button type="submit" class="btn btn-primary">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-success" onclick="AddNew()" value="addnew" id="add1">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+
+        @if (Model.PeriodMasterlists != null && Model.PeriodMasterlists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        
+                                        <th class="Center" style="width:30%;">Period From </th>
+                                        <th class="Center" style="width:30%;">Period To </th>
+                                        <th class="Center" style="width:30%;">Month Year </th>
+                                        <th class="Center" style="width:10%;">Action</th>
+                                  
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.PeriodMasterlists)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                          @item.PeriodFrom
+                                             </td>
+                                            
+                                            <td>
+                                             @item.PeriodTo
+                                            </td>
+                                            <td>
+                                               @item.MonthYear
+                                            </td>
+                                            
+                                            <td class="Center">
+                                                @if (item.Isedit == 1)
+                                                {
+                                                    <a style="cursor:pointer;color:blue;" class="RemoveValidationErrorEdit" onclick="EditData(@item.ID,'@item.MonthYear')">Edit</a>
+                                                }
+                                            </td>
+                                           
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#AddDepartment" id="AddDepartmentID"></a>
+<div class="modal fade" id="AddDepartment" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Add Month Year</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("PeriodMaster1", "Admin", FormMethod.Post, new { @id = "form2" }))
+                {
+                    @Html.ValidationSummary(true)
+                 
+
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Month&nbsp;Year</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.MonthYear, new { required = "", @class = "form-control txt", @maxlength = "50", @placeholder = "Enter Month Year" })
+                            @Html.ValidationMessageFor(m => m.MonthYear, "Please Enter Month Year")
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Period&nbsp;From</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.PeriodFrom, new { required = "", @class = "form-control txt",  id="text2", @maxlength = "50", @placeholder = "Enter Period From" })
+                            @Html.ValidationMessageFor(m => m.PeriodFrom, "Please Enter Period From")
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Period&nbsp;To</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.PeriodTo, new { required = "", @class = "form-control txt", id="taxt1", @maxlength = "50", @placeholder = "Enter period To" })
+                            @Html.ValidationMessageFor(m=> m.PeriodTo, "Please Enter period To ")
+                        </div>
+
+                    </div>
+
+
+                    <div class="col col-md-1"></div>
+
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-10" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                        </div>
+                    </div>
+                }
+            </div>
+
+
+
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#EditDepartment" id="EditDepartmentId"></a>
+
+<div class="modal fade" id="EditDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:40%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("PeriodMaster1", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {
+                    @Html.ValidationSummary(true)
+                    @Html.HiddenFor(m => m.ID)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">MonthYear</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.TextBoxFor(m => m.MonthYear, "", new { @class = "form-control", @maxlength = "50", @id = "txtDepartmentEdit", @placeholder = "Enter MonthYear" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.MonthYear)</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+ @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+<script type="text/javascript">
+   
+          $(document).ready(function () {
+              $("#taxt1").inputmask("dd/mm/yyyy");
+              $("#text2").inputmask("dd/mm/yyyy");
+           
+
+            });
+ 
+        function AddNew()
+        {
+
+            $("#taxt1").val("");
+            $("#text2").val("");
+            $("#AddDepartmentID")[0].click();
+        
+
+        }
+     
+      
+            function EditData(ID, MonthYear) {
+          
+                $("#Edit").toggle();
+                $("#ID").val(ID);
+                $("#txtDepartmentEdit").val(MonthYear);
+                $("#EditDepartmentId")[0].click();
+
+           
+            }
+        
+       
+      
+       
+</script>
+
+}
+
+
+
+
+
+

@@ -1,0 +1,580 @@
+﻿@model HRModel.Admin.ProjectDocumentModal
+@{
+    ViewBag.Title = "ProjectDocument";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Project Document </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block" id="DivUpdationForm">
+            @using (Html.BeginForm("ProjectDocument", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label"><b>Project&nbsp;Name</b></label>
+                        </div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(m => m.SearchProjectId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col-md-1" style="text-align:center;">
+                            <button type="submit" class="btn btn-primary" name="btnsearch" value="Search">
+                                Search
+                            </button>
+                        </div>
+                        <div class="col-md-1" style="text-align:center;">
+                            <span class="btn btn-primary" style="cursor:pointer;color:white;" onclick="AddNew(0)">
+                                @Html.Raw("Add New")
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection" style="font-size: 13px!important;">
+    <div class="content mt-3">
+        @if (Model.ProjectDocumentModalDetails != null && Model.ProjectDocumentModalDetails.Count != 0)
+        {
+            <div class="table-responsive">
+                <table id="bootstrap-data-table" class="table table-striped table-bordered" style="background-color:white;font-size: 12px;">
+                    <thead>
+                        <tr class="bg-warning">
+                            <th style="text-align:center;width:3%;">S.&nbsp;No.</th>
+                            <th style="text-align:center;width:12%;">Project&nbsp;Name</th>
+                            <th style="text-align:center;width:7%;">Version</th>
+                            <th style="text-align:center;width:10%;">Date</th>
+                            <th style="text-align:center;width:30%;">Comment</th>
+                            <th style="text-align:center;width:18%;" colspan="4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ProjectDocumentModalDetails.Select((x, j) => new { Data = x, Index = j + 1 }))
+                        {
+                            <tr>
+                                <td style="text-align:center;">
+                                    @item.Index
+                                </td>
+                                <td style="text-align:center;">
+                                    @item.Data.ProjectName
+                                </td>
+                                <td style="text-align:center;">
+                                    @item.Data.VersionNo
+                                </td>
+                                <td style="text-align:center;">
+                                    @item.Data.VersionDate_1
+                                </td>
+                                <td style="text-align:left;">
+                                    @item.Data.Comment
+                                </td>
+                                <td class="Center">
+                                    <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="UpdateData('@item.Data.ID','@item.Data.ProjectId','@item.Data.VersionNo','@item.Data.VersionDate_1','@item.Data.Comment')">Update</a>
+                                </td>
+                                <td class="Center">
+                                    <a onclick="OpenPopupForUploadFile('@item.Data.ID');" style="color:blue; cursor:pointer;">Upload</a>
+                                </td>
+                                <td class="Center">
+                                    @if (item.Data.DocumentExists != 0)
+                                    {
+                                        <a onclick="OpenPopupForViewFile('@item.Data.ID');" style="color:blue; cursor:pointer;">View</a>
+                                    }
+                                </td>
+                                <td class="Center">
+                                    @if (item.Data.CountDocument != 0)
+                                    {
+                                        <a onclick="OpenPopupForHistory('@item.Data.ProjectId');" style="color:blue; cursor:pointer;">History</a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            if (Model.btnsearch == "Search")
+            {
+                <div class="col-md-12 text-center">
+                    <b>No record found</b>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#UpdateUser" id="UpdateUserId"></a>
+<div class="modal fade" id="UpdateUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+   <div class="modal-dialog modal-lg" role="dialog" style="width:800px;">
+        @using (Html.BeginForm("ProjectDocument", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "form3", onsubmit = "return AjaxPost(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.ID, new { @id = "ID_C" })
+            <div class="modal-content" >
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Project Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="DivUpdationForm1">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Project</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.DropDownListFor(x => x.ProjectId, null, "--Select--", new { @class = "form-control", @required = "required", @id = "Project_IdP" })
+                                @Html.ValidationMessageFor(x => x.ProjectId, "Please select Project", new { @id = "Project_Id_1" })
+                            </div>
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Date</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(model => model.FillDate, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "dd/mm/yyyy", @id = "FillDate_Date" })
+                                @Html.ValidationMessageFor(x => x.FillDate, "Please enter Date", new { @id = "FillDate_Date_1" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Version</label></div>
+                            <div class="col-12 col-lg-4">
+                               @Html.TextBoxFor(m => m.ApkVersion, new { @required = "", @maxlength = "7", @Value = "", @placeholder = "Enter Version No", @class = "form-control OnlyDecimal", @id = "ApkVersion" })
+                                @Html.ValidationMessageFor(x => x.ApkVersion, "Please enter Version No.", new { @id = "ApkVersion_1" })
+                            </div>
+                            <div id="FileForInputId">
+                                <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Select File</label></div>
+                                <div class="col-12 col-lg-4">
+                                    <input required type="file" name="DocumentFile" id="DocumentFile_1" style="width:100%;" class="fileinvalidFormat" />
+                                     @Html.ValidationMessage("DocumentFile", "Please Select File")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Comment</label></div>
+                            <div class="col-12 col-lg-10">
+                                @Html.TextBoxFor(m => m.Commant, "", new { @required = "", @class = "form-control", @id = "CommantID" })
+                                @Html.ValidationMessageFor(x => x.Commant, "Please enter Comment", new { @id = "Commant_1" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 Center">
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit" />
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="BtnPopupUpdateClosedID">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+            <div class="modal-footer">
+              &nbsp;
+            </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#UploadFilePopupDiv" id="UploadFilePopupDivID"></a>
+<div class="modal fade" id="UploadFilePopupDiv" role="dialog" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">File Upload</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("ProjectDocumentUploadFile", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.Hidden("PDId", "", new { @id = "UploadFile_ID" })
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Select File</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="DocumentFile" id="DocumentFile_2" />
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("DocumentFile", "Please Select File")</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#OpenPopupForHistoryDivDiv" id="OpenPopupForHistoryDivID"></a>
+<div class="modal fade" id="OpenPopupForHistoryDivDiv" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">History Table</h4>
+            </div>
+            <div class="modal-body">
+                <table style="width:100%" class="table table-striped table-bordered">
+                    <thead>
+                        <tr class="bg-warning">
+                            <th style="font-weight: normal;width:5px;text-align:center;">S. No.</th>
+                            <th style="font-weight: normal;width:20px;text-align:center;">Project Name</th>
+                            <th style="font-weight: normal;width:15px;text-align:center;">Version No.</th>
+                            <th style="font-weight: normal;width:15px;text-align:center;">Date</th>
+                            <th style="font-weight: normal;width:30px;text-align:center;">Comment</th>
+                            <th style="font-weight: normal;width:15px;text-align:center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPertCpm"></tbody>
+                </table>
+                <br />
+                <div style="text-align:center;">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ViewFilePopupDiv" id="ViewFilePopupDivID"></a>
+<div class="modal fade" id="ViewFilePopupDiv" role="dialog" data-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Document List</h4>
+            </div>
+            <div class="modal-body">
+                <div id="DivDocumentDataId">
+
+                </div>
+                <br />
+                <div style="text-align:center;">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+ @section Scripts {
+ @Scripts.Render("~/bundles/jqueryval")
+ <script src="~/Scripts/Inputmask.js"></script>
+ <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+ <link href="~/Content/Smooth.css" rel="stylesheet" />
+
+  <script type="text/javascript">
+       $(document).ready(function () {
+           $("#FillDate_Date").inputmask("dd/mm/yyyy");
+       });
+  </script>
+  <script>
+        function AddNew(ID) {
+            $("#ID_C").val(ID);
+            $("#Project_IdP").val("");
+            $("#ApkVersion").val("");
+            $("#FillDate_Date").val("");
+            $("#CommantID").val("");
+            $("#FileForInputId").show();
+            $("#DocumentFile_1").val("");
+
+            $("#btnSubmit").show();
+            $("#btnUpdate").hide();
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#UpdateUserId")[0].click();
+        }
+        function UpdateData(ID, ProjectId, VersionNo, VersionDate_1, Comment) {
+            debugger;
+            $("#ID_C").val(ID);
+            $("#Project_IdP").val(ProjectId);
+            $("#ApkVersion").val(parseFloat(VersionNo == null ? "" : VersionNo == "" ? "" : VersionNo) == 0 ? "" : VersionNo);
+            $("#FillDate_Date").val(VersionDate_1);
+            $("#CommantID").val(Comment);
+            $("#FileForInputId").hide();
+            $("#DocumentFile_1").val("");
+
+            $("#btnSubmit").hide();
+            $("#btnUpdate").show();
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#UpdateUserId")[0].click();
+        }
+        function isFutureDate(idate) {
+            var today = new Date().getTime(),
+                idate = idate.split("/");
+
+            idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+            return (today - idate) <= 0 ? true : false;
+        }     
+ </script>
+  <script>
+         function OpenPopupForUploadFile(ID) {
+             $("#UploadFile_ID").val(ID);
+             $("#UploadFilePopupDivID")[0].click();
+         }
+         function OpenPopupForViewFile(ID) {
+             $('.loaderimgmain').show();
+             $.ajax({
+                 type: "GET",
+                 url: '/Admin/GetProjectDocumentUploadFile/',
+                 data: { ID: ID },
+                 dataType: "json",
+                 success: function (data) {
+                     $("#DivDocumentDataId").empty();
+                     $.each(data, function (key, val) {
+                     var FilePath = val.FilePath.replace(/ /g, '%20');
+                     $("#DivDocumentDataId").append("&nbsp;&nbsp;&nbsp;&nbsp;<a href=" + FilePath + " target='_blank'><u>View " + (key + 1) + "</u></a>&nbsp;<a onclick=DeleteFile(" + val.DocumentId + ") style='cursor:pointer;'><i class='fa fa-trash' aria-hidden='true'></i></a>");
+                         
+                     });
+                     $('.loaderimgmain').hide();
+                     $("#ViewFilePopupDivID")[0].click();
+                 },
+                 error: function (jqXHR, exception) {
+                     $('#error').html("Primitive Functions not allowed.")
+                     $('.loaderimgmain').hide()
+                 }
+             });
+         }
+         function OpenPopupForHistory(ID) {
+             $('.loaderimgmain').show();
+             debugger;
+             $.ajax({
+                 type: "GET",
+                 url: '/Admin/GetProjectDocumentHistory/',
+                 data: { ID: ID },
+                 dataType: "json",
+                 success: function (data) {
+                     var dvTable = $("#tbodyPertCpm");
+                     dvTable.html("");
+                     $.each(data, function (i, item) {
+                         var table = "<tr><td style=width:5px;text-align:center;>" + (i + 1) + "</td><td style=width:20px;text-align:center;>" + item.ProjectName_H + "</td><td style=width:15px;text-align:center;>" + item.VersionNo_H + "</td><td style=width:15px;text-align:center;>" + item.VersionDate_H + "</td><td style=width:30px;text-align:center;>" + item.Comment_H + "</td><td style=width:15px;text-align:center;><a onclick=OpenPopupForViewFile(" + item.ID + "); style='color:blue; cursor:pointer;'>View</a></td></tr>";
+                               
+                         dvTable.append(table);
+                     });
+
+                     $('.loaderimgmain').hide();
+                     $("#OpenPopupForHistoryDivID")[0].click();
+                 },
+                
+                 error: function (jqXHR, exception) {
+                     $('#error').html("Primitive Functions not allowed.")
+                     $('.loaderimgmain').hide()
+                 }
+             });
+         }
+         function DeleteFile(ID) {
+             var con_pop = confirm("Do you want to delete?");
+             if (con_pop==true)
+             {
+                 $('.loaderimgpopup').show();
+                 $.ajax({
+                     type: "GET",
+                     url: '/Admin/DeleteProjectDocumentUploadFile/',
+                     data: { ID: ID },
+                     dataType: "json",
+                     success: function (data) {
+                         $("#DivDocumentDataId").empty();
+                         $.each(data, function (key, val) {
+                             var FilePath = val.FilePath.replace(/ /g, '%20');
+                             $("#DivDocumentDataId").append("&nbsp;&nbsp;&nbsp;&nbsp;<a href=" + FilePath + " target='_blank'><u>View " + (key + 1) + "</u></a>&nbsp;<a onclick=DeleteFile(" + val.DocumentId + ") style='cursor:pointer;'><i class='fa fa-trash' aria-hidden='true'></i></a>");
+                         });
+                         $('.loaderimgpopup').hide();
+                         alert("File has been deleted successfully.");
+                     },
+                     error: function (jqXHR, exception) {
+                         $('#error').html("Primitive Functions not allowed.")
+                         $('.loaderimgpopup').hide()
+                     }
+                 });
+             }
+         }
+   </script>
+  <script>
+        function AjaxPost(formData) {
+            if ($("#" + $(formData).attr('id')).valid()) {
+                $.ajax({
+                    type: "POST",
+                    url: $(formData).attr('action'),
+                    data: new FormData(formData),
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        if (data.MsgType == "Success") {
+                            $("#BtnPopupUpdateClosedID")[0].click();
+                            window.location = data.Url;
+                        }
+                        else if (data.MsgType == "Error") {
+                            alert(data.Message);
+                            $(".loaderimgpopup").hide();
+                        }
+                        else
+                        {
+                            alert("Error Please try again.");
+                            $(".loaderimgpopup").hide();
+                        }
+                    },
+                    error: function (jqXHR, exception) {
+                        $(".loaderimgpopup").hide();
+                        alert("Error Please try again.");
+                    }
+                });
+            }
+            return false;
+        }
+  </script>     
+  <script>
+     $("#Project_IdP").change(function () {
+         $('.loaderimgpopup').show();
+         $.get('/Admin/GetProjectDocumentVersionNo?ProjectId=' + $("#Project_IdP").val(), function (data) {
+             $("#ApkVersion").val(data);
+             $('.loaderimgpopup').hide();
+         });
+     })
+  </script>     
+  <script type="text/javascript">
+         $('.fileinvalidFormat').change(function (e) {
+             var test = $(this).val();
+             ext = test.split(".");
+             ext = ext[ext.length - 1].toLowerCase();
+             var arrayexeExtensions = ["exe"];
+             if (arrayexeExtensions.lastIndexOf(ext) == 0) {
+                 alert("Please check the file / document. It is invalid format.");
+                 $(".fileinvalidFormat").val("");
+             }
+             var arraycshtmlExtensions = ["cshtml"];
+             if (arraycshtmlExtensions.lastIndexOf(ext) == 0) {
+                 alert("Please check the file / document. It is invalid format.");
+                 $(".fileinvalidFormat").val("");
+             }
+             var arraycshtmlExtensions = ["sql"];
+             if (arraycshtmlExtensions.lastIndexOf(ext) == 0) {
+                 alert("Please check the file / document. It is invalid format.");
+                 $(".fileinvalidFormat").val("");
+             }
+             var arraycshtmlExtensions = ["htm"];
+             if (arraycshtmlExtensions.lastIndexOf(ext) == 0) {
+                 alert("Please check the file / document. It is invalid format.");
+                 $(".fileinvalidFormat").val("");
+             }
+             var arraycshtmlExtensions = ["html"];
+             if (arraycshtmlExtensions.lastIndexOf(ext) == 0) {
+                 alert("Please check the file / document. It is invalid format.");
+                 $(".fileinvalidFormat").val("");
+             }
+             var arraycshtmlExtensions = ["java"];
+             if (arraycshtmlExtensions.lastIndexOf(ext) == 0) {
+                 alert("Please check the file / document. It is invalid format.");
+                 $(".fileinvalidFormat").val("");
+             }
+         });
+   </script>   
+  <script>
+        $("#btnUpdate,#btnSubmit").click(function (e) {
+            debugger;
+            if ($("#form3").valid()) {
+                var Check = "Ok"
+
+                var ObjVal1 = $('#FillDate_Date').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#FillDate_Date_1").removeClass("field-validation-valid");
+                    $("#FillDate_Date_1").addClass("field-validation-error");
+                    $("#FillDate_Date_1").html("Date should be in dd/mm/yyyy format.");
+                    Check = "no";
+                }
+                else if (isFutureDate($('#FillDate_Date').val())) {
+                    $("#FillDate_Date_1").removeClass("field-validation-valid");
+                    $("#FillDate_Date_1").addClass("field-validation-error");
+                    $("#FillDate_Date_1").html("Future date not allowed");
+                    Check = "no";
+                }
+
+                if ($("#ApkVersion").val().split(".").length != 3)
+                {
+                    $("#ApkVersion_1").removeClass("field-validation-valid");
+                    $("#ApkVersion_1").addClass("field-validation-error");
+                    $("#ApkVersion_1").html("Version no is not valid");
+                    Check = "no";
+                }
+                else if ($("#ApkVersion").val().split(".").length == 3)
+                {
+                    if ($("#ApkVersion").val().split(".")[2] == undefined)
+                    {
+                        $("#ApkVersion_1").removeClass("field-validation-valid");
+                        $("#ApkVersion_1").addClass("field-validation-error");
+                        $("#ApkVersion_1").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if ($("#ApkVersion").val().split(".")[2] == "")
+                    {
+                        $("#ApkVersion_1").removeClass("field-validation-valid");
+                        $("#ApkVersion_1").addClass("field-validation-error");
+                        $("#ApkVersion_1").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if (parseInt($("#ApkVersion").val().split(".")[1]) > 9)
+                    {
+                        $("#ApkVersion_1").removeClass("field-validation-valid");
+                        $("#ApkVersion_1").addClass("field-validation-error");
+                        $("#ApkVersion_1").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if (parseInt($("#ApkVersion").val().split(".")[2]) > 9)
+                    {
+                        $("#ApkVersion_1").removeClass("field-validation-valid");
+                        $("#ApkVersion_1").addClass("field-validation-error");
+                        $("#ApkVersion_1").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    
+                    if (Check == "no") {
+                        e.preventDefault();
+                    }
+                    else {
+                        return true;
+                    }
+                }
+                e.preventDefault();
+            }
+        })
+</script> 
+
+
+}
+
+

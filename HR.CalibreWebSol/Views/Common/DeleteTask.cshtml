@@ -1,0 +1,336 @@
+﻿
+@{
+    ViewBag.Title = "DeleteTask";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+@model HRModel.Common.TaskModel
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Delete Task</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("DeleteTask", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Status</label></div>
+                    <div class="col-md-2">
+                        @Html.TextBoxFor(model => model.TaskId, new { @maxlength = "8",@value=Model.TaskId==0?"": Model.TaskId.ToString(), @data_val = "true", @style = "width:97%", @class = "form-control OnlyNumber", id = "SearchTaskId", @placeholder = "Enter task id here", onkeypress = "return onlyNumbers(event)" })
+                    </div>
+                    
+
+                    <div class="col-md-3 centerdiv_500">
+                        <button type="submit" class="btn btn-sm btn-primary" id="searchTask">
+                            Search
+                        </button>
+                    
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.TaskDataList != null && Model.TaskDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                @if (Model.StatusId != 3)
+                {
+                    <div class="row">
+                        <div class="col-md-12 right" style="color:maroon;">
+                            Click on date for delete task
+                        </div>
+                    </div>
+                }
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="font-size:13px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle;width:8%">
+                                        S.&nbsp;No.
+                                    </th>
+                                    <th style="vertical-align:middle;width:8%">
+                                        Task&nbsp;Id
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Date
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Module <hr /> Sub Module
+                                    </th>
+                                    @*<th style="vertical-align:middle;width:8%">
+                                            Sub Module
+                                        </th>*@
+                                    <th style="vertical-align:middle;width:10%">
+                                        Page Name
+                                    </th>
+                                    <th style="vertical-align:middle;width:22%">
+                                        Description of Work
+                                    </th>
+                                    @if (Model.StatusId == 2 || Model.StatusId == 3)
+                                    {
+                                        <th style="vertical-align:middle;width:8%">
+                                            Date of Start
+                                            @if (Model.StatusId == 3)
+                                            {
+                                                <hr />@Html.Raw("Completion Date")
+                                            }
+                                        </th>
+                                    }
+                                    @*@if (Model.StatusId == 3)
+                                        {
+                                            <th style="vertical-align:middle;width:8%">
+                                                Completion Date
+                                            </th>
+                                        }*@
+
+                                    <th style="vertical-align:middle;width:8%">
+                                        Status
+                                    </th>
+                                    <th style="vertical-align:middle;width:8%">
+                                        Expected Time
+                                    </th>
+                                    <th style="vertical-align:middle;width:20%;">
+                                        Comment / Doc
+                                    </th>
+                                </tr>
+                                @foreach (var item in Model.TaskDataList)
+                {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle">
+
+                                            @{ count = count + 1;}
+                                            @count
+                                            <div style="display:none">
+                                                <span id="ExpectedTime_@count">@item.ExpectedTime</span>
+                                            </div>
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.TaskId
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @if (item.IsMonthlyReport == 0)
+                                            {
+                                                <a style="text-decoration:none;color:blue;" class="Pointer" onclick="ChangeStatus(@item.TaskId)">@item.WorkDate</a>
+                                            }
+                                            else
+                                            {
+                                                @item.WorkDate
+                                            }
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.ModuleName
+                                            <hr />
+                                            @item.SubModuleName
+                                        </td>
+                                        @*<td style="vertical-align:middle">
+                                                @item.SubModuleName
+                                            </td>*@
+                                        <td style="vertical-align:middle">
+                                            @if (!string.IsNullOrEmpty(item.PageFile))
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+                                            }
+                                            else
+                                            {
+                                                @item.PageName
+                                            }
+
+
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.Description
+                                        </td>
+                                        @if (Model.StatusId == 2 || Model.StatusId == 3)
+                                        {
+                                            <td class="Center" style="vertical-align:middle">
+                                                @item.StartDate
+                                                @if (Model.StatusId == 3)
+                                                {
+                                                    <hr />@Html.Raw(item.CompletionDate)
+
+                                                }
+                                                        <
+                                                    </td>
+                                        }
+                                        @*@if (Model.StatusId == 3)
+                                            {
+                                                <td class="Center" style="vertical-align:middle">
+
+                                                    @item.CompletionDate
+
+                                                </td>
+                                            }*@
+                                        
+                                        <td style="vertical-align:middle">
+                                            @item.Status
+                                            @if (item.IsItWillbeLive == 2)
+                                            {
+                                                if (item.IsTested != 2)
+                                                {
+                                                    <span>but not In Testing</span>
+                                                }
+                                                else if (item.IsLive != 2)
+                                                {
+                                                    <span>but not In Live</span>
+                                                }
+                                            }
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @item.ExpectedTime
+                                        </td>
+                                        <td>
+                                            @if (@item.LastComment != "")
+                                            {
+                                                <span class="pull-left">@item.LastComment&nbsp;<br /></span><a onclick="MoreComment(@item.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                            }
+                                            @if (item.DocumentLists.Count != 0)
+                                            {<br />
+                                                int FileCOunt = 0;
+                                                foreach (var item1 in item.DocumentLists)
+                                                {
+                                                    FileCOunt = FileCOunt + 1;
+                                                    <a href="@item1.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                    if (FileCOunt < item.DocumentLists.Count)
+                                                    {
+                                                        <span> | </span>
+                                                    }
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    
+                                                }
+    </div>
+</div>
+
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="MoreCommentId">
+                    @Html.Partial("_MoreComment")
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ViewPopupYesNo" id="btnyesnopopup"></a>
+<div id="ViewPopupYesNo" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Confirmation</h5>
+
+            </div>
+            <div class="modal-body">
+                @Html.HiddenFor(m => m.TaskId, new { @id = "txtdptid" })
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;" id="divmessage">
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-success" id="btnYes">
+                            YES
+                        </button>
+                        <button class="btn btn-danger" data-dismiss="modal">
+                            NO
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+        function ChangeStatus(Did)
+        {
+            
+            $('#txtdptid').val(Did);
+            $("#divmessage").html("Are you sure want to delete this task?");
+            $("#ViewPopupYesNo").show();
+            $('#btnyesnopopup')[0].click();
+
+            
+        }
+        $('#btnYes').click(function (e) {
+            $("#ViewPopupYesNo").hide();
+            var Did = $('#txtdptid').val();
+            $.getJSON('/Common/DeleteTaskId?Id=' + Did, function (data) {
+                    if(data== "ok")
+                    {
+                        window.location.reload();
+                    }
+                })
+
+
+        });
+</script>
+    <script>
+        function onlyNumbers(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if ( charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57) {
+                return true;
+            }
+            return false;
+        }
+</script>
+<script>
+        function MoreComment(WorkId) {
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId)
+            //$(".loaderimgpopup").show()
+            $("#MoreCommentShowId")[0].click();
+            //$(".loaderimgpopup").hide()
+        }
+</script>
+}
+

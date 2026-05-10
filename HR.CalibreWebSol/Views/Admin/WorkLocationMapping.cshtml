@@ -1,0 +1,256 @@
+﻿@model HRModel.Admin.WorkLocationMappingModel
+@{
+    ViewBag.Title = "WorkLocationMapping";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@Html.TextBox("TodayDate", "", new { @Value = DateTime.Now.ToString("dd/MM/yyyy"), @style = "display:none" })
+@Html.TextBox("TwoMonthDate", "", new { @Value = DateTime.Now.AddMonths(2).ToString("dd/MM/yyyy"), @style = "display:none" })
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Work Location Mapping</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("WorkLocationMapping", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Emp Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control dd" })
+                        @Html.ValidationMessageFor(x => x.EmpId, "Please select Emp Name", new {  @class = "text-danger" })
+                        @*@Html.TextBoxFor(x => x.EmpName, "", new { @placeholder = "Enter Emp Name", @class = "form-control" })*@
+
+                    </div>
+                    <div class="col-md-7 centerdiv_500">
+                        <button type="submit" class="btn btn-primary" name="btnsearch" value="Search">
+                            Search
+                        </button>
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#MapLocation">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.LocationMappingDataList!=null && Model.LocationMappingDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+
+                        @if (Model.LocationMappingDataList != null && Model.LocationMappingDataList.Count != 0)
+                        {
+                            var List = Model.LocationMappingDataList.Select(x => new { EmpId = x.EmpId, EmpName = x.EmpName }).Distinct().ToList();
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table style="width:100%" id="GridFormatId" border="1" class="table table-bordered table-striped">
+                                        <thead>
+                                            <tr style="text-align: center;" class="bg-warning">
+                                                <th style="width:8%;">S. No.</th>
+                                                <th style="width:62%;">Location</th>
+                                                <th style="width:10%;">From&nbsp;Date</th>
+                                                <th style="width:10%;">To&nbsp;Date</th>
+                                                <th style="width:10%;">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @for (int i = 0; i < List.Count; i++)
+                                            {
+                                                <tr>
+                                                    <td colspan="5" class="success" style="padding-left:100px">
+                                                        @List[i].EmpName
+                                                    </td>
+                                                </tr>
+                                                for (int k = 0; k < Model.LocationMappingDataList.Where(x => x.EmpId == List[i].EmpId).Count(); k++)
+                                                {
+                                                    <tr>
+                                                        <td class="Center" style="vertical-align:middle;">
+                                                            @(k + 1)
+                                                        </td>
+                                                        <td style="vertical-align:middle;">
+                                                            @Html.DisplayFor(modelItem => modelItem.LocationMappingDataList.Where(x => x.EmpId == List[i].EmpId).ToList()[k].Location)
+                                                        </td>
+                                                        <td class="Center" style="vertical-align:middle;">
+                                                            @Html.DisplayFor(modelItem => modelItem.LocationMappingDataList.Where(x => x.EmpId == List[i].EmpId).ToList()[k].FromDate)
+
+                                                        </td>
+                                                        <td class="Center" style="vertical-align:middle;">
+                                                            @Html.DisplayFor(modelItem => modelItem.LocationMappingDataList.Where(x => x.EmpId == List[i].EmpId).ToList()[k].ToDate)
+                                                        </td>
+                                                        <td class="Center" style="vertical-align:middle;">
+
+                                                            <a class="RemoveValidationErrorEdit" style="cursor:pointer;color:blue" onclick="ChangeLoc(@Model.LocationMappingDataList.Where(x => x.EmpId == List[i].EmpId).ToList()[k].EmpId,@Model.LocationMappingDataList.Where(x => x.EmpId == List[i].EmpId).ToList()[k].DefaultWorkLocId)">Change</a>
+                                                        </td>
+                                                    </tr>
+                                                }
+
+
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="MapLocation" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Map Employee Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("WorkLocationMapping", "Admin", FormMethod.Post, new { @id = "Form1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Emp&nbsp;Name</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.EmpId, null,"--Select--", new { @class = "form-control", @required = "" })
+                            @Html.ValidationMessageFor(model => model.EmpId, "Please Select Employee")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Location</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(x => x.LocationId,null, "--Select--", new {  @class = "form-control", @required = "", })
+                            @Html.ValidationMessageFor(model => model.LocationId, "Please Select Location")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">From</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.FromDate, new { @class = "form-control txt", @maxlength = "100", @placeholder = "Enter From Date" })
+                            @Html.ValidationMessageFor(model => model.FromDate, "Please Select Location")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-target="#ChangeLocation" id="ChangeLocationId" data-toggle="modal"></a>
+<div class="modal fade" id="ChangeLocation" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Change Work Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("ChanageWorklocationMapping", "Admin", FormMethod.Post, new { @id = "Form2" }))
+            {@Html.HiddenFor(m => m.EmpId, new { @id = "EmpId_U" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Emp&nbsp;Name</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.EmpId, null, "--Select--", new {@id= "EmpId_D", @disabled = "disabled", @class = "form-control", @required = "" })
+                            @Html.ValidationMessageFor(model => model.EmpId, "Please Select Employee")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Location</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(x => x.LocationId, null, "--Select--", new { @id = "LocationId_U", @class = "form-control", @required = "", })
+                            @Html.ValidationMessageFor(model => model.LocationId, "Please Select Location")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">From</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.FromDate, new { @id = "FromDate_U", @class = "form-control txt", @maxlength = "100", @placeholder = "Enter From Date" })
+                            @Html.ValidationMessageFor(model => model.FromDate, "Please Select Location", new { @id = "FromDate_Err" })
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnChange">Update</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#FromDate").inputmask("dd/mm/yyyy");
+            $("#FromDate_U").inputmask("dd/mm/yyyy");
+        });
+    </script>
+<script>
+    $("#btnChange").click(function (e) {
+        debugger;
+            if ($("#Form2").valid())
+            {
+                var Check = "Ok"
+                var TwoMonthDate = new Date($('#TwoMonthDate').val().split("/")[2], $('#TwoMonthDate').val().split("/")[1] - 1, $('#TwoMonthDate').val().split("/")[0]);
+                var TodayDate = new Date($('#TodayDate').val().split("/")[2], $('#TodayDate').val().split("/")[1] - 1, $('#TodayDate').val().split("/")[0]);
+                var FromDate = new Date($('#FromDate_U').val().split("/")[2], $('#FromDate_U').val().split("/")[1] - 1, $('#FromDate_U').val().split("/")[0]);
+                if (FromDate < TodayDate)
+                {
+                    $("#FromDate_Err").removeClass("field-validation-valid");
+                    $("#FromDate_Err").addClass("field-validation-error");
+                    $("#FromDate_Err").html("Date cant be less than current date");
+                    Check = "no";
+                    e.preventDefault();
+                }
+                if (FromDate > TwoMonthDate) {
+                    $("#FromDate_Err").removeClass("field-validation-valid");
+                    $("#FromDate_Err").addClass("field-validation-error");
+                    $("#FromDate_Err").html("Date cant be greate than 2 month");
+                    Check = "no";
+                    e.preventDefault();
+                }
+                if (Check == "no") {
+                    e.preventDefault();
+                }
+                else {
+                    return true;
+
+                }
+            }
+        })
+</script>
+<script>
+        function ChangeLoc(EmpId, DefaultWorkLocId) {
+            $("#EmpId_U").val(EmpId)
+            $("#LocationId_U").val(DefaultWorkLocId)
+            $("#EmpId_D").val(EmpId)
+            $("#ChangeLocationId")[0].click();
+        }
+</script>
+}

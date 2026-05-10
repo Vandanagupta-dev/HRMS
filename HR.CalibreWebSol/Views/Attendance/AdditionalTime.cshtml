@@ -1,0 +1,705 @@
+﻿
+@{
+    ViewBag.Title = "AdditionalTime";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@{ int sno = 0;}
+@model HRModel.AdditionalTimeModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>User Attendance Time Spent List</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("AdditionalTime", "Attendance", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                        <div class="col-12 col-md-3">                            
+                            @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">From</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(model => model.FromDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control" })<br />
+                            @Html.ValidationMessageFor(model => model.FromDate, "", new { @id = "FromDatemsg" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">To</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(model => model.ToDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control" })<br />
+                            @Html.ValidationMessageFor(model => model.ToDate, "", new { @id = "ToDatemsg" })
+                        </div>
+
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-12 Center">
+                            <input id="Btnsearch" type="submit" class="btn btn-success" value="Search" name="Search" />
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @using (Html.BeginForm("AdditionalTime", "Attendance", FormMethod.Post))
+        {
+            if (Model.AttendanceTimeLists != null && Model.AttendanceTimeLists.Count != 0)
+            {
+               int showupdatebtn = 0;
+               if (Model.EmpId == 0)
+               {
+                 <div class="row">
+                   <div class="col-lg-12">
+                     <div class="card-body">
+                       <div class="table-responsive">
+                           <table id="DataTableId" class="table table-bordered table-striped">
+                               <thead>
+                                   <tr class="bg-warning">
+                                       <th class="Center" style="width:5%;" rowspan="2">S.No.</th>
+                                       <th class="Center" style="width:10%;" rowspan="2">Date</th>
+                                       <th class="Center" style="width:17%;" rowspan="2">Employee</th>
+                                       <th class="Center" style="width:17%;" rowspan="2">Code</th>
+                                       <th class="Center" style="width:16%;" rowspan="2">In Time</th>
+                                       <th class="Center" style="width:16%;" rowspan="2">Out Time</th>
+                                       <th class="Center" style="width:6%;" colspan="4">Time (Hr.)</th>
+                                   </tr>
+                                   <tr class="bg-warning">
+                                       <th class="Center" style="width:6%;">System</th>
+                                       <th class="Center" style="width:10%;">Actual Spent</th>
+                                       <th class="Center" style="width:10%;">Additional</th>
+                                       <th class="Center" style="width:10%;">Total</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   @for (int j = 0; j < Model.AttendanceTimeLists.Count; j++)
+                                   {
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].ATID)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].Empid)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].WorkDate)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].IntIme)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].OutTime)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].Flag)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].TimespentM)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].AdditionalTimeM)
+                                       @Html.HiddenFor(x => Model.AttendanceTimeLists[j].TotalTimeSpentM)
+                                       <tr>
+                                           @if (Model.AttendanceTimeLists[j].Flag == 2)
+                                           {
+                                               <td class="Center btn-success">
+                                                   @{ i = 1 + i;}
+                                                   @i
+                                               </td>
+                                               <td class="btn-success">
+                                                   @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                               </td>
+                                               <td class="btn-success">
+                                                   @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpName)
+                                               </td>
+                                               <td class="Center btn-success">
+                                                   @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpCode)
+                                               </td>
+                                               <td colspan="6" class="btn-success">
+                                                   @Html.Raw("Holiday - " + Model.AttendanceTimeLists[j].Holiday)
+                                               </td>
+                                                       }
+                                                       else if (Model.AttendanceTimeLists[j].Flag == 3)
+                                                       {
+                                                           <td class="Center btn-primary">
+                                                               @{ i = 1 + i;}
+                                                               @i
+                                                           </td>
+                                                           <td class="btn-primary">
+                                                               @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                           </td>
+                                                           <td class="btn-primary">
+                                                               @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpName)
+                                                           </td>
+                                                           <td class="Center btn-primary">
+                                                               @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpCode)
+                                                           </td>
+                                                           <td colspan="6" class="btn-primary">
+                                                               @Html.Raw("Leave for - " + Model.AttendanceTimeLists[j].Holiday)
+                                                           </td>
+                                                                   }
+                                                                   else if (Model.AttendanceTimeLists[j].Flag == 0)
+                                                                   {
+                                                                       if (Model.AttendanceTimeLists[j].DaysName == "Sun")
+                                                                       {
+                                                                           <td class="Center btn-success">
+                                                                               @{ i = 1 + i;}
+                                                                               @i
+                                                                           </td>
+                                                                           <td class="btn-success">
+                                                                               @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                           </td>
+                                                                           <td class="btn-success">
+                                                                               @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpName)
+                                                                           </td>
+                                                                           <td class="Center btn-success">
+                                                                               @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpCode)
+                                                                           </td>
+                                                                           <td colspan="6" class="btn-success">
+                                                                               @Html.Raw("Holiday")
+                                                                           </td>
+                                                                                   }
+                                                                                   else
+                                                                                   {
+                                                                                       <td class="Center btn-danger">
+                                                                                           @{ i = 1 + i;}
+                                                                                           @i
+                                                                                       </td>
+                                                                                       <td class="btn-danger">
+                                                                                           @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                                       </td>
+                                                                                       <td class="btn-danger">
+                                                                                           @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpName)
+                                                                                       </td>
+                                                                                       <td class="Center btn-danger">
+                                                                                           @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpCode)
+                                                                                       </td>
+                                                                                       <td colspan="6" class="btn-danger">
+                                                                                           @Html.Raw("Absent")
+                                                                                       </td>
+                                                                                                   }
+                                                                                               }
+                                                                                               else
+                                                                                               {
+                                                                                                   if (Model.AttendanceTimeLists[j].IntIme==null)
+                                                                                                   {
+                                                                                                    <td class="Center">
+                                                                                                        @{ i = 1 + i;}
+                                                                                                        @i
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpName)
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpCode)
+                                                                                                    </td>
+                                                                                                    <td colspan="6">
+                                                                                                        @Html.Raw("Full Day")
+                                                                                                    </td>
+                                                                                                            }
+                                                                                                            else
+                                                                                                            {
+                                                                                                    <td class="Center">
+                                                                                                        @{ i = 1 + i;}
+                                                                                                        @i
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpName)
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.DisplayFor(modelItem => modelItem.AttendanceTimeLists[j].EmpCode)
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.Raw(Model.AttendanceTimeLists[j].InTimeAM)
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.Raw(Model.AttendanceTimeLists[j].OutTimePM)
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.Raw(Model.AttendanceTimeLists[j].SystemTime)
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.TextBoxFor(x => Model.AttendanceTimeLists[j].Timespent, new { @Id = "AttendanceTimeLists_" + j + "_Timespent", @class = "form-control", @style = "width:100px;", @readonly = "readonly" })
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.TextBoxFor(x => Model.AttendanceTimeLists[j].AdditionalTime, new { @Id = "AttendanceTimeLists_" + j + "_AdditionalTime", @style = "width:100px;", @class = "form-control", onkeyup = "CalculateEarn(" + j + ")", onkeypress = "return isDecimalNumberWithMinus(event)" })
+                                                                                                        @{showupdatebtn += 1;}
+                                                                                                    </td>
+                                                                                                    <td class="Center">
+                                                                                                        @Html.TextBoxFor(x => Model.AttendanceTimeLists[j].TotalTimeSpent, new { @Id = "AttendanceTimeLists_" + j + "_TotalTimeSpent", @style = "width:100px;", @class = "form-control", @readonly = "readonly" })
+                                                                                                    </td>
+                                                                                                                }
+                                                                                                            }
+                                       </tr>
+                                                                                                           }
+                                   @if (showupdatebtn > 0)
+                                   {
+                                       <tr>
+                                           <td colspan="8" style="text-align:center;">
+                                               <button type="submit" id="btnSaveAll" class="btn btn-success" name="SaveAll" value="saveall">Save</button>
+                                           </td>
+                                       </tr>
+                                   }
+                               </tbody>
+                           </table>
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+               }
+               else
+               {
+                 <div class="row">
+                   <div class="col-lg-12">
+                      <div class="card-body">
+                         <div class="table-responsive">
+                             <table id="DataTableId" class="table table-bordered table-striped">
+                                 <thead>
+                                     <tr class="bg-warning">
+                                         <th class="Center" style="width:5%;" rowspan="2">S.No.</th>
+                                         <th class="Center" style="width:10%;" rowspan="2">Date</th>
+                                         <th class="Center" style="width:24.5%;" rowspan="2">In Time</th>
+                                         <th class="Center" style="width:24.5%;" rowspan="2">Out Time</th>
+                                         <th class="Center" style="width:6%;" colspan="4">Time (Hr.)</th>
+                                     </tr>
+                                     <tr class="bg-warning">
+                                         <th class="Center" style="width:6%;">System</th>
+                                         <th class="Center" style="width:10%;">Actual Spent</th>
+                                         <th class="Center" style="width:10%;">Additional</th>
+                                         <th class="Center" style="width:10%;">Total</th>
+                                     </tr>
+                                 </thead>
+                                 <tbody>
+                                     @for (int j = 0; j < Model.AttendanceTimeLists.Count; j++)
+                                     {
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].ATID)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].Empid)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].WorkDate)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].IntIme)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].OutTime)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].Flag)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].TimespentM)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].AdditionalTimeM)
+                                         @Html.HiddenFor(x => Model.AttendanceTimeLists[j].TotalTimeSpentM)
+                                         <tr>
+                                             @if (Model.AttendanceTimeLists[j].Flag == 2)
+                                             {
+                                                 <td class="Center btn-success">
+                                                     @{ i = 1 + i;}
+                                                     @i
+                                                 </td>
+                                                 <td class="btn-success">
+                                                     @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                 </td>
+                                                 <td colspan="6" class="btn-success">
+                                                     @Html.Raw("Holiday - " + Model.AttendanceTimeLists[j].Holiday)
+                                                 </td>
+                                                         }
+                                                         else if (Model.AttendanceTimeLists[j].Flag == 3)
+                                                         {
+                                                             <td class="Center btn-primary">
+                                                                 @{ i = 1 + i;}
+                                                                 @i
+                                                             </td>
+                                                             <td class="btn-primary">
+                                                                 @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                             </td>
+                                                             <td colspan="6" class="btn-primary">
+                                                                 @Html.Raw("Leave for - " + Model.AttendanceTimeLists[j].Holiday)
+                                                             </td>
+                                                                     }
+                                                                     else if (Model.AttendanceTimeLists[j].Flag == 0)
+                                                                     {
+                                                                         if (Model.AttendanceTimeLists[j].DaysName == "Sun")
+                                                                         {
+                                                                             <td class="Center btn-success">
+                                                                                 @{ i = 1 + i;}
+                                                                                 @i
+                                                                             </td>
+                                                                             <td class="btn-success">
+                                                                                 @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                             </td>
+                                                                             <td colspan="6" class="btn-success">
+                                                                                 @Html.Raw("Holiday")
+                                                                             </td>
+                                                                                     }
+                                                                                     else
+                                                                                     {
+                                                                                         <td class="Center btn-danger">
+                                                                                             @{ i = 1 + i;}
+                                                                                             @i
+                                                                                         </td>
+                                                                                         <td class="btn-danger">
+                                                                                             @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                                         </td>
+                                                                                         <td colspan="6" class="btn-danger">
+                                                                                             @Html.Raw("Absent")
+                                                                                         </td>
+                                                                                                     }
+                                                                                                 }
+                                                                                                 else
+                                                                                                 {
+                                                                                                     <td class="Center">
+                                                                                                         @{ i = 1 + i;}
+                                                                                                         @i
+                                                                                                     </td>
+                                                                                                     <td>
+                                                                                                         @Html.Raw(Model.AttendanceTimeLists[j].WorkDate + "<br/>(" + Model.AttendanceTimeLists[j].DaysName + ")")
+                                                                                                     </td>
+                                                                                                     <td class="Center">
+                                                                                                         @Html.Raw(Model.AttendanceTimeLists[j].InTimeAM)
+                                                                                                     </td>
+                                                                                                     <td class="Center">
+                                                                                                         @Html.Raw(Model.AttendanceTimeLists[j].OutTimePM)
+                                                                                                     </td>
+                                                                                                     <td class="Center">
+                                                                                                         @Html.Raw(Model.AttendanceTimeLists[j].SystemTime)
+                                                                                                     </td>
+                                                                                                     <td class="Center">
+                                                                                                         @Html.TextBoxFor(x => Model.AttendanceTimeLists[j].Timespent, new { @Id = "AttendanceTimeLists_" + j + "_Timespent", @class = "form-control", @style = "width:100px;", @readonly = "readonly" })
+                                                                                                     </td>
+                                                                                                     <td class="Center">
+                                                                                                         @Html.TextBoxFor(x => Model.AttendanceTimeLists[j].AdditionalTime, new { @Id = "AttendanceTimeLists_" + j + "_AdditionalTime", @style = "width:100px;", @class = "form-control", onkeyup = "CalculateEarn(" + j + ")", onkeypress = "return isDecimalNumberWithMinus(event)" })
+                                                                                                         @{showupdatebtn += 1;}
+                                                                                                     </td>
+                                                                                                     <td class="Center">
+                                                                                                         @Html.TextBoxFor(x => Model.AttendanceTimeLists[j].TotalTimeSpent, new { @Id = "AttendanceTimeLists_" + j + "_TotalTimeSpent", @style = "width:100px;", @class = "form-control", @readonly = "readonly" })
+                                                                                                     </td>
+                                                                                                             }
+                                         </tr>
+                                                                                                             }
+                                     @if (showupdatebtn > 0)
+                                     {
+                                         <tr>
+                                             <td colspan="8" style="text-align:center;">
+                                                 <button type="submit" id="btnSaveAll" class="btn btn-success" name="SaveAll" value="saveall">Save</button>
+                                             </td>
+                                         </tr>
+                                     }
+                                 </tbody>
+                             </table>
+                         </div>
+                      </div>
+                   </div>
+                 </div>
+               }
+            }
+            else
+            {
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  No record found
+                </div>
+              </div>
+            }
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ViewPopupMessage" id="btnmessagepopup"></a>
+<div id="ViewPopupMessage" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center; color:red;" id="divmessage">
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <div style="text-align:center;">
+                            <button class="btn btn-primary" id="btnYes" data-dismiss="modal">
+                                OK
+                            </button>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $("#FromDate").inputmask("dd/mm/yyyy");
+        $("#ToDate").inputmask("dd/mm/yyyy");
+    </script>
+    <script>
+        $("#Btnsearch").click(function (e) {
+            $("#FromDatemsg").text("");
+            if ($("#FromDate").val() != "") {
+                if (isFutureDate($("#FromDate").val())) {
+                    $("#FromDatemsg").text("Future Date not Allowed");
+                    $("#FromDatemsg").removeClass("field-validation-valid");
+                    $("#FromDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#FromDatemsg").removeClass("field-validation-valid");
+                $("#FromDatemsg").addClass("field-validation-error");
+                $("#FromDatemsg").text("Please enter Date");
+            }
+
+            $("#ToDatemsg").text("");
+            var startdate = $("#ToDate").val();
+            var enddate = $("#ToDate").val();
+            if (startdate > enddate) {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("To Date must be greater than start date");
+                e.preventDefault();
+            }
+            if ($("#ToDate").val() != "") {
+                if (isFutureDate($("#ToDate").val())) {
+                    $("#ToDatemsg").text("Future Date not Allowed");
+                    $("#ToDatemsg").removeClass("field-validation-valid");
+                    $("#ToDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("Please enter Date");
+            }
+        })
+    </script>
+    <script>
+        function CalculateEarn(Id)
+        {
+            var AdditionalTime = $("#AttendanceTimeLists_"+Id+"_AdditionalTime").val() == "" ? 0.0 : parseFloat($("#AttendanceTimeLists_"+Id+"_AdditionalTime").val())
+            var Timespent = $("#AttendanceTimeLists_"+Id+"_Timespent").val() == "" ? 0.0 : parseFloat($("#AttendanceTimeLists_"+Id+"_Timespent").val())
+            var result = parseInt($("#AttendanceTimeLists_"+Id+"_Timespent").val().split('.')[0])*60
+            +
+                parseInt($("#AttendanceTimeLists_"+Id+"_Timespent").val().split('.')[1])
+            +AdditionalTime
+            ;
+           
+            var hours = Math.floor( result / 60);          
+            var minutes = result % 60;
+            //alert(result)
+            $("#AttendanceTimeLists_"+Id+"_TotalTimeSpent").val(hours+'.'+minutes);
+        }
+        function isDecimalNumberWithMinus(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 45 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+    </script>
+    <script>
+        function checkAll(ele) {
+            var checkboxes = document.getElementsByClassName('innercheckbox');
+            if (ele.checked) {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = true;
+                    }
+                }
+            } else {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    console.log(i)
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = false;
+                    }
+                }
+            }
+        }
+
+        function ChildcheckAll(ele) {
+            if (ele.checked) {
+                $(".ChildMainThChkId").prop('checked', true)
+            }
+            else
+            {
+                $(".ChildMainThChkId").prop('checked', false)
+            }
+        }
+        function ChildSingleCheck(ele) {
+            var TableRowCount = $('#DataTableId tbody').find("tr").length;
+            var Count = TableRowCount - 1;
+            var Count1 = 0;
+            for (var i = 0; i < Count; i++) {
+                if($("#ChkBoxID_"+i).is(':checked'))
+                {
+                    Count1 += 1;
+                }
+            }
+            if(Count1 != (TableRowCount-1))
+            {
+                $("#ChildMainThChkId").prop('checked', false)
+            }
+            if (Count1 == (TableRowCount - 1))
+            {
+                $("#ChildMainThChkId").prop('checked', true)
+            }
+        }
+        function AllCheck(countid) {
+
+            var SkillId = countid == "" ? 0 : parseInt(countid)
+            if ($("#AllCheckBox").is(':checked')) {
+                var CheckCount = $("input:checkbox").size()
+                if (CheckCount == 1) {
+                    $("#AllCheckBox").attr('checked', false)
+                }
+                else {
+                    $("input:checkbox").attr('checked', true)
+                    for (var i = 0; i <= SkillId; i++) {
+                        $("#Item_E_" + i + "_Check").attr('checked', true)
+                    }
+
+                }
+            }
+            else {
+                $("input:checkbox").attr('checked', false)
+
+            }
+        }
+        function CheckboxClicked(Id) {
+            var TableRowCount = $('#MBList_Table_Id tbody').find("tr").length;
+            var AllChecked = "";
+
+            if ($("#Item_E_" + Id + "_Check").is(':checked')) {
+                $("#Item_E_" + Id + "_Check").attr('checked', true)
+            }
+            else {
+                AllChecked = "No";
+                $("#Item_E_" + Id + "_Check").attr('checked', false)
+            }
+            if (AllChecked == "Yes") {
+                $("#AllCheckBox").attr('checked', true)
+            }
+            else {
+                $("#AllCheckBox").attr('checked', false)
+            }
+
+        }
+    </script>
+    <script>
+        //$("#btnSaveAll").click(function (e) {
+        //    $('.loaderimg').show();
+        //    var check_Box = "No";
+
+        //    var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+        //    for (var i = 0; i < checkboxes.length; i++) {
+        //        if (checkboxes[i].type == 'checkbox') {
+        //            if (checkboxes[i].checked == true) {
+        //                if (checkboxes[i].value != "on") {
+        //                    check_Box = "Yes";
+        //                    var fields = checkboxes[i].value.split('/');
+        //                }
+        //            }
+        //        }
+        //    }
+        //    if (check_Box == "No") {
+        //        e.preventDefault();
+        //        $("#divmessage").html("Please select atleast one record form list");
+        //        $('#btnmessagepopup')[0].click();
+
+        //        $('.loaderimg').hide();
+        //    }
+        //    if (check_Box == "Yes") {
+
+        //    }
+
+        //}
+        //        );
+    </script>
+    <script type="text/javascript">
+        var tableToExcel = (function () {
+            var uri = 'data:application/vnd.ms-excel;base64,'
+              , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns=""><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+              , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+              , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+            return function (table, name) {
+                if (!table.nodeType) table = document.getElementById(table)
+                var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+                window.location.href = uri + base64(format(template, ctx))
+            }
+        })()
+    </script>
+    <script>
+        $("#DDYear").change(function(){
+            var Months = ["January", "Febuary", "March","April","May","June","July","August","September","October","November","December"];
+            var loop;
+            var month = @DateTime.Now.Month;
+            var year = @System.DateTime.Now.Year;
+            var items;
+            if($("#DDYear").val() < year)
+            {
+                loop = 12
+            }
+            else
+            {
+                loop = month;
+            }
+            for(i= 0; i <= loop-1; i++)
+            {
+                items += "<option value='" + (i+1) + "'>" + Months[i] + "</option>";
+            }
+            $("#DDMonth").html("")
+            $("#DDMonth").html(items)
+        })
+
+    </script>
+    <script type="text/javascript">
+        function GeneratePDF(ExportDiv, ReportName, UrL) {
+            $('.loaderimg').show();
+            var test = "<html><head><title></title><meta http-equiv='Content-Type' content='text/html; charset=utf-8' /></head><body><div style='text-align:center;'>" +$('#' + ExportDiv).html() + "</body></html>";
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: '/PDF/printpdf',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Id: test, ReportName: ReportName, UrL: UrL }),
+
+                dataType: "json",
+
+                success: function (data) {
+                    var a = document.getElementById('PdfFileDownload'); //or grab it by tagname etc
+                    a.href = data;
+                    $('#PdfFileDownload')[0].click();
+
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+
+                }
+            });
+        }
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+

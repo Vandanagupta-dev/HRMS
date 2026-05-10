@@ -1,0 +1,361 @@
+﻿
+@{
+    ViewBag.Title = "SubSubDocumentType";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@{ int i = 0;}
+@model HRModel.SubSubDocumentTypeModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Sub Sub Document Type</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("SubSubDocumentType", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Sub Sub Document Type</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.SubSubDocumentSearch, "", new { @class = "form-control", @placeholder = "Type here to search" })
+                        </div>
+
+                        <div class="col-12 col-md-4 centerdiv_500">
+                            <button type="submit" class="btn btn-primary">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddDepartment" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+
+        @if (Model.SubSubDocumentTypeLists != null && Model.SubSubDocumentTypeLists.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S.No.</th>
+                                        <th class="Center" style="width:30%;">Document Type</th>
+                                        <th class="Center" style="width:30%;">Sub Document Type</th>
+                                        <th class="Center" style="width:30%;">Sub Sub Document Type</th>
+                                        <th class="Center" style="width:5%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.SubSubDocumentTypeLists)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.DocumentType
+                                            </td>
+                                            <td>
+                                                @item.SubDocumentType
+                                            </td>
+                                            <td>
+                                                @item.SubSubDocumentType
+                                            </td>
+                                            <td class="Center">
+                                                <a style="cursor:pointer;color:blue;" class="RemoveValidationErrorEdit" onclick="EditData('@item.SubSubDocumentId','@item.DocumentId','@item.SubDocumentId','@item.SubSubDocumentType')">Edit</a>
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="AddDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Sub Sub Document Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("SubSubDocumentType", "Admin", FormMethod.Post, new { @id = "form2" }))
+                {@Html.ValidationSummary(true)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.DropDownListFor(m => m.DocumentId, null, "--Select--", new { @required = "", @class = "form-control dd", @id = "DocumentId_1" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentId, "Please Select Document Type")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Sub Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.DropDownListFor(m => m.SubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @required = "", @class = "form-control dd", @id = "SubDocumentId_1" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.SubDocumentId, "Please Select Sub Document Type")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Sub Sub Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.TextBoxFor(m => m.SubSubDocumentType, "", new { @required = "", @class = "form-control txt", @maxlength = "100", @id = "txtDesignation", @placeholder = "Enter Sub Sub Document Type" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.SubSubDocumentType, "Please enter sub document type")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#EditDepartment" id="EditDepartmentId"></a>
+<div class="modal fade" id="EditDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Sub Sub Document Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("SubSubDocumentType", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(m => m.SubSubDocumentId, new { @id = "SubSubDocumentId_2" })
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.DropDownListFor(m => m.DocumentId, null, "--Select--", new { @class = "form-control", @required = "", @id = "DocumentId_2" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentId, "Please select document type")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Sub Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.DropDownListFor(m => m.SubDocumentId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", @required = "", @id = "SubDocumentId_2" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentId, "Please select sub document type")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Sub Sub Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.TextBoxFor(m => m.SubSubDocumentType, "", new { @class = "form-control", @maxlength = "100", @required = "", @id = "SubSubDocumentType_2", @placeholder = "Enter sub sub document type" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.SubSubDocumentType, "Please enter sub sub document type ")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+    $("#DocumentId_1").change(function () {
+        var Da = $("#DocumentId_1").val();
+        if (Da != "") {
+            $.getJSON('/Admin/GetSubDocument?DocumentId=' + Da, function (data) {
+                var items = '<option value>--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SubDocumentId_1').html("");
+                $('#SubDocumentId_1').html(items);
+            })
+        }
+        else {
+            var item1 = '<option value>--Select--</option>';
+            $('#SubDocumentId_1').html("");
+            $('#SubDocumentId_1').html(item1);
+        }
+    })
+    $("#DocumentId_2").change(function () {
+        var Da = $("#DocumentId_2").val();
+        if (Da != "") {
+            $.getJSON('/Admin/GetSubDocument?DocumentId=' + Da, function (data) {
+                var items = '<option value>--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SubDocumentId_2').html("");
+                $('#SubDocumentId_2').html(items);
+            })
+        }
+        else {
+            var item1 = '<option value>--Select--</option>';
+            $('#SubDocumentId_2').html("");
+            $('#SubDocumentId_2').html(item1);
+        }
+    })
+    </script>
+    
+    <script>
+        function EditData(SubSubDocumentId,DocumentId,SubDocumentId,SubDocumentType) {
+            $("#SubSubDocumentId_2").val(SubSubDocumentId);
+            $("#DocumentId_2").val(DocumentId)
+            var Da = $("#DocumentId_2").val();
+            if (Da != "") {
+                $.getJSON('/Admin/GetSubDocument?DocumentId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        if (result.Value == SubDocumentId)
+                        {
+                            items += "<option value='" + result.Value + "' selected>" + result.Text + "</option>";
+                        }
+                        else
+                        {
+                            items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                        }
+                    });
+                    $('#SubDocumentId_2').html("");
+                    $('#SubDocumentId_2').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubDocumentId_2').html("");
+                $('#SubDocumentId_2').html(item1);
+            }
+            $("#SubSubDocumentType_2").val(SubDocumentType)
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#EditDepartmentId")[0].click();
+        }
+    </script>
+
+}
+

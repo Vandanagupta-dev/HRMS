@@ -1,0 +1,259 @@
+﻿@model HRModel.Common.SalesBookModel
+@using System.Globalization;
+@{CultureInfo cultureInfo = new CultureInfo("hi-IN");}
+@{
+    ViewBag.Title = "SalesBook";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Sale Book</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" id="Autoheight1">
+            <main class="container clear" style="max-width:unset!important;">
+                <div style="margin:auto; border:1px solid gray; padding:5px;">
+                    @using (Html.BeginForm("SalesBook", "Common", FormMethod.Get))
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-1">
+                                    <label class="form-control-label"><b>Fin&nbsp;Year</b></label>
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.DropDownList("SearchFinYear", null, new { @data_val = "true", @class = "form-control", style = "width:100%;" })
+                                </div>
+                                <div class="col-md-1">
+                                    <label class="form-control-label"><b>Month</b></label>
+                                </div>
+                                <div class="col-md-2">
+                                    @Html.DropDownList("SearchMonth", null, new { @data_val = "true", @class = "form-control", style = "width:100%;" })
+                                </div>
+                                <div class="col-md-1">
+                                    <label class="form-control-label"><b>Client</b></label>
+                                </div>
+                                <div class="col-md-5">
+                                    @Html.TextBoxFor(m => m.SearchClientDetail, new { @class = "form-control", @style = "width:100%;" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-1">
+                                    <label class="form-control-label"><b>HSN Code</b></label>
+                                </div>
+                                <div class="col-md-5">
+                                    @Html.DropDownList("SearchHSN_Code", null, "--All--", new { @class = "form-control", style = "width:100%;" })
+                                </div>
+                                <div class="col-md-1">
+                                    <label class="form-control-label"><b>Report Type</b></label>
+                                </div>
+                                <div class="col-md-5">
+                                    @Html.DropDownList("SearchReportType", null, new { @class = "form-control", style = "width:100%;" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12" style="text-align:center;">
+                                <button type="submit" class="btn btn-primary" name="btnsearch" value="Search">
+                                    Search
+                                </button>
+                                @Html.HiddenFor(m => m.CurrentDate)
+                                <span class="btn btn-primary" style="cursor:pointer;color:white;" onclick="OpenPopupForUpdate(0)">
+                                    @Html.Raw("Add New")
+                                </span>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div id="DataListDivId">
+                    @if (Model.SalesBookDetailsList != null && Model.SalesBookDetailsList.Count != 0)
+                    {
+                        <div class="animated fadeIn">
+                            <div id="DivExport" style="text-align:right;">
+                                <a onclick="tableToExcel('bootstrap-data-table', 'CommonReport')" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>
+                                <a onclick="GeneratePDF('ExporttoPDFDiv', 'CommonReport', '@Request.Url.Scheme://@Request.Url.Authority@Request.Url.AbsolutePath');" style="cursor:pointer;"><img src="~/images/pdf.jpg" width="25" height="25" /></a>
+                                <a id="PdfFileDownload" href="#" target="_blank" download></a>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12" id="ExporttoPDFDiv">
+                                    @Html.Partial("_SalesBookData")
+                                </div>
+                            </div>
+                        </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            if (Model.btnsearch == "Search")
+                                                            {
+                                                                <div class="text-center">
+                                                                    <span>No record found</span>
+                                                                </div>
+                                                            }
+                                                        }
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<a data-target="#SaleBookDivPoup" data-toggle="modal" id="SaleBookDivPoupId"></a>
+<div class="modal fade" id="SaleBookDivPoup" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="SalesBookDetail">
+                    @Html.Partial("_UpdateSalesBook")
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <style>
+        .ui-autocomplete {
+            position: absolute;
+            cursor: default;
+            z-index: 4000 !important;
+        }
+    </style>
+    <style>
+        .ui-autocomplete {
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: absolute;
+        }
+
+        * html .ui-autocomplete {
+            height: 100px;
+        }
+    </style>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+    <script>
+        $("#SearchFinYear").change(function () {
+            var SearchFinYear = $("#SearchFinYear").val();
+            var SearchMonth = $("#SearchMonth").val();
+            if (SearchFinYear != "") {
+                $.getJSON('/Common/GetHSN_Code?FinYear=' + SearchFinYear + '&Month=' + SearchMonth, function (data) {
+                    var items = '<option value>--All--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SearchHSN_Code').html("");
+                    $('#SearchHSN_Code').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--All--</option>';
+                $('#SearchHSN_Code').html("");
+                $('#SearchHSN_Code').html(item1);
+            }
+        })
+        $("#SearchMonth").change(function () {
+            var SearchFinYear = $("#SearchFinYear").val();
+            var SearchMonth = $("#SearchMonth").val();
+            if (SearchFinYear != "") {
+                $.getJSON('/Common/GetHSN_Code?FinYear=' + SearchFinYear + '&Month=' + SearchMonth, function (data) {
+                    var items = '<option value>--All--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SearchHSN_Code').html("");
+                    $('#SearchHSN_Code').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--All--</option>';
+                $('#SearchHSN_Code').html("");
+                $('#SearchHSN_Code').html(item1);
+            }
+        })
+    </script>
+    <script>
+        function OpenPopupForUpdate(SaleBookId) {
+            $('.loaderimg').show();
+            $("#SalesBookDetail").load('/Common/GetSalesBookForUpdate?SaleBookId=' + SaleBookId, function (responseTxt, statusTxt, xhr) {
+                $("#SaleBookId").text(SaleBookId);
+                if (SaleBookId == 0) {
+                    $("#largeModalLabel").text("Add New Sale Book");
+                    $("#SalesDate_Txt").val($("#CurrentDate").val());
+                    $('#ClientId').val("");
+                    $("#SubmitBtnID1").text("Submit & Close");
+                    $("#SubmitBtnID").show();                  
+                    $.getJSON('/Common/billnoAutomatically', function (data1) {
+                        $("#ConsolidateBillNo").val(data1.consdaet);
+                        $("#ForTheYearBillNo").val(data1.yearbillno);
+                        $("#ReportingBillNo").val(/*$("#ConsolidateBillNo").val() + "/" +*/ $("#ForTheYearBillNo").val());                        
+                        $.getJSON('/Common/GetBillNo_New?Date=' + $('#SalesDate_Txt').val() + '&ReportingBillNo=' + $('#ReportingBillNo').val(), function (rsp1) {
+                            $('#BillNo').val(rsp1);
+                        })
+                    });
+                }
+                else {
+                    $("#largeModalLabel").text("Edit Sale Book");
+                    $("#SubmitBtnID1").text("Update");
+                    $("#SubmitBtnID").hide();
+                }
+                $('.loaderimg').hide();
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+                $("#SaleBookDivPoupId")[0].click();
+            });
+
+        }
+    </script>
+
+    <script>
+        var tableToExcel = (function () {
+            var uri = 'data:application/vnd.ms-excel;base64,'
+              , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns=""><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+              , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+              , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+            return function (table, name) {
+                if (!table.nodeType) table = document.getElementById(table)
+                var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+                window.location.href = uri + base64(format(template, ctx))
+            }
+        })()
+        function GeneratePDF(ExportDiv, ReportName, UrL) {
+            $('.loaderimg').show();
+            var test = "<html><head><title></title><link href='@Request.Url.Scheme://@Request.Url.Authority/assets/scss/bootstrap/bootstrap.css' rel='stylesheet' /></head><body><div style='text-align:center;'>" + $('#' + ExportDiv).html() + "</body></html>";
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: '/PDF/printpdf',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Id: test, ReportName: ReportName, UrL: UrL }),
+                dataType: "json",
+                success: function (data) {
+                    var a = document.getElementById('PdfFileDownload'); //or grab it by tagname etc
+                    a.href = data;
+                    $('#PdfFileDownload')[0].click();
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                }
+            });
+        }
+    </script>
+}

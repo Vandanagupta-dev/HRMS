@@ -1,0 +1,342 @@
+﻿@{
+    ViewBag.Title = "OtherDetailApproval";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.UserOtherDetailModel
+@{ Session["ProfileBack"] = Request.Url.AbsoluteUri;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>User Other Detail for Approval</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("OtherDetailApproval", "Admin", FormMethod.Get))
+            {   <div class="row">
+                <div class="col-lg-12">
+                    <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                    <div class="col-12 col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                    </div>
+                    <div class="col col-md-2"><label class="form-control-label">Status</label></div>
+                    <div class="col-12 col-md-3">
+                        @Html.DropDownListFor(x => x.ApprovedId, null, new { @class = "form-control", @data_val = false })
+                    </div>
+                    <div class="col col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                    </div>
+
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @using (Html.BeginForm("OtherDetailApproval", "Admin", FormMethod.Post))
+            {
+                if (Model.UserOtherDetailLists != null && Model.UserOtherDetailLists.Count != 0)
+                {
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="DataTableId" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning" style="font-size:13px;">
+                                            <th class="Center" style="width:8%">S. No.</th>
+                                            <th class="Center" style="width:20%">User Name</th>
+                                            <th class="Center" style="width:20%">Type</th>
+                                            <th class="Center" style="width:55%">Detail</th>
+                                            <th class="Center" style="width:10%">Document </th>
+                                            <th style="width:15%;" class="Th_Item_E">
+                                                Select All <input id="ChildMainThChkId" type="checkbox" onchange="ChildcheckAll(this)" name="chk[]" />
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (int j = 0; j < Model.UserOtherDetailLists.Count; j++)
+                                        {
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].UpdateId)
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].EmpId)
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].DetailTypeName)
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].DetailType)
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].RefDocument)
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].EmpName)
+                                            @Html.HiddenFor(x => Model.UserOtherDetailLists[j].Status)
+                                            <tr style="font-size:12px;">
+                                                <td class="Center">
+                                                    @{ i = 1 + i;}
+                                                    @i
+                                                </td>
+                                                <td>
+                                                    <a style="cursor:pointer;color:blue;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("UserProfile", "PersonalInfo",new { @EmpId =Model.UserOtherDetailLists[j].EmpId})'">@Html.DisplayFor(modelItem => modelItem.UserOtherDetailLists[j].EmpName)</a>
+
+                                                </td>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => modelItem.UserOtherDetailLists[j].DetailTypeName)
+                                                </td>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => modelItem.UserOtherDetailLists[j].DetailType)
+                                                </td>
+
+                                                <td class="Center">
+                                                    @if (Model.UserOtherDetailLists[j].RefDocument != null)
+                                                    {
+                                                        <a class="Pointer" style="color:blue;" href="@Model.UserOtherDetailLists[j].RefDocument" target="_blank">View</a>
+                                                    }
+
+                                                </td>
+                                                <td class="Center">
+                                                    @if (Model.UserOtherDetailLists[j].Status == "Pending")
+                                                    {
+                                                        @*<span id="LblCountCheckBox_@j" style="display:none;">1</span>
+                                <input type="checkbox" class="ChildMainThChkId" id="ChkBoxID_@j" name="Modal.UserOtherDetailLists[j].checkbox" value="@Model.UserOtherDetailLists[j].UpdateId" onchange="ChildSingleCheck(this)" />*@
+                                                        @Html.CheckBoxFor(x => Model.UserOtherDetailLists[j].ApprovedId, new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + @j, @onchange = "ChildSingleCheck(this)" })
+                                                    }
+                                                    else
+                                                    {
+                                                        <span id="LblCountCheckBox_@j" style="display:none;">0</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                                        }
+                                        @if (Model.UserOtherDetailLists.Where(x => x.Status == "Pending").Count() > 0)
+                                        {
+                                            <tr>
+                                                <td colspan="8" style="text-align:center;">
+                                                    <button type="submit" id="btnSaveAll" class="btn btn-success" name="SaveAll" value="saveall">Approve</button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                                                }
+
+                                                else
+                                                {
+                                                    @Html.Partial("_NorecordAlertlPartial")
+                                                    }
+
+                                                }
+    </div>
+</div>
+<a data-toggle="modal" data-target="#ViewPopupMessage" id="btnmessagepopup"></a>
+<div id="ViewPopupMessage" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center; color:red;" id="divmessage">
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <div style="text-align:center;">
+                            <button class="btn btn-primary" id="btnYes" data-dismiss="modal">
+                                OK
+                            </button>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function checkAll(ele) {
+            var checkboxes = document.getElementsByClassName('innercheckbox');
+            if (ele.checked) {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = true;
+                    }
+                }
+            } else {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    console.log(i)
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = false;
+                    }
+                }
+            }
+        }
+        //function ChildcheckAll(ele) {
+        //    var checkboxes = document.getElementsByClassName('Childinnercheckbox');
+        //    if (ele.checked) {
+        //        for (var i = 0; i < checkboxes.length; i++) {
+        //            if (checkboxes[i].type == 'checkbox') {
+        //                checkboxes[i].checked = true;
+        //            }
+        //        }
+        //    } else {
+        //        for (var i = 0; i < checkboxes.length; i++) {
+        //            console.log(i)
+        //            if (checkboxes[i].type == 'checkbox') {
+        //                checkboxes[i].checked = false;
+        //            }
+        //        }
+        //    }
+        //}
+        function ChildcheckAll(ele) {
+            if (ele.checked) {
+                $(".ChildMainThChkId").prop('checked', true)
+            }
+            else {
+                $(".ChildMainThChkId").prop('checked', false)
+            }
+        }
+        function ChildSingleCheck(ele) {
+            var TableRowCount = $('#DataTableId tbody').find("tr").length;
+            var Count = TableRowCount - 1;
+            var Count1 = 0;
+            for (var i = 0; i < Count; i++) {
+                if ($("#ChkBoxID_" + i).is(':checked')) {
+                    Count1 += 1;
+                }
+            }
+            if (Count1 != (TableRowCount - 1)) {
+                $("#ChildMainThChkId").prop('checked', false)
+            }
+            if (Count1 == (TableRowCount - 1)) {
+                $("#ChildMainThChkId").prop('checked', true)
+            }
+        }
+        function AllCheck(countid) {
+
+            var SkillId = countid == "" ? 0 : parseInt(countid)
+            if ($("#AllCheckBox").is(':checked')) {
+                var CheckCount = $("input:checkbox").size()
+                if (CheckCount == 1) {
+                    $("#AllCheckBox").attr('checked', false)
+                }
+                else {
+                    $("input:checkbox").attr('checked', true)
+                    for (var i = 0; i <= SkillId; i++) {
+                        $("#Item_E_" + i + "_Check").attr('checked', true)
+                    }
+
+                }
+            }
+            else {
+                $("input:checkbox").attr('checked', false)
+
+            }
+        }
+        function CheckboxClicked(Id) {
+            var TableRowCount = $('#MBList_Table_Id tbody').find("tr").length;
+            var AllChecked = "";
+
+            if ($("#Item_E_" + Id + "_Check").is(':checked')) {
+                $("#Item_E_" + Id + "_Check").attr('checked', true)
+            }
+            else {
+                AllChecked = "No";
+                $("#Item_E_" + Id + "_Check").attr('checked', false)
+            }
+            if (AllChecked == "Yes") {
+                $("#AllCheckBox").attr('checked', true)
+            }
+            else {
+                $("#AllCheckBox").attr('checked', false)
+            }
+
+        }
+    </script>
+    <script>
+        //function AllCheck() {
+        //    if ($("#AllCheckBox").is(':checked')) {
+        //        var CheckCount = $("input:checkbox").size()
+        //        alert(CheckCount);
+        //        if (CheckCount == 1) {
+        //            $("#AllCheckBox").attr('checked', false)
+        //        }
+        //        else {
+        //            $("input:checkbox").attr('checked', true)
+        //        }
+        //    }
+        //    else {
+        //        $("input:checkbox").attr('checked', false)
+        //    }
+        //}
+    </script>
+    <script>
+        $("#btnSaveAll").click(function (e) {
+            $('.loaderimg').show();
+            var check_Box = "No";
+
+            var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    if (checkboxes[i].checked == true) {
+                        if (checkboxes[i].value != "on") {
+                            check_Box = "Yes";
+                            var fields = checkboxes[i].value.split('/');
+                        }
+                    }
+                }
+            }
+            if (check_Box == "No") {
+                e.preventDefault();
+                $("#divmessage").html("Please select atleast one record for approval");
+                $('#btnmessagepopup')[0].click();
+
+                $('.loaderimg').hide();
+            }
+            if (check_Box == "Yes") {
+
+            }
+
+        }
+                );
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

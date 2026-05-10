@@ -1,0 +1,407 @@
+﻿@model HRModel.Admin.HolidayMasterModel
+@{
+    ViewBag.Title = "HolidayMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Holiday Master</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("HolidayMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    @*<div class="col-md-1"></div>*@
+                    <div class="col-md-2">
+                        <label for="text-input" class="form-control-label">Month</label>
+                        @Html.DropDownListFor(x => x.Month, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    @*<div class="col-md-1"></div>*@
+                    <div class="col-md-2">
+                        <label for="text-input" class="form-control-label">Year</label>
+                        @Html.DropDownListFor(x => x.Year, null, "--Select--", new { @required = "", @class = "form-control" })
+                    </div>
+                    @*<div class="col-md-1"></div>*@
+                    <div class="col-md-2">
+                        <label for="text-input" class="form-control-label">Pertain to</label>
+                        @Html.DropDownListFor(x => x.Pertainto, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    @*<div class="col-md-1"></div>*@
+                    <div class="col-md-3">
+                        <label for="text-input" class="form-control-label">Holiday Type</label>
+                        @Html.DropDownListFor(
+       x => x.HolidayType,
+       ViewBag.HolidayType as List<SelectListItem>,
+      
+       new { @class = "form-control" }
+   )
+
+                    </div>
+                    <div class="col-md-3 centerdiv_500 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                           Search
+                        </button>
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddNewHoliday">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.HoliDayList!=null && Model.HoliDayList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                @{int i = 0; }
+                                @if (Model.HoliDayList.Count != 0)
+                                {
+                                    {
+                                        var typeId = Model.HoliDayList
+                                            .Where(x => x.TypeHolidayId == Model.TypeHolidayId)
+                                            .Select(x => x.HolidayTypeId)
+                                            .FirstOrDefault();
+
+                                        //var holidayType = Model.HoliDayList
+                                        //    .Where(x => x.HoliDayDate == item.HoliDayDate)
+                                        //    .Select(x => x.HolidayType)
+                                        //    .FirstOrDefault();
+                                    }
+
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%">
+                                            S.&nbsp;No.
+                                        </th>
+                                        <th class="Center" style="width:10%">
+                                            Holiday&nbsp;Date
+                                        </th>
+                                        <th class="Center" style="width:30%">
+                                            Holiday
+                                        </th>
+                                        @*<th class="Center" style="width:30%">
+                    Holiday &nbsp;Type
+                </th>*@
+                                        <th class="Center" style="width:45%">
+                                            Pertain&nbsp;to
+                                        </th>
+                                        <th class="Center" width=":10%">
+                                            Action
+                                        </th>
+                                    </tr>
+                                    var HolidayType = Model.HoliDayList.Select(x => new { x.HoliDayDate, }).Distinct();
+                                    foreach (var item in HolidayType.Distinct())
+                                    {
+                                        <tr>
+                                            <td class="Center" style="vertical-align:middle">
+                                                @{i = 1 + i; }
+                                                @i
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle">
+                                                @string.Format("{0:d}", @item.HoliDayDate)
+                                            </td>
+                                            <td style="vertical-align:middle">
+                                                @{var Holiday_N = Model.HoliDayList.Where(x => x.HoliDayDate == @item.HoliDayDate).Select(x => x.Holiday).FirstOrDefault(); }
+                                                @Holiday_N
+                                            </td>
+
+                                            <td style="vertical-align:middle">
+                                                @{var List_Ab = Model.HoliDayList.Where(x => x.HoliDayDate == @item.HoliDayDate).Select(x => new { x.HolidayTypeName, x.HolidayTypeId }).ToList();}
+
+                                                @for (int r = 0; r < List_Ab.Count(); r++)
+                                                {
+                                                    <span style="display:none" class="SpanForId_@i">@List_Ab[r].HolidayTypeId</span>
+                                                }
+
+                                                @for (int l = 0; l < List_Ab.Count(); l++)
+                                                {
+
+                                                    <span class="text-info">
+                                                        @List_Ab[l].HolidayTypeName
+
+                                                    </span>
+                                                    if (l < List_Ab.Count() - 1)
+                                                    {
+                                                        <span>,</span>
+                                                    }
+
+                                                }
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle">
+                                                @{
+                                                    // Variable name changed to 'currentHolidayTypeId' to avoid scope conflict
+                                                    var currentHolidayTypeId = Model.HoliDayList
+                                                        .Where(x => x.HoliDayDate == item.HoliDayDate)
+                                                        .Select(x => x.TypeHolidayId)
+                                                        .FirstOrDefault();
+
+                                                    var firstPertainToId = Model.HoliDayList
+                                                        .Where(x => x.HoliDayDate == item.HoliDayDate)
+                                                        .Select(x => x.HolidayTypeId)
+                                                        .FirstOrDefault();
+                                                }
+
+                                                @* Inside your foreach loop in the table *@
+                                                <a class="RemoveValidationErrorEdit"
+                                                   data-toggle="modal"
+                                                   data-target="#EditHoliday"
+                                                   style="cursor:pointer;color:blue"
+                                                   onclick="EditData('@item.HoliDayDate.ToString("dd/MM/yyyy")', '@Holiday_N', @i, '@currentHolidayTypeId')">
+                                                    Edit
+                                                </a>
+                                            </td>
+
+                                            @*<td class="Center" style="vertical-align:middle">
+                        <a class="RemoveValidationErrorEdit" data-toggle="modal" data-target="#EditHoliday" style="cursor:pointer;color:blue" onclick="EditData('@item.HoliDayDate.ToString("dd/MM/yyyy")','@Holiday_N',@i,'@HolidayType')">Edit</a>
+                    </td>*@
+                                        </tr>
+                                    }
+
+                                }
+                                else
+                                {
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            No record found
+                                        </div>
+                                    </div>
+                                }
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+
+<div class="modal fade" id="AddNewHoliday" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Add Holiday</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("HolidayMaster", "Admin", FormMethod.Post, new { @id = "Form1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Holiday&nbsp;Date</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.HolidayDate, new { @required = "", @class = "form-control txt", @maxlength = "100", @placeholder = "Enter Holiday Date" })
+                            @Html.ValidationMessageFor(x => x.HolidayDate, "Please Enter Holiday Date")
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Holiday</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.HoliDayName, new { @required = "", @class = "form-control txt", @maxlength = "100", @placeholder = "Enter Holiday Name" })
+                            @Html.ValidationMessageFor(x => x.HoliDayName, "Please Enter Holiday Name")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            Holiday Type
+                        </div>
+                        <div class="col-md-8">
+                            @Html.DropDownListFor(
+                                m => m.HolidayType,
+                                ViewBag.HolidayType as List<SelectListItem>,
+                                new { @class = "form-control", @required = "" }
+                            )
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            Pertain to
+                        </div>
+                    </div>
+                    @for (int j = 0; j < ViewBag.Pertainto.Count; j++)
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="offset-3 col-md-1">
+                                    @Html.HiddenFor(x => Model.TypeData[j].TypeId, new { @Value = ViewBag.Pertainto[j].Value })
+                                    @Html.CheckBoxFor(x => Model.TypeData[j].IsCheked, new { @onclick = "CheckboxClicked(" + j + ")" })
+                                </div>
+                                <div class="col-md-7">
+                                    @ViewBag.Pertainto[j].Text
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="EditHoliday" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Update Holiday</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UpdateHoliday", "Admin", FormMethod.Post, new { @id = "Form2" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Holiday&nbsp;Date</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.HolidayDate, new { @required = "", @class = "form-control txt", @maxlength = "100", @placeholder = "Enter Holiday Date", @id = "txtHolidaydate" })
+                            @Html.ValidationMessageFor(x => x.HolidayDate, "Please Enter Holiday Date")
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4"><label for="text-input" class="form-control-label">Holiday</label></div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(m => m.HoliDayName, new { @id = "txtHolidayName", @required = "", @class = "form-control txt", @maxlength = "100", @placeholder = "Enter Holiday Name" })
+                            @Html.ValidationMessageFor(x => x.HoliDayName, "Please Enter Holiday Name")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="col-md-4"><label for="text-input" class="form-control-label">Holiday Type</label></div>
+                         
+                        </div>
+                        <div class="col-md-8">
+                            @Html.DropDownListFor(
+                                m => m.HolidayType,
+                                ViewBag.HolidayType as List<SelectListItem>,
+                               
+                                new { @class = "form-control", @required = "", @id= "txttypeHoliday" }
+                            )
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            Pertain to
+                        </div>
+                    </div>
+                    @for (int j = 0; j < ViewBag.Pertainto.Count; j++)
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="offset-3 col-md-1">
+                                    @Html.HiddenFor(x => Model.TypeData[j].TypeId, new { @Value = ViewBag.Pertainto[j].Value })
+                                    @Html.CheckBoxFor(x => Model.TypeData[j].IsCheked, new { @id = "CheckId_" + @ViewBag.Pertainto[j].Value, @onclick = "CheckboxClicked(" + j + ")" })
+                                </div>
+                                <div class="col-md-7">
+                                    @ViewBag.Pertainto[j].Text
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Update</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery-ui-1.12.1.js"></script>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#HolidayDate").inputmask("dd/mm/yyyy");
+        });
+    </script>
+
+<script>  
+    function EditData(UpdateHolidayDate, Holiday, rowIndex, HolidatypeId) {
+        // 1. Set Basic Fields
+        $("#txtHolidaydate").val(UpdateHolidayDate);
+        $("#txtHolidayName").val(Holiday);
+
+        // 2. Set Holiday Type Dropdown (GH/RH)
+        if (HolidatypeId) {
+            // Use .trim() to remove hidden spaces and .change() to trigger UI updates
+            $("#txttypeHoliday").val(HolidatypeId.trim()).change();
+        } else {
+            $("#txttypeHoliday").val(""); // Set to default/All
+        }
+
+        // 3. Reset all Checkboxes first
+        $('#EditHoliday input[type="checkbox"]').prop('checked', false);
+
+        // 4. Set PertainTo Checkboxes
+        $('.SpanForId_' + rowIndex).each(function () {
+            var pertainId = $(this).text().trim();
+            $("#EditHoliday #CheckId_" + pertainId).prop('checked', true);
+        });
+    }
+    //function EditData(UpdateHolidayDate, Holiday,  TypeHoliday) {
+    //    debugger;
+    //        $("#UpdateHolidayDate").val(UpdateHolidayDate)
+    //        $("#txtHolidaydate").val(UpdateHolidayDate)
+    //        $("#txtHolidayName").val(Holiday)
+    //    alert(TypeHoliday)
+    //        $("#txttypeHoliday").val(TypeHoliday)
+
+    //        $(".Re").each(function () {
+    //            if($(this).is(':checked'))
+    //            {
+    //                $(this).prop('checked', false)
+    //            }
+    //        })
+
+    //        $('.SpanForId_' + i).each(function () {
+    //            text = $(this).text()
+    //            $("#CheckId_" + text).prop('checked', true)
+    //        })
+    //    }
+</script>
+}

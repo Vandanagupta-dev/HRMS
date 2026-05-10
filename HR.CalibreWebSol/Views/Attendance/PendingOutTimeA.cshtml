@@ -1,0 +1,206 @@
+﻿@{
+    ViewBag.Title = "PendingOutTimeA";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.OuttimeModel
+
+<link href="~/Content/table-responsive.css" rel="stylesheet" />
+
+<label id="lblgoogleapikey" style="display:none;">@HR.DBService.PhysicalFilePath.GoogleApiKey</label>
+<script>
+    var GOOGLE_MAP_KEY = $("#lblgoogleapikey").text();
+    function loadScript() {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://maps.googleapis.com/maps/api/js?' + '&key=' + GOOGLE_MAP_KEY + '&sensor=true';
+        document.body.appendChild(script);
+    }
+    window.onload = loadScript();
+
+</script>
+<script src="~/assets/js/geolocation.js"></script>
+<div id="map-canvas"></div>
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pending Out Time of Employee</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @using (Html.BeginForm("PendingOutTimeA", "Attendance", FormMethod.Post))
+        {
+            @Html.HiddenFor(model => model.gUILocation, new { @class = "textbox", style = "width:100%;" })
+            @Html.HiddenFor(model => model.gUILatitude, new { @class = "textbox" })
+            @Html.HiddenFor(model => model.gUILongitude, new { @class = "textbox" })
+            @Html.AntiForgeryToken()
+            if (Model.OutTimePendingList != null && Model.OutTimePendingList.Count != 0)
+            {
+                if (ViewBag.CheckOutTimeP != null || ViewBag.CheckOutTime != 0)
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped" style="width:100%;" id="OutPendingtbl">
+                                        <thead>
+                                            <tr class="bg-warning">
+                                                <th class="Center" style="width:5%;">S. No.</th>
+                                                <th class="Center" style="width:15%;">Employee</th>
+                                                <th class="Center" style="width:30%;">Location</th>
+                                                <th class="Center" style="width:10%;">Work Date</th>
+                                                <th class="Center" style="width:5%;">In Time</th>
+                                                <th class="Center" style="width:35%;">Out Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (int i = 0; i < Model.OutTimePendingList.Count; i++)
+                                            {
+                                                <tr>
+                                                    <td data-label="S. No." class="Center">
+                                                        @(i + 1)
+                                                    </td>
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].ID)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].EmpId)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].EmpName)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].InTime)
+                                                    @Html.HiddenFor(modelItem => modelItem.OutTimePendingList[i].InTimeLocationId)
+                                                    <td data-label="Employee">
+                                                        @Html.DisplayFor(modelItem => modelItem.OutTimePendingList[i].EmpName)
+                                                    </td>
+                                                    <td data-label="Location">
+                                                        @Html.DisplayFor(modelItem => modelItem.OutTimePendingList[i].InTimeLocation)
+                                                    </td>
+                                                    <td data-label="Work Date" class="Center">
+                                                        @Html.Raw(Model.OutTimePendingList[i].WrkDate)
+                                                        @Html.HiddenFor(x => Model.OutTimePendingList[i].WrkDate, new { @class = "form-control" })
+                                                    </td>
+                                                    <td data-label="In Time" class="Center">
+                                                        @Html.Raw(Model.OutTimePendingList[i].InTime)
+                                                        @Html.HiddenFor(x => Model.OutTimePendingList[i].InTime, new { @class = "form-control" })
+                                                    </td>
+                                                    <td data-label="Out Time" class="Center">
+                                                        <div class="row" style="margin-right:unset!important;">
+                                                            <div class="col-md-12">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTimeLocationId", (SelectList)ViewBag.OutTimeLocationId, "Select Location", new { @class = "form-control", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTimeLocationId, "*")
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" style="margin-right:unset!important;">
+                                                            <div class="col-md-4" style="padding-top:10px;">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTime_HH", (SelectList)ViewBag.OutTime_HH, "HH", new { @class = "form-control", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTime_HH, "*")
+                                                            </div>
+                                                            <div class="col-md-4" style="padding-top:10px;">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTime_MM", (SelectList)ViewBag.OutTime_MM, "MM", new { @class = "form-control", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTime_MM, "*")
+                                                            </div>
+                                                            <div class="col-md-4" style="padding-top:10px;">
+                                                                @Html.DropDownList("OutTimePendingList[" + i + "].OutTime_TT", (SelectList)ViewBag.OutTime_TT, "TT", new { @class = "form-control", @style = "width:100%;", required = "" })
+                                                                @Html.ValidationMessageFor(model => model.OutTimePendingList[i].OutTime_TT, "*")
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            No record found
+                        </div>
+                    </div>
+                }
+                <div class="col-md-12">
+                    <center><button type="submit" class="btn btn-success" value="PendingOuttime" name="cmd">Update</button></center>
+                </div>
+            }
+        }
+
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#PendingOuttime" id="PendingOuttimeId"></a>
+<div id="PendingOuttime" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 style="color:black">Alert</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12 Center">
+                        <span style="color:red;">Your out time has been updated successfully.</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 Center">
+                        <center><button type="submit" class="btn btn-success" data-dismiss="modal" onclick="location.href='@Url.Action("Landing", "Home")'">OK</button></center>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            geoFindMe();
+        });
+    </script>
+    <script>
+        function SetDetail(date) {
+            $.ajax({
+                type: "GET",
+                url: '/Admin/GetPendingOutTimeDateWise',
+                data: { date: date },
+                dataType: "json",
+                success: function (data) {
+                    var row = "";
+                    $.each(data, function (index, item) {
+                        var sno = index + 1;
+                        if (item.InTimeLocation != null) {
+                            row += "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.InTimeLocation + "</td><td style='text-align:center'>" + item.InTime + "</td><td style='text-align:left'>" + (item.OutTime == null ? "" : item.OutTime) + "</td><td style='text-align:left'>" + item.WrkDate + "</td></tr>";
+                        }
+                        else {
+                            row += "<tr><td style='text-align:center'>" + sno + "</td><td style='word-break:break-word;text-align:left'>" + item.InTimeLocation + "</td><td style='text-align:center'>" + item.InTime + "</td><td style='text-align:left'>" + (item.OutTime == null ? "" : item.OutTime) + "</td><td style='text-align:left'>" + item.WrkDate + "</td></tr>";
+                        }
+                    });
+                    $("#AttchComment").html(row);
+                },
+                error: function (result) {
+                    alert("Error");
+                }
+            });
+        }
+    </script>
+
+    @if (Convert.ToString(TempData["Message"]) == "Yes")
+    {
+        <script>
+            $(document).ready(function () {
+                $('#PendingOuttimeId')[0].click();
+            });
+        </script>
+    }
+    <script type="text/javascript">
+        $(document).keydown(function (e) {
+            if (e.keyCode == 27 || e.keyCode == 13)
+                return false;
+        })
+    </script>
+}

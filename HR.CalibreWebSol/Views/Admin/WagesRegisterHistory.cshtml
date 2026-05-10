@@ -1,0 +1,148 @@
+﻿@model HRModel.Admin.WagesRegisterModel
+@{
+    ViewBag.Title = "Wages Register History";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+    // Cast ViewBag to dynamic type
+    var historyList = ViewBag.HistoryList as dynamic;
+    var currentData = ViewBag.CurrentData as dynamic;
+}
+<style>
+    .table tr {
+        height: 18px;
+    }
+</style>
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Wages Register History</h1>
+                <h6>Team Member : @ViewBag.username | Fin Year: @ViewBag.FinYear | Month: @ViewBag.MonthSrNo</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content mt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+
+                <div class="card-body">
+                    @if (ViewBag.CurrentData != null)
+                    {
+                        <div class="alert alert-info">
+                            Last Updated on @ViewBag.CurrentData.CreateDate
+                        </div>
+                    }
+
+                    <div style="font-size:12px;">
+                        <table class="table table-bordered  table-striped  ">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th>S.No</th>
+                                    <th>WRHId</th>
+                                    <th>WRId</th>
+                                    <th>FinYear</th>
+                                    <th>Month</th>
+                                    <th>EmpId</th>
+
+                                    <th>Basic</th>
+                                    <th>HRA</th>
+                                    <th>DA</th>
+                                    <th>Conveyance</th>
+                                    <th>Medical</th>
+                                    <th>Food</th>
+                                    <th>Additional</th>
+                                    <th>Incentive</th>
+                                    <th>Night</th>
+                                    <th>Bonus</th>
+
+                                    <th>Total</th>
+
+                                    <th>Emp PF</th>
+                                    <th>Emp ESIC</th>
+                                    <th>Advance</th>
+                                    <th>TDS</th>
+                                    <th>Other</th>
+                                    <th>Deduction Total</th>
+
+                                    <th>Net Pay</th>
+
+                                    <th>Month Days</th>
+                                    <th>Required</th>
+                                    <th>Present</th>
+                                    <th>Payable</th>
+
+                                    <th>Created By</th>
+                                    <th>Created Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int historyCount = 1;
+                                }
+                                @if (ViewBag.HistoryList != null)
+                                {
+                                    foreach (dynamic item in ViewBag.HistoryList)
+                                    {
+                                        <tr>
+                                            <td>@historyCount</td>
+                                            <td>@item.WRHId</td>
+                                            <td>@item.WRId</td>
+                                            <td>@item.FinYear</td>
+                                            <td>@item.MonthSrNo</td>
+                                            <td>@item.EmpId</td>
+
+                                            <td>@item.Basic</td>
+                                            <td>@item.HRA</td>
+                                            <td>@item.DA</td>
+                                            <td>@item.Conveyance</td>
+                                            <td>@item.Medical</td>
+                                            <td>@item.FoodAllowance</td>
+                                            <td>@item.AdditionalAllowance</td>
+                                            <td>@item.MonthlyIncentive</td>
+                                            <td>@item.NightShiftAllowance</td>
+                                            <td>@item.Bonus</td>
+
+                                            <td>@item.Total</td>
+
+                                            <td>@item.EmpPF</td>
+                                            <td>@item.EmpESIC</td>
+                                            <td>@item.Advance</td>
+                                            <td>@item.TDS</td>
+                                            <td>@item.Other</td>
+                                            <td>@item.DeductionsTotal</td>
+
+                                            <td><b>@item.NetPayment</b></td>
+
+                                            <td>@item.MonthDays</td>
+                                            <td>@item.RequiredDays</td>
+                                            <td>@item.PresentDays</td>
+                                            <td>@item.PayableDays</td>
+
+                                            <td>@item.CreateBy</td>
+                                            <td>@(item.CreateDate?.ToString("dd/MM/yyyy HH:mm"))</td>
+                                        </tr>
+                                        historyCount++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="30" class="text-center text-danger">
+                                            No history found
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

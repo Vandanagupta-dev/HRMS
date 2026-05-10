@@ -1,0 +1,279 @@
+﻿@{string Day = DateTime.Now.Day.ToString();}
+@{ int count = 1;}
+@{ int CellNo = 1;}
+@{ string DayN = (DateTime.Now.Day.ToString().Length < 2 ? "0" + DateTime.Now.Day.ToString() : DateTime.Now.Day.ToString());}
+<script src="https://use.fontawesome.com/735c7c57ab.js"></script>
+<div class="table-responsive">
+    <table class="table table-bordered" style="width:100%">
+        <tr class="bg-success">
+            <th>
+                @if (ViewBag.CalanderListMonth_Type == "Previous")
+                {                   
+                    <a class="Pointer" style="text-decoration:none" id="Prev" onclick="PrevMonthCalender()"><span class="glyphicon glyphicon-chevron-left"style="color:white"><<</span></a>
+                }
+            </th>
+            <th colspan="5">
+               <span style="color:white">@ViewBag.CalMonthName_CalMonthYear</span>
+            </th>
+            <th>
+                @if (ViewBag.CalanderListMonth_Type == "Current")
+                {                   
+                    <a id="Next" style="text-decoration:none" class="Pointer" onclick="NextMonthCalender()"><span class="glyphicon glyphicon-chevron-right"style="color:white">>></span></a>
+                }
+
+            </th>
+        </tr>
+        <tr class="bg-warning">
+            <th style="width:14.28px">
+                Sun
+            </th>
+            <th style="width:14.28px">
+                Mon
+            </th>
+            <th style="width:14.28px">
+                Tue
+            </th>
+            <th style="width:14.28px">
+                Wed
+            </th>
+            <th style="width:14.28px">
+                Thu
+            </th>
+            <th style="width:14.28px">
+                Fri
+            </th>
+            <th style="width:14.28px">
+                Sat
+            </th>
+        </tr>
+        @{ var Location = "";}
+        @foreach (var item in ViewBag.CalanderList)
+        {
+            { count = count + 1; }
+            <tr>
+                <td class="Center">
+                    @if (item.Sun != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Sun.Substring(@item.Sun.LastIndexOf("-SLocation-") + 11, @item.Sun.LastIndexOf("-ELocation-") - @item.Sun.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Sun.Substring(@item.Sun.LastIndexOf("-SLocation-") + 11, @item.Sun.LastIndexOf("-ELocation-") - @item.Sun.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Sun.Substring(@item.Sun.LastIndexOf("-SDay-") + 6, @item.Sun.LastIndexOf("-EDay-") - @item.Sun.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Sun.Substring(@item.Sun.LastIndexOf("-SDay-") + 6, @item.Sun.LastIndexOf("-EDay-") - @item.Sun.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Sun.Substring(@item.Sun.LastIndexOf("-SLocation-") + 11, @item.Sun.LastIndexOf("-ELocation-") - @item.Sun.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Sun.Substring(@item.Sun.LastIndexOf("-SDate-") + 7, @item.Sun.LastIndexOf("-EDate-") - @item.Sun.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Sun.Substring(@item.Sun.LastIndexOf("-SWLId-") + 7, @item.Sun.LastIndexOf("-EWLId-") - @item.Sun.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Sun.Substring(@item.Sun.LastIndexOf("-SLocation-") + 11, @item.Sun.LastIndexOf("-ELocation-") - @item.Sun.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Sun.Substring(@item.Sun.LastIndexOf("-SIT-") + 5, @item.Sun.LastIndexOf("-EIT-") - @item.Sun.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Sun.Substring(@item.Sun.LastIndexOf("-SOT-") + 5, @item.Sun.LastIndexOf("-EOT-") - @item.Sun.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Sun.Substring(@item.Sun.LastIndexOf("-SWS-") + 5, @item.Sun.LastIndexOf("-EWS-") - @item.Sun.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                        </a>
+                                }
+                </td>
+                <td class="Center" style="@(item.Mon != "&nbsp;" && item.Mon.Substring(@item.Mon.LastIndexOf("-SDay-") + 6, @item.Mon.LastIndexOf("-EDay-") - @item.Mon.LastIndexOf("-SDay-") - 6) == DayN?"background-color:lightpink":"box-color:black" )">
+                    @if (item.Mon != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Mon.Substring(@item.Mon.LastIndexOf("-SLocation-") + 11, @item.Mon.LastIndexOf("-ELocation-") - @item.Mon.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Mon.Substring(@item.Mon.LastIndexOf("-SLocation-") + 11, @item.Mon.LastIndexOf("-ELocation-") - @item.Mon.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Mon.Substring(@item.Mon.LastIndexOf("-SDay-") + 6, @item.Mon.LastIndexOf("-EDay-") - @item.Mon.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Mon.Substring(@item.Mon.LastIndexOf("-SDay-") + 6, @item.Mon.LastIndexOf("-EDay-") - @item.Mon.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Mon.Substring(@item.Mon.LastIndexOf("-SLocation-") + 11, @item.Mon.LastIndexOf("-ELocation-") - @item.Mon.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Mon.Substring(@item.Mon.LastIndexOf("-SDate-") + 7, @item.Mon.LastIndexOf("-EDate-") - @item.Mon.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Mon.Substring(@item.Mon.LastIndexOf("-SWLId-") + 7, @item.Mon.LastIndexOf("-EWLId-") - @item.Mon.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Mon.Substring(@item.Mon.LastIndexOf("-SLocation-") + 11, @item.Mon.LastIndexOf("-ELocation-") - @item.Mon.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Mon.Substring(@item.Mon.LastIndexOf("-SIT-") + 5, @item.Mon.LastIndexOf("-EIT-") - @item.Mon.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Mon.Substring(@item.Mon.LastIndexOf("-SOT-") + 5, @item.Mon.LastIndexOf("-EOT-") - @item.Mon.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Mon.Substring(@item.Mon.LastIndexOf("-SWS-") + 5, @item.Mon.LastIndexOf("-EWS-") - @item.Mon.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                        </a>
+                                }
+                </td>
+                <td class="Center" style="@(item.Tues != "&nbsp;" && item.Tues.Substring(@item.Tues.LastIndexOf("-SDay-") + 6, @item.Tues.LastIndexOf("-EDay-") - @item.Tues.LastIndexOf("-SDay-") - 6) == DayN?"background-color:lightpink":"box-color:black" )">
+                    @if (item.Tues != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Tues.Substring(@item.Tues.LastIndexOf("-SLocation-") + 11, @item.Tues.LastIndexOf("-ELocation-") - @item.Tues.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Tues.Substring(@item.Tues.LastIndexOf("-SLocation-") + 11, @item.Tues.LastIndexOf("-ELocation-") - @item.Tues.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Tues.Substring(@item.Tues.LastIndexOf("-SDay-") + 6, @item.Tues.LastIndexOf("-EDay-") - @item.Tues.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Tues.Substring(@item.Tues.LastIndexOf("-SDay-") + 6, @item.Tues.LastIndexOf("-EDay-") - @item.Tues.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Tues.Substring(@item.Tues.LastIndexOf("-SLocation-") + 11, @item.Tues.LastIndexOf("-ELocation-") - @item.Tues.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Tues.Substring(@item.Tues.LastIndexOf("-SDate-") + 7, @item.Tues.LastIndexOf("-EDate-") - @item.Tues.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Tues.Substring(@item.Tues.LastIndexOf("-SWLId-") + 7, @item.Tues.LastIndexOf("-EWLId-") - @item.Tues.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Tues.Substring(@item.Tues.LastIndexOf("-SLocation-") + 11, @item.Tues.LastIndexOf("-ELocation-") - @item.Tues.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Tues.Substring(@item.Tues.LastIndexOf("-SIT-") + 5, @item.Tues.LastIndexOf("-EIT-") - @item.Tues.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Tues.Substring(@item.Tues.LastIndexOf("-SOT-") + 5, @item.Tues.LastIndexOf("-EOT-") - @item.Tues.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Tues.Substring(@item.Tues.LastIndexOf("-SWS-") + 5, @item.Tues.LastIndexOf("-EWS-") - @item.Tues.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                        </a>
+                                }
+                </td>
+                <td class="Center" style="@(item.Wed != "&nbsp;" && item.Wed.Substring(@item.Wed.LastIndexOf("-SDay-") + 6, @item.Wed.LastIndexOf("-EDay-") - @item.Wed.LastIndexOf("-SDay-") - 6) == DayN?"background-color:lightpink":"box-color:black" )">
+                    @if (item.Wed != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Wed.Substring(@item.Wed.LastIndexOf("-SLocation-") + 11, @item.Wed.LastIndexOf("-ELocation-") - @item.Wed.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Wed.Substring(@item.Wed.LastIndexOf("-SLocation-") + 11, @item.Wed.LastIndexOf("-ELocation-") - @item.Wed.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Wed.Substring(@item.Wed.LastIndexOf("-SDay-") + 6, @item.Wed.LastIndexOf("-EDay-") - @item.Wed.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Wed.Substring(@item.Wed.LastIndexOf("-SDay-") + 6, @item.Wed.LastIndexOf("-EDay-") - @item.Wed.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Wed.Substring(@item.Wed.LastIndexOf("-SLocation-") + 11, @item.Wed.LastIndexOf("-ELocation-") - @item.Wed.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Wed.Substring(@item.Wed.LastIndexOf("-SDate-") + 7, @item.Wed.LastIndexOf("-EDate-") - @item.Wed.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Wed.Substring(@item.Wed.LastIndexOf("-SWLId-") + 7, @item.Wed.LastIndexOf("-EWLId-") - @item.Wed.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Wed.Substring(@item.Wed.LastIndexOf("-SLocation-") + 11, @item.Wed.LastIndexOf("-ELocation-") - @item.Wed.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Wed.Substring(@item.Wed.LastIndexOf("-SIT-") + 5, @item.Wed.LastIndexOf("-EIT-") - @item.Wed.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Wed.Substring(@item.Wed.LastIndexOf("-SOT-") + 5, @item.Wed.LastIndexOf("-EOT-") - @item.Wed.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Wed.Substring(@item.Wed.LastIndexOf("-SWS-") + 5, @item.Wed.LastIndexOf("-EWS-") - @item.Wed.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                        </a>
+                                }
+                </td>
+                <td class="Center" style="@(item.Thur != "&nbsp;" && item.Thur.Substring(@item.Thur.LastIndexOf("-SDay-") + 6, @item.Thur.LastIndexOf("-EDay-") - @item.Thur.LastIndexOf("-SDay-") - 6) == DayN?"background-color:lightpink":"box-color:black" )">
+                    @if (item.Thur != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Thur.Substring(@item.Thur.LastIndexOf("-SLocation-") + 11, @item.Thur.LastIndexOf("-ELocation-") - @item.Thur.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Thur.Substring(@item.Thur.LastIndexOf("-SLocation-") + 11, @item.Thur.LastIndexOf("-ELocation-") - @item.Thur.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Thur.Substring(@item.Thur.LastIndexOf("-SDay-") + 6, @item.Thur.LastIndexOf("-EDay-") - @item.Thur.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Thur.Substring(@item.Thur.LastIndexOf("-SDay-") + 6, @item.Thur.LastIndexOf("-EDay-") - @item.Thur.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Thur.Substring(@item.Thur.LastIndexOf("-SLocation-") + 11, @item.Thur.LastIndexOf("-ELocation-") - @item.Thur.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Thur.Substring(@item.Thur.LastIndexOf("-SDate-") + 7, @item.Thur.LastIndexOf("-EDate-") - @item.Thur.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Thur.Substring(@item.Thur.LastIndexOf("-SWLId-") + 7, @item.Thur.LastIndexOf("-EWLId-") - @item.Thur.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Thur.Substring(@item.Thur.LastIndexOf("-SLocation-") + 11, @item.Thur.LastIndexOf("-ELocation-") - @item.Thur.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Thur.Substring(@item.Thur.LastIndexOf("-SIT-") + 5, @item.Thur.LastIndexOf("-EIT-") - @item.Thur.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Thur.Substring(@item.Thur.LastIndexOf("-SOT-") + 5, @item.Thur.LastIndexOf("-EOT-") - @item.Thur.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Thur.Substring(@item.Thur.LastIndexOf("-SWS-") + 5, @item.Thur.LastIndexOf("-EWS-") - @item.Thur.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                        </a>
+                                }
+                </td>
+                <td class="Center" style="@(item.Fri != "&nbsp;" && item.Fri.Substring(@item.Fri.LastIndexOf("-SDay-") + 6, @item.Fri.LastIndexOf("-EDay-") - @item.Fri.LastIndexOf("-SDay-") - 6) == DayN?"background-color:lightpink":"box-color:black" )">
+                    @if (item.Fri != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Fri.Substring(@item.Fri.LastIndexOf("-SLocation-") + 11, @item.Fri.LastIndexOf("-ELocation-") - @item.Fri.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Fri.Substring(@item.Fri.LastIndexOf("-SLocation-") + 11, @item.Fri.LastIndexOf("-ELocation-") - @item.Fri.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Fri.Substring(@item.Fri.LastIndexOf("-SDay-") + 6, @item.Fri.LastIndexOf("-EDay-") - @item.Fri.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Fri.Substring(@item.Fri.LastIndexOf("-SDay-") + 6, @item.Fri.LastIndexOf("-EDay-") - @item.Fri.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Fri.Substring(@item.Fri.LastIndexOf("-SLocation-") + 11, @item.Fri.LastIndexOf("-ELocation-") - @item.Fri.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Fri.Substring(@item.Fri.LastIndexOf("-SDate-") + 7, @item.Fri.LastIndexOf("-EDate-") - @item.Fri.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Fri.Substring(@item.Fri.LastIndexOf("-SWLId-") + 7, @item.Fri.LastIndexOf("-EWLId-") - @item.Fri.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Fri.Substring(@item.Fri.LastIndexOf("-SLocation-") + 11, @item.Fri.LastIndexOf("-ELocation-") - @item.Fri.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Fri.Substring(@item.Fri.LastIndexOf("-SIT-") + 5, @item.Fri.LastIndexOf("-EIT-") - @item.Fri.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Fri.Substring(@item.Fri.LastIndexOf("-SOT-") + 5, @item.Fri.LastIndexOf("-EOT-") - @item.Fri.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Fri.Substring(@item.Fri.LastIndexOf("-SWS-") + 5, @item.Fri.LastIndexOf("-EWS-") - @item.Fri.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                        </a>
+                                }
+                </td>
+                <td class="Center" style="@(item.Sat != "&nbsp;" && item.Sat.Substring(@item.Sat.LastIndexOf("-SDay-") + 6, @item.Sat.LastIndexOf("-EDay-") - @item.Sat.LastIndexOf("-SDay-") - 6) == DayN?"background-color:lightpink":"box-color:black" )">
+                    @if (item.Sat != "&nbsp;")
+                    {
+                        { CellNo = CellNo + 1; }
+                        <a style="text-decoration:none" class="Pointer" onclick="OpenDateDetail(@count,@CellNo)">
+                            @{Location = item.Sat.Substring(@item.Sat.LastIndexOf("-SLocation-") + 11, @item.Sat.LastIndexOf("-ELocation-") - @item.Sat.LastIndexOf("-SLocation-") - 11);}
+                            @if (Location == "First Half Day Leave")
+                            {
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Sat.Substring(@item.Sat.LastIndexOf("-SLocation-") + 11, @item.Sat.LastIndexOf("-ELocation-") - @item.Sat.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                @item.Sat.Substring(@item.Sat.LastIndexOf("-SDay-") + 6, @item.Sat.LastIndexOf("-EDay-") - @item.Sat.LastIndexOf("-SDay-") - 6)
+                            }
+                            else
+                            {
+                                @item.Sat.Substring(@item.Sat.LastIndexOf("-SDay-") + 6, @item.Sat.LastIndexOf("-EDay-") - @item.Sat.LastIndexOf("-SDay-") - 6)
+                                <br />
+                                <span style="font-size:10px;@(Location=="Full Day Leave"?"color:red;":Location== "First Half Day Leave" ? "color:red;":Location== "Second Half Day Leave" ? "color:red;":Location== "Holiday" ? "color:Yelow;":"color:green;")">@item.Sat.Substring(@item.Sat.LastIndexOf("-SLocation-") + 11, @item.Sat.LastIndexOf("-ELocation-") - @item.Sat.LastIndexOf("-SLocation-") - 11)<br /></span>
+                            }
+                            <div style="display:none">
+                                <span id="Date_@CellNo">@item.Sat.Substring(@item.Sat.LastIndexOf("-SDate-") + 7, @item.Sat.LastIndexOf("-EDate-") - @item.Sat.LastIndexOf("-SDate-") - 7)<br /></span>
+                                <span id="WorlLocationId_@CellNo">@item.Sat.Substring(@item.Sat.LastIndexOf("-SWLId-") + 7, @item.Sat.LastIndexOf("-EWLId-") - @item.Sat.LastIndexOf("-SWLId-") - 7)<br /></span>
+                                <span id="WorlLocation_@CellNo">@item.Sat.Substring(@item.Sat.LastIndexOf("-SLocation-") + 11, @item.Sat.LastIndexOf("-ELocation-") - @item.Sat.LastIndexOf("-SLocation-") - 11)<br /></span>
+                                <span id="InTime_@CellNo">@item.Sat.Substring(@item.Sat.LastIndexOf("-SIT-") + 5, @item.Sat.LastIndexOf("-EIT-") - @item.Sat.LastIndexOf("-SIT-") - 5)<br /></span>
+                                <span id="OutTime_@CellNo">@item.Sat.Substring(@item.Sat.LastIndexOf("-SOT-") + 5, @item.Sat.LastIndexOf("-EOT-") - @item.Sat.LastIndexOf("-SOT-") - 5)<br /></span>
+                                <span id="Status_@CellNo">@item.Sat.Substring(@item.Sat.LastIndexOf("-SWS-") + 5, @item.Sat.LastIndexOf("-EWS-") - @item.Sat.LastIndexOf("-SWS-") - 5)<br /> </span>
+                            </div>
+                            @*<br />
+
+                                @foreach (var item1 in ViewBag.CalenderLocList)
+                                {
+                                    if (item1.Date.Substring(0, 2) == item.Sat.Substring(0, 2))
+                                    {
+                                        if (item1.WorkLocation != null)
+                                        {
+                                            if (item1.WorkLocation != "Leave")
+                                            {
+                                                <span title="@item1.WorkLocation" style="font-size:10px;color:green">@item1.WorkLocation.Substring(0, 4)</span>
+
+                                            }
+                                            else
+                                            {
+                                                <span title="@item1.WorkLocation" style="font-size:10px;color:red">@item1.WorkLocation</span>
+                                            }
+                                            <span id="Loc_@count">@item1.WorkLocation</span>
+                                        }
+                                    }
+                                }*@
+                        </a>
+                                }
+                </td>
+            </tr>
+                                }
+
+
+    </table>
+</div>
+

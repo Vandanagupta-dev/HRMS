@@ -1,0 +1,122 @@
+﻿
+@{
+    ViewBag.Title = "Payment_Update";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@model HRModel.Admin.PaymentModal
+
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Update Payment</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        @using (Html.BeginForm("Payment_Update", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "Updationform", onsubmit = "return AjaxPost(this)" }))
+        {
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1" style="text-align:left;"><label class="form-control-label">Date</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(x => x.Date_Txt, new { @placeholder = "dd/mm/yyyy", @class = "form-control", @required = "", @id = "FillDate_Date_Update", onchange = "DateOnChange();" })
+                                @Html.ValidationMessageFor(x => x.Date_Txt, "Please enter date", new { @id = "Date_Txtmsg_Update" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Mode</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(x => x.ModeId, null, "--Select--", new { @class = "form-control", @required = "", @id = "ModeId_Update" })
+                                @Html.ValidationMessageFor(x => x.ModeId, "Please enter Mode", new { @id = "ModeId_TxtMsg_Update" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Paid To</label></div>
+                            <div class="col-12 col-md-5">
+                                @Html.HiddenFor(model => model.ClientId, new { data_val = false })
+                                @Html.HiddenFor(model => model.Type, new { data_val = false })
+                                @Html.TextBoxFor(model => model.ClientDetail, new { required = "", @placeholder = "Team Member / Vendor ", data_val = false, @class = "form-control", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                                @Html.ValidationMessageFor(x => x.ClientDetail, "Please enter Paid To", new { @id = "ClientId_TxtMsg_Update" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="BankDetailDivId_Update">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">Bank To</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(m => m.EmpBankId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", @id = "EmpBankId_Update" })
+                            </div>
+                            <div id="RefNo_Box_1" style="display:none;">
+                                <div class="col col-md-1"><label class="form-control-label">Ref No.</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", maxlength = "6", @class = "form-control", @id = "RefrenceNo_Update" })
+                                    @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No.", new { @id = "RefrenceNo_R_Msg_Update" })
+                                </div>
+                            </div>
+                            <div id="RefNo_Box">
+                                <div class="col col-md-1"><label class="form-control-label">Ref No.</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control", id = "RefrenceNo1_Update_1" })
+                                    @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No.", new { @id = "RefrenceNo_R_Msg_Update_1" })
+                                </div>
+                            </div>
+                            <div class="col col-md-1" style="text-align:left;"><label class="form-control-label">Bank From</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownList("FromBankId", null, new { @class = "form-control", id = "FromBankId_Update" })
+                            </div>
+                            <div style="display:none;" id="Box_OtherBank">
+                                <div class="col col-md-1" style="text-align:left;"><label class="form-control-label">Other Bank</label></div>
+                                <div class="col-12 col-md-2">
+                                    @Html.TextBoxFor(m => m.OtherBank, "", new { @required = "", @class = "form-control", id = "OtherBank_Id_Update" })
+                                    @Html.ValidationMessageFor(x => x.OtherBank, "Please enter Other Bank.", new { @id = "OtherBank_Msg_Update" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">Amount</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.TextBoxFor(m => m.Amount_Txt, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)", @id = "Amount_Update" })
+                                @Html.ValidationMessageFor(x => x.Amount_Txt, "Please enter amount", new { @id = "Amount_TxtMsg" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Account of</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownList("OnAccountOff", Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control" })
+                            </div>
+                            <div id="Check_box" style="display:none;">
+                                <div class="col col-md-1" style="text-align:center;padding-right:55px;">
+                                    @Html.CheckBox("IsMultipleAmount", new { @value = Model.BifurcationAmount, id = "IsMultipleAmount1" })
+                                    <label>@Html.ValidationMessageFor(x => x.BifurcationAmount, "Please select Check Box", new { @id = "CheckBox_TxtMsg" })</label>
+                                </div>
+                                <div class="col col-md-3">
+                                    <span style="color:blue;">Bifurcation of Amount</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-12">
+                                <center>
+                                    <button type="submit" class="btn btn-success" id="UpdateData">
+                                        @Html.Raw("Update")
+                                    </button>
+
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal" id="UpdateData_Close">
+                                        @Html.Raw("Close")
+                                    </button>
+                                </center>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

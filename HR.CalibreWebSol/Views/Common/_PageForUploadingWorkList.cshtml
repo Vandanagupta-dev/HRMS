@@ -1,0 +1,149 @@
+﻿@model HRModel.PayOutModel
+@if (Model.TaskDataPayList != null && Model.TaskDataPayList.Count != 0)
+{
+     int count = 0;    
+    <div class="animated fadeIn">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover" style="font-size:13px">
+                        <tr class="bg-warning">
+                            <th style="vertical-align:middle;width:8%">
+                                S.&nbsp;No.
+                            </th>
+                            <th style="vertical-align:middle;width:8%">
+                                Task&nbsp;Id
+                            </th>
+                            <th style="vertical-align:middle;width:10%">
+                                Date
+                            </th>
+                            <th style="vertical-align:middle;width:10%">
+                                Module <hr /> Sub Module
+                            </th>
+                            <th style="vertical-align:middle;width:10%">
+                                Employee<hr />Page Name
+                            </th>
+                            <th style="vertical-align:middle;width:22%">
+                                Description of Work
+                            </th>
+                            <th style="vertical-align:middle;width:8%">
+                                Date of Start
+                                <hr />@Html.Raw("Completion Date")<hr />@Html.Raw("Actual Completion Date")
+                            </th>
+                            <th style="vertical-align:middle;width:8%">
+                                Status
+                            </th>
+                            <th style="vertical-align:middle;width:8%">
+                                Expected Time <hr />@Html.Raw("Actual Time")
+                            </th>
+                            <th style="vertical-align:middle;width:20%;">
+                                Comment / Doc
+                            </th>
+                            @if (Model.UpdateId == 1)
+                            {
+                                <th style="vertical-align:middle;width:5%;">
+                                    Select
+                                </th>
+                            }
+                        </tr>
+                        @foreach (var item in Model.TaskDataPayList)
+                          {
+                            <tr>
+                                <td class="Center" style="vertical-align:middle">
+
+                                    @{ count = count + 1;}
+                                    @count
+                                    <div style="display:none">
+                                        <span id="ExpectedTime_@count">@item.ExpectedTime</span>
+                                    </div>
+                                </td>
+                                <td style="vertical-align:middle">
+                                    @item.TaskId
+                                </td>
+                                <td class="Center" style="vertical-align:middle">
+                                    @item.WorkDate
+                                </td>
+                                <td style="vertical-align:middle">
+                                    @item.ModuleName
+                                    <hr />
+                                    @item.SubModuleName
+                                </td>
+                                <td style="vertical-align:middle">
+                                    @item.EmpName
+                                    <hr />
+                                    @if (!string.IsNullOrEmpty(item.PageFile))
+                                    {
+                                        <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+                                    }
+                                    else
+                                    {
+                                        @item.PageName
+                                    }
+                                </td>
+                                <td style="vertical-align:middle">
+                                    @item.Description
+                                </td>
+                                <td class="Center" style="vertical-align:middle">
+                                    @item.StartDate
+                                    <hr />@Html.Raw(item.CompletionDate)<hr />@Html.Raw(item.ActualCompletionDate)
+                                </td>
+
+                                <td style="vertical-align:middle">
+                                    @item.Status
+                                    @if (item.IsItWillbeLive == 2)
+                                    {
+                                        if (item.IsTested != 2)
+                                        {
+                                            <span>but not In Testing</span>
+                                        }
+                                        else if (item.IsLive != 2)
+                                        {
+                                            <span>but not In Live</span>
+                                        }
+                                    }
+                                </td>
+                                <td class="Center" style="vertical-align:middle">
+                                    @item.ExpectedTime <hr /> @item.ActualTimeSpent
+                                </td>
+                                <td>
+                                    @if (@item.LastComment != "")
+                                    {
+                                        <span class="pull-left">@item.LastComment&nbsp;<br /></span>@*<a onclick="MoreComment(@item.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>*@<a onclick="MoreComment(@item.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right"></a>
+                                    }
+                                    @if (item.DocumentLists.Count != 0)
+                                    {<br />
+                                        int FileCOunt = 0;
+                                        foreach (var item1 in item.DocumentLists)
+                                        {
+                                            FileCOunt = FileCOunt + 1;
+                                            <a href="@item1.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                            if (FileCOunt < item.DocumentLists.Count)
+                                            {
+                                                <span> | </span>
+                                            }
+                                        }
+                                    }
+                                </td>
+                                @if (Model.UpdateId == 1)
+                                {
+                                    <td class="Center" style="vertical-align:middle">
+                                        <input type="checkbox" class="innercheckboxForUploading" Value="@item.TaskId">
+                                    </td>
+                                }
+                            </tr>
+                                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    No record found
+                                                </div>
+                                            </div>
+                                        }

@@ -1,0 +1,152 @@
+﻿@model List<HRModel.InvestmentTypeModel>
+@{
+    ViewBag.Title = "Investment Type";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int i = 0;
+}
+
+<div class="breadcrumbs">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h4>Investment Type</h4>
+        </div>
+    </div>
+</div>
+
+<!-- 🔍 SEARCH -->
+@using (Html.BeginForm("InvestmentType", "Investment", FormMethod.Get))
+{
+    <div class="row mb-3" style="padding-left:20px">
+
+        <div class="col-md-4">
+            <input type="text" name="InvestmentType"
+                   value="@ViewBag.InvestmentType" class="form-control"placeholder="Search Investment Type" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="@Url.Action("InvestmentType","Investment")"
+               class="btn btn-secondary">Show All</a>
+        </div>
+    </div>
+}
+
+<!-- 📝 FORM (Family style – upar) -->
+<div class="card mb-1">
+    <div class="card-body" style="height:70px;">
+        @using (Html.BeginForm("InvestmentType", "Investment", FormMethod.Post))
+        {
+            @Html.Hidden("InvestTypeId_Pk", "", new { id = "InvestTypeId_Pk" })
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label">Investment Type </label>
+                        <div class="col-sm-8">
+                            <input type="text" name="InvestmentType" id="InvestType" class="form-control" required />
+                            @Html.ValidationMessage("InvestmentType", "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-form-label">Description</label>
+                        <div class="col-sm-8">
+                            <input type="text" name="Description" id="Description" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <button type="submit" id="btnSave" class="btn btn-success">Save</button>
+                    <button type="button" id="btnClear" class="btn btn-secondary ms-2 d-none">Clear</button>
+                </div>
+            </div>
+           
+        }
+    </div>
+</div>
+
+<!-- 📋 TABLE (niche – Family jaisa) -->
+<div class="card">
+    <div class="card-body">
+        <h4 class="text-center">Investment Type List</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="bg-warning">
+                    <tr>
+                        <th style="width:8%" class="Center">S. No.</th>
+                        <th>Investment Type</th>
+                        <th>Description</th>
+                        <th style="width:10%" class="Center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            i++;
+                            <tr>
+                                <td class="Center">@i</td>
+                                <td>@item.InvestmentType</td>
+                                <td>@item.Description</td>
+                                <td class="Center">
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            onclick="editInvestmentType(@item.InvestTypeId_Pk)">
+                                        Edit
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center">No record found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    function editInvestmentType(id) {
+        $.get('@Url.Action("EditInvestmentType", "Investment")',
+            { id: id },
+            function (res) {
+                if (res.success) {
+                    $("#InvestTypeId_Pk").val(res.data.InvestTypeId_Pk);
+                    $("#InvestType").val(res.data.InvestmentType);
+                    $("#Description").val(res.data.Description);
+
+                    $("#btnSave").text("Update")
+                                 .removeClass("btn-success")
+                                 .addClass("btn-warning");
+
+                    $("#btnClear").removeClass("d-none");
+
+                    // 🔽 Scroll to form (Family style UX)
+                    $('html, body').animate({
+                        scrollTop: $(".card:first").offset().top
+                    }, 500);
+                }
+            });
+    }
+
+    $("#btnClear").click(function () {
+        $("#InvestTypeId_Pk").val("");
+        $("#InvestType").val("");
+        $("#Description").val("");
+
+        $("#btnSave").text("Save")
+                     .removeClass("btn-warning")
+                     .addClass("btn-success");
+
+        $("#btnClear").addClass("d-none");
+    });
+</script>

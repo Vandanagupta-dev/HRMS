@@ -1,0 +1,237 @@
+﻿@{
+    ViewBag.Title = "LeaveMark";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.Admin.LeaveModal
+@{ int i = 0;}
+@{ int z = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Leave</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("LeaveMark", "PersonalInfo", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1" style="text-align:center; margin-top:5px;"><strong class="form-control-static">Date</strong></div>
+                        <div class="col col-md-2" style="text-align:left;">
+                            @Html.TextBoxFor(model => model.FromDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control"})<br />
+                            @Html.ValidationMessageFor(m => m.FromDate, "Please Enter Date")
+                        </div>
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <input type="submit" class="btn btn-primary" name="Submit" value="Submit" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+<div class="content mt-3">
+@using (Html.BeginForm("LeaveMarkPost", "PersonalInfo", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.FromDate)
+    if (Model.LeaveModalDetails != null && Model.LeaveModalDetails.Count != 0)
+    {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                               <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S. No.</th>
+                                        <th class="Center" style="width:10%;">Id</th>
+                                        <th class="Center" style="width:20%;">Team Member</th>
+                                        <th class="Center" style="width:30%;">Location</th>
+                                        <th class="Center" style="width:15%;">In Time</th>
+                                        <th class="Center" style="width:15%;">Out Time</th>
+                                        <th class="Center" style="width:10%;">Select</th>
+                                    </tr>
+                                </thead>
+                               <tbody>
+                                    @foreach (var item in Model.LeaveModalDetails)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="Center">
+                                                @item.EmpId
+                                                @Html.HiddenFor(x => Model.LeaveModalDetails[i - 1].EmpId)
+                                            </td>
+                                            <td class="left">
+                                                @item.EmpName
+                                            </td>
+                                            <td class="left">
+                                                @item.LocationName
+                                            </td>
+                                            <td class="Center">
+                                                @item.InTime
+                                            </td>
+                                            <td class="Center">
+                                                @item.OutTime
+                                            </td>
+                                            <td class="Center">
+                                                @Html.CheckBoxFor(x => Model.LeaveModalDetails[i - 1].SelectEmpId, new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + (i - 1) })
+                                            </td>
+                                        </tr>
+                                     }
+                                </tbody>
+                            </table>
+                               <div class="col-12 col-lg-7 centerdiv_500" style="text-align:right; margin-top:0;">
+                                 <input type="button" class="btn btn-primary" name="Submit" value="Submit" id="btnSubmit"/>
+                                 <input type="submit" class="btn btn-primary" name="Submit" value="Submit" id="btnSubmit1" style="display:none;" />
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    }
+   else
+   {
+       <div class="row">
+            <div class="col-md-12 text-center">
+                No record found
+            </div>
+        </div>
+   }
+  }
+
+@if (Model.LeaveModalDetails1 != null && Model.LeaveModalDetails1.Count != 0)
+{
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning">
+                                <th class="Center" style="width:5%;">S. No.</th>
+                                <th class="Center" style="width:15%;">Id</th>
+                                <th class="Center" style="width:20%;">Team Member</th>
+                                <th class="Center" style="width:45%;">Location</th>
+                                <th class="Center" style="width:15%;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.LeaveModalDetails1)
+                            {
+                                <tr>
+                                    <td class="Center">
+                                        @{ z = 1 + z;}
+                                        @z
+                                    </td>
+                                    <td class="Center">
+                                        @item.EmpId
+                                        @Html.HiddenFor(x => Model.LeaveModalDetails1[z - 1].EmpId)
+                                    </td>
+                                    <td class="left">
+                                        @item.EmpName
+                                    </td>
+                                    <td class="left">
+                                        @item.LocationName
+                                    </td>
+                                    <td class="Center">
+                                        @*<button class="" style="margin-bottom:20px; text-align:center; " data-dismiss="modal">
+                                            </button>*@
+                                        <a style="cursor:pointer;color:blue;" class="RemoveValidationErrorEdit" onclick="RemoveData('@item.EmpId','@item.LeaveDate')">Remove</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+ }
+
+</div>
+</div>
+<a data-toggle="modal" data-target="#ViewPopupMessage" id="btnmessagepopup"></a>
+<div id="ViewPopupMessage" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 style="color:black"></h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div style="text-align:center; color:red;" id="divmessage">
+                        </div>
+
+                        <div class="col-md-12 mainbody wrap-col2 text-center">
+                            <button class="myButton1" style="margin-bottom:20px; margin-top:20px;" data-dismiss="modal">
+                                OK
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+ <script type="text/javascript">
+     $("#FromDate").inputmask("dd/mm/yyyy");
+     $("#ToDate").inputmask("dd/mm/yyyy");
+ </script>
+ <script>
+        $("#btnSubmit").click(function (e) {
+        $('.loaderimgmain').show();
+        var check_Box = "No";
+
+        var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                if (checkboxes[i].checked == true) {
+                    if (checkboxes[i].value != "on") {
+                        check_Box = "Yes";
+                        // var fields = checkboxes[i].value.split('/');
+                    }
+                }
+            }
+        }
+        if (check_Box == "No") {
+            $("#divmessage").html("Please select atleast one Emp Name");
+            $('.loaderimgmain').hide();
+            $('#btnmessagepopup')[0].click();
+            e.preventDefault();
+        }
+        if (check_Box == "Yes") {
+            $("#btnSubmit1")[0].click();
+        }
+        e.preventDefault();
+    });
+</script>
+<script>
+        function RemoveData(EmpId,LeaveDate)
+        {
+            var conf = confirm('Do you want to remove?');
+            if(conf==true)
+            {
+                $(".loaderimgmain").show();
+                window.location = '/PersonalInfo/LeaveMarkRemove?EmpId=' + EmpId + '&LeaveDate=' + LeaveDate;
+            }
+        }
+</script>
+ }

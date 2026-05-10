@@ -1,0 +1,109 @@
+﻿@{
+    ViewBag.Title = "TodayWorkReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.ReportModal
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Today Work Report</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.WorkReportOfUserList.Count != 0 && Model.WorkReportOfUserList[0].Name != null && Model.WorkReportOfUserList[0].Name != "")
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning" style="font-size:13px;">
+                                    <th rowspan="2"> S.No.</th>
+                                    <th> Module</th>
+                                    <th rowspan="2"> Page</th>
+                                    <th rowspan="2"> Date</th>
+                                    <th rowspan="2"> Name</th>
+                                    <th rowspan="2">Task Description</th>
+                                    <th>Date of Start</th>
+                                    <th rowspan="2"> Time Spent</th>
+                                    <th> Testing L1 Date</th>
+                                    <th> Testing L2 Date</th>
+                                    <th rowspan="2">Status</th>
+                                </tr>
+                                <tr class="bg-warning" style="font-size:13px;">
+                                    <th> Sub Module</th>
+                                    <th>Date of Completion</th>
+                                    <th> Testing L1 By</th>
+                                    <th> Testing L2 By</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="bg-white">
+                                @foreach (var item in Model.WorkReportOfUserList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                {
+                                    <tr class="bg-white" style="font-size:12px;">
+                                        <td class="Center" rowspan="2" style="vertical-align:middle;">@item.Index</td>
+                                        <td style="vertical-align:middle;">@Html.Raw(item.Data.Module)</td>
+                                        <td rowspan="2" style="vertical-align:middle;">@Html.Raw(item.Data.Page)</td>
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Date)</td>
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Name)</td>
+                                        <td rowspan="2" style="vertical-align:middle;">@item.Data.Task_Description</td>
+                                        <td class="Center" style="vertical-align:middle;"> @item.Data.Date_and_Time_of_Start </td>
+
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@item.Data.Time_Spent</td>
+                                        <td class="Center" style="vertical-align:middle;">@item.Data.Testing_Level_1_Date</td>
+
+                                        <td class="Center" style="vertical-align:middle;">@item.Data.Testing_Level_2_Date</td>
+
+                                        <td rowspan="2" class="Center" style="vertical-align:middle;">@item.Data.Status</td>
+
+                                    </tr>
+                                    <tr class="bg-white" style="font-size:12px;">
+
+                                        <td style="vertical-align:middle;">@Html.Raw(item.Data.Sub_Module)</td>
+                                        <td class="Center" style="vertical-align:middle;"> @item.Data.Date_and_Time_of_Completion </td>
+
+                                        <td style="vertical-align:middle;">@item.Data.Testing_Level_1_By</td>
+
+                                        <td style="vertical-align:middle;">@item.Data.Testing_Level_2_By</td>
+
+
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        }
+        else
+        {
+            if (Model.SearchRecord == "No Record")
+            {
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        No record found
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+

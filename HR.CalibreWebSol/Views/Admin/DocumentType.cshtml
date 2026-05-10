@@ -1,0 +1,221 @@
+﻿
+@{
+    ViewBag.Title = "DocumentType";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.DocumentTypeModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Document Type</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("DocumentType", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Document Type</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.DocumentName, "", new { @class = "form-control", @placeholder = "Type here to search" })
+                        </div>
+
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <button type="submit" class="btn btn-primary">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddDepartment" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+
+        @if (Model.DocumentTypeLists != null && Model.DocumentTypeLists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:82%;">Document Type</th>
+                                        <th class="Center" style="width:10%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.DocumentTypeLists)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.DocumentType
+                                            </td>
+                                            <td class="Center">
+                                                <a style="text-decoration:none;color:blue;" class="Pointer" onclick="EditData(@item.Did,'@item.DocumentType')">Edit</a>
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+    </div>
+</div>
+
+
+
+
+<div class="modal fade" id="AddDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:40%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Document Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("DocumentType", "Admin", FormMethod.Post, new { @id = "form2" }))
+                {@Html.ValidationSummary(true)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"><label class="form-control-label">Document Type</label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.TextBoxFor(m => m.DocumentType, "", new { @required = "", @class = "form-control txt", @maxlength = "50", @id = "txtDpt", @placeholder = "Enter Document Type" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentType)</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#EditDepartment" id="EditDepartmentId"></a>
+
+<div class="modal fade" id="EditDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:40%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Document Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("DocumentType", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(m => m.DptId)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-4"><label class="form-control-label">Document Type </label></div>
+                        <div class="col-12 col-md-7">
+                            @Html.TextBoxFor(m => m.DocumentType, "", new { @class = "form-control", @maxlength = "50", @id = "txtDepartmentEdit", @placeholder = "Enter Document Type" })
+
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-7">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DocumentType)</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+            function EditData(Did, Name) {
+                $("#DptId").val(Did);
+                $("#txtDepartmentEdit").val(Name)
+                $("#EditDepartmentId")[0].click();
+            }
+    </script>
+
+}

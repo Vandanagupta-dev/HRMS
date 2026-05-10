@@ -1,0 +1,1740 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2B4C35C4-64DD-4E64-8D0D-38051357553B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HR.DataBase</RootNamespace>
+    <AssemblyName>HR.DataBase</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CheckAttendanceTwice_login_Service_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Disposable\Base.cs" />
+    <Compile Include="fun_GetAllDateMonthYearForNew_Adhoc_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="fun_GetAllDateMonthYearForNew_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="fun_GetAllDateMonthYear_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="fun_GetAllSaturdayDate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="fun_GetAllSecondSaturdayDate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="fun_GetAllSundayDate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAdminLandingCalender_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAllDateMonthYear_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAttendanceReportofUser_MonthlyReport_1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAttendanceReportofUser_MonthlyReport_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAttendanceReportofUser_MonthlyReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAttendanceReportofUser_MonthlyReport_Tes1t_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAttendanceReportofUser_MonthlyReport_Test_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetAttendanceReportofUser_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetDateDiffINYearMonth_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetInTimeDetails_Web1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetListOfEmpForAttendance_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetQualificationMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetSevenDayCalender_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetSevenDayCalender_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetWorkReportOfUser_CurrentDate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetWorkReportOfUser_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HRDataModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRDataModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HRDataModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HRDataModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRDataModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="InsertIntimeAttendanceDetailsFromWebService_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfoMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfoMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfo_CategoryMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfo_CategoryMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfo_SubTypeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfo_SubTypeMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfo_TypeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherInfo_TypeMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\LoginRepository.cs" />
+    <Compile Include="SplitWithIdentity_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Split_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_API_AuthenticationData_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_GetAttendaceInDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_GetdataforUpdate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_GetListOfPendingOutTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_API_getListToVerifyTaskL1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_HolidaylistNew_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_Holidaylist_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_UpdatePendingOutTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_API_UpdatePendingTimeSpent_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_AppIssuereport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Assign_Project_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_BindDropdownEmp_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_ChangeIntimeOuttimeList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_ChangeStatus_ProjectMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_CheckAttendancedetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_CheckInOutTimePendecy_OLD_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_CheckOutTimePendency_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_CheckPendencyForInTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_CheckSubOrdinateEmpStatusUpdationPendency_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_CheckUpdateOTPPIN_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_DailyReportWorkList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_DailyWorkList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_DashboardTeamWorkAdminCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_DashboardTeamWorkCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_DocumentType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_EducationTypeMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_ExpancePurchase1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_ExtraPaymentListNew_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_ForgetPassword_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAccountHead_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetActiveEmployee_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAllSendSms_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAmountLagerWithfinancialyearList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAppIssueCorrectionReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetAssetManagementCompany_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthNew_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthReportHistory_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthReportNew_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthReport_OLD_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthReport_Test1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonthReport_Test_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_Adhoc_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_NewTest_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_Test11_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_TEST1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_Testing_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceForMonth_Test_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetAttendanceLList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetBirthDayandEvent_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetClientAccountDetails_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetClientDetails_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetCombinedTaskList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetCompletedListOfTask_ForUploading_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetCountTaskReportForAdminByStatus_OLD_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetCountTaskReportForAdminByStatus_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetCrashReportRemark_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetDailyWorkCount_OLD_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetDailyWorkCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetdataforUpdate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetDepartmentmaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetDesignationMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetDocumentType_OB_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetEmpDetailWithInTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetEMpFInalAttendanceForPay_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetFailTaskmorethanthreetimesList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2B2BAForPendingClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2B2BAForUpdateClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2B2BForPendingClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2B2BForUpdateClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2CDNRAForPendingClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2CDNRAForUpdateClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2CDNRForPendingClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTR2CDNRForUpdateClaim_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRB2BAReportDetail_Pending_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRB2BAReportDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRB2BReportDetail_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRB2BReportDetail_Pending_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRB2BReportDetail_REPORT_NEW_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRB2BReportDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRCDNRAReportDetail_Pending_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRCDNRAReportDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRCDNRReportDetail_Pending_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRCDNRReportDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRTDSAReportDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRTDSReportDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetGSTRTypeMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetGSTRType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetHolidayListFoEmp_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetHolidayType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetHomePageCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetInProgressList_InMail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetInProgressList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetInvestTransactions_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetL1TestingTask_OLD_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetL1TestingTask_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetL2TestingTask_OLD_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetL2TestingTask_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetLatestApk_ForMessage_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetLatestApk_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetLatestApk_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetLeaveCountForApprove_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetLeaveHistory_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetListAcceptanceForLive_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListAttendanceForUpdate_New_API_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListAttendanceForUpdate_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListAttendanceForUpdate_New_Test1_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListAttendanceForUpdate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetListForUpdateTaskByAdmin_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfLeaveForApprove_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfPageForUploading_ForPendency_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfPageForUploading_UserWise_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTaskDelete_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_DateWise_CompletedForMonthlyReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_DateWise_CompletedForMonthlyReport_T_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_DateWise_Completed_Adhoc_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_DateWise_Completed_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_DateWise_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_ForView_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_ForView_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTask_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTicket_ForAll_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTicket_ForPendencyCountAdmin_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTicket_ForPendencyCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTicket_ForPendency_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListOfTicket_UserWise_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetListPendingForRepository_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetListUnassignTask_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetLocationReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetMenuAccessList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetMenuList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetMonthlyReportEmpList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetMonthlyReport_FortheMonthEnd_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetMonthlyReport_New_FortheEndMonth_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetMoreCommentOfTask_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetOrderbookDocument_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetOrderBooksForMultiple_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetOtherInfoMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetOtherInfo_CategoryMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetOtherInfo_SubTypeMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetOtherInfo_TypeMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPageNamePendanceListNew_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPageNamePendanceList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPedingForLiveList_InMail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPedingForLiveList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPedingForTaskList_InMail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPedingForTaskList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetPendingForRepositoryView_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetPendingForUploadTestingTask_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPendingListInTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetPendingOutTimeList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPendingUserApprovalList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPeriodData_Admin_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPeriodData_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetPeriodMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetProjectDocumentationFile_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetQuantityType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetRecordStateOfsupllyList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetResignationEmpList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetRestrictionForOutTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetRestrictionMessage_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetRoleForMenuAccess_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetRoleMappingList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSalesBookDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSalesBookForUpdate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSateOfSupply_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetSelectEmpListforRelivePendance_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetSelectEmpListTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectExpenseDetail_ForLinked_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectExpenseDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectExtraPayment_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectIntimeRestriction_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetSelectOrderbook_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectPayment_Outstanding_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectPayment_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectReceipt_Outstanding_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetSelectReceipt_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetTaskDetail_YTS_IP_PFT_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTaskDropDownList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTaskListProposedForLive_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTaskPendingforAcceptance_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTaskPendingforRepository_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTaskReportForAdminByStatus_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetTempEmlpoyeeLocationReport_Data_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetTempEmlpoyeeLocation_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_GetTenderActiveInactiveCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_getThelistofPendingMonthPay_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetTicketDetailById_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetTicketDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTicketReplyDetails_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetTodayLocationforIntime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetUnassignTaskList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetUserEducationDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetUserMonthCalender_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetUserMonthCalender_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetUserPIN_Mobile_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetWagesRegesterFromPayment_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetWorkLocationInLanding_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_GetWorkLocation_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetWorkReportList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_GetWorkYetToStartList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Get_DashboardTeamWorkList2_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Get_DashboardTeamWorkListByAdmin_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Get_DashboardTeamWorkListByUser_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Get_DashboardTeamWorkList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_JDTMMapping_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_JobDescription_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_Get_LedgerGroup_ById_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_Get_LedgerGroup_List_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_Get_LedgerList_ById_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_Get_LedgerList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_Get_LedgerList_WithGroupName_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_MonthlyDailyReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_ProjectCommentsDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_ProjectDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_ProjectListForReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Get_TeamWorkList_Admin_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Get_TeamWorkList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_TMDailyReport2_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_TMDailyReportTemp2_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Get_TMDailyReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_HolidaySearch_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_HomePageCountPendingPayment_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_HomePageCountPendingPayment_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_Hr_RestrictInTime_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_InsertAPI_AuthenticationData_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_InsertHolidayData_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_InsertMaintainAPK_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_InsertRestrictionReason_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_InsertUpdate_ProjectMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_InsertUserPINExpired_Mobile_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_Insert_ProjectComments_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_ListAcceptanceForLive_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_LoginUesrType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_PaidPaymentCountForYearly_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_PaidPaymentCount_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_PendingForPaymentList_New_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_PendingForPaymentList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_QualificationMaster_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_QuantityType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_RemoveRole_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_ResetUserPINExpired_Mobile_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_RoleMaterList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_SalaryList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_SearchbyJoiningDateAndRelievingDateText_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_SearchbyJoiningDateAndRelievingDate_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_SearchbySalaryMasterEmpID_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_searchExpancePurchase_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_SearchPotentialTender_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_SearchTenderUploadDocs_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_SelectClaimDetails_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_SelectGSTRLINKDetails_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_StateList_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_SubSuDocumentType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_SuDocumentType_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_TempInsertTaskAutometically_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_TicketReplyDetail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_TimeNotOver_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_TMDailyReportInProgress_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_UpdateUserPINExpired_Mobile_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_UpdateVersionAcceptance_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_UserDetailListMail_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_UserDetailListSms_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_EmailCredentialUpdation_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_GetCountForSupportTicket_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_GetLatestEmailCredential_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_GetLatestSMSCredential_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_GetPhysicalPathData_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_GetTicketDetailForUser_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_PhysicalPathUpdation_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SP_User_SMSCredentialUpdation_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_WagesRegisterMonthlyReport_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_WorkEmpBindDropdown_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sp_WorkReoprListEmp_Result.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_AccountHeadMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_AccountHeadTypeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_API_AuthenticationData.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_AppCrashReport.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_AppNameMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_AttendanceDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_AttendanceTimeSpentDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_AutoTask.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_BirthDay_Images.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ChangeInTimeOuttime_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ClaimDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CompanyAddressDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CompanyAddressHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CompanyBankDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CompanyBankDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CompanyDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CompanyDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ContactUs.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_CrashReportRemark.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_DailyReportCheckList.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DailyWorkCommentBox.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DailyWorkData.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DailyWorkDataHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DailyWorkDataReject.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DepartmentMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DepartmentMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DesignationMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DesignationMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Detailsof_PaymentDetails.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentCategory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentName.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentNameCenter.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentName_Old.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentTypeHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_DocumentType_OB.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EducationDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EducationDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EducationTypeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EducationTypeMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmpId_CTC.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmpId_CTC_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeDocumentCenter.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeDocumetCheck.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeEmploymentService.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeEmploymentServiceHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeFamilyDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeFamilyDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeHolidayMaster_D.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeWorkExperience.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmployeeWorkExperienceHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EmpResignationDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_EventMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ExpensePurchareDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ExpensePurchase.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ExpensePurchaseDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ExtraPayment.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_FailTask.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTR2B2B.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTR2B2BA.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTR2CDNR.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTR2CDNRA.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTR2TDS.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTR2TDSA.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTRLINKDETAILS.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_GSTRTypeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_HistoryProjectDocumentation.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_HolidayMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_HolidayMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_HolidayType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Hr_VersioningData.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ImportantDoc.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_InTimeOutTimeRules.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_IntimeRestriction.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_Account_ClientId.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_Account_ClientId_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_AssetManagementCompany.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_AssetManagementCompany_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_AssetMgmtComp.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_AssetMgmtSubComp.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_AssetMgmtSubCompContact.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_AssetMgmtSubCompContact_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_CompSecurityData.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_CompSecurityData_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_InvestType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_SecurityType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Invest_Transaction.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_JDTMMapping.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_JobDescription.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_L1ReviewAccess.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LeaveMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LeaveMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LoginCount.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LoginMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LoginMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LoginUesrType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_LoginUesrTypeHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MaintainAPK.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MaintainAPKMessage.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MannulRestrictTimeDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Master_Ledger.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Master_LedgerGroup.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Master_State.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Master_TenderPortal.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Master_TenderStatus.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MenuAccessMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MenuAccessMaster_Old.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MenuMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MenuMaster_Old.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ModuleMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MonthEndAttendanceReport.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MonthEndAttendanceReportComment.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MonthEndAttendanceReportStaus.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_MonthlyReportMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_MonthlyReportMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_MonthlyReportReview.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_MonthlyReportTask.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_NotificationLog.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Offset.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_OpeningBalanceMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OPTDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OrderBook.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OrderBook_2.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Orderbook_Document.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OtherDetailType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OtherDetailTypeHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OtherWebsiteEmpId.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_OTP_CareerContact.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PageErrorLog.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_PageForUploading.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_PageNameMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_PageNameMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_PasswordChangedHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Payment.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Payment_Outstanding.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PendingLive.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PendingRepository.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PeriodMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PeriodMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PotentialTenderReview.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_PotentialTenderReviewDocs.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ProfileChangeHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_ProjectAssignMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_ProjectAssignMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_ProjectCommentsMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ProjectDocumentation.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ProjectDocumentation_Document.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_ProjectMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_ProjectMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_QualificationMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_QualificationMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_QuantityType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ReceiptMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_Receipt_Outstanding.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_RestrictionRegion.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_RoleMapping.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_RoleMappingHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_RoleMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_RulesBreakByAdmin.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SalaryDescription.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SalaryMasterForWages.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SalaryMasterForWages_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SaleBook.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SateOfSupply.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_Sendmail_For_WagesRegister.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_ShiftTiming.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SmsDetails.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_StateMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_StateMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SubDocumentType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SubDocumentTypeHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SubModuleMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_SubSubDocumentType.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TaskDocument.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TaskRepositoryDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TaskTypeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TaskTypeMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_tbl_Career.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_TeamWorkDetails.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_TeamWorkHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TempEmployeeLocation.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_TenderReview.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketCommunicationMaintainEmail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketCommunicationModeMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketCommunicationModeMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketProjectMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketProjectMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketReOpenHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketReply.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_TicketReplyHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_TMDailyReport.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_TMDailyReportTemp.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_TMDailyReport_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UnAssignTask.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UnAssignTaskHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserAddressDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserAddressDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserBankDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserBankDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserDetailMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserDocumetCheck.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserFamilyDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserFamilyDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserHolidayMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserHolidayMasterHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserMontAttendanceDeatil.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserMontAttendanceDeatilHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserMonthAttendanceDeatil.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserMonthAttendanceDeatilHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserOtherDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_UserOtherDetailHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_UserPIN.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_UserPINHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_EmailCredential.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_EmailCredentialHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_PhysicalPath.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_PhysicalPathHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_SMSCredential.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_SMSCredentialHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_SMSTemplate.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_User_SMSTemplateHistory.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_WagesRegister.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_WagesRegister_History.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_WorkLocationMaster.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tbl_WorkStatus.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="tbl_WRPaymentDetail.cs">
+      <DependentUpon>HRDataModel.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <EntityDeploy Include="HRDataModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>HRDataModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="HRDataModel.edmx.diagram">
+      <DependentUpon>HRDataModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HR.SharedService\HR.SharedService.csproj">
+      <Project>{aab76afe-248c-44ee-9ffc-fbca233fefb7}</Project>
+      <Name>HR.SharedService</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HRModel\HRModel.csproj">
+      <Project>{29152a8e-7bd8-4cd7-856d-057bdb29b0d0}</Project>
+      <Name>HRModel</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="HRDataModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HRDataModel.edmx</DependentUpon>
+      <LastGenOutput>HRDataModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="HRDataModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HRDataModel.edmx</DependentUpon>
+      <LastGenOutput>HRDataModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

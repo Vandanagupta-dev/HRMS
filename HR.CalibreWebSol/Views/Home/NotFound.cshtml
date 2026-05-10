@@ -1,0 +1,33 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+@{    
+    ViewBag.Title = "Not Found";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Error</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<hr />
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" style="text-align:center;">
+            <h2>Not Found</h2>            
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+@if (Session["UserID"] == null)
+    {
+    <script>
+        $(document).ready(function () {
+            $("#header").hide();
+            $(".left-panel").hide();
+        });
+    </script>
+}
+    }

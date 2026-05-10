@@ -1,0 +1,213 @@
+﻿@model HRModel.TenderPageViewModel
+@{
+    ViewBag.Title = "Tender Review";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Tender Review</h1>
+            </div>
+        </div>
+    </div>
+</div>
+@using (Html.BeginForm("Tender_Review", "Tender", FormMethod.Post, new { @class = "form-horizontal", role = "form", onsubmit = "return validateTenderDates();" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="card shadow p-1">
+        <div class="row mb-1">
+            <div class="col-md-2">
+                <label>Review Date</label>
+ 
+                @{
+                    string displayDate = DateTime.Now.ToString("dd/MM/yyyy");
+                    string serverDate = DateTime.Now.ToString("yyyy-MM-dd");
+                }
+                <input type="hidden" name="ReviewDate" value="@serverDate" />
+                <input type="text" class="form-control" value="@displayDate" readonly />
+       
+                @*@{
+
+                    string formattedDate = DateTime.Now.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture);
+                }
+
+                <input type="text" id="ReviewDate" name="ReviewDate"
+                       class="form-control" value="@formattedDate" readonly />
+
+                @Html.ValidationMessageFor(m => m.ReviewDate)*@
+            </div>
+            <div class="col-md-2">
+                <label>Name</label>
+                @if (Convert.ToInt32(@Session["UserID"]) == 1)
+                {
+                    <input type="text" class="form-control" value="@Session["UserNAme"]" />
+                    <input type="hidden" asp-for="UserId_fk" value="@Session["UserID"]" />
+                    @*@Html.DropDownListFor(m => m.UserId_fk, new SelectList(ViewBag.UserList, "EmpId", "EmpName"), "-- Select User --", new { @class = "form-control" })*@
+                }
+                else
+                {
+                    <input type="text" class="form-control text-center" value="@Session["UserNAme"]" readonly />
+                    <input type="hidden" asp-for="UserId_fk" value="@Session["UserID"]" />
+                }
+            </div>
+            <div class="col-md-2">
+                <label>State</label>
+                @Html.DropDownListFor(m => m.StateId_fk, new SelectList(ViewBag.StateList, "StateId_Pk", "StateName"), "-- Select State --", new { @class = "form-control", @required = "required", @id = "ddlState" })
+            </div>
+            <div class="col-md-2">
+
+                <label class="form-label">Tender Portal</label>
+                <select class="form-select" name="Portal" id="ddlPortal" required>
+                    <option value="">Select Portal</option>
+
+
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label>Tender Id From</label>
+                @Html.TextBoxFor(m => m.TenderId_From, new { @class = "form-control", type = "text", @required = "This field is required", @id = "tenderdatefrom" })
+            </div>
+            <div class="col-md-2">
+                <label>Tender Id To</label>
+                @Html.TextBoxFor(m => m.TenderId_To, new
+           {
+               @class = "form-control",
+               type = "text",
+               @required = "This field is required",
+                    @id = "tenderdateto"
+           })
+            </div>
+
+        </div>
+
+        @*<div class="row mb-3">
+                 <div class="col-md-6">
+                     <label>Portal Id</label>
+
+                     @Html.DropDownListFor(m => m.Portal,
+            new SelectList(ViewBag.PortalList, "TenderPortalId_PK", "Portal"),
+            "-- Select Portal --",
+            new { @class = "form-control",@required="Please seect valid Portal Id"})
+                 </div>
+                 <div class="col-md-3">
+                     <label>Tender Id From</label>
+                     @Html.TextBoxFor(m => m.TenderId_From, new { @class = "form-control", @required = "This field is required"  })
+                 </div>
+                 <div class="col-md-3">
+                     <label>Tender Id To</label>
+                     @Html.TextBoxFor(m => m.TenderId_To, new { @class = "form-control", @required = "This field is required" })
+                 </div>
+             </div>*@
+
+        <div class="text-center">
+            <input type="submit" value="Submit" class="btn btn-primary" />
+        </div>
+    </div>
+}
+
+<h2 class="text-center mt-2">Tender Review List</h2>
+<br />
+<table class="table table-bordered table-striped text-center">
+    <thead>
+        <tr style="background-color:#b5aa8c !important;">
+
+            <th>S. No</th>
+            <th>Review Date</th>
+            <th>User Name</th>
+            <th>State</th>
+            @*<th>Portal</th>*@
+            <th>Tender Id From</th>
+            <th>Tender Id To</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.TenderList != null)
+        {
+            int Sr = 1;
+            foreach (var item in Model.TenderList)
+            {
+                <tr>
+                    <td>@Sr</td>
+                    @*@if (@item.ReviewDate != null)
+                    {
+                        string formattedDate = @item.ReviewDate.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture);
+                        <td>@formattedDate</td>
+                    }*@
+
+                <td>
+                    @(item.ReviewDate.HasValue? item.ReviewDate.Value.ToString("dd/MM/yyyy"): "-")
+                </td>
+                    <td style="text-align:left">@item.UserName</td>
+                    @*<td style="text-align:left">@item.StateName</td>*@
+                    <td style="text-align:left;">
+                        <a href="@item.Portal" target="_blank" style="color: dodgerblue;">@item.StateName</a>
+                    </td>
+                    @*<td style="text-align:left">@item.Portal</td>*@
+                    @*<td>@DateTime.Parse(@item.TenderIdFrom).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>*@
+                    <td style="text-align:left">@item.TenderIdFrom</td>
+                    <td style="text-align:left">@item.TenderIdTo</td>
+                    @*<td>@DateTime.Parse(@item.TenderIdTo).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>*@
+                </tr>
+                Sr++;
+            }
+        }
+        else
+        {
+            <tr><td colspan="6" class="text-center">No records found</td></tr>
+        }
+    </tbody>
+</table>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $('#ddlState').change(function () {
+            var stateId = $(this).val();
+            debugger;
+            if (stateId) {
+                $.ajax({
+                    url: '/Tender/GetPortalsByState',
+                    type: 'GET',
+                    data: { stateId: stateId },
+                    success: function (data) {
+                        var portalDropdown = $('#ddlPortal');
+                        portalDropdown.empty();
+
+                        $.each(data, function (i, portal) {
+                            portalDropdown.append($('<option>', {
+                                value: portal.Portal,
+                                text: portal.Portal
+                            }));
+                        });
+                    },
+                    error: function () {
+                        alert('Error fetching portals.');
+                    }
+                });
+            } else {
+                $('#ddlPortal').empty().append('<option value="">-- Select Portal --</option>');
+            }
+        });
+    });
+
+    //// ⭐ MUST BE OUTSIDE $(document).ready()
+    //function validateTenderDates() {
+    //    var fromDate = document.getElementById("tenderdatefrom").value;
+    //    var toDate = document.getElementById("tenderdateto").value;
+
+    //    if (!fromDate || !toDate) {
+    //        alert("Please select both dates.");
+    //        return false;
+    //    }
+
+    //    if (new Date(toDate) > new Date(fromDate)) {
+    //        alert("Tender Id From date cannot be less than Tender Id To date.");
+    //        return false;
+    //    }
+
+    //    return true;
+    //}
+</script>

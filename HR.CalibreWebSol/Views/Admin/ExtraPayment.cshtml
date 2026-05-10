@@ -1,0 +1,389 @@
+﻿
+@{
+    ViewBag.Title = "ExtraPayment";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@model HRModel.Admin.ExtraPaymentModal
+
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Extra Payment</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("ExtraPayment", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Team Member</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">From</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(model => model.FromDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control", @id = "FromDate_D" })
+                            @Html.ValidationMessageFor(model => model.FromDate, "", new { @id = "FromDatemsg" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">To</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(model => model.ToDate, new { @placeholder = "dd/mm/yyyy", @class = "form-control", @id = "ToDate_D" })
+                            @Html.ValidationMessageFor(model => model.ToDate, "", new { @id = "ToDatemsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-12 Center">
+                            <input id="Btnsearch" type="submit" class="btn btn-success" value="Search" name="Search" />
+                            <input type="button" class="btn btn-primary RemoveValidationErrorAdd" value="Add New" onclick="AddNewPopup()" />
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.ExtraPaymentModalDetails != null && Model.ExtraPaymentModalDetails.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S.&nbsp;No.</th>
+                                        <th class="Center" style="width:25%;">Team Member</th>
+                                        <th class="Center" style="width:15%;">Bank Name</th>
+                                        <th class="Center" style="width:10%;">Date</th>
+                                        <th class="Center" style="width:5%;">Mode</th>
+                                        <th class="Center" style="width:15%;">Reference No.</th>
+                                        <th class="Center" style="width:10%;">Amount</th>
+                                        <th class="Center" style="width:15%;">From Bank Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.ExtraPaymentModalDetails)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="left">
+                                                @item.EmpName
+                                            </td>
+                                            <td class="left">
+                                                @item.ToBank
+                                            </td>
+                                            <td class="Center">
+                                                @item.Payment_Date
+                                            </td>
+                                            <td class="left">
+                                                @item.MODE_Name
+                                            </td>
+                                            <td class="left">
+                                                @item.RefNo
+                                            </td>
+                                            <td class="right">
+                                                @item.Amount
+                                            </td>
+                                            <td class="left">
+                                                @item.FromBank
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#AddData" id="AddDataID"></a>
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:75%;">
+        @using (Html.BeginForm("ExtraPayment", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "form3", onsubmit = "return AjaxPost(this)" }))
+        {
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add New</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Team Member</label></div>
+                            <div class="col-12 col-lg-5">
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @required = "", id = "ddl_EmpId" })
+                                @Html.ValidationMessageFor(m => m.EmpId, "Please select Team Member")
+                            </div>
+                            <div class="col col-md-2" style="text-align:left;"><label class="form-control-label">Date</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(x => x.Date_Txt, new { @placeholder = "dd/mm/yyyy", @class = "form-control", @required = "", @id = "FillDate_Date" })
+                                @Html.ValidationMessageFor(x => x.Date_Txt, "Please enter date", new { @id = "Date_Txtmsg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-1"><label class="form-control-label">Mode</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(x => x.ModeId, null, "--Select--", new { @class = "form-control", @required = "" })
+                                @Html.ValidationMessageFor(x => x.ModeId, "Please enter Mode", new { @id = "ModeId_TxtMsg" })
+                            </div>
+                            <div class="col col-md-1"><label class="form-control-label">Amount</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.Amount_Txt, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "return isDecimalNumber(event)" })
+                                @Html.ValidationMessageFor(x => x.Amount_Txt, "Please enter amount", new { @id = "Amount_TxtMsg" })
+                            </div>
+                            <div id="RefNo_Box_1" style="display:none;">
+                                <div class="col col-md-2"><label class="form-control-label">Ref No.</label></div>
+                                <div class="col-12 col-md-3">
+                                    @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", maxlength = "6", @class = "form-control" })
+                                    @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No.", new { @id = "RefrenceNo_R_Msg" })
+                                </div>
+                            </div>
+                            <div id="RefNo_Box">
+                                <div class="col col-md-2"><label class="form-control-label">Ref No.</label></div>
+                                <div class="col-12 col-md-3">
+                                    @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control", id = "RefrenceNo1" })
+                                    @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No.", new { @id = "RefrenceNo_R_Msg" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="BankDetailDivId">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2"><label class="form-control-label">Team Member Bank</label></div>
+                            <div class="col-12 col-lg-5">
+                                @Html.DropDownListFor(m => m.EmpBankId, Enumerable.Empty<SelectListItem>(), null, new { @class = "form-control" })
+                            </div>
+                            <div class="col col-md-2" style="text-align:left;"><label class="form-control-label">From Bank</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownList("FromBankId", null, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <label id="Lbl_Date_Txt" style="display:none;">@Model.Date_Txt</label>
+    <script>
+        function AddNewPopup() {
+            $("#ddl_EmpId").val("")
+            $("#FillDate_Date").val($("#Lbl_Date_Txt").text())
+            $("#ModeId").val("");
+            $("#Amount_Txt").val("");
+            $("#RefrenceNo1").val("");
+            $("#RefrenceNo").val("");
+
+            $("#RefNo_Box").show()
+            $("#RefNo_Box_1").hide()
+            $("#BankDetailDivId").hide();
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#AddDataID")[0].click();
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#ModeId").change(function () {
+                if ($("#ModeId").val() == "1") {
+                    $("#RefNo_Box").hide()
+                    $("#RefNo_Box_1").hide()
+                }
+                else if ($("#ModeId").val() == "3") {
+                    $("#RefNo_Box_1").show()
+                    $("#RefNo_Box").hide()
+                }
+                else {
+                    $("#RefNo_Box").show()
+                    $("#RefNo_Box_1").hide()
+                }
+
+                if ($("#ModeId").val() == "2") {
+                    $("#BankDetailDivId").show();
+                }
+                else {
+                    $("#BankDetailDivId").hide();
+                }
+            })
+        })
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#FillDate_Date").inputmask("dd/mm/yyyy");
+        });
+    </script>
+    <script type="text/javascript">
+        $("#FromDate_D").inputmask("dd/mm/yyyy");
+        $("#ToDate_D").inputmask("dd/mm/yyyy");
+        //$("#FillDate_Date").inputmask("dd/mm/yyyy");
+
+        function isDecimalNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 46 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+        function isNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+        function isFutureDate(idate) {
+            var today = new Date().getTime(),
+                idate = idate.split("/");
+
+            idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+            return (today - idate) <= 0 ? true : false;
+        }
+    </script>
+    <script>
+        $("#btnSubmit").click(function (e) {
+            if ($("#ModeId").val() == "2") {
+                $("#RefrenceNo").val($("#RefrenceNo1").val())
+            }
+
+            $("#Date_Txtmsg").text("");
+            if ($("#FillDate_Date").val() != "") {
+                if (isFutureDate($("#FillDate_Date").val())) {
+                    $("#Date_Txtmsg").text("Future date not allowed");
+                    $("#Date_Txtmsg").removeClass("field-validation-valid");
+                    $("#Date_Txtmsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#Date_Txtmsg").removeClass("field-validation-valid");
+                $("#Date_Txtmsg").addClass("field-validation-error");
+                $("#Date_Txtmsg").text("Please enter Date");
+            }
+            $(".loaderimgpopup").hide();
+        })
+        $("#Btnsearch").click(function (e) {
+            $("#FromDatemsg").text("");
+            if ($("#FromDate_D").val() != "") {
+                if (isFutureDate($("#FromDate_D").val())) {
+                    $("#FromDatemsg").text("Future Date not allowed");
+                    $("#FromDatemsg").removeClass("field-validation-valid");
+                    $("#FromDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#FromDatemsg").removeClass("field-validation-valid");
+                $("#FromDatemsg").addClass("field-validation-error");
+                $("#FromDatemsg").text("Please enter date");
+            }
+
+            $("#ToDatemsg").text("");
+            var startdate = $("#FromDate_D").val();
+            var enddate = $("#ToDate_D").val();
+            if (startdate > enddate) {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("To Date must be greater than from date");
+                e.preventDefault();
+            }
+            if ($("#ToDate_D").val() != "") {
+                if (isFutureDate($("#ToDate_D").val())) {
+                    $("#ToDatemsg").text("Future Date not Allowed");
+                    $("#ToDatemsg").removeClass("field-validation-valid");
+                    $("#ToDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("Please enter date");
+            }
+        })
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#ddl_EmpId").change(function () {
+                if ($("#ddl_EmpId").val() != "--Select--" && $("#ddl_EmpId").val() != "") {
+                    $.getJSON('/Admin/GetEmpBankList?EmpId=' + $("#ddl_EmpId").val(), function (data) {
+                        var items = "";
+                        $.each(data, function (i, result) {
+                            if (result.IsActive == 1) {
+                                items += "<option value='" + result.Id + "' Selected>" + result.BankName + "</option>";
+                            }
+                            else {
+                                items += "<option value='" + result.Id + "'>" + result.BankName + "</option>";
+                            }
+                        });
+                        $('#EmpBankId').html(items);
+                    })
+                }
+                else {
+                    $('#EmpBankId').html("");
+                    $('#EmpBankId').html("<option value='0'>No Bank</option>");
+                }
+            })
+        })
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+

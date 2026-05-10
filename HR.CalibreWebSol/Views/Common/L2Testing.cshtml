@@ -1,0 +1,257 @@
+﻿@model HRModel.Common.ReviewTaskModel
+@{
+    ViewBag.Title = "L2Testing";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int c = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Testing L2</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("L2Testing", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Team Member</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary btn">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                @if (Model.ReviewTaskDataList.Count != 0)
+                {
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" style="font-size:13px">
+                            <tr class="bg-warning">
+                                <th style="vertical-align:middle;width:8%;">
+                                    S.&nbsp;No.
+                                </th>
+                                <th style="vertical-align:middle;width:8%;">
+                                    Task&nbsp;Id
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Module <hr /> Sub Module
+                                </th>
+                                <th style="vertical-align:middle;width:32%">
+                                    Page Name / Description of Work
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Start Date <hr /> Completion Date
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Expected Time <hr />Actual Time
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Testing Date
+                                </th>
+                                <th style="vertical-align:middle;width:20%;">
+                                    Comment
+                                </th>
+                            </tr>
+                            @{var Emplist = Model.ReviewTaskDataList.Select(x => new { x.EmpId, x.EmpName }).Distinct();}
+                            @foreach (var item in Emplist)
+                            {
+                                <tr>
+                                    <td colspan="7" style="padding-left:50px;font-weight:bold;" class="success">
+                                        @item.EmpName
+                                    </td>
+                                </tr>
+                                foreach (var item1 in Model.ReviewTaskDataList.Where(x => x.EmpId == item.EmpId))
+                                {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @{ c = c + 1;}
+                                            @c
+                                        </td>
+                                        <td style="vertical-align:middle;width:8%">
+                                            @item1.TaskId
+                                        </td>
+                                        <td style="vertical-align:middle;">
+                                            @item1.ModuleName <hr />@item1.SubModuleName
+                                        </td>
+
+                                        <td style="vertical-align:middle">
+                                            @*@if (!string.IsNullOrEmpty(item1.PageFile))
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item1.PageFile" target="_blank">@item1.PageName</a>
+                                            }
+                                            else
+                                            {
+                                                <b>@item1.PageName</b>
+                                            }*@
+                                            @if (!string.IsNullOrEmpty(item1.PageFile))
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item1.PageFile" target="_blank">@item1.PageName</a>
+                                            }
+                                            else
+                                            {
+                                                if (!string.IsNullOrEmpty(item1.PageName))
+                                                {
+                                                    @item1.PageName
+                                                }
+                                                else if (!string.IsNullOrEmpty(item1.PageNameDes))
+                                                {
+                                                    @Html.Raw(item1.PageNameDes + " / "+" ")
+
+                                                }
+                                            }
+                                            @item1.Description
+                                        </td>
+                                        <td style="vertical-align:middle" class="Center">
+                                            @item1.DateOfStart <hr />@item1.CompetionDate
+                                            @if (@item1.RevisedCompletionDate != @item1.CompetionDate)
+                                            {
+                                                <span style="border-top:1px solid black">@item1.RevisedCompletionDate</span>
+                                            }
+                                        </td>
+                                        <td style="vertical-align:middle" class="Center">
+                                            @item1.ExpectedTime <hr />@item1.ActulaTime
+                                        </td>
+
+                                        <td style="width:8%;vertical-align:middle" class="Center">
+                                            @item1.TestingDate
+                                        </td>
+                                        <td>
+                                            <span class="pull-left">@item1.LatestComment</span><a onclick="MoreComment(@item1.TaskId,@item1.IsMonthlyReport)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                            @if (item1.DocumentLists.Count != 0)
+                                            {<br />
+                                                int FileCOunt = 0;
+                                                foreach (var item2 in item1.DocumentLists)
+                                                {
+                                                    FileCOunt = FileCOunt + 1;
+                                                    <a href="@item2.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                    if (FileCOunt < item1.DocumentLists.Count)
+                                                    {
+                                                        <span> | </span>
+                                                    }
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        No record found
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("L2Testing", "Common", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.TaskId)
+                <div class="modal-body">
+                    <div class="row" id="CommentReason">
+                        <div class="col-md-12">
+                            @*<span style="color:red;">Task is used in Monthly Report, which is submitted by Team Member. Do not reject for change of time spent.</span>*@
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Comment</label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(x => x.Comment, new { @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.Comment, "", new { @id = "CommentId" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            Whether it will go for live &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Html.RadioButton("IsItWillLive", "2", new { id = "IsItWillLive1", @checked = true }) Yes
+                            @Html.RadioButton("IsItWillLive", "1", new { id = "IsItWillLive2" }) No
+                        </div>
+                    </div>
+                    Previous Comment
+                    <div id="MoreCommentId">
+                        @Html.Partial("_MoreComment")
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-success" value="Submit" id="submitbtn" />
+                    <input type="submit" class="btn btn-primary" name="btnSent" value="Submit Without Comment" id="btnSentWithoutComment" />
+                    <input type="submit" class="btn btn-danger" name="btnSent" value="Reject" id="btnReject" />
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function MoreComment(WorkId, IsMonthlyReport) {
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId)
+            $("#TaskId").val(WorkId);
+            if (IsMonthlyReport == 1) {
+                $("#CommentReason").show();
+            }
+            else {
+                $("#CommentReason").hide();
+            }
+            $("#MoreCommentShowId")[0].click();
+        }
+    </script>
+    <script>
+        $("#submitbtn").click(function (e) {
+            var Comment = $("#Comment").val();
+            if (Comment == "") {
+
+                $("#CommentId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#CommentId").text("Please Enter Comment")
+                e.preventDefault();
+            }
+
+        })
+        $("#btnReject").click(function (e) {
+            var Comment = $("#Comment").val();
+            if (Comment == "") {
+
+                $("#CommentId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#CommentId").text("Please Enter Comment")
+                e.preventDefault();
+            }
+
+        })
+        $("#Comment").keyup(function () {
+            $("#CommentId").addClass("field-validation-valid").removeClass("field-validation-error")
+
+        })
+    </script>
+}

@@ -1,0 +1,165 @@
+﻿@model HRModel.Common.ExpensesHeadVM
+@{
+	ViewBag.Title = "Expenses Head";
+	Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+}
+<style>
+    .bg-warning {
+        background-color: #b5aa8c !important;
+    }
+</style>
+<div class="breadcrumbs">
+	<div class="col-sm-12">
+		<div class="page-header float-left">
+			<div class="page-title">
+				<h1 style="padding-left:50px">Expenses Head</h1>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row mb-2 ms-2" style="padding-left:80px;">
+
+    <div class="col-md-3 ">
+        <input type="text" id="searchGroup" class="form-control" placeholder="Search Ledger Group">
+    </div>
+
+    <div class="col-md-3">
+        <input type="text" id="searchLedger" class="form-control" placeholder="Search Ledger Name">
+    </div>
+
+    <div class="col-md-2">
+        <button type="button" class="btn btn-primary" onclick="searchLedger()">Search</button>
+        <button type="button" class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+    </div>
+
+</div>
+<hr />
+@using (Html.BeginForm("ExpensesHead", "Common", FormMethod.Post))
+{
+	@Html.HiddenFor(m => m.LedgerId_Pk, new { id = "LedgerId_Pk" })
+	<div class="row mb-2 align-items-center">
+
+		<div class="col-md-3" style="padding-left:100px;">
+			<label class="form-label">Ledger Group</label>
+
+			@Html.DropDownListFor(
+				m => m.LedgerGroupId_Fk,
+				ViewBag.LedgerGroupDDL as SelectList,
+				"-- Select Ledger Group --",
+				new { @class = "form-control", required = "required", id = "LedgerGroupId_Fk" }
+			)
+		</div>
+
+
+		<div class="col-md-3">
+			<label class="form-label">Ledger Name</label>
+
+
+			@Html.TextBoxFor(
+				m => m.LedgerName,
+				new
+				{
+					@class = "form-control",
+					placeholder = "Enter Ledger Name",
+					maxlength = "100",
+					required = "required"
+				})
+		</div>
+		<div class="col-md-2 mt-4">
+			<button type="submit" class="btn btn-primary">Save</button>
+			@*<button type="reset" class="btn btn-secondary">Clear</button>*@
+		</div>
+		<div class="col-md-2">
+
+		</div>
+	</div>
+
+
+}
+<hr />
+
+<table class="table table-bordered" id="ledgerTable">
+	<thead>
+        <tr class="bg-warning">
+            <th style="width:100px; text-align:center">S. No</th>
+            <th>Ledger Group</th>
+            <th>Ledger Name</th>
+            <th style="width:120px;">Action</th>
+        </tr>
+	</thead>
+	<tbody>
+		@{
+			int srNo = 1;
+		}
+
+		@foreach (var item in ViewBag.LedgerList)
+		{
+			<tr>
+				<td>@srNo</td>
+				<td>@item.LedgerGroupName</td>
+				<td>@item.LedgerName</td>
+				<td>
+					<button type="button"
+							onclick="edit(@item.LedgerId_Pk)"
+							class="btn btn-success btn-sm">
+						Edit
+					</button>
+				</td>
+			</tr>
+			srNo++;
+		}
+
+	</tbody>
+</table>
+
+
+	<script>
+		function edit(id) {
+			$.get('/Common/EditLedger', { id: id }, function (data) {
+
+				$('#LedgerId_Pk').val(data.LedgerId_Pk);
+
+				$('#LedgerGroupId_Fk')
+					.val(data.LedgerGroupId_Fk)
+					.trigger('change');   
+
+				$('#LedgerName').val(data.LedgerName);
+			});
+		}
+
+
+
+</script>
+
+    <script>
+
+        function searchLedger() {
+
+            var groupValue = $("#searchGroup").val().toLowerCase();
+            var ledgerValue = $("#searchLedger").val().toLowerCase();
+
+            $("#ledgerTable tbody tr").filter(function () {
+
+                var groupText = $(this).find("td:eq(1)").text().toLowerCase();
+                var ledgerText = $(this).find("td:eq(2)").text().toLowerCase();
+
+                var groupMatch = groupText.indexOf(groupValue) > -1;
+                var ledgerMatch = ledgerText.indexOf(ledgerValue) > -1;
+
+                $(this).toggle(groupMatch && ledgerMatch);
+
+            });
+
+        }
+
+        function clearSearch() {
+            $("#searchGroup").val("");
+            $("#searchLedger").val("");
+            $("#ledgerTable tbody tr").show();
+        }
+
+    </script>
+
+

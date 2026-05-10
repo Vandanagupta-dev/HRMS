@@ -1,0 +1,308 @@
+﻿@model HRModel.Common.TaskPendingForAcceptanceModel
+@{
+    ViewBag.Title = "PendingForLiveAccept";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int id = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Version Pending for Live Acceptance</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                  @using (Html.BeginForm("PendingForLiveAcceptPost", "Common", FormMethod.Post))
+                  {
+                      if (Model.RepositoryDataList.Count != 0)
+                      {
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered">
+                                <tr class="bg-warning" style="font-size:13px;">
+                                    <th style="vertical-align:middle;width:8%">
+                                        S. No.
+                                    </th>
+                                    <th style="width:8%;vertical-align:middle">
+                                        Select
+                                    </th>
+                                    <th style="vertical-align:middle;width:20%">
+                                        Module Name
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Version No
+                                    </th>
+                                    <th style="vertical-align:middle;width:22%">
+                                        Developer
+                                    </th>
+                                    <th style="vertical-align:middle;width:20%">
+                                        Submission for Live Date
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Action
+                                    </th>
+                                </tr>
+                                @foreach (var item1 in Model.RepositoryDataList)
+                                {
+                                    <tr style="font-size:12px;">
+                                        <td class="Center" style="width:6%">
+                                            @{ id = id + 1;}
+                                            @id
+                                        </td>
+                                        <td class="Center">
+                                            @Html.CheckBoxFor(x => Model.RepositoryDataList[id - 1].SelectRow, new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + (id - 1) })
+                                            @Html.Hidden("RepositoryDataList[" + (id - 1) + "].VersionNo", Model.RepositoryDataList[id - 1].VersionNo)
+                                            @Html.Hidden("RepositoryDataList[" + (id - 1) + "].ModuleId", Model.RepositoryDataList[id - 1].ModuleId)
+                                        </td>
+                                        <td style="width:10%">
+                                            @item1.ModuleName
+                                        </td>
+                                        <td class="Center">
+                                            @item1.VersionNo
+                                        </td>
+                                        <td>
+                                            @{ int T = 0; var EmpID_EmpNameList = item1.MultipleWorkId.Split(',');}
+                                            @foreach (var EmpID_EmpName_Data in EmpID_EmpNameList)
+                                            {
+                                                { T += 1; }
+                                                var EmpID_EmpName = EmpID_EmpName_Data.Split('#');
+                                                <a class="Pointer" style="text-decoration:none;color:blue" onclick="OpenNew(@EmpID_EmpName.GetValue(0),'@item1.VersionNo',@item1.ModuleId)">@EmpID_EmpName.GetValue(1)</a>
+                                                if (T != EmpID_EmpNameList.Count())
+                                                {
+                                                    @Html.Raw(" , ")
+                                                }
+                                            }
+                                        </td>
+                                        <td style="width:15%" class="text-center">
+                                            @item1.LiveDate
+                                        </td>
+                                        <td class="Center">
+                                            <a data-toggle="modal" data-target="#SendReport" style="cursor:pointer;text-decoration:none;color:blue" onclick="Open('@item1.VersionNo',@item1.ModuleId,@item1.EmpId)">Update</a>
+                                        </td>
+                                    </tr>
+
+                                                }
+                            </table>
+                        </div>
+                        <div>
+                            <div class="row">
+                                <div class="col-md-12" style="text-align:center;">
+                                    <input type="submit" class="btn btn-success" value="Accept" name="btn" id="btnAccept_1" />
+                                    <input type="submit" class="btn btn-danger" value="Reject" name="btn" id="btnReject_1" />
+                                </div>
+                            </div>
+                        </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                    }
+                                                }                
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="SendReport" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("PendingForLiveAccept", "Common", FormMethod.Post, new { id = "form1" }))
+            {
+                @Html.HiddenFor(m => m.VersionNo)
+                @Html.HiddenFor(m => m.EmpId)
+                @Html.HiddenFor(m => m.ModuleId)
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            Accept for live?
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-success" value="Accept" name="btn" id="btnAccept" />
+                    <input type="submit" class="btn btn-danger" value="Reject" name="btn" id="btnReject" />
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-target="#TaskInDetailShow" data-toggle="modal" id="TaskInDetailShowId"></a>
+<div class="modal fade" id="TaskInDetailShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="TaskInDetailId">
+                            @Html.Partial("_TaskInDetail")
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("RejectTask", "Common", FormMethod.Post, new { id = "FormReject", onsubmit = "return AjaxRejectPost(this)" }))
+            {
+                @Html.Hidden("TaskId")
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Commnet</label></div>
+                        <div class="col-md-10">
+                            @Html.TextArea("Comment", new { @class = "form-control", })
+                            @Html.ValidationMessage("Comment", "", new { @id = "CommentId" })
+                        </div>
+                    </div>
+                    Previous Comment
+                    <div id="MoreCommentId">
+                        @Html.Partial("_MoreComment")
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-danger" name="btnSent" value="Reject" id="btnRejectTask" />
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" id="btnRejectTaskCancel">Cancel</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<label id="LoadUrl" style="display:none;"></label>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function OpenNew(EmpID, VersionNo, ModuleId) {
+            VersionNo = VersionNo + '/' + EmpID;
+            var Url = '/Common/GeTaskInDetail?VersionNo=' + VersionNo + '&ModuleId=' + ModuleId;
+            $("#LoadUrl").text(Url);
+            $(".loaderimgmain").show();
+            $("#TaskInDetailId").load(Url, function () {
+                $("#TaskInDetailShowId")[0].click();
+                $(".loaderimgmain").hide();
+            })
+        }
+    </script>
+    <script>
+        function Open(VersionNo, ModuleId, EmpId) {
+            $("#VersionNo").val(VersionNo)
+            $("#ModuleId").val(ModuleId)
+            $("#EmpId").val(EmpId)
+        }
+    </script>
+    <script>
+        function MoreComment(WorkId) {
+            $(".loaderimgpopup").show();
+            $("#TaskId").val(WorkId);
+            $("#Comment").text("");
+            $("#CommentId").text("");
+            $("#MoreCommentShow .showpopuploading").text("Hide");
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId, function () {
+                $("#MoreCommentShowId")[0].click();
+                $(".loaderimgpopup").hide();
+            });
+        }
+        function AjaxRejectPost(formData) {
+            $(".loaderimgpopup").show();
+            $("#CommentId").text("");
+            if ($("#" + $(formData).attr('id')).valid()) {
+                if ($("#Comment").val() == "") {
+                    $("#CommentId").addClass("field-validation-error").removeClass("field-validation-valid")
+                    $("#CommentId").text("Please Enter Commnet");
+                    $("#Comment").focus();
+                    $(".loaderimgpopup").hide();
+                }
+                else {
+                    $(".loaderimgpopup").show();
+                    $.ajax({
+                        type: "POST",
+                        url: $(formData).attr('action'),
+                        data: new FormData(formData),
+                        dataType: "json",
+                        contentType: false,
+                        processData: false,
+                        success: function (data) {
+                            if (data.MsgType == "Success") {
+                                $("#TaskInDetailId").load($("#LoadUrl").text(), function () {
+                                    $(".loaderimgpopup").hide();
+                                    $("#btnRejectTaskCancel")[0].click();
+                                    if($("#TaskTableDetail tbody tr").length==0)
+                                    {
+                                        window.location.reload();
+                                    }
+                                })
+                            }
+                            else {
+                                alert("Error Please try again.");
+                                $(".loaderimgpopup").hide();
+                            }
+                        },
+                        error: function (jqXHR, exception) {
+                            $(".loaderimgpopup").hide();
+                            alert("Error Please try again.");
+                        }
+                    });
+                }
+            }
+            return false;
+        }
+    </script>
+    <script>
+        $('#btnAccept_1,#btnReject_1').click(function (e) {
+            var check_Box = "No";
+
+            var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    if (checkboxes[i].checked == true) {
+                        if (checkboxes[i].value != "on") {
+                            check_Box = "Yes";
+                        }
+                    }
+                }
+            }
+            if (check_Box == "No") {
+                alert("Please select atleast one data");
+                e.preventDefault();
+            }
+        })
+    </script>
+}

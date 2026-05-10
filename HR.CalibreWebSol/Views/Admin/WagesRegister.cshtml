@@ -1,0 +1,927 @@
+﻿@model HRModel.Admin.WagesRegisterModel
+@{
+    ViewBag.Title = "WagesRegister";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Wages Register</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .form-control {
+        min-width: 54px;
+        font-size: 10px;
+        padding: 1px 1px;
+        text-align: right;
+    }
+
+    .form-control_1 {
+        width: 60px;
+        height: 34px;
+        padding: 0px;
+        font-size: 12px;
+        line-height: 1.428571429;
+        color: #555555;
+        vertical-align: middle;
+        background-color: #ffffff;
+    }
+
+    .table td, .table th {
+        padding: 2px;
+    }
+
+    select.form-control:not([size]):not([multiple]) {
+        height: unset !important;
+    }
+</style>
+<div class="col-lg-12" style="padding-bottom:0px;">
+    <div class="card" style="margin-bottom:0px;">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("WagesRegister", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Fin&nbsp;Year</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchFinYear, null, new { @required = "", @class = "form-control", id = "FinYearSearch" })
+                    </div>
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Month</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchMonthSrNo, null, new { @required = "", @class = "form-control", id = "MonthSearch" })
+                    </div>
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Team&nbsp;Member</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchEmployee, null, "--All--", new { data_val = false, @class = "form-control" })
+                        @Html.HiddenFor(x => x.PickEmpId, new { @Value = Model.PickEmpId })
+                    </div>
+                    <div class="col-md-2 centerdiv_500">
+                        <button type="submit" class="btn  btn-primary" name="BtnSearch" value="Search" id="BtnSearchSubmitId">
+                            Search
+                        </button>
+                        <button type="submit" class="btn  btn-primary" name="BtnSearch" value="RemovePick" id="BtnRemovePickId" style="display:none;">
+                            Search
+                        </button>
+                        @if (ViewBag.PickEmpId != null)
+                        {
+                            <button type="button" class="btn  btn-primary" id="BtnPickId">
+                                Pick
+                            </button>
+                            <button type="submit" class="btn  btn-primary" name="BtnSearch" value="SearchPick" id="BtnSearchId" style="display:none;">
+                                Search
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection no-gutters">
+    @if (Model.EmpJoinRelievingList != null)
+    {
+        <div class="content mt-3">
+            @using (Html.BeginForm("AddWagesRegister", "Admin", FormMethod.Post))
+            {
+                @Html.HiddenFor(x => x.FinYear, new { @class = "form-control" })
+                @Html.HiddenFor(x => x.MonthSrNo, new { @class = "form-control" })
+                <div class="row" style="padding-bottom: 0px; padding-top:0px;">
+                    <div class="col-md-12" style="float:right;">
+                        <div class="col-md-1" style="text-align:center; padding:0px; margin-right:0px; width:70px;"><label for="text-input" class="form-control-label">Date</label></div>
+                        <div class="col-md-1" style="padding-left:0px; width:60%; border:none;">
+                            @Html.TextBoxFor(x => x.Date_Txt, new { @placeholder = "dd/mm/yyyy", @required = "", @id = "FillDate_Date", @class = "@form-control_1", style = "width:107px; border:none;" })
+                            @Html.ValidationMessageFor(x => x.Date_Txt, "Please Enter date", new { @id = "Date_Txtmsg" })
+                        </div>
+                        <div class="col-md-2" style="text-align:center; padding:0px; margin-right:0px; width:70px;"><label for="text-input" class="form-control-label">Total&nbsp;Month&nbsp;Day&nbsp;-</label></div>
+                        <div class="col-md-3" style="padding-left:65px; width:60%; border:none;">
+                            @Model.EmpJoinRelievingList[0].MonthDays
+                        </div>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="col-md-12">
+                        <div style="font-size:9px;">
+                            <table class="table table-bordered  table-striped  ">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th colspan="3"></th>
+                                        <th colspan="14">Eraning</th>
+                                        <th colspan="6">Deductions</th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                    <tr class="bg-warning">
+                                        <th>S.&nbsp;No.</th>
+                                        <th>ID</th>
+                                        <th>Team Member</th>
+                                        <th>Required Days</th>
+                                        <th>Persent Days</th>
+                                        <th>Payable Days</th>
+                                        <th>Basic</th>
+                                        <th>HRA</th>
+                                        <th>DA</th>
+                                        <th>Conveyance</th>
+                                        <th>Medical</th>
+                                        <th>Food Allowance</th>
+                                        <th>Additional Allowance</th>
+                                        <th>Monthly Incentive</th>
+                                        <th>Night Shift Allowance</th>
+                                        <th>Bonus</th>
+                                        <th>Total</th>
+                                        <th>Emp PF</th>
+                                        <th>Emp ESIC</th>
+                                        <th>Advance</th>
+                                        <th>TDS</th>
+                                        <th>Other</th>
+                                        <th>Total</th>
+                                        <th>Net&nbsp;Payable</th>
+                                        <th>Send&nbsp;Mail</th>
+                                        <th>History</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int sno = 1;
+                                    }
+                                    @foreach (var item in Model.EmpJoinRelievingList)
+                                    {
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].NewRow, new { @class = "form-control NewRowEmpIdClass" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].EmpId, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].WRId, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].PaidPayment, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].ModeofPayment, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].RequiredDays, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].PersentDay, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.EmpJoinRelievingList[sno - 1].MonthDays, new { @class = "form-control" })
+
+                                    <tr>
+                                        <td class="Center">@sno</td>
+                                        @if (item.NewRow == -100)
+                                        {
+                                            <td><a onclick="RemovePickEmp(@Model.EmpJoinRelievingList[sno - 1].EmpId)" style="color:blue;cursor:pointer;">@item.EmpCode</a></td>
+                                        }
+                                        else
+                                        {
+                                            <td>@item.EmpCode</td>
+                                        }
+                                        <td>@Html.Raw(item.EmpName.Replace(" ", "&nbsp;"))</td>
+
+                                        <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].RequiredDays, new { @class = "form-control RequiredDaysClass", @style = "text-align:center;", @disabled = "disabled" })</td>
+
+                                        <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].PersentDay, new { @class = "form-control PersentDayClass", @style = "text-align:center;", @disabled = "disabled", @Value = Convert.ToString(Model.EmpJoinRelievingList[sno - 1].PersentDay == null ? "" : Model.EmpJoinRelievingList[sno - 1].PersentDay).Replace(".00", "").Replace(".50", ".5") })</td>
+
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].PayableDays, new { @class = "form-control PayableDaysClass PayableDays_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @disabled = "disabled", @style = "text-align:center;", @Value = Convert.ToString(Model.EmpJoinRelievingList[sno - 1].PayableDays == null ? "" : Model.EmpJoinRelievingList[sno - 1].PayableDays).Replace(".00", "").Replace(".50", ".5") })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].PayableDays, new { @class = "form-control PayableDaysClass PayableDays_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", onkeypress = "javascript:return isNumber(event)", @maxlength = "4", @style = "text-align:center;", @Value = Convert.ToString(Model.EmpJoinRelievingList[sno - 1].PayableDays == null ? "" : Model.EmpJoinRelievingList[sno - 1].PayableDays).Replace(".00", "").Replace(".50", ".5") })</td>
+                                        }
+
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Basic, new { @class = "form-control basicClass", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Basic, new { @class = "form-control basicClass nn   Basic_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Basic_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].HRA, new { @class = "form-control HRAClass", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].HRA, new { @class = "form-control HRAClass HRA_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__HRA_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].DA, new { @class = "form-control DAClass DA_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__DA_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].DA, new { @class = "form-control DAClass DA_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__DA_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Conveyance, new { @class = "form-control ConveyanceClass Conveyance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Conveyance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Conveyance, new { @class = "form-control ConveyanceClass Conveyance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Conveyance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Medical, new { @class = "form-control MedicalClass Medical_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Medical_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Medical, new { @class = "form-control MedicalClass Medical_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Medical_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].FoodAllowance, new { @class = "form-control FoodAllowanceClass FoodAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + " ", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__FoodAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].FoodAllowance, new { @class = "form-control FoodAllowanceClass FoodAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + " ", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__FoodAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].AdditionalAllowance, new { @class = "form-control AdditionalAllowanceClass AdditionalAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__AdditionalAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].AdditionalAllowance, new { @class = "form-control AdditionalAllowanceClass AdditionalAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__AdditionalAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].MonthlyIncentive, new { @class = "form-control MonthlyIncentiveClass MonthlyIncentive_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__MonthlyIncentive_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].MonthlyIncentive, new { @class = "form-control MonthlyIncentiveClass MonthlyIncentive_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__MonthlyIncentive_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].NightShiftAllowance, new { @class = "form-control NightShiftAllowanceClass NightShiftAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__NightShiftAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].NightShiftAllowance, new { @class = "form-control NightShiftAllowanceClass NightShiftAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__NightShiftAllowance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Bonus, new { @class = "form-control BonusClass Bonus_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Bonus_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Bonus, new { @class = "form-control BonusClass Bonus_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Bonus_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Total, new { @class = "form-control TotalClass Total_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", id = "EmpJoinRelievingList_" + (sno - 1) + "__Total_" + Model.EmpJoinRelievingList[sno - 1].EmpId, @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Total, new { @class = "form-control TotalClass Total_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @readonly = "readonly", id = "EmpJoinRelievingList_" + (sno - 1) + "__Total_" + Model.EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].EmpPF, new { @class = "form-control EmpPFClass EmpPF_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__EmpPF_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].EmpPF, new { @class = "form-control EmpPFClass EmpPF_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__EmpPF_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].EmpESIC, new { @class = "form-control EmpESICClass EmpESIC_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__EmpESIC_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].EmpESIC, new { @class = "form-control EmpESICClass EmpESIC_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__EmpESIC_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Advance, new { @class = "form-control AdvanceClass Advance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Advance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Advance, new { @class = "form-control AdvanceClass Advance_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Advance_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].TDS, new { @class = "form-control TDSClass TDS_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__TDS_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].TDS, new { @class = "form-control TDSClass TDS_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__TDS_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Other, new { @class = "form-control OtherClass Other_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Other_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Other, new { @class = "form-control OtherClass Other_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.EmpJoinRelievingList[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Other_" + Model.EmpJoinRelievingList[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].DeductionsTotal, new { @class = "form-control DeductionsTotalClass DeductionsTotal_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", id = "EmpJoinRelievingList_" + (sno - 1) + "__DeductionsTotal_" + Model.EmpJoinRelievingList[sno - 1].EmpId, @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].DeductionsTotal, new { @class = "form-control DeductionsTotalClass DeductionsTotal_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @readonly = "readonly", id = "EmpJoinRelievingList_" + (sno - 1) + "__DeductionsTotal_" + Model.EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        }
+                                        @if (item.ModeofPayment != null)
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].NetPayment, new { @class = "form-control NetPaymentClass NetPayment_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", id = "EmpJoinRelievingList_" + (sno - 1) + "__NetPayment_" + Model.EmpJoinRelievingList[sno - 1].EmpId, @disabled = "disabled" })</td>
+                                        }
+                                        else
+                                        {
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].NetPayment, new { @class = "form-control NetPaymentClass NetPayment_" + Model.EmpJoinRelievingList[sno - 1].EmpId + "", @readonly = "readonly", id = "EmpJoinRelievingList_" + (sno - 1) + "__NetPayment_" + Model.EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        }
+                                        @if (item.NetPayment != null)
+                                        {
+                                            <td style="text-align:center;background-color:white;"><a style="cursor:pointer;color:blue;" onclick="SendSingleEmail(@Model.SearchMonthSrNo,@Model.SearchFinYear,@Model.EmpJoinRelievingList[sno - 1].EmpId,@Model.SearchEmployee,'@Model.EmpJoinRelievingList[sno - 1].NetPayment')"><b>Send</b></a></td>
+                                        }
+                                        else
+                                        {
+                                            <td style="text-align:center;background-color:white;">&nbsp;</td>
+                                        }
+                                        @*@{
+            int empid = Convert.ToInt32(Model.EmpJoinRelievingList[sno - 1].EmpId);
+            int finYear = Model.SearchFinYear;
+            int Month = Model.SearchMonthSrNo;
+
+            <td style="text-align:center;background-color:white;">
+                <a style="cursor:pointer;color:blue;"
+                   href="/Admin/WagesRegisterHistory?empid=@empid&finYear=@finYear&Month=@Month">
+                    <b>View</b>
+                </a>
+            </td>
+        }*@
+
+                                        @*<td>
+                                            @item.HistoryCount
+                                        </td>*@
+                                        @if (item.HistoryCount > 0)
+        {
+            <td style="text-align:center;background-color:white;">
+                <a style="cursor:pointer;color:blue;"
+                   href="/Admin/WagesRegisterHistory?empid=@item.EmpId&finYear=@Model.FinYear&Month=@Model.MonthSrNo">
+                    <b>View</b>
+                </a>
+            </td>
+        }
+        else
+        {
+            <td style="text-align:center;background-color:white;">
+
+            </td>
+        }
+
+                                    </tr>
+                                        sno++;
+                                    }
+                                    <tr class="blue-grey">
+                                        <td colspan="3" class="Center"><b>Total</b></td>
+                                        <td id="" style="text-align:right;"><b> </b> </td>
+                                        <td id="" style="text-align:right;"><b> </b></td>
+                                        <td id="" style="text-align:right;"><b> </b></td>
+                                        <td id="Total_Basic" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Basic).ToString().Replace(".00", " ") </b> </td>
+                                        <td id="Total_HRA" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.HRA).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_DA" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.DA).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_Conveyance" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Conveyance).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_Medical" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Medical).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_FoodAllowance" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.FoodAllowance).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_AdditionalAllowance" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.AdditionalAllowance).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_MonthlyIncentive" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.MonthlyIncentive).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_NightShiftAllowance" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.NightShiftAllowance).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_Bonus" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Bonus).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_Total" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Total).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_EmpPF" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.EmpPF).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_EmpESIC" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.EmpESIC).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_Advance" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Advance).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_TDS" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.TDS).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_Other" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.Other).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_DeductionsTotal" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.DeductionsTotal).ToString().Replace(".00", " ")</b></td>
+                                        <td id="Total_NetPayment" style="text-align:right;"><b>@Model.EmpJoinRelievingList.Sum(x => x.NetPayment).ToString().Replace(".00", " ")</b></td>
+                                        <td style="text-align:right;">&nbsp;</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div id="Total_NetPayment_Load" style="display:none;">@Model.EmpJoinRelievingList.Sum(x => x.NetPayment).ToString().Replace(".00", " ")</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 text-center">
+                        <div class="col col-md-12">
+                            <span class="btn btn-primary" id="btnsave">
+                                Submit
+                            </span>
+                            <button type="submit" class="btn btn-primary" value="save" id="btnfinalsave" style="display:none;">
+                                Submit
+                            </button>
+                            @if (@Model.EmpJoinRelievingList.Sum(x => x.NetPayment).ToString().Replace(".00", " ") != "0")
+                            {
+                                <button type="submit" class="btn btn-danger" value="sendmail" name="btnsend" id="btnsendbymail">
+                                    Send Email to All
+                                </button>
+                            }
+                            else
+                            {
+                                @*<button type="submit" class="btn btn-primary" value="sendmail" name="btnsend" id="btnsendbymail" disabled="disabled">
+                                           Generate Mail
+                                    </button>*@
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="">
+            @if (Model.BtnSearch == "Search")
+            {
+                <div class="col-md-3 text-center">
+                    No record found
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.Prev_EmpJoinRelievingList != null && Model.Prev_EmpJoinRelievingList.Count > 0)
+    {
+        <div class="content mt-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <div style="font-size:9px;">
+                        <table class="table table-bordered  table-striped" id="TblPrevData">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th colspan="3"></th>
+                                    <th colspan="11">Eraning</th>
+                                    <th colspan="6">Deductions</th>
+                                    <th></th>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <th>S.&nbsp;No.</th>
+                                    <th>ID</th>
+                                    <th>Team Member</th>
+                                    @*<th>Days</th>
+                                        <th>Persent Day</th>*@
+                                    <th>Basic</th>
+                                    <th>HRA</th>
+                                    <th>DA</th>
+                                    <th>Conveyance</th>
+                                    <th>Medical</th>
+                                    <th>Food Allowance</th>
+                                    <th>Additional Allowance</th>
+                                    <th>Monthly Incentive</th>
+                                    <th>Night Shift Allowance</th>
+                                    <th>Bonus</th>
+                                    <th>Total</th>
+                                    <th>Emp PF</th>
+                                    <th>Emp ESIC</th>
+                                    <th>Advance</th>
+                                    <th>TDS</th>
+                                    <th>Other</th>
+                                    <th>Total</th>
+                                    <th>Net&nbsp;Payable</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int sno = 1;
+                                }
+                                @foreach (var item in Model.Prev_EmpJoinRelievingList)
+                                {
+                                    <tr>
+                                        <td class="Center">@sno</td>
+                                        <td>@item.EmpCode</td>
+                                        <td>
+                                            <a href="javascript:void(0)" onclick="fnload(@item.EmpId);" style="cursor:pointer; color:blue" id="btnload_@Model.Prev_EmpJoinRelievingList[sno - 1].EmpId">
+                                                @Html.Raw(item.EmpName.Replace(" ", "&nbsp;"))
+                                            </a>
+                                        </td>
+                                        @*<td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].Days, new { @class = "form-control DaysClass", @readonly = "readonly", @disabled = "disabled" })</td>
+                                            <td>@Html.TextBoxFor(m => Model.EmpJoinRelievingList[sno - 1].PersentDay, new { @class = "form-control PersentDayClass", @readonly = "readonly", @disabled = "disabled" })</td>*@
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Basic, new { @readonly = "readonly", @class = "form-control Basic1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Basic_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId }) </td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].HRA, new { @readonly = "readonly", @class = "form-control HRA1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__HRA_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].DA, new { @readonly = "readonly", @class = "form-control DA1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__DA_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Conveyance, new { @readonly = "readonly", @class = "form-control Conveyance1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Conveyance_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Medical, new { @readonly = "readonly", @class = "form-control Medical1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Medical_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].FoodAllowance, new { @readonly = "readonly", @class = "form-control FoodAllowance1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__FoodAllowance_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].AdditionalAllowance, new { @readonly = "readonly", @class = "form-control AdditionalAllowance1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__AdditionalAllowance_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].MonthlyIncentive, new { @readonly = "readonly", @class = "form-control MonthlyIncentive1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__MonthlyIncentive_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].NightShiftAllowance, new { @readonly = "readonly", @class = "form-control NightShiftAllowance1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__NightShiftAllowance_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Bonus, new { @readonly = "readonly", @class = "form-control Bonus1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Bonus_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Total, new { @readonly = "readonly", @class = "form-control Total1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Total_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].EmpPF, new { @readonly = "readonly", @class = "form-control EmpPF1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__EmpPF_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].EmpESIC, new { @readonly = "readonly", @class = "form-control EmpESIC1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__EmpESIC_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Advance, new { @readonly = "readonly", @class = "form-control Advance1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Advance_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].TDS, new { @readonly = "readonly", @class = "form-control TDS1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__TDS_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].Other, new { @readonly = "readonly", @class = "form-control Other1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__Other_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].DeductionsTotal, new { @class = "form-control DeductionsTotal1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", @readonly = "readonly", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__DeductionsTotal_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                        <td>@Html.TextBoxFor(m => Model.Prev_EmpJoinRelievingList[sno - 1].NetPayment, new { @class = "form-control NetPayment1_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId + "", @readonly = "readonly", id = "Prev_EmpJoinRelievingList_" + (sno - 1) + "__NetPayment_" + Model.Prev_EmpJoinRelievingList[sno - 1].EmpId })</td>
+                                    </tr>
+                                    sno++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        if (Model.BtnSearch == "Search")
+        {
+            <div class="col col-md-12 text-center">
+                Previous record not found
+            </div>
+        }
+    }
+</div>
+
+<a data-toggle="modal" data-target="#PickPopupDiv" id="PickPopupDivId"></a>
+<div class="modal fade" id="PickPopupDiv" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Pick&nbsp;Team&nbsp;Member</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Team&nbsp;Member</label></div>
+                            <div class="col-md-8">
+                                @if (ViewBag.PickEmpId != null)
+                                {
+                                    @Html.DropDownListFor(x => x.PickEmpId, null, "--All--", new { data_val = false, @class = "form-control", id = "PickEmpId_1" })
+                                }
+                            </div>
+                            <div class="col-md-2 centerdiv_500">
+                                <button type="submit" class="btn  btn-primary" id="BtnPick" value="Search">
+                                    Pick
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="PickPopupDivClose">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="historyModal" tabindex="-1" role="dialog" aria-labelledby="historyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="historyModalLabel">Change History</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="historyModalBody">
+                Loading...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#FillDate_Date").inputmask("dd/mm/yyyy");
+        });
+    </script>
+    <script>
+        $("#FinYearSearch").change(function () {
+            $.getJSON('/Admin/GetWagesRegisterEmployee?FinYear=' + $("#FinYearSearch").val() + '&MonthSrNo=' + $("#MonthSearch").val(), function (data) {
+                var items = '<option value="0">--All--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SearchEmployee').html("");
+                $('#SearchEmployee').html(items);
+            })
+        })
+        $("#MonthSearch").change(function () {
+            $.getJSON('/Admin/GetWagesRegisterEmployee?FinYear=' + $("#FinYearSearch").val() + '&MonthSrNo=' + $("#MonthSearch").val(), function (data) {
+                var items = '<option value="0">--All--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $('#SearchEmployee').html("");
+                $('#SearchEmployee').html(items);
+            })
+        })
+    </script>
+    <script>
+        function fncalculate(x, EmpId) {
+            //Earning
+            //var a1 = $("#EmpJoinRelievingList_" + x + "__Days_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Days_" + EmpId).val();
+            //var a2 = $("#EmpJoinRelievingList_" + x + "__PersentDay_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__PersentDay_" + EmpId).val();
+            var a = $("#EmpJoinRelievingList_" + x + "__Basic_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Basic_" + EmpId).val();
+            var b = $("#EmpJoinRelievingList_" + x + "__HRA_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__HRA_" + EmpId).val();
+            var c = $("#EmpJoinRelievingList_" + x + "__DA_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__DA_" + EmpId).val();
+            var d = $("#EmpJoinRelievingList_" + x + "__Conveyance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Conveyance_" + EmpId).val();
+            var e = $("#EmpJoinRelievingList_" + x + "__Medical_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Medical_" + EmpId).val();
+            var f = $("#EmpJoinRelievingList_" + x + "__FoodAllowance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__FoodAllowance_" + EmpId).val();
+            var g = $("#EmpJoinRelievingList_" + x + "__AdditionalAllowance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__AdditionalAllowance_" + EmpId).val();
+            var h = $("#EmpJoinRelievingList_" + x + "__MonthlyIncentive_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__MonthlyIncentive_" + EmpId).val();
+            var i = $("#EmpJoinRelievingList_" + x + "__NightShiftAllowance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__NightShiftAllowance_" + EmpId).val();
+            var j = $("#EmpJoinRelievingList_" + x + "__Bonus_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Bonus_" + EmpId).val();
+            var Totalk = parseInt(a) + parseInt(b) + parseInt(c) + parseInt(d) + parseInt(e) + parseInt(f) + parseInt(g) + parseInt(h) + parseInt(i) + parseInt(j);
+            $("#EmpJoinRelievingList_" + x + "__Total_" + EmpId).val(Totalk);
+            // Deduction
+            var step1 = $("#EmpJoinRelievingList_" + x + "__EmpPF_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__EmpPF_" + EmpId).val();
+            var step2 = $("#EmpJoinRelievingList_" + x + "__EmpESIC_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__EmpESIC_" + EmpId).val();
+            var step3 = $("#EmpJoinRelievingList_" + x + "__TDS_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__TDS_" + EmpId).val();
+            var step4 = $("#EmpJoinRelievingList_" + x + "__Advance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Advance_" + EmpId).val();
+            var step5 = $("#EmpJoinRelievingList_" + x + "__Other_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Other_" + EmpId).val();
+            var TotalStep = parseInt(step1) + parseInt(step2) + parseInt(step3) + parseInt(step4) + parseInt(step5);
+            $("#EmpJoinRelievingList_" + x + "__DeductionsTotal_" + EmpId).val(TotalStep);
+            //Net Payment
+            var netpay = (Totalk - TotalStep);
+            $("#EmpJoinRelievingList_" + x + "__NetPayment_" + EmpId).val(netpay);
+
+            var Total_Basic = 0;
+            $(".basicClass").each(function (index) {
+                Total_Basic += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Basic").text(Total_Basic);
+
+            var Total_HRA = 0;
+            $(".HRAClass").each(function (index) {
+                Total_HRA += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_HRA").text(Total_HRA);
+
+            var Total_DA = 0;
+            $(".DAClass").each(function (index) {
+                Total_DA += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_DA").text(Total_DA);
+
+            var Total_Conveyance = 0;
+            $(".ConveyanceClass").each(function (index) {
+                Total_Conveyance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Conveyance").text(Total_Conveyance);
+
+            var Total_Medical = 0;
+            $(".MedicalClass").each(function (index) {
+                Total_Medical += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Medical").text(Total_Medical);
+
+            var Total_FoodAllowance = 0;
+            $(".FoodAllowanceClass").each(function (index) {
+                Total_FoodAllowance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_FoodAllowance").text(Total_FoodAllowance);
+
+            var Total_AdditionalAllowance = 0;
+            $(".AdditionalAllowanceClass").each(function (index) {
+                Total_AdditionalAllowance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_AdditionalAllowance").text(Total_AdditionalAllowance);
+
+            var Total_MonthlyIncentive = 0;
+            $(".MonthlyIncentiveClass").each(function (index) {
+                Total_MonthlyIncentive += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_MonthlyIncentive").text(Total_MonthlyIncentive);
+
+            var Total_NightShiftAllowance = 0;
+            $(".NightShiftAllowanceClass").each(function (index) {
+                Total_NightShiftAllowance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_NightShiftAllowance").text(Total_NightShiftAllowance);
+
+            var Total_Bonus = 0;
+            $(".BonusClass").each(function (index) {
+                Total_Bonus += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Bonus").text(Total_Bonus);
+
+            var Total_Total = 0;
+            $(".TotalClass").each(function (index) {
+                Total_Total += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Total").text(Total_Total);
+
+            var Total_EmpPF = 0;
+            $(".EmpPFClass").each(function (index) {
+                Total_EmpPF += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_EmpPF").text(Total_EmpPF);
+
+            var Total_EmpESIC = 0;
+            $(".EmpESICClass").each(function (index) {
+                Total_EmpESIC += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_EmpESIC").text(Total_EmpESIC);
+
+            var Total_Advance = 0;
+            $(".AdvanceClass").each(function (index) {
+                Total_Advance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Advance").text(Total_Advance);
+
+            var Total_TDS = 0;
+            $(".TDSClass").each(function (index) {
+                Total_TDS += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_TDS").text(Total_TDS);
+
+            var Total_Other = 0;
+            $(".OtherClass").each(function (index) {
+                Total_Other += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Other").text(Total_Other);
+
+            var Total_DeductionsTotal = 0;
+            $(".DeductionsTotalClass").each(function (index) {
+                Total_DeductionsTotal += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_DeductionsTotal").text(Total_DeductionsTotal);
+
+            var Total_NetPayment = 0;
+            $(".NetPaymentClass").each(function (index) {
+                Total_NetPayment += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_NetPayment").text(Total_NetPayment);
+        }
+    </script>
+    <script>
+        function fnload(EMPId) {
+            $(".Basic_" + EMPId).val($(".Basic1_" + EMPId).val());
+            $(".HRA_" + EMPId).val($(".HRA1_" + EMPId).val());
+            $(".DA_" + EMPId).val($(".DA1_" + EMPId).val());
+            $(".Conveyance_" + EMPId).val($(".Conveyance1_" + EMPId).val());
+            $(".Medical_" + EMPId).val($(".Medical1_" + EMPId).val());
+            $(".FoodAllowance_" + EMPId).val($(".FoodAllowance1_" + EMPId).val());
+            $(".AdditionalAllowance_" + EMPId).val($(".AdditionalAllowance1_" + EMPId).val());
+            $(".MonthlyIncentive_" + EMPId).val($(".MonthlyIncentive1_" + EMPId).val());
+            $(".NightShiftAllowance_" + EMPId).val($(".NightShiftAllowance1_" + EMPId).val());
+            $(".Bonus_" + EMPId).val($(".Bonus1_" + EMPId).val());
+            $(".Total_" + EMPId).val($(".Total1_" + EMPId).val());
+            $(".EmpPF_" + EMPId).val($(".EmpPF1_" + EMPId).val());
+            $(".EmpESIC_" + EMPId).val($(".EmpESIC1_" + EMPId).val());
+            $(".TDS_" + EMPId).val($(".TDS1_" + EMPId).val());
+            $(".Advance_" + EMPId).val($(".Advance1_" + EMPId).val());
+            $(".Other_" + EMPId).val($(".Other1_" + EMPId).val());
+            $(".DeductionsTotal_" + EMPId).val($(".DeductionsTotal1_" + EMPId).val());
+            $(".NetPayment_" + EMPId).val($(".NetPayment1_" + EMPId).val());
+            //if (confirm("Are you sure want to load  row?"))
+            $("#btnload_" + EMPId).closest("tr").remove();
+            if ($("#TblPrevData tbody tr").length == 0) {
+                $("#TblPrevData").hide();
+            }
+        }
+    </script>
+    <script>
+        function isNumber(evt) {
+            var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+            if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+                return false;
+
+            return true;
+        }
+    </script>
+    <script type="text/javascript">
+        function isFutureDate(idate) {
+            var today = new Date().getTime(),
+                idate = idate.split("/");
+
+            idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+            return (today - idate) <= 0 ? true : false;
+        }
+    </script>
+    <script>
+        $("#btnsave").click(function () {
+            $("#Date_Txtmsg").text("");
+
+            if ($("#FillDate_Date").val() == "") {
+                debugger;
+                $("#Date_Txtmsg").removeClass("field-validation-valid");
+                $("#Date_Txtmsg").addClass("field-validation-error");
+                $("#Date_Txtmsg").text("Please Enter date");
+            }
+            else {
+                $(".loaderimgmain").show();
+                setTimeout(function () {
+                    $("#btnfinalsave")[0].click();
+                }, 1);
+            }
+
+            $("#Date_Txtmsg").text("");
+            if ($("#FillDate_Date").val() != "") {
+                debugger;
+                if (isFutureDate($("#FillDate_Date").val())) {
+                    $("#Date_Txtmsg").removeClass("field-validation-valid");
+                    $("#Date_Txtmsg").addClass("field-validation-error");
+                    $("#Date_Txtmsg").text("Future date not allowed");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#Date_Txtmsg").removeClass("field-validation-valid");
+                $("#Date_Txtmsg").addClass("field-validation-error");
+                $("#Date_Txtmsg").text("Please Enter Date");
+            }
+            $(".loaderimgpopup").hide();
+        })
+    </script>
+    <script>
+        $("#BtnPick").click(function (e) {
+            if ($("#PickEmpId_1").val() == "") {
+                alert("Please select Team Member");
+                $("#PickEmpId_1").focus();
+            }
+            else {
+                var Total_NetPayment_Load = $("#Total_NetPayment_Load").text() == "" ? "0" : $("#Total_NetPayment_Load").text();
+                var Total_NetPayment = $("#Total_NetPayment").text() == "" ? "0" : $("#Total_NetPayment").text();
+
+                if (parseInt(Total_NetPayment_Load) != parseInt(Total_NetPayment)) {
+                    var con = confirm("Data has been changed. Do you want to add New Team Member Changed data has been lossed.");
+                    if (con == true) {
+                        $("#PickEmpId").val($("#PickEmpId_1").val());
+                        $("#PickPopupDivClose")[0].click();
+                        $("#BtnSearchId")[0].click();
+                    }
+                }
+                else {
+                    $("#PickEmpId").val($("#PickEmpId_1").val());
+                    $("#PickPopupDivClose")[0].click();
+                    $("#BtnSearchId")[0].click();
+                }
+            }
+        })
+        $("#BtnPickId").click(function (e) {
+            $("#PickEmpId_1").val("");
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#PickPopupDivId")[0].click();
+        })
+        $("#BtnSearchSubmitId").click(function (e) {
+            $("#PickEmpId").val("0");
+            var EmpId = 0;
+            $(".NewRowEmpIdClass").each(function (index) {
+                if (EmpId != -100) {
+                    EmpId = $(this).val();
+                }
+            });
+            if (EmpId == -100) {
+                var con = confirm("You have pick new Team Member. If click on OK then New Team Member data has been loosed.");
+                if (con == true) {
+                    return true;
+                }
+            }
+            else {
+                return true;
+            }
+            e.preventDefault();
+        })
+        function RemovePickEmp(EmpId) {
+            var con = confirm("Do you want to remove?");
+            if (con == true) {
+                $("#PickEmpId").val(EmpId);
+                $("#BtnRemovePickId")[0].click();
+            }
+        }
+        function SendSingleEmail(SearchMonthSrNo, SearchFinYear, EmpId, SearchEmployee, NetPayment) {
+            var conf = confirm("Do you want to send email?");
+            if (conf == true) {
+                $(".loaderimgmain").show();
+                window.location = "/Admin/WagesRegisterSendEmail?MonthSrNo=" + SearchMonthSrNo + "&FinYear=" + SearchFinYear + "&G_EmpId=" + EmpId + "&SearchEmployee=" + SearchEmployee + "&NetPayment=" + NetPayment;
+            }
+        }
+
+
+        function ViewHistory(EmpId, FinYear, MonthSrNo) {
+            $('#historyModalBody').html('<div class="text-center"><i class="fa fa-spinner fa-spin"></i> Loading history...</div>');
+
+            $.get('/Admin/WagesRegisterHistory?EmpId=' + EmpId + '&FinYear=' + FinYear + '&MonthSrNo=' + MonthSrNo,
+                function (data) {
+                    $('#historyModalBody').html(data);
+                })
+                .fail(function () {
+                    $('#historyModalBody').html('<div class="alert alert-danger">Failed to load history.</div>');
+                });
+
+            $('#historyModal').modal('show');
+        }
+    </script>
+
+}

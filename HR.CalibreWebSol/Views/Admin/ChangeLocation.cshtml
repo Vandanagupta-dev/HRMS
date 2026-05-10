@@ -1,0 +1,270 @@
+﻿@{
+    ViewBag.Title = "ChangeLocation";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.Admin.ChangeLocationModal
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Change Location</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="col col-md-2"><label class="form-control-label">Search Date</label></div>
+                    <div class="col-12 col-md-4">
+                        @Html.Hidden("CurrentDate",Model.SearchDate, new { @class = "form-control" })
+                        @Html.TextBoxFor(m => m.SearchDate, new { @class = "form-control", @onclick = "fnhidetable()" })
+                        @Html.ValidationMessage("SearchDate", "Please enter Date", new { @id = "SearchDateMsg" })
+                    </div>
+                    <div class="col col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary" name="SearchDate" value="Search" id="btnsearch" onclick="fnsearch()">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="tablehide">
+                <div class="col-md-12">
+                    <div style="overflow:auto;height:700px;">
+                            <table class="table table-bordered" style="margin:auto; width:100%">
+                                <thead id="headerattach">
+
+                                </thead>
+                                <tbody id="AttchComment"></tbody>
+                            </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row" id="NoRecordFoundDivId" style="display:none;">
+                <div class="col-md-12">
+                    <div class="col-md-12 text-center">
+                        No record found
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#exampleModal_11" id="OpenAlert_1"></a>
+<div class="modal fade" id="exampleModal_11" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content Center">
+            <div class="modal-header Center">
+                <h6 class="modal-title Center" style="color:blue;" id="exampleModalCenterTitle">Alert!</h6>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body Center">
+                <div class="col-lg-12 Center">
+                    Update Successfully.
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="col-lg-12 Center">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Ok</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $("#SearchDate,#CurrentDate").inputmask("dd/mm/yyyy");
+    </script>
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#SearchDateMsg").html("");
+        })
+
+        function fnsearch() {
+            $("#NoRecordFoundDivId").hide();
+            $("#tablehide").show();
+            $("#SearchDateMsg").html("");
+            var validation = "No";
+            if ($('#SearchDate').val() == "") {
+                $("#SearchDateMsg").removeClass("field-validation-valid");
+                $("#SearchDateMsg").addClass("field-validation-error");
+                $("#tablehide").hide();
+                $("#SearchDateMsg").html("Please enter Date");
+                validation = "Yes";
+            }
+            else {
+                var ObjVal1 = $('#SearchDate').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#SearchDateMsg").removeClass("field-validation-valid");
+                    $("#SearchDateMsg").addClass("field-validation-error");
+                    $("#tablehide").hide();
+                    $("#SearchDateMsg").html("Date should be in dd/mm/yyyy format.");
+                    validation = "Yes";
+                }
+                else {
+                    var SearchDate_1 = $('#SearchDate').val();
+                    var SearchDate_2 = SearchDate_1.split("/");
+                    var SearchDate = Date.parse(SearchDate_2[2] + "-" + SearchDate_2[1] + "-" + SearchDate_2[0]);
+
+                    var CurrentDate_1 = $('#CurrentDate').val();
+                    var CurrentDate_2 = CurrentDate_1.split("/");
+                    var CurrentDate = Date.parse(CurrentDate_2[2] + "-" + CurrentDate_2[1] + "-" + CurrentDate_2[0]);
+
+                    if (SearchDate < CurrentDate) {
+                        $("#SearchDateMsg").removeClass("field-validation-valid");
+                        $("#SearchDateMsg").addClass("field-validation-error");
+                        $("#tablehide").hide();
+                        $("#SearchDateMsg").html("Not allow past date so please input Current date or future date.");
+                         validation = "Yes";
+                    }
+                 }
+            }
+
+            if (validation == "No") {
+                BindGridData();
+            }
+        }
+        function fnhidetable() {
+
+            $("#tablehide").hide();
+            $("#NoRecordFoundDivId").hide();
+        }
+
+        function BindGridData() {
+            $('.loaderimgmain').show();
+            $.getJSON('/Home/GetAttendanceList?LocationId=' + 0 + "&Date=" + $("#SearchDate").val() + "&flag=" + 6, function (data) {
+                var header = $("#headerattach");
+                header.html("");
+                var head = "";
+                if (data.Data.length > 0) {
+                    head += " <tr class='bg-warning'><th style='color:black;width:5%;text-align:center'>S.&nbsp;No.</th><th style='color:black;width:10%;text-align:center'><input id='ChildMainThChkId_111' type='checkbox' onchange='ChildcheckAll_111(this)' name='chk[]' />All</th><th style='color:black;width:40%;text-align:center'>Team Member</th><th style='color:black;width:40%;text-align:center'>Location</th><th style=color:black;width:5%;text-align:center>Action</th></tr>";
+                    header.append(head);
+                    $("#NoRecordFoundDivId").hide();
+                    $("#tablehide").show();
+                }
+                else
+                {
+                    $("#NoRecordFoundDivId").show();
+                    $("#tablehide").hide();
+                }
+                var dvTable = $("#AttchComment");
+                dvTable.html("");
+                var row = "";
+                $.each(data.Data, function (index, item) {
+                    var sno = index + 1;
+                    row = "";
+                    row += "<tr>";
+                    row += "<td style='text-align:center'>" + sno + "</td>";
+                    row += "<td style='text-align:center'><input type='checkbox' class='innercheckbox ChildMainThChkId_111' id=ChkBoxID_" + sno + " Value=" + item.EmpId + "," + sno + ",'" + item.Date + "'," + item.DefaultWorkLocId + "></td>";
+                    row += "<td style='word-break:break-word;text-align:left;min-width:200px;'>" + item.EmpName + "</td>";
+                    row += "<td style='word-break:break-word;text-align:left'><select class='form-control SearchableDropdown' style='min-width:400px;' id=DDLLocation_" + sno + " disabled></select></td>";
+                    row += "<td class='text-center'>&nbsp;</td>";
+
+                    row += "</tr>";
+                    if (data.Data.length == sno) {
+                        row += "<tr>";
+                        row += "<td style='text-align:center'>&nbsp;</td>";
+                        row += "<td style='text-align:center'>&nbsp;</td>";
+                        row += "<td style='word-break:break-word;text-align:right'><b>Location</b></td>";
+                        row += "<td style='word-break:break-word;text-align:left'><select class='form-control SearchableDropdown' style='min-width:400px;' id=DDLLocation_Below></select></td>";
+                        row += "<td class='text-left'><a style='cursor:pointer;color:white' class='btn btn-primary' onclick=FnBtnUpdateAtOnceID('" + item.Date + "')>Submit</a></td>";
+                        row += "</tr>";
+                    }
+                    dvTable.append(row);
+                    var items = "";
+                    items += "<option value='1000'> Leave </option>";
+                    items += "<option value='1001'> Holiday </option>";
+                    $.each(data.Data1, function (i, result) {
+                        if (item.DefaultWorkLocId == result.LocationId) {
+                            items += "<option value='" + result.LocationId + "' selected='" + item.DefaultWorkLocId + "'>" + result.LocationName + "</option>";
+                        }
+                        else {
+                            items += "<option value='" + result.LocationId + "'>" + result.LocationName + "</option>";
+                        }
+                    });
+                    items += "<option value='0'> UnAssigned Employee </option>";
+
+                    $('#DDLLocation_' + sno).html("");
+                    $('#DDLLocation_' + sno).html(items);
+
+                    var items_1 = "";
+                    items_1 += "<option value='0'>--Select One--</option>";
+                    items_1 += "<option value='1000'> Leave </option>";
+                    items_1 += "<option value='1001'> Holiday </option>";
+                    $.each(data.Data1, function (i, result) {
+                        items_1 += "<option value='" + result.LocationId + "'>" + result.LocationName + "</option>";
+                    });
+                    items_1 += "<option value='0'> UnAssigned Employee </option>";
+
+                    $('#DDLLocation_Below').html("");
+                    $('#DDLLocation_Below').html(items_1);
+
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                });
+                $('.loaderimgmain').hide();
+            })
+        }
+        function ChildcheckAll_111(ele) {
+            if (ele.checked) {
+                $(".ChildMainThChkId_111").prop('checked', true)
+            }
+            else {
+                $(".ChildMainThChkId_111").prop('checked', false)
+            }
+        }
+        function FnBtnUpdateAtOnceID(Date11) {
+
+            if ($("#DDLLocation_Below").val() == "0") {
+                alert("Please select Location");
+                $("#DDLLocation_Below").focus()
+            }
+            else {
+                $('.loaderimgmain').show();
+                var check_Box = "No";
+                var checkboxes = document.getElementsByClassName('innercheckbox');
+                var fields = "";
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].type == 'checkbox') {
+                        if (checkboxes[i].checked == true) {
+                            if (checkboxes[i].value != "on") {
+                                check_Box = "Yes";
+                                var fields1 = checkboxes[i].value.split(',');
+                                var EmpId = fields1[0];
+                                var sno = fields1[1];
+                                var LocationIdUpdate = $("#DDLLocation_Below").val();
+                                var Date = fields1[2];
+                                var DefaultWorkLocId = fields1[3];
+                                fields += (EmpId + "," + LocationIdUpdate + "," + Date + "," + DefaultWorkLocId + "M");
+                            }
+                        }
+                    }
+                }
+                if (check_Box == "No") {
+                    alert("Please select atleast one checkbox");
+                    $('.loaderimgmain').hide();
+                }
+                if (check_Box == "Yes") {
+                    //alert(fields);
+                    $.get("/Home/UpdateLocationAtOnce_New?AllParameters=" + fields + "", function (data) {
+                        BindGridData();
+                        $('.loaderimgmain').hide();
+                        $("#OpenAlert_1")[0].click();
+                    });
+                }
+
+            }
+        }
+    </script>
+}

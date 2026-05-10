@@ -1,0 +1,107 @@
+﻿@*@{
+    ViewBag.Title = "Site under maintenance";
+    Layout = "~/Views/Shared/_LayoutMainPublic.cshtml";
+}
+<link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
+<div class="row" style="background-color:#f7f7f7;border:1px solid #dedede;box-shadow:2px 3px 3px #dfdfdf;margin-left: 0px;margin-right: 0px;">
+    <div class="col-md-12">
+        <div class="col-md-1" style="text-align:center">
+            &nbsp;
+        </div>
+        <div class="col-md-9" style="text-align:center;color:#B53838;font-size:40px;font-weight:bold;line-height:40px">
+            &nbsp;
+        </div>
+        <div class="col-md-1" style="text-align:center;padding-top:10px;">
+            &nbsp;
+        </div>
+    </div>
+</div>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr>
+            <td height="30" align="center" bgcolor="#000066" style="color:#FFFFFF;">
+                <marquee direction="left" behavior="scroll" scrollamount="5">
+                    Calibre Websol Private Limited
+                </marquee>
+            </td>
+        </tr>
+        <tr>
+            <td id="TFooterId" align="center" valign="top" style="background:url(../images/22.jpg) center no-repeat;">
+                <h4 style="color:black;">Sorry for inconvenience</h4>
+                <p>You session is expired. Please login again.</p>
+                <p>&nbsp;</p>                
+            </td>
+        </tr>
+    </tbody>
+</table>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tbody>
+        <tr>
+            <td height="50" align="center" valign="middle" bgcolor="#A21C11" style="color:#FFFFFF;">All Rights Reserved</td>
+        </tr>
+    </tbody>
+</table>
+<style type="text/css">
+    body {
+        margin-bottom: 0px;
+        margin-left: 0px;
+        margin-right: 0px;
+        margin-top: 0px;
+        background: #fff;
+    }
+</style>
+<script>
+    document.getElementById("TFooterId").style.height = (window.innerHeight-170) + "px";
+</script>*@
+
+@{
+    ViewBag.Title = "Site under maintenance";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="center-div login-content">
+    <div class="form-group">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-8 Center" style="text-align:center;">
+                    <img src="~/images/calibrelogo.png" style="width:110px;height:100px;" alt="Calibre Websol">
+                </div>
+                <div class="col-md-2"></div>
+            </div>
+        </div>
+    </div>
+    <div class="login-form" style="background-color:white;border:unset;">
+        <form>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="Center" style="color:blue;text-align:center;">
+                            <div style="font-size: 5px;">
+                                <i class="fa fa-times-circle-o fa-5x text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="Center" style="color:red;text-align:center;">
+                            <i>Sorry for inconvenience</i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="Center">
+                            <a href="/Home/Index" class="btn btn-primary" style="width:150px;padding:5px;border-radius:5px;text-transform: unset;margin-top:10px;">Go to Login Page</a>
+                            <a href="https://calibrewebsol.com/" class="btn btn-primary" style="width:150px;padding:5px;border-radius:5px;text-transform: unset;margin-top:10px;">Go to Main Website</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,269 @@
+﻿
+@model HRModel.AssetMgmtCompanyViewModel
+
+@{
+    ViewBag.Title = "Asset Management Company";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Asset Managemnet Company</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @*<div class="row">
+            <div class="col-md-12">
+                @if (TempData["Msg"] != null)
+                {
+                    <div class="alert alert-success">@TempData["Msg"]</div>
+                }
+            </div>
+        </div>*@
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" action="/Investment/AssetManagementComapany" id="">
+                <input type="hidden" id="hfassest" name="AssetMgmtCompId_Pk" />
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Company Name</label>&nbsp;<input type="text" name="AssetMgmtCompName" class="form-control" id="txtName" />
+                        <span id="errorCompany" class="text-danger d-block"></span>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Email 1</label>
+                        <input type="email" name="AssetMgmtCompEmailId1" class="form-control" id="txtemail" />
+                        <span id="errorEmail1" class="text-danger d-block"></span>
+                    </div>
+
+                    <div class="col-md-2 ">
+                        <label>Email 2</label>
+                        <input type="email" name="AssetMgmtCompEmailId2" class="form-control" id="txtemail2" />
+                        <span id="errorEmail2" class="text-danger d-block"></span>
+                    </div>
+                    <div class="col-md-2 ">
+                        <label>Contact Number</label>
+                        <input type="text" name="AssetMgmtCompContact" class="form-control" maxlength="15" id="txtContact" />
+                        <span id="errorContact1" class="text-danger d-block"></span>
+                    </div>
+                    <div class="col-md-2 ">
+                        <label>Mobile Number</label>
+                        <input type="text" name="AssetMgmtCompContactMobile" class="form-control" maxlength="15" id="txtmob" />
+                        <span id="errorContact2" class="text-danger d-block"></span>
+                    </div>
+                </div>
+                <div class="row">
+
+
+                    <div class="col-md-4">
+                        <label>Address</label>
+                        <textarea name="AssetMgmtCompAdd" class="form-control" id="txtaddress" rows="1"></textarea>
+                        <span id="errorAddress" class="text-danger d-block"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Comment</label>
+                        <textarea name="Comment" class="form-control" id="txtComment" rows="1"></textarea>
+                    </div>
+                    <div class="col-md-4 mt-4 ">
+                        <button type="submit" class="btn btn-outline-primary" id="btnSave" onclick="validateForm()">Save</button>
+                        <button type="submit" class="btn btn-outline-info d-none" id="btnUpdate">Update</button>
+                    </div>
+
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Search Bar -->
+    <form method="get" action="/Investment/AssetManagementComapany" class="mb-3">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" name="search" placeholder="Search by name..." class="form-control" value="@Request.QueryString["search"]" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <!-- Show All / Clear Button -->
+                <a href="/Investment/AssetManagementComapany"
+                   class="btn btn-secondary w-50">
+                    Show All
+                </a>
+            </div>
+        </div>
+    </form>
+
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-light">
+                <tr style="background-color:#b5aa8c !important;">
+                    <th>S. No.</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Email 1</th>
+                    <th>Email 2</th>
+                    <th>Contact</th>
+                    <th>Mobile</th>
+                    <th>Action</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.CompanyList != null && Model.CompanyList.Count > 0)
+                {
+                    int sr = 1;
+                    foreach (var item in Model.CompanyList)
+                    {
+                        <tr>
+                            <td>@sr</td>
+                            <td>@item.AssetMgmtCompName</td>
+                            <td>@item.AssetMgmtCompAdd</td>
+                            <td>@item.AssetMgmtCompEmailId1</td>
+                            <td>@item.AssetMgmtCompEmailId2</td>
+                            <td>@item.AssetMgmtCompContact</td>
+                            <td>@item.AssetMgmtCompContactMobile</td>
+                            <td>
+                                <button type="button" class="btn btn-outline-success text-center"
+                                        onclick="EditData('@item.AssetMgmtCompId_Pk', '@item.AssetMgmtCompName', '@item.AssetMgmtCompAdd', '@item.AssetMgmtCompEmailId1', '@item.AssetMgmtCompEmailId2', '@item.AssetMgmtCompContact', '@item.AssetMgmtCompContactMobile','@item.Comment')">
+                                    Edit
+                                </button>
+                            </td>
+
+                        </tr>
+                        sr++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center">No data found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    function EditData(id, name, address, email1, email2, contact, mobile, comment) {
+        $('#hfassest').val(id);
+        $('#txtName').val(name);
+        $('#txtaddress').val(address);
+        $('#txtemail').val(email1);
+        $('#txtemail2').val(email2);
+        $('#txtContact').val(contact);
+        $('#txtmob').val(mobile);
+        $('#txtComment').val(comment);
+
+        // Toggle buttons
+        $('#btnSave').addClass('d-none');
+        $('#btnUpdate').removeClass('d-none');
+
+        // Scroll to form
+        $('html, body').animate({
+            scrollTop: $("form").offset().top
+        }, 500);
+    }
+
+    $('#btnSave').click(function (e) {
+
+        if (!validateForm()) {
+            e.preventDefault();
+            return false;
+        }
+
+        $('#validationform').submit();
+    });
+
+    function validateForm() {
+        var isValid = true;
+
+        // Clear previous errors
+        $('#errorCompany').text('');
+        $('#errorAddress').text('');
+        //$('#errorEmail1').text('');
+        //$('#errorEmail2').text('');
+        //$('#errorContact1').text('');
+        //$('#errorContact2').text('');
+
+        // Company Name
+        if ($.trim($('#txtName').val()) === '') {
+            $('#errorCompany').text('Company name is required');
+            isValid = false;
+        }
+
+        // Address
+        if ($.trim($('#txtaddress').val()) === '') {
+            $('#errorAddress').text('Address is required');
+            isValid = false;
+        }
+
+
+        //// Contact Number
+        //if ($.trim($('#txtContact').val()) === '') {
+        //    $('#errorContact1').text('Please enter contact number');
+        //    isValid = false;
+        //}
+
+        //// Contact Number
+        //if ($.trim($('#txtmob').val()) === '') {
+        //    $('#errorContact2').text('Please enter contact number');
+        //    isValid = false;
+        //}
+        //if ($.trim($('txtemail').val()) === '') {
+        //    $('#errorEmail1').text('Please enter email');
+
+        //}
+        //if ($.trim($('txtemail2').val()) === '') {
+        //    $('#errorEmail2').text('Please enter email');
+
+        //}
+        return isValid;
+    }
+
+    $('#txtName').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $('#errorCompany').text('');
+        }
+    });
+
+    $('#txtemail').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $('#errorEmail1').text('');
+        }
+    });
+
+    $('#txtemail2').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $('#errorEmail2').text('');
+        }
+    });
+
+    $('#txtContact').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $('#errorContact1').text('');
+        }
+    });
+
+    $('#txtmob').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $('#errorContact2').text('');
+        }
+    });
+
+    $('#txtaddress').on('input', function () {
+        if ($.trim($(this).val()) !== '') {
+            $('#errorAddress').text('');
+        }
+    });
+
+</script>

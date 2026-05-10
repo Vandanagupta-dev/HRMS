@@ -1,0 +1,96 @@
+﻿@model HRModel.Admin.ExpensiveModal
+@if (Model.ExpenseDetailsList != null && Model.ExpenseDetailsList.Count != 0)
+{
+    <div class="table-responsive">
+        <table id="bootstrap-data-table" class="table table-striped table-bordered" style="background-color:white">
+            <thead>
+                <tr class="bg-warning">
+                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                    <th style="text-align:center;width:35%;">Details</th>
+                    <th style="text-align:center;width:5%;">Date</th>
+                    <th style="text-align:center;width:5%;">Rate</th>
+                    <th style="text-align:center;width:5%;">Amount</th>
+                    <th style="text-align:center;width:5%;">IGST</th>
+                    <th style="text-align:center;width:5%;">CGST</th>
+                    <th style="text-align:center;width:5%;">SGST</th>
+                    <th style="text-align:center;width:5%;">Cess</th>
+                    <th style="text-align:center;width:5%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ExpenseDetailsList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                    {
+                    <tr>
+                        <td style="text-align:center;">
+                            @item.Index
+                        </td>
+                        <td style="text-align:left;">
+                            @Html.Raw("<b>From :</b> ")@item.Data.CompanyName<br />
+                            @Html.Raw("<b>Mode :</b> ")@item.Data.MODE<br />
+                            @Html.Raw("<b>Ref No./&nbsp;Bill No. :</b> ")@item.Data.RefrenceNo<br />
+                            @Html.Raw("<b>Account&nbsp;Head :</b> ")@item.Data.AccountHead<br />
+                        </td>
+                        <td style="text-align:center;">
+                            @item.Data.Date
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.Rate_Per) != 0)
+                                {
+                                @item.Data.Rate_Per
+                                }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.Taxable_Value) != 0)
+                                {
+                                @item.Data.Taxable_Value
+                                }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.Integrated_Tax) != 0)
+                                {
+                                @item.Data.Integrated_Tax
+                                }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.Central_Tax) != 0)
+                                {
+                                @item.Data.Central_Tax
+                                }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.State_UT_tax) != 0)
+                                {
+                                @item.Data.State_UT_tax
+                                }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.Cess) != 0)
+                                {
+                                @item.Data.Cess
+                                }
+                        </td>
+                        <td class="Center">
+                            @if (Model.ForLinked == 1)
+                            {
+                                <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="AddGSTRLink('@item.Data.ID','@item.Data.Rate_Per','@item.Data.Taxable_Value','@item.Data.Integrated_Tax','@item.Data.Central_Tax','@item.Data.State_UT_tax','@item.Data.Cess')">Add</a>
+                            }
+                            else
+                            {
+                                if (item.Data.LinkGSTRId == 0)
+                                {
+                                    <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="UpdateEmp('@item.Data.ID','@item.Data.Date','@item.Data.RefrenceNo','@item.Data.AccountHeadId','@item.Data.Rate_Per','@item.Data.Taxable_Value','@item.Data.Integrated_Tax','@item.Data.Central_Tax','@item.Data.State_UT_tax','@item.Data.Cess','@item.Data.ModeId','@item.Data.CompanyName','@item.Data.ClientId')">Edit</a>
+                                }
+                            }
+                        </td>
+                    </tr>
+                    }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="col-md-12 text-center">
+        <b>No record found</b>
+    </div>
+}

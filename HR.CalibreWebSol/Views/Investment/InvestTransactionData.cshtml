@@ -1,0 +1,763 @@
+﻿@model HRModel.InvestTransactionViewModel
+@{
+    ViewBag.Title = "Investment Transaction Data";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<style>
+    .text-danger {
+        font-size: 12px;
+    }
+</style>
+
+<div class="breadcrumbs mb-3">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h4>Investment Transaction Data</h4>
+        </div>
+    </div>
+</div>
+@using (Html.BeginForm("InvestTransactionData", "Investment", FormMethod.Post, new { @class = "form-horizontal", id = "validateForm" }))
+{@Html.AntiForgeryToken()
+@Html.HiddenFor(m => m.TransactionId_Pk)
+
+
+<style>
+    /* Sabse important: Fieldset ki styling */
+    .custom-fieldset {
+        border: 1px solid #ced4da !important; /* Border color light gray */
+        border-radius: 4px;
+        padding: 0px 8px 5px 8px !important;
+        margin-bottom: 15px;
+        position: relative;
+        background-color: #fff;
+        height: 50px; /* Sab boxes ki height ek barabar karne ke liye */
+    }
+
+    /* Legend ko border ke upar dikhane ke liye positioning */
+    .custom-legend {
+        width: auto !important;
+        padding: 0 5px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        color: #6c757d !important;
+        position: absolute !important;
+        top: -10px !important; /* Isse legend line ke upar aayega */
+        left: 10px !important;
+        background-color: white !important; /* Taki niche ki line chup jaye */
+        z-index: 5;
+        text-transform: uppercase;
+        margin-bottom: 0px !important;
+    }
+
+    /* Dropdown aur TextBox dono ki border hatane ke liye */
+    .custom-fieldset .form-control {
+        border: none !important;
+        box-shadow: none !important;
+        padding-top: 15px !important; /* Text ko thoda niche push karega */
+        font-size: 13px;
+        background: transparent !important;
+        height: 100%;
+        width: 100%;
+    }
+
+    /* Dropdown ka default browser arrow sahi karne ke liye */
+    select.form-control {
+        appearance: auto !important;
+        -webkit-appearance: auto !important;
+        -moz-appearance: auto !important;
+    }
+
+    /* Jab box pe click ho tab border color change ho */
+    .custom-fieldset:focus-within {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15) !important;
+    }
+</style>
+<div class="card shadow-sm p-4">
+
+
+    <div class="row gx-2">
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Asset Mgmt. Company</legend>
+                @Html.DropDownListFor(m => m.AssetMgmtCompId_fk, new SelectList(ViewBag.AssetMgmtCompList, "AssetMgmtCompId_Pk", "AssetMgmtCompName"), "--Select--", new { @class = "form-control", id = "AssetMgmtCompId_fk" })
+            </fieldset>
+            <span id="errorAssetMgmtCompId_fk" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Account Client ID</legend>
+                @Html.DropDownListFor(m => m.AcctClientId_fk, new SelectList(ViewBag.AccClintId, "AcctClientId_Pk", "Account_ClientId"), "--Select--", new { @class = "form-control", id = "AcctClientId_fk" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Company Name</legend>
+                @Html.DropDownListFor(m => m.Company, new SelectList(ViewBag.CompanyList, "CompSecData_Pk", "CompanyName"), "--Select--", new { @class = "form-control", id = "Company" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Security Type</legend>
+                @Html.TextBoxFor(m => m.SecurityType, new { @class = "form-control", id = "SecurityType" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Exchange</legend>
+                @Html.TextBoxFor(m => m.Exchange, new { @class = "form-control", id = "Exchange" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Trade Date</legend>
+                @Html.TextBoxFor(m => m.TradeDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "TradeDate" })
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="row gx-2">
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Trade Type</legend>
+                @Html.TextBoxFor(m => m.TradeType, new { @class = "form-control", id = "TradeType" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Expiry Date</legend>
+                @Html.TextBoxFor(m => m.ExpiryDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "ExpiryDate" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Trade Qty</legend>
+                @Html.TextBoxFor(m => m.TradeQty, new { @class = "form-control", id = "TradeQty" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Price</legend>
+                @Html.TextBoxFor(m => m.Price, new { @class = "form-control", id = "Price" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset" style="background-color: #f8f9fa;">
+                <legend class="custom-legend">Total Value</legend>
+                @Html.TextBoxFor(m => m.TotalValue, new { @class = "form-control", id = "TotalValue", @readonly = "readonly", style = "background: transparent;" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Option Type</legend>
+                @Html.DropDownListFor(m => m.OptionType, new SelectList(new[] { "Call", "Put" }), "-- Select --", new { @class = "form-control", id = "OptionType" })
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="row gx-2">
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Order No</legend>
+                @Html.TextBoxFor(m => m.OrderNo, new { @class = "form-control", id = "OrderNo" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Trade Time</legend>
+                @Html.TextBoxFor(m => m.TradeTime, "{0:HH:mm}", new { @class = "form-control", type = "time", id = "TradeTime" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Trade No</legend>
+                @Html.TextBoxFor(m => m.TradeNo, new { @class = "form-control", id = "TradeNo" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Brokerage</legend>
+                @Html.TextBoxFor(m => m.Brokerage, new { @class = "form-control", id = "Brokerage" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Trans. Charges</legend>
+                @Html.TextBoxFor(m => m.TransactionCharges, new { @class = "form-control", id = "TransactionCharges" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">GST</legend>
+                @Html.TextBoxFor(m => m.GST, new { @class = "form-control", id = "GST" })
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="row gx-2">
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Stamp Duty</legend>
+                @Html.TextBoxFor(m => m.StampDuty, new { @class = "form-control", id = "StampDuty" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Strike Price</legend>
+                @Html.TextBoxFor(m => m.StrikePrice, new { @class = "form-control", id = "StrikePrice" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">IPFT Charges</legend>
+                @Html.TextBoxFor(m => m.IPFTCharges, new { @class = "form-control", id = "IPFTCharges" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">STT</legend>
+                @Html.TextBoxFor(m => m.STT, new { @class = "form-control", id = "STT" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2">
+            <fieldset class="custom-fieldset">
+                <legend class="custom-legend">Sebi Charges</legend>
+                @Html.TextBoxFor(m => m.SebiCharges, new { @class = "form-control", id = "SebiCharges" })
+            </fieldset>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-center justify-content-between">
+            <button type="submit" class="btn btn-primary w-50 me-1" id="btnSave">Save</button>
+            <button type="button" class="btn btn-secondary w-50" onclick="resetForm()">Reset</button>
+        </div>
+    </div>
+</div>
+@*<div class="card shadow p-2">
+        <div class="row mb-3">
+            <div class="col-md-2">
+                <fieldset>
+                    <legend>Security Type</legend>
+                </fieldset>
+
+                @Html.LabelFor(m => m.AssetMgmtCompId_fk, "Asset Mgmt. Company")
+                @Html.DropDownListFor(m => m.AssetMgmtCompId_fk, new SelectList(ViewBag.AssetMgmtCompList, "AssetMgmtCompId_Pk", "AssetMgmtCompName"), "--Select AMC--", new { @class = "form-control", id = "AssetMgmtCompId_fk" })
+                <span id="errorAssetMgmtCompId_fk" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.AcctClientId_fk, "Account Client ID")
+                @Html.DropDownListFor(m => m.AcctClientId_fk, new SelectList(ViewBag.AccClintId, "AcctClientId_Pk", "Account_ClientId"), "--Select Account Client ID--", new { @class = "form-control", id = "AcctClientId_fk" })
+                <span id="errorAcctClientId_fk" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.Company, "Company Name")
+                @Html.DropDownListFor(m => m.Company, new SelectList(ViewBag.CompanyList, "CompSecData_Pk", "CompanyName"), "--Select Company--", new { @class = "form-control", id = "Company" })
+                <span id="errorCompany" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.SecurityType, "Security Type")
+                @Html.TextBoxFor(m => m.SecurityType, new { @class = "form-control", id = "SecurityType" })
+                <span id="errorSecuritytype" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.Exchange) @Html.TextBoxFor(m => m.Exchange, new { @class = "form-control", id = "Exchange" })
+                <span id="errorExchange" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TradeDate) @Html.TextBoxFor(m => m.TradeDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "TradeDate" })
+                <span id="errorTradeDate" class="text-danger d-block"></span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TradeType) @Html.TextBoxFor(m => m.TradeType, new { @class = "form-control", id = "TradeType" })
+                <span id="errorTradeType" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.ExpiryDate) @Html.TextBoxFor(m => m.ExpiryDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "ExpiryDate" })
+                <span id="errorExpiryDate" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TradeQty) @Html.TextBoxFor(m => m.TradeQty, new { @class = "form-control", id = "TradeQty" })
+                <span id="errorTradeQty" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.Price) @Html.TextBoxFor(m => m.Price, new { @class = "form-control", id = "Price" })
+                <span id="errorPrice" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TotalValue) @Html.TextBoxFor(m => m.TotalValue, new { @class = "form-control", id = "TotalValue", @readonly = "readonly" })
+                <span id="errorTotalValue" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.OptionType) @Html.DropDownListFor(m => m.OptionType, new SelectList(new[] { "Call", "Put" }), "-- Select --", new { @class = "form-control", id = "OptionType" })
+                <span id="errorOptionType" class="text-danger d-block"></span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.OrderNo) @Html.TextBoxFor(m => m.OrderNo, new { @class = "form-control", id = "OrderNo" })
+                <span id="errorOrderNo" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TradeTime) @Html.TextBoxFor(m => m.TradeTime, "{0:HH:mm}", new { @class = "form-control", type = "time", id = "TradeTime" })
+                <span id="errorTradeTime" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TradeNo) @Html.TextBoxFor(m => m.TradeNo, new { @class = "form-control", id = "TradeNo" })
+                <span id="errortradeno" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.Brokerage) @Html.TextBoxFor(m => m.Brokerage, new { @class = "form-control", id = "Brokerage" })
+                <span id="errorBrokerage" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.TransactionCharges) @Html.TextBoxFor(m => m.TransactionCharges, new { @class = "form-control", id = "TransactionCharges" })
+                <span id="errorTransactionCharges" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.GST) @Html.TextBoxFor(m => m.GST, new { @class = "form-control", id = "GST" })
+                <span id="errorGST" class="text-danger d-block"></span>
+            </div>
+        </div> <div class="row mb-2">
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.StampDuty) @Html.TextBoxFor(m => m.StampDuty, new { @class = "form-control", id = "StampDuty" })
+                <span id="errorstampduty" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.StrikePrice) @Html.TextBoxFor(m => m.StrikePrice, new { @class = "form-control", id = "StrikePrice" })
+                <span id="errorstrikePrice" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.IPFTCharges) @Html.TextBoxFor(m => m.IPFTCharges, new { @class = "form-control", id = "IPFTCharges" })
+                <span id="errorIPFTCharges" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.STT) @Html.TextBoxFor(m => m.STT, new { @class = "form-control", id = "STT" })
+                <span id="errorstt" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-2">
+                @Html.LabelFor(m => m.SebiCharges) @Html.TextBoxFor(m => m.SebiCharges, new { @class = "form-control", id = "SebiCharges" })
+                <span id="errorSebiCharges" class="text-danger d-block"></span>
+            </div>
+            <div class="col-md-1 text-center mt-4">
+                <button type="submit" class="btn btn-outline-primary" id="btnSave">Save</button>
+            </div>
+            <div class="col-md-1 text-center mt-4">
+                <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">Reset</button>
+            </div>
+        </div>
+    </div>*@
+}
+<div class="card">
+    <div class="card-header  text-center">
+        <strong>Invest Security Type List</strong>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="bg-warning">
+                <tr>
+                    <th>S. No.</th>
+                    <th>Company</th>
+                    <th>Security Type</th>
+                    <th>Exchange</th>
+                    <th>Option Type</th>
+                    <th>Trade Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Order No</th>
+                    <th>Trade Time</th>
+                    <th>Trade No</th>
+                    <th>Brokerage</th>
+                    <th>Transaction Charges</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.TransactionList != null && Model.TransactionList.Any())
+                {
+                    int i = 1;
+                    foreach (var item in Model.TransactionList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.CompanyName</td>
+                            <td>@item.SecurityType</td>
+                            <td>@item.Exchange</td>
+                            <td>@item.OptionType</td>
+                            <td>@item.TradeQty</td>
+                            <td>@item.Price</td>
+                            <td>@item.TotalValue</td>
+                            <td>@item.OrderNo</td>
+                            <td>@item.TradeTime</td>
+                            <td>@item.TradeNo</td>
+                            <td>@item.Brokerage</td>
+                            <td>@item.TransactionCharges</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-success btn-edit"
+                                        data-id="@item.TransactionId_Pk"
+                                        data-amc="@item.AssetMgmtCompId_fk"
+                                        data-client="@item.AcctClientId_fk"
+                                        data-company="@item.Company"
+                                        data-security="@item.SecurityType"
+                                        data-exchange="@item.Exchange"
+                                        data-tradedate="@(item.TradeDate?.ToString("yyyy-MM-dd") ?? "")"
+                                        data-tradetype="@item.TradeType"
+                                        data-expiry="@(item.ExpiryDate?.ToString("yyyy-MM-dd") ?? "")"
+                                        data-strikeprice="@item.StrikePrice"
+                                        data-optiontype="@item.OptionType"
+                                        data-tradeqty="@item.TradeQty"
+                                        data-price="@item.Price"
+                                        data-total="@item.TotalValue"
+                                        data-orderno="@item.OrderNo"
+                                        data-tradetime="@(item.TradeTime?.ToString("HH:mm") ?? "")"
+                                        data-tradeno="@item.TradeNo"
+                                        data-brokerage="@item.Brokerage"
+                                        data-transactioncharges="@item.TransactionCharges"
+                                        data-gst="@item.GST"
+                                        data-stampduty="@item.StampDuty"
+                                        data-ipftcharges="@item.IPFTCharges"
+                                        data-stt="@item.STT"
+                                        data-sebi="@item.SebiCharges">
+                                    Edit
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-info btn-detail"
+                                        data-amc="@item.AssetMgmtCompName"
+                                        data-client="@item.AccountClientName"
+                                        data-company="@item.CompanyName"
+                                        data-security="@item.SecurityType"
+                                        data-exchange="@item.Exchange"
+                                        data-tradedate="@(item.TradeDate?.ToString("dd-MM-yyyy") ?? "N/A")"
+                                        data-tradetype="@item.TradeType"
+                                        data-expiry="@(item.ExpiryDate?.ToString("dd-MM-yyyy") ?? "N/A")"
+                                        data-optiontype="@item.OptionType"
+                                        data-tradeqty="@item.TradeQty"
+                                        data-price="@item.Price"
+                                        data-total="@item.TotalValue"
+                                        data-brokerage="@item.Brokerage"
+                                        data-gst="@item.GST"
+                                        data-stt="@item.STT"
+                                        data-stamp="@item.StampDuty"
+                                        data-sebi="@item.SebiCharges">
+                                    Detail
+                                </button>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="14" class="text-center">No records found</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Transaction Detail Modal -->
+<div class="modal fade" id="transactionDetailModal" tabindex="-1" aria-labelledby="transactionDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="transactionDetailLabel">Transaction Detail</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-striped">
+                    <tbody>
+                        <tr><th>Asset Management Company</th><td id="detailAMC"></td></tr>
+                        <tr><th>Account Client</th><td id="detailClient"></td></tr>
+                        <tr><th>Company Name</th><td id="detailCompany"></td></tr>
+                        <tr><th>Security Type</th><td id="detailSecurity"></td></tr>
+                        <tr><th>Exchange</th><td id="detailExchange"></td></tr>
+                        <tr><th>Trade Date</th><td id="detailTradeDate"></td></tr>
+                        <tr><th>Trade Type</th><td id="detailTradeType"></td></tr>
+                        <tr><th>Expiry Date</th><td id="detailExpiry"></td></tr>
+                        <tr><th>Option Type</th><td id="detailOption"></td></tr>
+                        <tr><th>Trade Qty</th><td id="detailQty"></td></tr>
+                        <tr><th>Price</th><td id="detailPrice"></td></tr>
+                        <tr><th>Total Value</th><td id="detailTotal"></td></tr>
+                        <tr><th>Brokerage</th><td id="detailBrokerage"></td></tr>
+                        <tr><th>GST</th><td id="detailGST"></td></tr>
+                        <tr><th>STT</th><td id="detailSTT"></td></tr>
+                        <tr><th>Stamp Duty</th><td id="detailStamp"></td></tr>
+                        <tr><th>Sebi Charges</th><td id="detailSebi"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Auto-calculate total Amount
+    $('#TradeQty, #Price').on('input', function () {
+        var qty = parseFloat($('#TradeQty').val()) || 0;
+        var price = parseFloat($('#Price').val()) || 0;
+        $('#TotalValue').val((qty * price).toFixed(2));
+    });
+
+    // Edit button functionality - WITH DEBUGGING
+    $(document).on('click', '.btn-edit', function () {
+        console.log('=== EDIT BUTTON CLICKED ===');
+
+        // Get all data attributes
+        var transactionId = $(this).data('id') || 0;
+        var amcValue = $(this).data('amc');
+        var clientValue = $(this).data('client');
+        var companyValue = $(this).data('company');
+        var optionValue = $(this).data('optiontype') || '';
+
+
+        // Fill hidden Transaction ID
+        $('#TransactionId_Pk').val(transactionId);
+
+        // Set dropdown values with validation
+        if (amcValue) {
+            $('#AssetMgmtCompId_fk').val(amcValue).trigger('change');
+            console.log('AMC Dropdown set to:', $('#AssetMgmtCompId_fk').val());
+        }
+
+        if (clientValue) {
+            $('#AcctClientId_fk').val(clientValue).trigger('change');
+            console.log('Client Dropdown set to:', $('#AcctClientId_fk').val());
+        }
+
+        if (companyValue) {
+            $('#Company').val(companyValue).trigger('change');
+            console.log('Company Dropdown set to:', $('#Company').val());
+        }
+
+        if (optionValue) {
+            $('#OptionType').val(optionValue).trigger('change');
+            console.log('Option Dropdown set to:', $('#OptionType').val());
+        }
+
+        // Set text fields
+        $('#SecurityType').val($(this).data('security') || '');
+        $('#Exchange').val($(this).data('exchange') || '');
+        $('#TradeDate').val($(this).data('tradedate') || '');
+        $('#TradeType').val($(this).data('tradetype') || '');
+        $('#ExpiryDate').val($(this).data('expiry') || '');
+        $('#StrikePrice').val($(this).data('strikeprice') || '');
+        $('#TradeQty').val($(this).data('tradeqty') || '');
+        $('#Price').val($(this).data('price') || '');
+        $('#TotalValue').val($(this).data('total') || '');
+        $('#OrderNo').val($(this).data('orderno') || '');
+        // Fix for time field
+        var tradeTime = $(this).data('tradetime') || '';
+        $('#TradeTime').val(tradeTime);
+        $('#TradeNo').val($(this).data('tradeno') || '');
+        $('#Brokerage').val($(this).data('brokerage') || '');
+        $('#TransactionCharges').val($(this).data('transactioncharges') || '');
+        $('#GST').val($(this).data('gst') || '');
+        $('#StampDuty').val($(this).data('stampduty') || '');
+        $('#IPFTCharges').val($(this).data('ipftcharges') || '');
+        $('#STT').val($(this).data('stt') || '');
+        $('#SebiCharges').val($(this).data('sebi') || '');
+
+        // Change button text to indicate update mode
+        $('#btnSave').text('Update');
+
+        // Visual feedback
+        $('.btn-edit').removeClass('btn-success').addClass('btn-outline-success');
+        $(this).removeClass('btn-outline-success').addClass('btn-success');
+
+        // Highlight the form
+        $('.card').css('border', '2px solid #28a745');
+        setTimeout(function () {
+            $('.card').css('border', '');
+        }, 2000);
+
+        // Scroll to form
+        $('html, body').animate({
+            scrollTop: $(".card").offset().top
+        }, 500);
+    });
+
+    // Reset form for new entry
+    function resetForm() {
+        $('#TransactionId_Pk').val(0);
+        $('#btnSave').text('Save');
+        $('form')[0].reset();
+        $('#txtTotalValue').val('');
+
+        // Reset dropdowns to default
+        $('#AssetMgmtCompId_fk').val('');
+        $('#AcctClientId_fk').val('');
+        $('#Company').val('');
+        $('#OptionType').val('');
+    }
+
+    // Show success/error messages
+    $(document).ready(function () {
+        // Set default current date if empty
+        if (!$('#TradeDate').val()) {
+            $('#TradeDate').val(new Date().toISOString().split('T')[0]);
+        }
+
+        // Show temp data messages
+        if ('@TempData["Message"]' != '') {
+            alert('@TempData["Message"]');
+        }
+        if ('@TempData["Error"]' != '') {
+            alert('@TempData["Error"]');
+        }
+
+        // Don't reset form automatically - let user see their data
+        // resetForm();
+    });
+
+    // Show modal with detail data
+    $(document).on('click', '.btn-detail', function () {
+        $('#detailAMC').text($(this).data('amc') || 'N/A');
+        $('#detailClient').text($(this).data('client') || 'N/A');
+        $('#detailCompany').text($(this).data('company') || 'N/A');
+        $('#detailSecurity').text($(this).data('security') || 'N/A');
+        $('#detailExchange').text($(this).data('exchange') || 'N/A');
+        $('#detailTradeDate').text($(this).data('tradedate') || 'N/A');
+        $('#detailTradeType').text($(this).data('tradetype') || 'N/A');
+        $('#detailExpiry').text($(this).data('expiry') || 'N/A');
+        $('#detailOption').text($(this).data('optiontype') || 'N/A');
+        $('#detailQty').text($(this).data('tradeqty') || 'N/A');
+        $('#detailPrice').text($(this).data('price') || 'N/A');
+        $('#detailTotal').text($(this).data('total') || 'N/A');
+        $('#detailBrokerage').text($(this).data('brokerage') || 'N/A');
+        $('#detailGST').text($(this).data('gst') || 'N/A');
+        $('#detailSTT').text($(this).data('stt') || 'N/A');
+        $('#detailStamp').text($(this).data('stamp') || 'N/A');
+        $('#detailSebi').text($(this).data('sebi') || 'N/A');
+
+        var modal = new bootstrap.Modal(document.getElementById('transactionDetailModal'));
+        modal.show();
+    });
+
+    //for validation
+    // Save / Update
+    $('#btnSave, #btnUpdate').on('click', function (e)
+    {
+        if (validateForm()) {
+            $('#validationform').submit();
+
+        }
+        else {
+            e.preventDefault();
+        }
+    });
+
+    function validateForm() {
+        let isValid = true;
+        $('.text-danger').text('');
+
+        function setError(fieldId, message) {
+            $('#error' + fieldId).text(message);
+            isValid = false;
+        }
+
+        // DROPDOWNS
+        if (!$('#AssetMgmtCompId_fk').val())
+            setError('AssetMgmtCompId_fk', 'Please select asset management company');
+
+        if (!$('#AcctClientId_fk').val())
+            setError('AcctClientId_fk', ' Please select account client');
+
+        if (!$('#Company').val())
+            setError('Company', 'Please select company');
+
+        if (!$('#OptionType').val())
+            setError('OptionType', 'Please select option type');
+
+        // TEXT
+        if (!$('#SecurityType').val().trim())
+            setError('Securitytype', 'Please enter security type');
+
+        if (!$('#TradeType').val().trim())
+            setError('TradeType', 'Please enter trade type');
+
+        if (!$('#Exchange').val().trim())
+            setError('Exchange', 'Please enter Exchange');
+
+        if (!$('#OrderNo').val().trim())
+            setError('OrderNo', 'Please enter order no');
+
+        if (!$('#TradeNo').val().trim())
+            setError('tradeno', 'Please enter trade no');
+
+        // DATE / TIME
+        if (!$('#TradeDate').val())
+            setError('TradeDate', 'Please enter trade date');
+
+        if (!$('#ExpiryDate').val())
+            setError('ExpiryDate', 'Please enter expiry date');
+
+        if (!$('#TradeTime').val())
+            setError('TradeTime', 'Please enter trade time');
+
+        // NUMERIC
+        if (!$('#TradeQty').val() || Number($('#TradeQty').val()) <= 0)
+            setError('TradeQty', 'Please enter valid trade quantity');
+
+        if (!$('#Price').val() || Number($('#Price').val()) <= 0)
+            setError('Price', 'Please enter valid price');
+
+        if (!$('#Brokerage').val())
+            setError('Brokerage', 'Please enter brokerage');
+
+        if (!$('#TransactionCharges').val())
+            setError('TransactionCharges', 'Please enter transaction charges');
+        if (!$('#TotalValue').val() || Number($('#TotalValue').val()) <= 0)
+            setError('TotalValue', 'Please enter total value');
+        if (!$('#GST').val())
+            setError('GST', 'GST required');
+
+        if (!$('#StampDuty').val())
+            setError('stampduty', 'Please enter stamp duty');
+
+        if (!$('#StrikePrice').val())
+            setError('strikePrice', 'Please enter strike price');
+
+        if (!$('#IPFTCharges').val())
+            setError('IPFTCharges', 'Please enter IPFT charges');
+
+        if (!$('#STT').val())
+            setError('stt', 'Please enter STT');
+
+        if (!$('#SebiCharges').val())
+            setError('SebiCharges', 'Please enter sebi charges');
+
+        return isValid;
+    }
+
+    $('#validateForm').on('input change', 'input, select', function () {
+        let id = $(this).attr('id');
+        if (id) {
+            $('#error' + id).text('');
+        }
+    });
+
+</script>

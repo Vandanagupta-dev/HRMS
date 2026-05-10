@@ -1,0 +1,97 @@
+﻿@model HRModel.Common.LegerGroupVM
+@{
+	ViewBag.Title = "Legges Group";
+	Layout = "~/Views/Shared/_MainLayout.cshtml";
+
+}
+<style>
+    .bg-warning {
+        background-color: #b5aa8c !important;
+    }
+</style>
+<div class="breadcrumbs">
+	<div class="col-sm-12">
+		<div class="page-header float-left">
+			<div class="page-title">
+				<h1 style="padding-left:96px; font-size:19px; font-weight:bold">Ledger Group</h1>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@using (Html.BeginForm("LedgerGroup", "Common", FormMethod.Post))
+{
+	@Html.HiddenFor(m => m.LedgerGroupId_Pk, new { id = "LedgerGroupId_Pk" })
+
+<div class="row mb-2 align-items-center">
+	<div class="col-md-1">
+		
+	</div>
+	<div class="col-md-2 ">
+		<label class="form-label">Ledger Group Name</label>
+	</div>
+	<div class="col-md-4">
+		@Html.TextBoxFor(
+			m => m.LedgerGroupName,
+			new
+			{
+				@class = "form-control",
+				id = "LedgerGroupName",
+				placeholder = "Enter Ledger Group Name",
+				maxlength = "100",
+				required = "required"
+			})
+	</div>
+	<div class="col-md-2">
+		<button type="submit" class="btn btn-primary">Save</button>
+		<button type="reset" class="btn btn-secondary">Clear</button>
+	</div>
+	<div class="col-md-3">
+	</div>
+</div>
+
+}
+<hr />
+
+<table class="table table-bordered">
+	<thead>
+		<tr class="bg-warning">
+			<th style="width:120px; text-align:center">S. No</th>
+			<th>Ledger Group</th>
+			<th style="width:150px;">Action</th>
+		</tr>
+	</thead>
+	<tbody>
+		@{
+			int srNo = 1;
+		}
+
+		@foreach (var item in ViewBag.LedgerGroupList)
+		{
+			<tr>
+				<td style="text-align:center">@srNo</td>
+				<td>@item.LedgerGroupName</td>
+				<td style="text-align:center">
+					<button type="button"onclick="edit(@item.LedgerGroupId_Pk)"class="btn btn-success btn-sm">
+						Edit
+					</button>
+				</td>
+			</tr>
+
+			srNo++;
+		}
+	</tbody>
+</table>
+
+<script>
+	function edit(id) {
+		debugger;
+		$.get('/Common/EditLedgerGroup', { id: id }, function (data) {
+			$('#LedgerGroupId_Pk').val(data.LedgerGroupId_Pk);
+			$('#LedgerGroupName').val(data.LedgerGroupName);
+		});
+	}
+</script>
+
+

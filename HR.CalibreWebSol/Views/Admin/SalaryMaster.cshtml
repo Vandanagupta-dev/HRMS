@@ -1,0 +1,437 @@
+﻿@model HRModel.Admin.SalaryMasterModel
+@{
+    ViewBag.Title = "SalaryMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Salary Master</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control {
+        min-width: 54px;
+        font-size: 10px;
+        padding: 1px 1px;
+        text-align: right;
+    }
+
+    .form-control_1 {
+        width: 60px;
+        height: 34px;
+        padding: 0px;
+        font-size: 12px;
+        line-height: 1.428571429;
+        color: #555555;
+        vertical-align: middle;
+        background-color: #ffffff;
+    }
+
+    .table td, .table th {
+        padding: 2px;
+        vertical-align: middle;
+    }
+
+    select.form-control:not([size]):not([multiple]) {
+        height: unset !important;
+    }
+</style>
+
+<div class="col-lg-12" style="padding-bottom:0px;">
+    <div class="card" style="margin-bottom:0px;">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("SalaryMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Status</label></div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(x => x.EmpStatus, null, new { data_val = false, @class = "form-control", @required = "" })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Team&nbsp;Member</label></div>
+                        <div class="col-md-3">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { data_val = false, @class = "form-control" })
+                        </div>
+                        <div class="col-md-3 centerdiv_500">
+                            <button type="submit" class="btn  btn-primary" name="BtnSearch" value="Search" id="BtnSearchSubmitId">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection no-gutters">
+    @if (Model.SalaryMasterEmpDetails != null)
+    {
+        <div class="content mt-3">
+            @using (Html.BeginForm("SalaryMasterPost", "Admin", FormMethod.Post))
+            {
+                @Html.HiddenFor(x => x.EmpId)
+                <div class="row ">
+                    <div class="col-md-12">
+                        <div style="font-size:9px;">
+                            <table class="table table-bordered  table-striped  ">
+                                <thead>
+                                    <tr class="bg-warning" style="height:30px; font-size:12px;">
+                                        <th>S.&nbsp;No.</th>
+                                        <th>ID</th>
+                                        <th>Team Member</th>
+                                        <th>Year</th>
+                                        <th>Month</th>
+                                        <th>Basic</th>
+                                        <th>HRA</th>
+                                        <th>DA</th>
+                                        <th>Conveyance</th>
+                                        <th>Medical</th>
+                                        <th>Food Allowance</th>
+                                        <th>Additional Allowance</th>
+                                        <th>Monthly Incentive</th>
+                                        <th>Night Shift Allowance</th>
+                                        <th>Annual Bonus</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int sno = 1;
+                                     }
+                                    @foreach (var item in Model.SalaryMasterEmpDetails)
+                                    {
+                                        @Html.HiddenFor(m => Model.SalaryMasterEmpDetails[sno - 1].EmpId, new { @class = "form-control" })
+                                        @Html.HiddenFor(m => Model.SalaryMasterEmpDetails[sno - 1].SMId, new { @class = "form-control" })
+
+                                        <tr>
+                                            <td class="Center">@sno</td>
+
+                                            <td style="font-size:12px;">@item.EmpCode</td>
+
+                                            <td style="font-size:12px;">@Html.Raw(item.EmpName.Replace(" ", "&nbsp;"))</td>
+
+                                            <td>
+                                                <input id="EmpJoinRelievingList_@(sno - 1)__FinYear_Old_@Model.SalaryMasterEmpDetails[sno - 1].EmpId" name="SalaryMasterEmpDetails[@(sno - 1)].FinYear_Old" type="hidden" value="@Model.SalaryMasterEmpDetails[sno - 1].FinYear" />
+                                                @Html.DropDownListFor(x => Model.SalaryMasterEmpDetails[sno - 1].FinYear,
+                                                   new SelectList(((IEnumerable<SelectListItem>)ViewBag.FinYear), "Value", "Text", Model.SalaryMasterEmpDetails[sno - 1].FinYear).ToList()
+                                                   , new
+                                                   {
+                                                       @required = "",
+                                                       @class = "form-control",
+                                                       id = "EmpJoinRelievingList_" + (sno - 1) + "__FinYear_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId,
+                                                       onchange = "CheckMonthFinYear(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")",
+                                                       @style = "width:100px;"
+                                                   })
+                                            </td>
+
+                                            <td>
+                                                <input id="EmpJoinRelievingList_@(sno - 1)__MonthSrNo_Old_@Model.SalaryMasterEmpDetails[sno - 1].EmpId" name="SalaryMasterEmpDetails[@(sno - 1)].MonthSrNo_Old" type="hidden" value="@Model.SalaryMasterEmpDetails[sno - 1].MonthSrNo" />
+                                                @Html.DropDownListFor(x => Model.SalaryMasterEmpDetails[sno - 1].MonthSrNo,
+                                                   new SelectList(((IEnumerable<SelectListItem>)ViewBag.MonthSrNo), "Value", "Text", Model.SalaryMasterEmpDetails[sno - 1].MonthSrNo).ToList()
+                                                   , new
+                                                   {
+                                                       @required = "",
+                                                       @class = "form-control",
+                                                       id = "EmpJoinRelievingList_" + (sno - 1) + "__MonthSrNo_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId,
+                                                       onchange = "CheckMonthFinYear(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")",
+                                                       @style = "width:100px;"
+                                                   })
+                                            </td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].Basic, new { @class = "form-control basicClass nn   Basic_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Basic_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].HRA, new { @class = "form-control HRAClass HRA_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__HRA_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].DA, new { @class = "form-control DAClass DA_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__DA_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].Conveyance, new { @class = "form-control ConveyanceClass Conveyance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Conveyance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].Medical, new { @class = "form-control MedicalClass Medical_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Medical_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].FoodAllowance, new { @class = "form-control FoodAllowanceClass FoodAllowance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + " ", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__FoodAllowance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].AdditionalAllowance, new { @class = "form-control AdditionalAllowanceClass AdditionalAllowance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__AdditionalAllowance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].MonthlyIncentive, new { @class = "form-control MonthlyIncentiveClass MonthlyIncentive_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__MonthlyIncentive_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].NightShiftAllowance, new { @class = "form-control NightShiftAllowanceClass NightShiftAllowance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__NightShiftAllowance_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].Annual_Bonus, new { @class = "form-control BonusClass Annual_Bonus_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @onblur = "fncalculate(" + (sno - 1) + "," + Model.SalaryMasterEmpDetails[sno - 1].EmpId + ")", id = "EmpJoinRelievingList_" + (sno - 1) + "__Annual_Bonus_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId, onkeypress = "javascript:return isNumber(event)", @tabindex = "1" })</td>
+
+                                            <td>@Html.TextBoxFor(m => Model.SalaryMasterEmpDetails[sno - 1].Total, new { @class = "form-control TotalClass Total_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId + "", @readonly = "readonly", id = "EmpJoinRelievingList_" + (sno - 1) + "__Total_" + Model.SalaryMasterEmpDetails[sno - 1].EmpId })</td>
+                                            @if (item.Total != null)
+                                            {
+                                                <td style="text-align:center;background-color:white;">
+                                                    <a style="cursor:pointer;color:blue;" onclick="UpdateSingleEmpID(@(sno - 1),@Model.SalaryMasterEmpDetails[sno-1].EmpId)">
+                                                        <b>Update</b>
+                                                    </a>
+                                                </td>
+                                            }
+                                            else
+                                            {
+                                                <td style="text-align:center;background-color:white;">&nbsp;</td>
+                                            }
+                                        </tr>
+                                        sno++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 text-center">
+                        <div class="col col-md-12">
+                            <button type="submit" class="btn btn-primary" value="save" id="btnfinalsave">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="col-md-12">
+            @if (Model.BtnSearch == "Search")
+            {
+                <div class="col-md-12 text-center" style="padding-top:15px;">
+                    No record found
+                </div>
+            }
+        </div>
+    }
+
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+
+    <script>
+        function isNumber(evt) {
+            var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+            if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+                return false;
+
+            return true;
+        }
+    </script>
+    @*<script>
+            $(".MonthlyTxt").blur(function () {
+                var sum = 0;
+                $(".MonthlyTxt").each(function () {
+                    sum += parseFloat($(this).val() == "" ? "0" : $(this).val());
+                });
+
+                for (var x = 0; x <= $(".MonthlyTxt").length; x++)
+                {
+                    if (x != 9) {
+                        var Yearly = parseFloat($("#SalaryMasterEmpDetails_" + x + "__Monthly").val() == "" ? "0" : $("#SalaryMasterEmpDetails_" + x + "__Monthly").val()) * 12;
+                        $("#SalaryMasterEmpDetails_" + x + "__Annual").val(Yearly);
+                    }
+                }
+
+                $("#Total_Monthly").text(parseFloat(sum).toFixed(2));
+            })
+            $(".AnnualTxt").blur(function () {
+                var sum = 0;
+                $(".AnnualTxt").each(function () {
+                    sum += parseFloat($(this).val() == "" ? "0" : $(this).val());
+                });
+                $("#Total_Annual").text(parseFloat(sum).toFixed(2));
+            })
+        </script>*@
+
+    <script>
+        function UpdateSingleEmpID(sno, EmpId) {
+            debugger;
+
+            var FinYear = $("#EmpJoinRelievingList_" + sno + "__FinYear_" + EmpId).val();
+            var MonthSrno = $("#EmpJoinRelievingList_" + sno + "__MonthSrNo_" + EmpId).val();
+            var Basic = $("#EmpJoinRelievingList_" + sno + "__Basic_" + EmpId).val();
+            var HRA = $("#EmpJoinRelievingList_" + sno + "__HRA_" + EmpId).val();
+            var DA = $("#EmpJoinRelievingList_" + sno + "__DA_" + EmpId).val();
+            var Conveyance = $("#EmpJoinRelievingList_" + sno + "__Conveyance_" + EmpId).val();
+            var Medical = $("#EmpJoinRelievingList_" + sno + "__Medical_" + EmpId).val();
+            var FoodAllowance = $("#EmpJoinRelievingList_" + sno + "__FoodAllowance_" + EmpId).val();
+            var AdditionalAllowance = $("#EmpJoinRelievingList_" + sno + "__AdditionalAllowance_" + EmpId).val();
+            var MonthlyIncentive = $("#EmpJoinRelievingList_" + sno + "__MonthlyIncentive_" + EmpId).val();
+            var NightShiftAllowance = $("#EmpJoinRelievingList_" + sno + "__NightShiftAllowance_" + EmpId).val();
+            var Annual_Bonus = $("#EmpJoinRelievingList_" + sno + "__Annual_Bonus_" + EmpId).val();
+            var Total = $("#EmpJoinRelievingList_" + sno + "__Total_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + sno + "__Total_" + EmpId).val();
+
+            //var Totalk = parseInt(a) + parseInt(b) + parseInt(c) + parseInt(d) + parseInt(e) + parseInt(f) + parseInt(g) + parseInt(h) + parseInt(i) + parseInt(j);
+
+            window.location = "/Admin/SalaryMasterPostSingleEmpId?EmpId=" + EmpId + "&FinYear=" + FinYear + "&MonthSrNo=" + MonthSrno + "&Basic=" + Basic + "&HRA=" + HRA + "&DA=" + DA + "&Conveyance=" + Conveyance + "&Medical=" + Medical + "&FoodAllowance=" + FoodAllowance + "&AdditionalAllowance=" + AdditionalAllowance + "&MonthlyIncentive=" + MonthlyIncentive + "&NightShiftAllowance=" + NightShiftAllowance + "&Annual_Bonus=" + Annual_Bonus + "&Total=" + Total;
+        }
+        function CheckMonthFinYear(sno, EmpId) {
+            debugger;
+            var FinYear_Old = $("#EmpJoinRelievingList_" + sno + "__FinYear_Old_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + sno + "__FinYear_Old_" + EmpId).val();
+            var MonthSrno_Old = $("#EmpJoinRelievingList_" + sno + "__MonthSrNo_Old_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + sno + "__MonthSrNo_Old_" + EmpId).val();
+            var FinYear = $("#EmpJoinRelievingList_" + sno + "__FinYear_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + sno + "__FinYear_" + EmpId).val();
+            var MonthSrno = $("#EmpJoinRelievingList_" + sno + "__MonthSrNo_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + sno + "__MonthSrNo_" + EmpId).val();
+            var Total = $("#EmpJoinRelievingList_" + sno + "__Total_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + sno + "__Total_" + EmpId).val();
+
+            $.get("/Admin/CheckMonthFinYear?FinYear_Old=" + FinYear_Old + "&MonthSrno_Old=" + MonthSrno_Old + "&FinYear=" + FinYear + "&MonthSrno=" + MonthSrno + "&Total=" + Total, function (data) {
+                if (data == "Error") {
+                    alert("Finyear and Month can't be less then current Finyear and Month.");
+                    $("#EmpJoinRelievingList_" + sno + "__FinYear_" + EmpId).val(FinYear_Old);
+                    $("#EmpJoinRelievingList_" + sno + "__MonthSrNo_" + EmpId).val(MonthSrno_Old);
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                }
+            })
+        }
+    </script>
+
+    <script>
+        function fncalculate(x, EmpId) {
+            //Earning
+            //var a1 = $("#EmpJoinRelievingList_" + x + "__Days_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Days_" + EmpId).val();
+            //var a2 = $("#EmpJoinRelievingList_" + x + "__PersentDay_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__PersentDay_" + EmpId).val();
+            var a = $("#EmpJoinRelievingList_" + x + "__Basic_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Basic_" + EmpId).val();
+            var b = $("#EmpJoinRelievingList_" + x + "__HRA_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__HRA_" + EmpId).val();
+            var c = $("#EmpJoinRelievingList_" + x + "__DA_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__DA_" + EmpId).val();
+            var d = $("#EmpJoinRelievingList_" + x + "__Conveyance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Conveyance_" + EmpId).val();
+            var e = $("#EmpJoinRelievingList_" + x + "__Medical_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Medical_" + EmpId).val();
+            var f = $("#EmpJoinRelievingList_" + x + "__FoodAllowance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__FoodAllowance_" + EmpId).val();
+            var g = $("#EmpJoinRelievingList_" + x + "__AdditionalAllowance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__AdditionalAllowance_" + EmpId).val();
+            var h = $("#EmpJoinRelievingList_" + x + "__MonthlyIncentive_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__MonthlyIncentive_" + EmpId).val();
+            var i = $("#EmpJoinRelievingList_" + x + "__NightShiftAllowance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__NightShiftAllowance_" + EmpId).val();
+            var j = $("#EmpJoinRelievingList_" + x + "__Annual_Bonus_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Annual_Bonus_" + EmpId).val();
+            var Totalk = parseInt(a) + parseInt(b) + parseInt(c) + parseInt(d) + parseInt(e) + parseInt(f) + parseInt(g) + parseInt(h) + parseInt(i) + parseInt(j);
+            $("#EmpJoinRelievingList_" + x + "__Total_" + EmpId).val(Totalk);
+            // Deduction
+            var step1 = $("#EmpJoinRelievingList_" + x + "__EmpPF_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__EmpPF_" + EmpId).val();
+            var step2 = $("#EmpJoinRelievingList_" + x + "__EmpESIC_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__EmpESIC_" + EmpId).val();
+            var step3 = $("#EmpJoinRelievingList_" + x + "__TDS_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__TDS_" + EmpId).val();
+            var step4 = $("#EmpJoinRelievingList_" + x + "__Advance_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Advance_" + EmpId).val();
+            var step5 = $("#EmpJoinRelievingList_" + x + "__Other_" + EmpId).val() == "" ? "0" : $("#EmpJoinRelievingList_" + x + "__Other_" + EmpId).val();
+            var TotalStep = parseInt(step1) + parseInt(step2) + parseInt(step3) + parseInt(step4) + parseInt(step5);
+            $("#EmpJoinRelievingList_" + x + "__DeductionsTotal_" + EmpId).val(TotalStep);
+            //Net Payment
+            var netpay = (Totalk - TotalStep);
+            $("#EmpJoinRelievingList_" + x + "__NetPayment_" + EmpId).val(netpay);
+
+            var Total_Basic = 0;
+            $(".basicClass").each(function (index) {
+                Total_Basic += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Basic").text(Total_Basic);
+
+            var Total_HRA = 0;
+            $(".HRAClass").each(function (index) {
+                Total_HRA += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_HRA").text(Total_HRA);
+
+            var Total_DA = 0;
+            $(".DAClass").each(function (index) {
+                Total_DA += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_DA").text(Total_DA);
+
+            var Total_Conveyance = 0;
+            $(".ConveyanceClass").each(function (index) {
+                Total_Conveyance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Conveyance").text(Total_Conveyance);
+
+            var Total_Medical = 0;
+            $(".MedicalClass").each(function (index) {
+                Total_Medical += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Medical").text(Total_Medical);
+
+            var Total_FoodAllowance = 0;
+            $(".FoodAllowanceClass").each(function (index) {
+                Total_FoodAllowance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_FoodAllowance").text(Total_FoodAllowance);
+
+            var Total_AdditionalAllowance = 0;
+            $(".AdditionalAllowanceClass").each(function (index) {
+                Total_AdditionalAllowance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_AdditionalAllowance").text(Total_AdditionalAllowance);
+
+            var Total_MonthlyIncentive = 0;
+            $(".MonthlyIncentiveClass").each(function (index) {
+                Total_MonthlyIncentive += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_MonthlyIncentive").text(Total_MonthlyIncentive);
+
+            var Total_NightShiftAllowance = 0;
+            $(".NightShiftAllowanceClass").each(function (index) {
+                Total_NightShiftAllowance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_NightShiftAllowance").text(Total_NightShiftAllowance);
+
+            var Total_Bonus = 0;
+            $(".BonusClass").each(function (index) {
+                Total_Bonus += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Bonus").text(Total_Bonus);
+
+            var Total_Total = 0;
+            $(".TotalClass").each(function (index) {
+                Total_Total += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Total").text(Total_Total);
+
+            var Total_EmpPF = 0;
+            $(".EmpPFClass").each(function (index) {
+                Total_EmpPF += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_EmpPF").text(Total_EmpPF);
+
+            var Total_EmpESIC = 0;
+            $(".EmpESICClass").each(function (index) {
+                Total_EmpESIC += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_EmpESIC").text(Total_EmpESIC);
+
+            var Total_Advance = 0;
+            $(".AdvanceClass").each(function (index) {
+                Total_Advance += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Advance").text(Total_Advance);
+
+            var Total_TDS = 0;
+            $(".TDSClass").each(function (index) {
+                Total_TDS += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_TDS").text(Total_TDS);
+
+            var Total_Other = 0;
+            $(".OtherClass").each(function (index) {
+                Total_Other += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_Other").text(Total_Other);
+
+            var Total_DeductionsTotal = 0;
+            $(".DeductionsTotalClass").each(function (index) {
+                Total_DeductionsTotal += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_DeductionsTotal").text(Total_DeductionsTotal);
+
+            var Total_NetPayment = 0;
+            $(".NetPaymentClass").each(function (index) {
+                Total_NetPayment += parseInt($(this).val() == "" ? "0" : $(this).val());
+            });
+            $("#Total_NetPayment").text(Total_NetPayment);
+        }
+    </script>
+
+}
+

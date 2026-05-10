@@ -1,0 +1,205 @@
+﻿@{
+    ViewBag.Title = "AddPhysicalPath";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.Admin.PhysicalPathEModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add Physical Path</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+@using (Html.BeginForm("AddPhysicalPath", "Admin", FormMethod.Get))
+{    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.SearchPhysicalName, new { data_val = false, @class = "form-control", placeholder = "Name" })
+            </div>
+            <div class="col-md-3 centerdiv_500">
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+                <button type="button" class="btn btn-primary" style="cursor:pointer;" onclick="GetUpdateData(0)">Add New</button>
+            </div>
+        </div>
+    </div>
+}
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+
+@if (Model.PhysicalPathList != null && Model.PhysicalPathList.Count != 0)
+{
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning">
+                                <th style="width:5%">S.&nbsp;No.</th>
+                                <th style="width:15%">Name</th>
+                                <th style="width:75%">Data</th>
+                                <th style="width:5%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.PhysicalPathList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                            {
+                                <tr>
+                                    <td style="text-align:center;">
+                                        @item.Index
+                                    </td>
+                                    <td style="text-align:left;">
+                                        @Html.DisplayFor(modelItem => item.Data.PhysicalName)
+                                    </td>
+                                    <td style="text-align:left;">
+                                        <a style="cursor:pointer;" onclick="GetUpdateData(@item.Data.ID)">
+                                            @Html.DisplayFor(modelItem => item.Data.PhysicalData)
+                                        </a>
+                                    </td>
+                                    <td style="text-align:center;">
+                                        <a style="cursor:pointer;" onclick="GetUpdateData(@item.Data.ID)">
+                                            Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+                                        }
+
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    No record found
+                                                </div>
+                                            </div>
+                                        }
+
+
+    </div>
+</div>
+
+
+<a data-toggle="modal" data-target="#UpdateDataPopup" id="UpdateDataPopupID"></a>
+<div class="modal fade" id="UpdateDataPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="width:80%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="LblLebelId"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("AddPhysicalPath", "Admin", FormMethod.Post))
+                {
+                    @Html.HiddenFor(model => model.ID, new { @id = "TxtPhysicalPathID" })
+                    <div class="mainbody wrap-col2">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-1">
+                                    Name
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.PhysicalName, new { @style = "width:100%", required = "required", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.PhysicalName, "Please enter Name.")
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-1">
+                                    Data
+                                </div>
+                                <div class="col-md-11">
+                                    @Html.TextBoxFor(model => model.PhysicalData, new { @style = "width:100%", required = "required", @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.PhysicalData, "Please enter Data.")
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                            <div class="mainbody wrap-col2">
+                                <div style="text-align:center;">
+                                    <button type="submit" class="btn btn-success" name="fname" value="Save">
+                                        Update
+                                    </button>
+                                    <button type="button" class="btn btn-success" data-dismiss="modal">
+                                        Close
+                                    </button>
+                                </div>
+                            </div>                    
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+        function GetUpdateData(id) {
+            $('.loaderimg').show();
+            $.ajax({
+                type: "GET",
+                url: '/Admin/GetPhysicalPathForAddEdit',
+                data: { id: id },
+                dataType: "json",
+                success: function (data) {
+                    $("#TxtPhysicalPathID").val(id);
+                    if (id != 0) {
+                        $("#LblLebelId").html("Edit Physical Path");
+                    }
+                    else {
+                        $("#LblLebelId").html("Add New Physical Path");
+                    }
+                    $("#PhysicalName").val(data.PhysicalName);
+                    $("#PhysicalData").val(data.PhysicalData);
+
+                    $("#DivUpdationForm .field-validation-error").addClass("field-validation-valid");
+                    $("#DivUpdationForm .field-validation-valid").removeClass("field-validation-error");
+
+                    $("#DivUpdationForm .input-validation-error").addClass("valid");
+                    $("#DivUpdationForm .valid").removeClass("input-validation-error");
+
+                    $('.loaderimg').hide();
+
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+                    $("#UpdateDataPopupID")[0].click();
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                    $('.loaderimg').hide();
+                }
+            });
+        }
+</script>
+
+}
+
+
+
+

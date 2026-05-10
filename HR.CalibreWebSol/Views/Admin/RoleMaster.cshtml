@@ -1,0 +1,310 @@
+﻿
+@{
+    ViewBag.Title = "RoleMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.RoleMasterModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Role</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("RoleMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Role name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(model => model.DisplayNameS, new { data_val = false, @class = "form-control", @style = "width:80%;", @placeholder = "Type here to search" })
+                        </div>
+
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <button type="submit" class="btn btn-primary">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddMenuMaster" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+
+@if (Model.RoleMasterModelList != null && Model.RoleMasterModelList.Count != 0)
+{
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning">
+                                <th style="width:8%;">S. No.</th>
+                                <th style="width:24%;">Role Name</th>
+                                <th style="width:30%;">Role Description</th>
+                                <th style="width:10%;">Status</th>
+                                <th style="width:20%;">Updated By</th>
+                                <th style="width:8%;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.RoleMasterModelList)
+                            {
+                                <tr>
+                                    <td style="text-align: center; width: 5%">
+                                        @{ i = 1 + i;}
+                                        @i
+                                    </td>
+                                    <td style="text-align: left; width: 10%">
+                                        @item.RoleName
+
+                                    </td>
+
+                                    <td style="text-align: left; width: 25%">
+                                        @item.RoleDescription
+                                    </td>
+                                    <td style="text-align: center; width: 10%">
+                                        @if (item.Status == "Active")
+                                        {
+                                            <label style="color:green">Active</label>
+                                        }
+                                        @if (item.Status == "In-Active")
+                                        {
+                                            <label style="color:orange">InActive</label>
+                                        }
+                                    </td>
+                                    <td style="text-align: center; width: 10%">
+                                        @item.CreateName
+                                    </td>
+                                    <td style="text-align: center; width: 10%">   <a class="RemoveValidationErrorEdit" data-toggle="modal" data-target="#EditMenuMaster" style="cursor:pointer;color:blue;" onclick="GetRoleMasterDetail(@item.RoleID)">Edit</a></td>
+                                </tr>
+                                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+                                        }
+
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    No record found
+                                                </div>
+                                            </div>
+                                        }
+
+
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="AddMenuMaster" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Role</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("RoleMaster", "Admin", FormMethod.Post, new { @id = "form2" }))
+                {@Html.ValidationSummary(true)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"><label class="form-control-label">Role Name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(model => model.RoleName, new { required = "", @style = "width:100%", @class = "form-control txt", @maxlength = "30", @placeholder = "Enter Role Name" })
+
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Status</label></div>
+                        <div class="col-12 col-md-4">
+                            @{
+                                var domainsList2 = new SelectList(new[] {
+
+                new SelectListItem { Text = "Active", Value = "A" },
+                new SelectListItem { Text = "InActive", Value = "I"},
+           }, "Value", "Text", new { required = "" });
+                            }
+                            @Html.DropDownListFor(model => model.IsActive, domainsList2, new {  @class = "form-control" })
+                        </div>
+                        
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleName)</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.IsActive)</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"><label class="form-control-label">Role Description</label></div>
+                        <div class="col-12 col-md-10">
+                            @Html.TextBoxFor(model => model.RoleDescription, new { @style = "width:100%", @class = "form-control txt", @placeholder = "Enter Role Description", @maxlength = "100" })
+
+                        </div>
+                        
+
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-10">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleDescription)</small>
+                        </div>
+
+                    </div>
+                    
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="EditMenuMaster" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Role</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("RoleMaster", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(model => model.RoleID, new { @required = "", id = "txtMenuId", type = "hidden", @class = "form-control" })
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"><label class="form-control-label">Role Name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(model => model.RoleName, new { @id = "EditRoleName", required = "", @style = "width:100%", @class = "form-control", @placeholder = "Enter Role Name" })
+
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Status</label></div>
+                        <div class="col-12 col-md-4">
+                            @{
+                                var domainsList2 = new SelectList(new[] {
+
+                new SelectListItem { Text = "Active", Value = "A" },
+                new SelectListItem { Text = "InActive", Value = "I"},
+           }, "Value", "Text", new { required = "" });
+                            }
+                            @Html.DropDownListFor(model => model.IsActive, domainsList2, new { id = "drpMenuType", @style = "width:97%", @class = "form-control" })
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleName)</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.IsActive)</small>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"><label class="form-control-label">Role Description</label></div>
+                        <div class="col-12 col-md-10">
+                            @Html.TextBoxFor(model => model.RoleDescription, "", new { @id = "editDescription", required = "", @style = "width:100%", @class = "form-control", @maxlength = "100", @placeholder = "Enter Role Description" })
+
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-10">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleDescription)</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <input type="submit" class="btn btn-success" name="fname" value="Update"  />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script>
+        function GetRoleMasterDetail(id) {
+            //$('.loaderimg').show()
+            $.ajax({
+                type: "GET",
+                url: '/Admin/EditRoleMasterDetail',
+                data: { id: id },
+                dataType: "json",
+                success: function (data) {
+
+                    $("#txtMenuId").val(data.RoleID);
+                    $("#EditRoleName").val(data.RoleName);
+                    $("#editDescription").val(data.RoleDescription);
+                    $("#drpMenuType").val(data.IsActive);
+
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                    $('.loaderimg').hide()
+                }
+            });
+
+
+        }
+</script>
+}

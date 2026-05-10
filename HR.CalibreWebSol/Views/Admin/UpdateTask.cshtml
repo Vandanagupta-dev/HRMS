@@ -1,0 +1,198 @@
+﻿@model HRModel.Admin.UpdateTaskModel
+@{
+    ViewBag.Title = "UpdateTask";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Update Task</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UpdateTask", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Completion Date</label></div>
+                    <div class="col-md-2">
+                        @Html.TextBoxFor(x => x.WorkDate, "", new { @class = "form-control", @placeholder = "dd/mm/yyyy" })
+                    </div>
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Emp Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-1 centerdiv_500">
+                        <button type="submit" class="btn btn-primary btn">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.UpdateTaskDataList.Count != 0)
+        {
+            var EmpList = Model.UpdateTaskDataList.Select(x => new { EmpId = x.EmpId, EmpName = x.EmpName }).Distinct().ToList();
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered" style="font-size:12px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle">
+                                        Module
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Sub Module
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Task
+                                    </th>
+                                    <th>
+                                        Start Date
+                                        <hr />
+                                        Completion Date
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Expected Time
+                                        <hr />
+                                        Actual Time
+                                    </th>
+                                    <th style="vertical-align:middle">
+                                        Action
+                                    </th>
+                                </tr>
+                                @foreach (var item in EmpList)
+                                {
+                                    <tr class="bg-success" style="color:white">
+                                        <td colspan="6">
+                                            @item.EmpName
+                                        </td>
+                                    </tr>
+                                    var DataList = Model.UpdateTaskDataList.Where(x => x.EmpId == item.EmpId).ToList();
+                                    foreach (var item1 in DataList)
+                                    {
+                                        <tr>
+                                            <td style="vertical-align:middle">
+                                                @item1.ModuleName
+                                            </td>
+                                            <td style="vertical-align:middle">
+                                                @item1.SubModuleName
+                                            </td>
+                                            <td style="vertical-align:middle">
+                                                @item1.TaskDescription
+                                            </td>
+                                            <td class="text-center">
+                                                @item1.StartDate
+                                                <hr />
+                                                @item1.CompletionDate
+                                            </td>
+                                            <td class="text-center">
+                                                @item1.ExpectedTime
+                                                <hr />
+                                                @item1.ActualTime
+                                            </td>
+                                            <td class="text-center" style="vertical-align:middle">
+                                                <a style="color:blue;cursor:pointer" data-toggle="modal" data-target="#UpdateTime" onclick="Update(@item1.TaskId,'@item1.ActualTime')">Update</a>
+                                            </td>
+                                        </tr>
+
+                                    }
+
+
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div class="modal fade" id="UpdateTime" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Update Actual Time</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UpdateTask", "Admin", FormMethod.Post, new { @id = "Form1" }))
+            {@Html.HiddenFor(x => x.TaskId)
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Time</label></div>
+                        <div class="col-md-10">
+                            <div class="input-group">
+                                <span class="input-group-btn" style="width:50%">
+                                    @Html.TextBoxFor(m => m.ExpectedTime, "", new { @style = "width:100%", @required = "", @class = "form-control", @placeholder = "Time in minute" })
+                                </span>
+                                @Html.TextBoxFor(m => m.ExpectedTimeInHR, "", new { @disabled = "disabled", @required = "", @class = "form-control", @placeholder = "Time in hour" })
+                                @Html.ValidationMessageFor(x => x.ExpectedTime, "Please Enter Time")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Remark</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Remark, new { @required = "", @class = "form-control txt", @maxlength = "200", @placeholder = "Enter Remark" })
+                            @Html.ValidationMessageFor(x => x.Remark, "Please Enter Remark")
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#WorkDate").inputmask("dd/mm/yyyy");
+        });
+    </script>
+    <script>
+        $('#ExpectedTime').keyup(function (e) {
+            var hours = Math.trunc($("#ExpectedTime").val() / 60);
+            var minutes = $("#ExpectedTime").val() % 60;
+            console.log(hours + ":" + minutes);
+            var total = (hours + ":" + minutes);
+            $("#ExpectedTimeInHR").val(total);
+        });
+    </script>
+    <script>
+        function Update(TaskId, ActualTime) {
+            $("#TaskId").val(TaskId);
+            $("#ExpectedTime").val(ActualTime);
+            var hours = Math.trunc(ActualTime / 60);
+            var minutes = ActualTime % 60;
+            console.log(hours + ":" + minutes);
+            var total = (hours + ":" + minutes);
+            $("#ExpectedTimeInHR").val(total);
+        }
+    </script>
+}

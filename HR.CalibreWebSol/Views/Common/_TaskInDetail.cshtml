@@ -1,0 +1,58 @@
+﻿@{ int c = 0;}
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        @if (ViewBag.TaskDetail != null)
+        {
+            <div class="row">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover" id="TaskTableDetail">
+                        <thead>
+                            <tr class="bg-warning">
+                                <th style="vertical-align:middle">
+                                    S.&nbsp;No.
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Description
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Testing Date
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Completion Date
+                                </th>
+                                <th style="vertical-align:middle">
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item1 in ViewBag.TaskDetail)
+                {
+                                <tr>
+                                    <td class="Center" style="width:5%;vertical-align:middle">
+                                        @{c = c + 1;}
+                                        @c
+                                    </td>
+                                    <td style="width:70%;vertical-align:middle">
+                                        @item1.Description (TaskId - @item1.TaskId)
+                                    </td>
+                                    <td style="width:15%;vertical-align:middle">
+                                        @item1.TestingDate
+                                    </td>
+                                    <td style="width:10%;vertical-align:middle">
+                                        @item1.LiveDate
+                                    </td>
+                                    <td>
+                                        <a onclick="MoreComment(@item1.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">Reject</a>
+                                    </td>
+                                </tr>
+                                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+                                            }
+    </div>
+</div>

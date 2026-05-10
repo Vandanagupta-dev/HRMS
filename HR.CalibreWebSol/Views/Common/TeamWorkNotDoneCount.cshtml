@@ -1,0 +1,147 @@
+﻿@model HRModel.Common.TeamWorkModel
+
+
+@{
+    ViewBag.Title = "TeamWorkNotDoneCount";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Work Submission - Pending</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm("TeamWorkNotDoneCount", "Common", FormMethod.Get))
+{
+    if ((Model.TeamWorkList != null && Model.TeamWorkList.Count != 0))
+    {
+
+        if (Model.TeamWorkList != null && Model.TeamWorkList.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body" style="margin-top: 0px;">
+                         
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning" style="font-size:13px;">
+                                        <th style="width:5%">S. No.</th>
+                                        <th width="8%">Project Date</th>
+                                        <th width="13%"> Submitter </th>
+                                        <th width="13%"> Assigned To </th>
+                                        <th width="28%"> Description </th>
+                                        <th width="10%"> Document </th>
+                                        <th width="10%"> Status </th>
+                                        <th width="14%"> Reply </th>
+                                        <th width="10%"> Last Updated On </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var distinctList = Model.TeamWorkList.Select(x => new
+                                        {
+                                            x.TeamWorkId_Pk,
+                                            x.ProjectId_fk,
+                                            x.ProjectName,
+                                            x.AssignName,
+                                            x.TaskId,
+                                            x.LinkURL,
+                                            x.WorkDesc,
+                                            x.WorkStatus,
+                                            x.Reply,
+                                            x.CreateBy_Fk,
+                                            x.Submitter,
+                                            x.CreateDate,
+                                            x.UpdateDate,
+
+                                        })
+                                            .Distinct()
+                                            .OrderByDescending(c => c.TeamWorkId_Pk)
+                                            .ToList();
+                                    }
+
+                                   
+                                    @{int WkId = 0; }
+                                    @for (int index = 0; index < distinctList.Count; index++)
+                                    {
+                                        var item = distinctList[index];
+
+                                        { WkId = distinctList[index].TeamWorkId_Pk; }
+                                        {
+                                            <tr class="details-row" data-index="@index" font-size:12px;">
+                                                <td class="text-center">@((index + 1))</td>
+                                                <td class="text-center">
+                                                    @(distinctList[index].CreateDate)
+                                                </td>
+                                                <td>
+                                                    @distinctList[index].Submitter
+                                                </td>
+                                                <td>
+                                                    @distinctList[index].AssignName
+                                                </td>
+                                                <td>
+                                                    @distinctList[index].WorkDesc
+                                                </td>
+                                                <td>
+                                                    @{int Sno1 = 0; }
+                                                    @foreach (var s in Model.TeamWorkList.Where(z => z.TeamWorkId_Pk == WkId).Select(x => new { x.TeamWorkId_Pk, x.Document }).Distinct().OrderBy(d => d.Document))
+                                                    {
+
+                                                        Sno1++;
+                                                        if (!string.IsNullOrEmpty(s.Document))
+                                                        {
+
+                                                            <a href="@Url.Action("DownloadFile", "Common", new { fileName = s.Document })" target="_blank" style="color: blue; text-align:center">
+                                                                Document-@Sno1
+                                                                @*@Html.Raw(s.Document)*@
+                                                            </a>
+                                                            <br />
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>No File</span>
+                                                        }
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @Model.TeamWorkList[index].WorkStatusss
+
+                                                </td>
+                                                <td>
+                                                    @distinctList[index].Reply
+                                                </td>
+                                                <td class="text-center">
+                                                    @(Model.TeamWorkList[index].UpdateDate)
+
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+
+    }
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

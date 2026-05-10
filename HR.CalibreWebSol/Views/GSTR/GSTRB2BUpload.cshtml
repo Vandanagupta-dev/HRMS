@@ -1,0 +1,362 @@
+﻿@model HRModel.GSTR.GSTRUploadModel
+@{
+    ViewBag.Title = "GSTRB2BUpload";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>GSTR 2 - B2B Upload</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" id="Autoheight1">                       
+            <main class="container clear" style="max-width:unset!important;">
+                <div style="margin:auto; border:1px solid gray; padding:5px;">
+                    @using (Html.BeginForm("GSTRB2BUpload", "GSTR", FormMethod.Get))
+                    {
+                        <div class="group" style="padding-top:10px;padding-bottom:10px;">
+                            <div style="overflow-y:auto">
+                                <table border="0" style="width:100%;" class="removetablecss">
+                                    <tr>
+                                        <td colspan="7">
+                                            <b>Excel format should be :</b> <br />
+                                            <b>1.</b> Check heading it should be in first row.<br />
+                                            <b>2.</b> Heading name should be in same ordering:
+                                            'GSTIN of supplier',
+                                            'Trade/Legal name of the Supplier',
+                                            'Invoice number',
+                                            'Invoice type',
+                                            'Invoice Date',
+                                            'Invoice Value (₹)',
+                                            'Place of supply',
+                                            'Supply Attract Reverse Charge',
+                                            'Rate (%)',
+                                            'Taxable Value (₹)',
+                                            'Integrated Tax  (₹)',
+                                            'Central Tax (₹)',
+                                            'State/UT tax (₹)',
+                                            'Cess  (₹)',
+                                            'Counter Party Return status'
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="7">
+                                            <hr />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <b>Fin&nbsp;Year</b>
+                                        </td>
+                                        <td>
+                                            @Html.DropDownList("SearchFinYear", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                        </td>
+                                        <td>
+                                            <b>Month</b>
+                                        </td>
+                                        <td>
+                                            @Html.DropDownList("SearchMonth", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                            @Html.HiddenFor(modal => modal.SearchGSTRTypeId, new { @id = "SearchGSTRTypeId1" })
+                                            @Html.DropDownList("SearchGSTRTypeId", null, "--Select--", new { @data_val = "true", @class = "form-control", style = "width:130px;display:none;", disabled = "disabled" })
+                                        </td>
+                                        <td>
+                                            <input type="file" id="ExcelToUpload" class="textbox" required="required" title="Please select the file for uploading." style="width:100%;" name="ExcelToUpload" accept=".xls,.xlsx" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="table-responsive" id="DataListDivId" style="display:none;">
+                    <div style="height:250px;overflow-y: scroll;margin:auto; border:1px solid gray; margin-top:10px; margin-bottom:10px;">
+                        <table style="width:100%;margin-bottom: 0px!important;" class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th style="text-align:center;">S.&nbsp;No.</th>
+                                    <th style="text-align:center;">GSTIN of supplier</th>
+                                    <th style="text-align:center;">Trade/Legal name of the Supplier</th>
+                                    <th style="text-align:center;">Invoice number</th>
+                                    <th style="text-align:center;">Invoice type</th>
+                                    <th style="text-align:center;">Invoice Date</th>
+                                    <th style="text-align:center;">Invoice Value (₹)</th>
+                                    <th style="text-align:center;">Place of supply</th>
+                                    <th style="text-align:center;">Supply Attract Reverse Charge</th>
+                                    <th style="text-align:center;">Rate (%)</th>
+                                    <th style="text-align:center;">Taxable Value (₹)</th>
+                                    <th style="text-align:center;">Integrated Tax  (₹)</th>
+                                    <th style="text-align:center;">Central Tax (₹)</th>
+                                    <th style="text-align:center;">State/UT tax (₹)</th>
+                                    <th style="text-align:center;">Cess  (₹)</th>
+                                    <th style="text-align:center;">Counter Party Return status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ExcelDetail"></tbody>
+                        </table>
+                    </div>
+                    <div style="text-align:center;">
+                        <input type="submit" value="Upload" name="Submit" class="btn btn-success" onclick="ShowPopupForUpdation()" />
+                    </div>
+                </div>
+                <br /><br />
+                <div class="table-responsive" id="DataListDivIdNotExists" style="display:none;">
+                    <div>
+                        <div style="font-weight:bold;color:red;text-align:center;font-size:20px;">
+                            Below 'GSTIN of supplier' and 'Invoice number' list are already exists in system.
+                        </div>
+                        <br />
+                        <table style="width:100%" class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th style="text-align:center;">S.&nbsp;No.</th>
+                                    <th style="text-align:center;">GSTIN of supplier</th>
+                                    <th style="text-align:center;">Trade/Legal name of the Supplier</th>
+                                    <th style="text-align:center;">Invoice number</th>
+                                    <th style="text-align:center;">Invoice type</th>
+                                    <th style="text-align:center;">Invoice Date</th>
+                                    <th style="text-align:center;">Invoice Value (₹)</th>
+                                    <th style="text-align:center;">Place of supply</th>
+                                    <th style="text-align:center;">Supply Attract Reverse Charge</th>
+                                    <th style="text-align:center;">Rate (%)</th>
+                                    <th style="text-align:center;">Taxable Value (₹)</th>
+                                    <th style="text-align:center;">Integrated Tax  (₹)</th>
+                                    <th style="text-align:center;">Central Tax (₹)</th>
+                                    <th style="text-align:center;">State/UT tax (₹)</th>
+                                    <th style="text-align:center;">Cess  (₹)</th>
+                                    <th style="text-align:center;">Counter Party Return status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ExcelDetailNotExists"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <a data-toggle="modal" href="#ConfirmationPopup" id="ConfirmationPopupID"></a>
+    <div class="modal fade" id="ConfirmationPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmation</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form">
+                        <div style="text-align:center;font-size:15px;color:blue;">
+                            Are you sure to upload GSTR for the year - <b id="DisplayYearTxtId"></b> and Month - <b id="DisplayMonthTxtId"></b> and Type <b id="DisplayGSTRTypeTxtId"></b>?
+                        </div>
+                        <div style="text-align:center;">
+                            @using (Html.BeginForm("GSTRB2BUpload", "GSTR", FormMethod.Post))
+                            {
+                                @Html.HiddenFor(model => model.FinYear)
+                                @Html.HiddenFor(model => model.Month)
+                                @Html.HiddenFor(model => model.GSTRTypeId)
+                                <input type="submit" class="btn btn-success" value="Submit" name="Submit" />
+                                <input type="submit" class="btn btn-success" value="Close" name="Close" data-dismiss="modal" />
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="loaderimg" style="display:none">
+
+                        <div class="loadingoverlay">
+                            <div class="loadingoverlayContent" style="text-align:center;">
+                                Please wait. We are processing your request.<br />
+                                <br />
+                                <img src="~/Images/loading.gif" id="Img1" alt="Processing..." />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script type="text/jscript">
+        $(document).ready(function () {
+            $("#SearchFinYear").change(function () {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+            });
+            $("#SearchMonth").change(function () {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+            });
+        });
+        $(document).ready(function () {
+            $("#SearchGSTRTypeId").change(function () {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+            });
+        });
+</script>
+<script>
+    function ShowPopupForUpdation()
+    {
+        $("#DisplayGSTRTypeTxtId").html($("#SearchGSTRTypeId option:selected").text());
+        $("#DisplayYearTxtId").html($("#SearchFinYear option:selected").text());
+        $("#DisplayMonthTxtId").html($("#SearchMonth option:selected").text());
+        $("#ConfirmationPopupID")[0].click();
+    }
+</script>
+<script>
+        $('input[id="ExcelToUpload"]').click(function (e) {
+            $("#DataListDivId").hide();
+            $("#DataListDivIdNotExists").hide();
+            $("#ExcelToUpload").val("");
+        });
+        $('input[id="ExcelToUpload"]').change(function (e) {
+            var fileName = e.target.files[0].name;
+            var ext = fileName.split(".");
+            ext = ext[ext.length - 1].toLowerCase();
+            var Validation = "No";
+            if ($("#SearchFinYear").val() == "0") {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select Fin Year");
+            }
+            if ($("#SearchMonth").val() == "0") {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select Month");
+            }
+            if ($("#SearchGSTRTypeId").val() == "") {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select GSTR Type");
+            }
+            if (ext != "xlsx" && ext != "xls") {
+                $("#DataListDivId").hide();
+                $("#DataListDivIdNotExists").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select only xlsx File");
+            }
+
+            if (Validation == "No") {
+                $("#FinYear").val($("#SearchFinYear").val());
+                $("#Month").val($("#SearchMonth").val());
+                $("#GSTRTypeId").val($("#SearchGSTRTypeId1").val());
+                $('.loaderimgmain').show();
+                var formData = new FormData();
+                var PDFFile = document.getElementById("ExcelToUpload").files[0];
+                formData.append("XMLFile", PDFFile);
+
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", "/GSTR/ReadExcelDocument_B2B?FinYear=" + $("#SearchFinYear").val() + "&Month=" + $("#SearchMonth").val(), true);
+                xhr.addEventListener("load", function (data) {
+                    if (JSON.parse(data.target.responseText).ErrorMessage == "Success") {
+                        if (JSON.parse(data.target.responseText).DataList.length != 0) {
+                            var dvTable = $("#ExcelDetail");
+                            dvTable.html("");
+                            $.each(JSON.parse(data.target.responseText).DataList, function (i, item) {
+                                var table = "<tr>";
+                                table += "<td style='text-align:center;'>" + (i + 1) + "</td>";
+                                table += "<td style='text-align:center;'>" + item.GSTINofSupplier + "</td>";
+                                table += "<td style='text-align:left;'>" + item.Trade_Legal_name_of_the_Supplier + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Invoice_details_Invoice_number + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Invoice_details_Invoice_type + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Invoice_details_Invoice_Date_Str + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Invoice_details_Invoice_Value + "</td>";
+                                table += "<td style='text-align:left;'>" + item.Place_of_supply + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Supply_Attract_Reverse_Charge + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Rate_Per + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Taxable_Value + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Tax_Amount_Integrated_Tax + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Tax_Amount_Central_Tax + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Tax_Amount_State_UT_tax + "</td>";
+                                table += "<td style='text-align:right;'>" + item.Tax_Amount_Cess + "</td>";
+                                table += "<td style='text-align:left;'>" + item.Counter_Party_Return_status + "</td>";
+                                table += "</tr>";
+                                dvTable.append(table);
+                            });
+                            $("#DataListDivId").show();
+                        }
+                        else
+                        {
+                            alert("Upload data not found!");
+                            $("#DataListDivId").hide();
+                        }
+
+                        if (JSON.parse(data.target.responseText).DataList1.length != 0) {
+                            var dvTableNotExists = $("#ExcelDetailNotExists");
+                            dvTableNotExists.html("");
+                            $.each(JSON.parse(data.target.responseText).DataList1, function (i, item) {
+                                var tableNotExists = "<tr>";
+                                tableNotExists += "<td style='text-align:center;'>" + (i + 1) + "</td>";
+                                tableNotExists += "<td style='text-align:center;'>" + item.GSTINofSupplier + "</td>";
+                                tableNotExists += "<td style='text-align:left;'>" + item.Trade_Legal_name_of_the_Supplier + "</td>";
+                                tableNotExists += "<td style='text-align:center;'>" + item.Invoice_details_Invoice_number + "</td>";
+                                tableNotExists += "<td style='text-align:center;'>" + item.Invoice_details_Invoice_type + "</td>";
+                                tableNotExists += "<td style='text-align:center;'>" + item.Invoice_details_Invoice_Date_Str + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Invoice_details_Invoice_Value + "</td>";
+                                tableNotExists += "<td style='text-align:left;'>" + item.Place_of_supply + "</td>";
+                                tableNotExists += "<td style='text-align:center;'>" + item.Supply_Attract_Reverse_Charge + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Rate_Per + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Taxable_Value + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Tax_Amount_Integrated_Tax + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Tax_Amount_Central_Tax + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Tax_Amount_State_UT_tax + "</td>";
+                                tableNotExists += "<td style='text-align:right;'>" + item.Tax_Amount_Cess + "</td>";
+                                tableNotExists += "<td style='text-align:left;'>" + item.Counter_Party_Return_status + "</td>";
+                                tableNotExists += "</tr>";
+                                dvTableNotExists.append(tableNotExists);
+                            });
+                            $("#DataListDivIdNotExists").show();
+                        }
+                        else {
+                            $("#DataListDivIdNotExists").hide();
+                        }
+
+                        $("#ExcelToUpload").val("");
+                        $('.loaderimgmain').hide();
+                    }
+                    if (JSON.parse(data.target.responseText).ErrorMessage == "Error") {
+                        $("#DataListDivId").hide();
+                        $("#DataListDivIdNotExists").hide();
+                        $('.loaderimgmain').hide();
+                        $("#ExcelToUpload").val("");
+                        alert(JSON.parse(data.target.responseText).SuccessMessage);
+                    }
+                    if (JSON.parse(data.target.responseText).ErrorMessage == "Error1") {
+                        $("#DataListDivId").hide();
+                        $("#DataListDivIdNotExists").hide();
+                        $('.loaderimgmain').hide();
+                        $("#ExcelToUpload").val("");
+                        alert(JSON.parse(data.target.responseText).ErrorMessage);
+                    }
+                }, false);
+                xhr.addEventListener("error", function (evt) {
+                    $("#DataListDivId").hide();
+                    $("#DataListDivIdNotExists").hide();
+                    $('.loaderimgmain').hide();
+                    $("#ExcelToUpload").val("");
+                    alert("Please check the file.");
+                }, false);
+                xhr.send(formData);
+            }
+        });
+</script>
+}

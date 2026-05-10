@@ -1,0 +1,204 @@
+﻿
+@{
+    ViewBag.Title = "UpdateUserType";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.EmployeeTypeModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Update User Type</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+@using (Html.BeginForm("UpdateUserType", "Admin", FormMethod.Get))
+{
+    <div class="row">
+
+        <div class="col-lg-12">
+            <div class="col col-md-1"></div>
+            <div class="col col-md-2"><label class="form-control-label">User Type</label></div>
+            <div class="col-12 col-md-4">
+                @Html.DropDownListFor(m => m.DrpUsertype, null, "--Select--", new { @required = "", @class = "form-control dd", @id = "ddDepartment" })
+            </div>
+
+            <div class="col-12 col-md-5 centerdiv_500">
+                <button type="submit" class="btn btn-primary btn-sm">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+
+
+    </div>
+}
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+
+@if (Model.EmployeeUpdateLists.Count != 0)
+{
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning">
+                                <th class="Center" style="width:8%;">S.No.</th>
+                                <th class="Center" style="width:10%;">Emp. Code</th>
+                                <th class="Center" style="width:50%;">Employee Name</th>
+                                <th class="Center" style="width:12%;">User Type</th>
+                                <th class="Center" style="width:10%;">Emp Status</th>
+                                <th class="Center" style="width:10%;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.EmployeeUpdateLists)
+                            {
+                                <tr>
+                                    <td class="Center">
+                                        @{ i = 1 + i;}
+                                        @i
+                                    </td>
+                                    <td>
+                                        @item.EmpCode
+                                    </td>
+                                    <td>
+                                        @item.EmpName
+                                    </td>
+                                    <td>
+                                        @item.UserTypeName
+                                    </td>
+                                    <td class="Center">
+
+                                        @if (@item.EmpStatus == "Active")
+                                        {
+                                            <span style="color:green">@item.EmpStatus</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color:orange">@item.EmpStatus</span>
+                                        }
+
+                                    </td>
+                                    <td class="Center">
+                                        <a style="text-decoration:none;color:blue;" class="Pointer" onclick="EditData('@item.LTId','@item.EmpId','@item.UserTypeName')">Edit</a>
+                                    </td>
+                                </tr>
+                                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+                                        }
+
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    No record found
+                                                </div>
+                                            </div>
+                                        }
+    </div>
+</div>
+
+
+
+
+
+<a data-toggle="modal" data-target="#EditDepartment" id="EditDepartmentId"></a>
+
+<div class="modal fade" id="EditDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document"  style="width:50%;">>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit User Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("UpdateUserType", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(m => m.LTId)
+                    @Html.HiddenFor(m => m.EmpId)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-3"></div>
+                        <div class="col col-md-3"><label class="form-control-label">User Type</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.DropDownListFor(m => m.DrpUsertype, null, "--Select--", new { @class = "form-control", @required = "", @id = "ddDepartmentEdit" })
+
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-6"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DrpUsertype, "Please select User Type")</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function EditData(Did,EmpId, Name) {
+                $("#LTId").val(Did);
+                $("#EmpId").val(EmpId);
+                $("#ddDepartmentEdit").val(Name)
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+
+                $("#EditDepartmentId")[0].click();
+            }
+    </script>
+
+}
+
+
+
+
+
+
+
+

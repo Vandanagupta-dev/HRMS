@@ -1,0 +1,189 @@
+﻿@model HRModel.ReviewPotentialTenderPageViewModel
+
+
+@{
+    ViewBag.Title = "Review Potential Tender";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Review Potential Tender</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid mt-1">
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-success">@TempData["Msg"]</div>
+    }
+
+    <!-- FILTER FORM -->
+    <form method="get" action="/Tender/Review_Potential_Tender" class="border rounded p-2 shadow-sm bg-light">
+        <div class="row mb-1">
+
+            <div class="col-md-3">
+                <label>Select Tender</label>
+                <select name="TenderReviewPId_PK" class="form-select">
+                    <option value="">-- Select Tender --</option>
+                    @foreach (var t in Model.TenderList)
+                    {
+                        <option value="@t.TenderReviewPId_PK">@t.TenderId</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label>Review Status</label>
+                @Html.DropDownList(
+                    "ReviewStatusId_fk",
+                    (SelectList)ViewBag.StatusList,
+                    "-- Select Review Status --",
+                    new { @class = "form-select" }
+                )
+            </div>
+
+            <div class="col-md-3">
+                <label>Tender Status</label>
+                @Html.DropDownList(
+                    "TenderType",
+                    (SelectList)ViewBag.TenderStatus,
+                    "-- Select Tender Status --",
+                    new { @class = "form-select" }
+                )
+            </div>
+
+            <div class="col-md-3 mt-4">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+
+        </div>
+    </form>
+
+
+    <hr class="my-1" />
+
+    <h4 class="text-center mb-2">Tender List</h4>
+
+    @if (Model.TenderList != null && Model.TenderList.Any())
+    {
+        <form method="post" action="/Tender/Review_Potential_Tender" class="m-0 p-0">
+            <table class="table table-bordered table-striped text-center align-middle">
+                <thead class="table-primary">
+                    <tr style="background-color:#b5aa8c !important;">
+                        <th>S.No</th>
+                        <th>Review Date</th>
+                        <th>State</th>
+                        <th>Tender ID</th>
+                        <th>Publishing Date/Pre-Bid Date</th>
+                        <th>Opening Date/Closing Date</th>
+                        <th>Status</th>
+                        <th>Reviewer</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int sr = 1;
+                        var statusList = ViewBag.StatusList as IEnumerable<SelectListItem>;
+                        var userList = ViewBag.UserList as IEnumerable<SelectListItem>;
+                        var userId = Convert.ToInt32(Session["UserID"]);
+                        var userName = Convert.ToString(Session["UserName"]);
+                    }
+
+                    @foreach (var item in Model.TenderList)
+                    {
+
+                        <tr>
+                            <td>@sr</td>
+                            <td style="width:110px">
+                                @(item.ReviewDate.HasValue ? item.ReviewDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture) : "")
+                            </td>
+                            <td style="text-align: left ">
+                                <a href="@item.Portal" target="_blank" style="color:dodgerblue;">@item.StateName</a>
+                            </td>
+                            <td style="text-align: left ">@item.TenderId</td>
+
+
+                            <td>@(item.PublishingDate.HasValue ? item.PublishingDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture) : "")<br />@(item.PreBidDate.HasValue? item.PreBidDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture) : "")</td>
+
+                            <td>@(item.OpeningDate.HasValue ? item.OpeningDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture) : "")<br />@(item.ClosingDateTime.HasValue? item.ClosingDateTime.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture) : "")</td>
+
+                            @*<td>
+            @{
+                // ✅ Safely handle non-null DateTime
+                string openDate = "";
+                string closeDate = "";
+
+                if (item.OpeningDate != null && item.OpeningDate != DateTime.MinValue)
+                {
+                    openDate = string.Format("{0:dd/MM/yyyy}", item.OpeningDate);
+                }
+
+                if (item.ClosingDateTime != null && item.ClosingDateTime != DateTime.MinValue)
+                {
+                    closeDate = string.Format("{0:dd/MM/yyyy}", item.ClosingDateTime);
+                }
+            }
+
+            @openDate<br />@closeDate
+        </td>*@
+
+
+                            <input type="hidden"
+                                   name="TenderReviewPId_PK"
+                                   value="@item.TenderReviewPId_PK" />
+
+
+
+
+                            <!-- ✅ Status -->
+                            <td style="width:180px;">
+                                <select name="StatusId_fk" class="form-select" required>
+                                    <option value="">-- Select Status --</option>
+                                    @foreach (var status in statusList)
+                                    {
+                                        var selected = item.StatusId_fk == Convert.ToInt32(status.Value) ? "selected" : "";
+                                        <option value="@status.Value" @selected>@status.Text</option>
+                                    }
+                                    }
+                                </select>
+
+                            </td>
+
+                            <!-- ✅ Reviewer -->
+
+                            <td>
+
+                                @if (Convert.ToInt32(Session["UserID"]) == 1)
+                                {
+                                    @Html.DropDownList("ReviewUserId_fk", (SelectList)ViewBag.UserList, "-- Select Reviewer --", new { @class = "form-select" })
+                                }
+                                else
+                                {
+                                    <input type="text" class="form-control text-center" value="@Session["UserName"]" readonly />
+                                    <input type="hidden" name="ReviewUserId_fk" value="@Session["UserID"]" />
+                                }
+                            </td>
+
+
+                            <!-- ✅ Action -->
+                            <td>
+                                <button type="submit" class="btn btn-sm btn-primary">Submit</button>
+                            </td>
+                        </tr>
+
+                        sr++;
+                    }
+                </tbody>
+            </table>
+        </form>
+    }
+    else
+    {
+        <p class="text-muted text-center">No tenders found.</p>
+    }
+</div>

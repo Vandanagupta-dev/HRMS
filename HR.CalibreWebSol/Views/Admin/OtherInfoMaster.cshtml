@@ -1,0 +1,812 @@
+﻿@{
+    ViewBag.Title = "OtherInfoMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.Admin.OtherInfoModel
+<style>
+    @@font-face {
+        font-family: 'password';
+        font-style: normal;
+        font-weight: 400;
+        src: url(../fonts/Password/password.ttf);
+    }
+</style>
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Other Information</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("OtherInfoMaster", "Admin", FormMethod.Get, new { id = "OtherInfoformSearch" }))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Type</label></div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            @Html.DropDownList("SearchTypeId", null, "--All--", new { @class = "form-control", style = "width:100%;" })
+                        </div>
+                    </div>
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Type</label></div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            @if (Convert.ToInt32(Model.SearchTypeId) != 0)
+                            {
+                                @Html.DropDownList("SearchSubTypeId", null, "--All--", new { @class = "form-control", style = "width:100%;" })
+                            }
+                            else
+                            {
+                                @Html.DropDownList("SearchSubTypeId", Enumerable.Empty<SelectListItem>(), "--Select One--", new { @class = "form-control", style = "width:100%;" })
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Category</label></div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            @Html.DropDownList("SearchCategoryId", null, "--All--", new { @class = "form-control", style = "width:100%;" })
+                        </div>
+                    </div>
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Description</label></div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            @Html.TextBoxFor(model => model.SearchDescription, new { @class = "form-control", maxlength = "450" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">                    
+                    <div class="col-md-12 Center">
+                        @Html.HiddenFor(model => model.SearchUniquePin, new { @class = "form-control" })
+                        <button type="submit" class="btn btn-primary" name="BtnSearch" value="Search" id="BtnSearchID">
+                            Search
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="AddNew()">
+                            Add New
+                        </button>
+                    </div>
+                </div>                
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+
+        @if (Model.OtherInfoMasterList != null && Model.OtherInfoMasterList.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S. No.</th>
+                                        <th class="Center" style="width:20%;">Type&nbsp;-&nbsp;Sub&nbsp;Type</th>
+                                        <th class="Center" style="width:70%;">Description</th>
+                                        <th class="Center" style="width:5%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ var DistinctCategoryList = Model.OtherInfoMasterList.Select(x => new { x.CategoryId, x.CategoryName }).Distinct();}
+                                    @foreach (var item1 in DistinctCategoryList)
+                                    {
+                                        <tr>
+                                            <td class="left" colspan="4">
+                                                @item1.CategoryName
+                                            </td>
+                                        </tr>
+                                        foreach (var item in Model.OtherInfoMasterList.Where(x=>x.CategoryId==item1.CategoryId).Select((x, y) => new { Data = x, Index = y + 1 }))
+                                        {
+                                            <tr>
+                                                <td class="Center">
+                                                    @item.Index
+                                                </td>
+                                                <td>
+                                                    @item.Data.TypeName
+                                                    @if(!string.IsNullOrEmpty(item.Data.SubTypeName))
+                                                    {
+                                                        @Html.Raw("&nbsp;-&nbsp;" + item.Data.SubTypeName)
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <span style="white-space: pre-wrap">@item.Data.Description</span>
+                                                    <span id="Lbl_Description_@item.Data.OtherInfoId" style="display:none;">@item.Data.Description</span>
+                                                    <span id="Lbl_ImpDate_@item.Data.OtherInfoId" style="display:none;">@item.Data.ImpDate</span>
+                                                    <span id="Lbl_ImpRemarks_@item.Data.OtherInfoId" style="display:none;">@item.Data.ImpRemarks</span>
+                                                    
+                                                    @if(!string.IsNullOrEmpty(item.Data.ImpDate))
+                                                    {
+                                                        @Html.Raw("<br />")
+                                                        @Html.Raw("Date: "+ item.Data.ImpDate)@Html.Raw(" Remarks: "+ item.Data.ImpRemarks)
+                                                    }
+                                                </td>
+                                                <td class="Center">
+                                                    <a style="text-decoration:none;color:blue;" class="Pointer" onclick="EditData('@item.Data.OtherInfoId','@item.Data.CategoryId','@item.Data.TypeId','@item.Data.SubTypeId')">Edit</a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                          @if (Model.BtnSearch == "Search")
+                                                          {
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                          }
+                                                        </div>
+                                                    }
+
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#OtherInfoMasterPopup" id="OtherInfoMasterPopupId"></a>
+<div class="modal fade" id="OtherInfoMasterPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("PostOtherInfoMaster", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "OtherInfoform", onsubmit = "return AjaxPostOtherInfo(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.OtherInfoId, new { @id = "Main_OtherInfoId" })
+            <div class="modal-content" style="font-size: 13px!important;">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="OtherInfoMasterPopupTitle">Other Info Master</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Type</label></div>
+                        <div class="col-md-10">
+                            <div class="input-group">
+                                @Html.DropDownList("TypeId", null, "--Select One--", new { required = "required", @class = "form-control", style = "width:90%;", @id = "Main_TypeId" })
+                                <div class="input-group-addon"><i class="fa fa-plus" style="cursor:pointer" onclick="AddNewType()"></i></div>
+                            </div>
+                            @Html.ValidationMessageFor(x => x.TypeId, "Please select Type")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Type</label></div>
+                        <div class="col-md-10">
+                            <div class="input-group">
+                                @Html.DropDownList("SubTypeId", Enumerable.Empty<SelectListItem>(), "--Select One--", new { @data_val = "false", @class = "form-control", style = "width:90%;", @id = "Main_SubTypeId" })
+                                <div class="input-group-addon"><i class="fa fa-plus" style="cursor:pointer" onclick="AddNewSubType()"></i></div>
+                            </div>
+                            @Html.ValidationMessageFor(x => x.SubTypeId, "Please select Sub Type")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Category</label></div>
+                        <div class="col-md-10">
+                            <div class="input-group">
+                                @Html.DropDownList("CategoryId", null, "--Select One--", new { required = "required", @class = "form-control", style = "width:90%;", @id = "Main_CategoryId" })
+                                <div class="input-group-addon"><i class="fa fa-plus" style="cursor:pointer" onclick="AddNewCategory()"></i></div>
+                            </div>
+                            @Html.ValidationMessageFor(x => x.CategoryId, "Please select Category")
+                        </div>
+                    </div>                  
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Description</label></div>
+                        <div class="col-md-10">
+                            <div class="input-group">
+                              @Html.TextAreaFor(model => model.Description, new { @class = "form-control", maxlength = "450", required = "required", @id = "Main_Description", @style="height:250px;" })
+                            </div>
+                            @Html.ValidationMessageFor(x => x.Description, "Please enter Description")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Important Date</label></div>
+                        <div class="col-md-2">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.ImpDate, new { @class = "form-control", maxlength = "10", @placeholder = "dd/mm/yyyy", @data_val = "false" })
+                            </div>
+                            @Html.ValidationMessageFor(x => x.ImpDate, "Please enter Important Date", new { @id = "ImpDate_Msg" })
+                        </div>
+
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Remarks</label></div>
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.ImpRemarks, new { @class = "form-control", maxlength = "550", @data_val = "false" })
+                            </div>
+                            @Html.ValidationMessageFor(x => x.ImpRemarks, "Please enter Remarks", new { @id = "ImpRemarks_Msg" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-success" value="Submit" id="BtnSubmit" />
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="BtnSubmitClose">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer1">
+                    <div class="loaderimgpopup_1" style="display:none"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#CategoryMasterPopup" id="CategoryMasterPopupId"></a>
+<div class="modal fade" id="CategoryMasterPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        @using (Html.BeginForm("PostOtherInfoCategoryMaster", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "Categoryform", onsubmit = "return AjaxPostCategory(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.CategoryId, new { @id = "ID_CategoryId" })
+            <div class="modal-content" style="font-size: 13px!important;">
+                <div class="modal-header">
+                    <h5 class="modal-title">Category Master</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-4"><label class="form-control-label">Category Name</label></div>
+                            <div class="col-12 col-md-8">
+                                @Html.TextBoxFor(model => model.CategoryName, new { @class = "form-control", maxlength = "450", required = "required", @id = "ID_CategoryName" })
+                                @Html.ValidationMessageFor(x => x.CategoryName, "Please enter Category Name")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-success" value="Submit" />
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer1">
+                    <div class="loaderimgpopup_1" style="display:none"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#TypeMasterPopup" id="TypeMasterPopupId"></a>
+<div class="modal fade" id="TypeMasterPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        @using (Html.BeginForm("PostOtherInfoTypeMaster", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "Typeform", onsubmit = "return AjaxPostType(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.TypeId, new { @id = "Type_TypeId" })
+            <div class="modal-content" style="font-size: 13px!important;">
+                <div class="modal-header">
+                    <h5 class="modal-title">Type Master</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-4"><label class="form-control-label">Type Name</label></div>
+                            <div class="col-12 col-md-8">
+                                @Html.TextBoxFor(model => model.TypeName, new { @class = "form-control", maxlength = "450", required = "required", @id = "Type_TypeName" })
+                                @Html.ValidationMessageFor(x => x.TypeName, "Please enter Type Name")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-success" value="Submit" />
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer1">
+                    <div class="loaderimgpopup_1" style="display:none"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#SubTypeMasterPopup" id="SubTypeMasterPopupId"></a>
+<div class="modal fade" id="SubTypeMasterPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        @using (Html.BeginForm("PostOtherInfoSubTypeMaster", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", id = "SubTypeform", onsubmit = "return AjaxPostSubType(this)" }))
+        {
+            @Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.SubTypeId, new { @id = "SubType_SubTypeId" })
+            <div class="modal-content" style="font-size: 13px!important;">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sub Type Master</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-4"><label class="form-control-label">Type</label></div>
+                            <div class="col-12 col-md-8">
+                                @Html.DropDownList("TypeId", null, "--Select One--", new { required = "required", @class = "form-control", style = "width:100%;", @id = "SubType_TypeId" })
+                                @Html.ValidationMessageFor(x => x.TypeId, "Please select Type")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-4"><label class="form-control-label">Sub Type Name</label></div>
+                            <div class="col-12 col-md-8">
+                                @Html.TextBoxFor(model => model.SubTypeName, new { @class = "form-control", maxlength = "450", required = "required", @id = "SubType_SubTypeName" })
+                                @Html.ValidationMessageFor(x => x.SubTypeName, "Please enter Sub Type Name")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-success" value="Submit" />
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer1">
+                    <div class="loaderimgpopup_1" style="display:none"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#OpenSucessPopupAlert" id="OpenSucessPopupAlertID"></a>
+<div class="modal fade" id="OpenSucessPopupAlert" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content Center">
+            <div class="modal-header Center">
+                <h6 class="modal-title Center" style="color:blue;">Alert!</h6>
+            </div>
+            <div class="modal-body Center">
+                <div class="col-lg-12 Center">
+                    <span id="OpenSucessPopupAlertMsg"></span>
+                </div>
+            </div>
+            <div class="Center" style="border-top: 1px solid #e9ecef;padding: 1rem;">
+                <div class="col-lg-12 Center">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#UniquePinPopup" id="UniquePinPopupId"></a>
+<div class="modal fade" id="UniquePinPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        @using (Html.BeginForm("OtherInfoMaster", "Admin", FormMethod.Post, new { @id = "FormCheckUniquePin" }))
+        {
+            <div class="modal-content" style="font-size: 13px!important;">
+                <div class="modal-header">
+                    <h5 class="modal-title">Unique PIN Check</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-4"><label class="form-control-label">Unique Pin</label></div>
+                            <div class="col-12 col-md-8">
+                                @Html.TextBoxFor(model => model.SearchUniquePin, new { @class = "form-control", maxlength = "20", required = "required", id = "ID_SearchUniquePin" })
+                                @Html.ValidationMessageFor(x => x.SearchUniquePin, "Please enter Unique Pin", new { id = "ID_SearchUniquePin_Msg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-success" value="Submit" id="CheckUniquePINBtnId" />
+                            <button type="button" class="btn btn-info" data-dismiss="modal" aria-label="Close" id="CheckUniquePINBtnCloseId">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer1">
+                    <div class="loaderimgpopup_1" style="display:none"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }        
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#ImpDate").inputmask("dd/mm/yyyy");
+    });
+    //$('body').keydown(function (e) {
+    //    if (e.keyCode == 13) {
+    //        e.preventDefault();
+    //        return false;
+    //    }
+    //});
+    $("#BtnSearchID").click(function (e) {
+        $("#ID_SearchUniquePin").focus();
+        //$("#bodySection").hide();
+        if ($("#SearchUniquePin").val() == "") {            
+            $("#ID_SearchUniquePin").val("");            
+            $("#UniquePinPopupId")[0].click();
+
+            //$(".loaderimgpopup_1").show();
+            //setTimeout(function () {
+            //    $("#ID_SearchUniquePin").focus();
+            //    $(".loaderimgpopup_1").hide();
+            //}, 1000);
+
+            e.preventDefault();
+        }
+    })
+    $("#ID_SearchUniquePin").keyup(function () {
+        if ($("#ID_SearchUniquePin").val() != "") {
+            $("#ID_SearchUniquePin").css("font-family", "password");
+        }
+        else {
+            $("#ID_SearchUniquePin").css("font-family", "inherit");
+        }
+    })
+    $("#CheckUniquePINBtnId").click(function (e) {
+        if ($("#ID_SearchUniquePin").val()=="")
+        {
+            $("#ID_SearchUniquePin_Msg").removeClass("field-validation-valid");
+            $("#ID_SearchUniquePin_Msg").addClass("field-validation-error");
+            $("#ID_SearchUniquePin_Msg").html("Please enter Unique Pin");
+            $('#ID_SearchUniquePin').focus();
+        }
+        else
+        {
+            $(".loaderimgpopup_1").show();
+            $.get("/Admin/GetCheckUniquePin?SearchUniquePin=" + $("#ID_SearchUniquePin").val(), function (data) {
+                if (data == "true") {
+                    $("#SearchUniquePin").val($("#ID_SearchUniquePin").val());
+                    $("#CheckUniquePINBtnCloseId")[0].click();
+                    $("#BtnSearchID")[0].click();
+                    $(".loaderimgpopup_1").hide();
+                }
+                else {
+                    $(".loaderimgpopup_1").hide();
+                    alert("Unique PIN does not match.");
+                }                
+            })
+        }
+        e.preventDefault();
+    })
+    function AddNew()
+    {
+        $("#Main_OtherInfoId").val(0);
+        $("#Main_CategoryId").val("");
+        $("#Main_TypeId").val("");
+        $('#Main_SubTypeId').html("<option value>--Select One--</option>");
+        $("#Main_Description").val("");
+        $("#ImpDate").val("");
+        $("#ImpRemarks").val("");
+        $("#OtherInfoMasterPopupTitle").text("Add New Other Information");
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+        $("#OtherInfoMasterPopupId")[0].click();
+    }
+    function EditData(OtherInfoId, CategoryId, TypeId, SubTypeId) {
+        $("#Main_OtherInfoId").val(OtherInfoId);
+        $("#Main_CategoryId").val(CategoryId);
+        $("#Main_TypeId").val(TypeId);
+        $('.loaderimgmain').show();
+        $.getJSON('/Admin/GetOtherInfo_SubTypeMaster?TypeId=' + TypeId, function (data_1) {
+            var items = '<option value>--Select One--</option>';
+            $.each(data_1, function (i, result) {
+                if (result.SubTypeId == SubTypeId)
+                {
+                    items += "<option value='" + result.SubTypeId + "' Selected>" + result.SubTypeName + "</option>";
+                }
+                else
+                {
+                    items += "<option value='" + result.SubTypeId + "'>" + result.SubTypeName + "</option>";
+                }
+            });
+            $('#Main_SubTypeId').html("");
+            $('#Main_SubTypeId').html(items);
+
+            $('.loaderimgmain').hide();
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+            $("#OtherInfoMasterPopupId")[0].click();            
+        });
+
+        $("#Main_Description").val($("#Lbl_Description_" + OtherInfoId).text());
+        $("#ImpDate").val($("#Lbl_ImpDate_" + OtherInfoId).text());
+        $("#ImpRemarks").val($("#Lbl_ImpRemarks_" + OtherInfoId).text());
+
+        $("#OtherInfoMasterPopupTitle").text("Edit Other Information");
+     
+    }
+    function AddNewCategory() {
+        $("#ID_CategoryId").val(0);
+        $("#ID_CategoryName").val("");
+        $("#CategoryMasterPopupId")[0].click();
+    }
+    function AddNewType() {
+        $("#Type_TypeId").val(0);
+        $("#Type_TypeName").val("");
+        $("#TypeMasterPopupId")[0].click();
+    }
+    function AddNewSubType() {
+        $("#SubType_SubTypeId").val(0);
+        $("#SubType_TypeId").html($("#Main_TypeId").html());
+        $("#SubType_TypeId").val($("#Main_TypeId").val() == "0" ? "" : $("#Main_TypeId").val());
+        $("#SubType_SubTypeName").val("");
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+        $("#SubTypeMasterPopupId")[0].click();
+    }
+    $("#BtnSubmitClose").click(function (e) {       
+        if ($("#SearchUniquePin").val() != "") {
+            $("#BtnSearchID")[0].click();
+        }
+    })
+    $("#BtnSubmit").click(function (e) {
+        $("#ImpDate_Msg").html("");
+        $("#ImpRemarks_Msg").html("");
+        if ($("#OtherInfoform").valid()) {
+            if ($('#ImpDate').val() != "") {
+                var ObjVal1 = $('#ImpDate').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#ImpDate_Msg").removeClass("field-validation-valid");
+                    $("#ImpDate_Msg").addClass("field-validation-error");
+                    $("#ImpDate_Msg").html("Date should be in dd/mm/yyyy format.");
+                    $('#ImpDate').focus();
+                    e.preventDefault();
+                }
+                if ($('#ImpRemarks').val() == "") {
+                    $("#ImpRemarks_Msg").removeClass("field-validation-valid");
+                    $("#ImpRemarks_Msg").addClass("field-validation-error");
+                    $("#ImpRemarks_Msg").html("Please enter remarks.");
+                    $('#ImpRemarks').focus();
+                    e.preventDefault();
+                }
+            }
+            if ($('#ImpRemarks').val() != "" && $('#ImpDate').val() == "") {
+                $("#ImpDate_Msg").removeClass("field-validation-valid");
+                $("#ImpDate_Msg").addClass("field-validation-error");
+                $("#ImpDate_Msg").html("Please enter Date.");
+                $('#ImpDate').focus();
+                e.preventDefault();
+            }
+            
+        }
+    })
+    function AjaxPostOtherInfo(formData) {
+        if ($("#" + $(formData).attr('id')).valid()) {
+            $(".loaderimgpopup_1").show();
+            $.ajax({
+                type: "POST",
+                url: $(formData).attr('action'),
+                data: new FormData(formData),
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    if (data.MsgType == "Success") {
+                        if ($('#Main_OtherInfoId').val() == "0") {
+                            $('#Main_CategoryId').val("");
+                            $('#Main_TypeId').val("");
+
+                            $('#Main_SubTypeId').html("<option value>--Select One--</option>");
+
+                            $('#Main_Description').val("");
+                            try { $(".SearchableDropdown").select2(); } catch (err) { }
+                        }
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                        $(".loaderimgpopup_1").hide();
+                    }
+                    else if (data.MsgType == "Error") {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                        $(".loaderimgpopup_1").hide();
+                    }
+                    else {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                        $(".loaderimgpopup_1").hide();
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgpopup_1").hide();
+                    $('#OpenSucessPopupAlertID')[0].click();
+                    $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                }
+            });
+        }
+        return false;
+    }
+    function AjaxPostCategory(formData) {
+        if ($("#" + $(formData).attr('id')).valid()) {
+            $(".loaderimgpopup_1").show();
+            $.ajax({
+                type: "POST",
+                url: $(formData).attr('action'),
+                data: new FormData(formData),
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    if (data.MsgType == "Success") {
+                        $('#ID_CategoryName').val("");
+                        $.getJSON('/Admin/GetOtherInfo_CategoryMaster', function (data_1) {
+                            var items = '<option value>--Select One--</option>';
+                            $.each(data_1, function (i, result) {
+                                items += "<option value='" + result.CategoryId + "'>" + result.CategoryName + "</option>";
+                            });
+                            $('#Main_CategoryId').html("");
+                            $('#Main_CategoryId').html(items);
+
+                            $('#OpenSucessPopupAlertID')[0].click();
+                            $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                            $(".loaderimgpopup_1").hide();
+                        });
+                    }
+                    else if (data.MsgType == "Error") {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                        $(".loaderimgpopup_1").hide();
+                    }
+                    else {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                        $(".loaderimgpopup_1").hide();
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgpopup_1").hide();
+                    $('#OpenSucessPopupAlertID')[0].click();
+                    $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                }
+            });
+        }
+        return false;
+    }
+    function AjaxPostType(formData) {
+        if ($("#" + $(formData).attr('id')).valid()) {
+            $(".loaderimgpopup_1").show();
+            $.ajax({
+                type: "POST",
+                url: $(formData).attr('action'),
+                data: new FormData(formData),
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    if (data.MsgType == "Success") {
+                        $('#Type_TypeName').val("");
+                        $.getJSON('/Admin/GetOtherInfo_TypeMaster', function (data_1) {
+                            var items = '<option value>--Select One--</option>';
+                            $.each(data_1, function (i, result) {
+                                items += "<option value='" + result.TypeId + "'>" + result.TypeName + "</option>";
+                            });
+                            $('#Main_TypeId').html("");
+                            $('#Main_TypeId').html(items);
+
+                            $('#OpenSucessPopupAlertID')[0].click();
+                            $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                            $(".loaderimgpopup_1").hide();
+                        });
+                    }
+                    else if (data.MsgType == "Error")
+                    {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                        $(".loaderimgpopup_1").hide();
+                    }
+                    else {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                        $(".loaderimgpopup_1").hide();
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgpopup_1").hide();
+                    $('#OpenSucessPopupAlertID')[0].click();
+                    $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                }
+            });
+        }
+        return false;
+    }
+    function AjaxPostSubType(formData) {
+        if ($("#" + $(formData).attr('id')).valid()) {
+            $(".loaderimgpopup_1").show();
+            $.ajax({
+                type: "POST",
+                url: $(formData).attr('action'),
+                data: new FormData(formData),
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    if (data.MsgType == "Success") {
+                        $('#SubType_SubTypeName').val("");
+                        $.getJSON('/Admin/GetOtherInfo_SubTypeMaster?TypeId=' + $("#Main_TypeId").val(), function (data_1) {
+                            var items = '<option value>--Select One--</option>';
+                            $.each(data_1, function (i, result) {
+                                items += "<option value='" + result.SubTypeId + "'>" + result.SubTypeName + "</option>";
+                            });
+                            $('#Main_SubTypeId').html("");
+                            $('#Main_SubTypeId').html(items);
+
+                            $('#OpenSucessPopupAlertID')[0].click();
+                            $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                            $(".loaderimgpopup_1").hide();
+                        });
+                    }
+                    else if (data.MsgType == "Error") {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text(data.Msg);
+                        $(".loaderimgpopup_1").hide();
+                    }
+                    else {
+                        $('#OpenSucessPopupAlertID')[0].click();
+                        $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                        $(".loaderimgpopup_1").hide();
+                    }
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgpopup_1").hide();
+                    $('#OpenSucessPopupAlertID')[0].click();
+                    $('#OpenSucessPopupAlertMsg').text("Error Please try again.");
+                }
+            });
+        }
+        return false;
+    }
+    $(function () {
+        $("#Main_TypeId").change(function () {
+            if ($("#Main_TypeId").val() != "" || $("#Main_TypeId").val() != "0" || $("#Main_TypeId").val() != "--All--") {
+                $.getJSON('/Admin/GetOtherInfo_SubTypeMaster?TypeId=' + $("#Main_TypeId").val(), function (data_1) {
+                    var items = '<option value>--Select One--</option>';
+                    $.each(data_1, function (i, result) {
+                        items += "<option value='" + result.SubTypeId + "'>" + result.SubTypeName + "</option>";
+                    });
+                    $('#Main_SubTypeId').html("");
+                    $('#Main_SubTypeId').html(items);
+                });
+            }
+            else
+            {
+                $('#Main_SubTypeId').html('<option value>--Select One--</option>');
+            }
+        });
+        $("#SearchTypeId").change(function () {
+            if ($("#SearchTypeId").val() != "" || $("#SearchTypeId").val() != "0" || $("#SearchTypeId").val() != "--All--") {
+                $.getJSON('/Admin/GetOtherInfo_SubTypeMaster?TypeId=' + $("#SearchTypeId").val(), function (data_1) {
+                    var items = '<option value>--Select One--</option>';
+                    $.each(data_1, function (i, result) {
+                        items += "<option value='" + result.SubTypeId + "'>" + result.SubTypeName + "</option>";
+                    });
+                    $('#SearchSubTypeId').html("");
+                    $('#SearchSubTypeId').html(items);
+                });
+            }
+            else {
+                $('#Main_SubTypeId').html('<option value>--Select One--</option>');
+            }
+        });
+    });
+    </script>
+}
+
+
+
+

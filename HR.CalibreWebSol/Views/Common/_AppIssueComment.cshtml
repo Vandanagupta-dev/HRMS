@@ -1,0 +1,47 @@
+﻿@model HRModel.AppIssueReport
+@{ int c = 0;}
+@if (Model.IssueCommentList != null && Model.IssueCommentList.Count != 0)
+{
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" style="font-size:12px;">
+                    <tr class="warning">
+                        <th>
+                            S.No
+                        </th>
+                        <th>
+                            Comment
+                        </th>
+                        <th>
+                            Comment By
+                        </th>
+                        <th>
+                            Comment Date
+                        </th>
+                    </tr>
+                    @foreach (var item in Model.IssueCommentList)
+                    {
+                        <tr>
+                            <td class="text-center" width="3%">
+                                @{ c = c + 1;}
+                                @c
+                            </td>
+                            <td class="text-left" style="vertical-align:middle">
+                                @item.Comment
+                            </td>
+                            <td width="12%">
+                                @item.CommentBy
+                            </td>
+                            <td width="15%">
+                                @item.CommentDate
+                            </td>
+                        </tr>
+                                    }
+                </table>
+            </div>
+        </div>
+    </div>
+                                    }
+
+

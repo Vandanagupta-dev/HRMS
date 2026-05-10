@@ -1,0 +1,451 @@
+﻿@model IEnumerable<HRModel.PotentialTenderDocModel>
+
+@{
+    ViewBag.Title = "Upload Tender Documents";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Upload Tender Documents</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+
+    <!-- Search Row -->
+    <div class="row mb-3">
+        <div class="col-md-2">
+            <label>Team Member</label>
+            @Html.DropDownList("UserId",
+                ViewBag.EmpId as SelectList,
+                "-- Select Employee --",
+                new { @class = "form-select" })
+        </div>
+        <div class="col-md-2">
+            <label>Tender ID</label>
+            @Html.DropDownList("TenderId",
+                (IEnumerable<SelectListItem>)ViewBag.TenderList, "-- Select Tender Id --",
+                new { @class = "form-control", id = "TenderId" })
+        </div>
+        @*<div class="col-md-2">
+                <label>Tender Status</label>
+                @Html.DropDownList("StatusId_fk", (SelectList)ViewBag.StatusList, "-- Select Status --",
+                  new { @class = "form-select" })
+
+            </div>*@
+
+        <div class="col-md-2">
+            <label>Status</label>
+            @Html.DropDownList("TenderType",
+                ViewBag.TenderStatus as SelectList,
+                "-- Select Status --",
+                new { @class = "form-select" })
+        </div>
+
+        <div class="col-md-2">
+            <label>Document Status</label>
+            @Html.DropDownList("DocStatus",
+        (SelectList)ViewBag.TenderUploadStatus,
+        "-- Select --",
+        new { @class = "form-control", id = "DocStatus" })
+
+        </div>
+
+        <div class="col-md-2 mt-4">
+            <button id="btnSearch" class="btn btn-primary">
+                <i class="bi bi-search"></i> Search
+            </button>
+            <button id="btnReset" class="btn btn-secondary">Reset</button>
+        </div>
+    </div>
+
+    @*Modal*@
+
+    <div class="modal fade" id="viewAllDocsModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Documents</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="docList" class="list-group"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+
+    <!-- Table -->
+    <table class="table table-bordered table-striped text-center" id="docTable">
+        <thead>
+            <tr style="background-color:#b5aa8c;">
+                <th>S.No</th>
+                <th>Tender ID</th>
+                <th>State</th>
+                <th>Publishing / Pre-Bid</th>
+                <th>Opening / Closing</th>
+                <th>Document</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="docTableBody">
+            @if (Model != null && Model.Any())
+            {
+                int index = 1;
+                foreach (var doc in Model)
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td style="text-align: left">@doc.TenderId</td>
+
+                        <td style="text-align: left">
+                            <a href="@doc.Portal" target="_blank" style="color: dodgerblue;  ">@doc.StateName</a>
+                        </td>
+
+                        @if (doc.PublishingDate != null)
+                        {
+
+                            string formattedPublishDate = doc.PublishingDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture);
+                            string formattedPreBidDate = doc.PreBidDate.HasValue
+                                ? doc.PreBidDate.Value.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)
+                                : "-";
+                            string formattedClosingDate = doc.ClosingDateTime.HasValue
+                                ? doc.ClosingDateTime.Value.ToString("dd'/'MM'/'yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)
+                                : "-";
+                            string formattedOpeningDate = doc.OpeningDate.HasValue
+                                ? doc.OpeningDate.Value.ToString("dd'/'MM'/'yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)
+                                : "-";
+
+                            <td>
+                                @formattedPublishDate
+                                <br />
+                                @formattedPreBidDate
+                            </td>
+
+                            <td>
+                                @formattedClosingDate
+                                <br />
+                                @formattedOpeningDate
+                            </td>
+
+                        }
+                        @*<td style="text-align:left;">
+                                @if (!string.IsNullOrEmpty(doc.DocumentName))
+                                {
+                                    <a href="@Url.Action("ViewTenderDoc", "Tender", new { fileName = doc.DocumentName })"
+                                       target="_blank">
+                                        @if (doc.DocumentCount > 0)
+                                        {
+                                            @($"{doc.DocumentCount} Document(s)")
+                                        }
+                                        else
+                                        {
+                                            @("No Document")
+                                        }
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>No Document</span>
+                                }
+                            </td>*@
+                        <td>
+                            @if (doc.DocumentCount > 0)
+
+                            {
+                                @doc.DocumentCount
+                            }
+                            @*{
+                                    <a href="@Url.Action("ViewTenderDoc", "Tender", new { fileName = doc.DocumentName })"
+                                       class="text-primary" target="_blank">
+                                        @doc.DocumentCount
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span>No Document</span>
+                                }*@
+                        </td>
+
+
+
+                        <td>
+                            <button class="btn btn-sm btn-outline-info viewBtn"
+                                    data-id="@doc.TenderReviewPId_PK">
+                                View
+                            </button>
+
+                            @*@if (!string.IsNullOrEmpty(doc.DocumentName))
+                                {
+                                    <button class="btn btn-sm btn-outline-info viewBtn"
+                                            data-file="@doc.DocumentName">
+                                        View
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-sm btn-outline-info viewBtn" disabled>
+                                        View
+                                    </button>
+                                }*@
+                            <button class="btn btn-sm btn-outline-success addBtn"
+                                    data-id="@doc.TenderReviewPId_PK">
+                                Add
+                            </button>
+                        </td>
+                    </tr>
+                    index++;
+                }
+            }
+            else
+            {
+                <tr><td colspan="7">No documents found</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal fade" id="uploadModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5>Upload Documents</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="ModalReviewId" name="TenderReviewPId_FK" />
+
+                    <label>Select Files (PDF, JPG, PNG,ZIP Only)</label>
+                    <input type="file" name="DocumentFiles"
+                           id="DocumentFiles" class="form-control"
+                           multiple accept=".pdf,.jpg,.jpeg,.png" required />
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">
+                        Upload
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Update Modal (for edit meta) -->
+<div class="modal fade" id="editModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="editForm" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5>Edit Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="EditDocId" name="TenderReviewDocId_PK" />
+
+                    <div class="mb-2">
+                        <label>Document</label>
+                        <input type="file" id="EditDocumentFile" name="DocumentFile" class="form-control" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Status</label>
+                        @Html.DropDownList("EditStatus",
+                            new List<SelectListItem>
+                            {
+                                new SelectListItem{ Text="Active", Value="Active"},
+                                new SelectListItem{ Text="InActive", Value="InActive"}
+                            }, new { @class = "form-control", id = "EditStatus" })
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Document Status</label>
+                        @Html.DropDownList("EditDocStatus",
+                            new List<SelectListItem>
+                            {
+                                new SelectListItem{ Text="Upload", Value="Upload"},
+                                new SelectListItem{ Text="Not Upload", Value="Not Upload"}
+                            }, new { @class = "form-control", id = "EditDocStatus" })
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+
+<script>
+    // SEARCH
+
+
+    $("#btnSearch").click(function () {
+        loadTable();
+    });
+
+    function loadTable() {
+        $("#docTableBody").html("<tr><td colspan='7'>Loading...</td></tr>");
+
+        $.ajax({
+            url: "/Tender/SearchTenderDocsAdvance",
+            type: "POST",
+            data: {
+                UserId: $("select[name='UserId']").val() || null,
+                TenderId: $("#TenderId").val() || null,
+                TenderType: $("select[name='TenderType']").val() || null,
+                DocStatus: $("#DocStatus").val() || null
+            },
+            success: function (res) {
+                var body = $("#docTableBody").empty();
+
+                if (!res || res.length === 0) {
+                    body.append("<tr><td colspan='7'>No Records Found</td></tr>");
+                    return;
+                }
+
+                $.each(res, function (i, d) {
+                    body.append(`
+              <tr>
+                  <td>${i + 1}</td>
+                  <td>${d.TenderId}</td>
+                  <td>${d.StateName}</td>
+                  <td>${formatJsonDate(d.PublishingDate)}<br>${formatJsonDate(d.PreBidDate)}</td>
+                  <td>${formatJsonDate(d.OpeningDate)}<br>${formatJsonDate(d.ClosingDateTime)}</td>
+                  <td>${d.DocumentCount}</td>
+                  <td>
+                      <button class="btn btn-sm btn-info viewBtn" data-id="${d.TenderReviewPId_PK}">View</button>
+                      <button class="btn btn-sm btn-success addBtn" data-id="${d.TenderReviewPId_PK}">Add</button>
+                  </td>
+              </tr>`);
+                });
+            }
+        });
+    }
+    $("#btnReset").click(function () {
+        $("#BankStatus").val('');
+        $("#TenderId").val('');
+        $("#DocStatus").val('');
+        loadTable();
+    });
+
+    // Add button: show upload modal
+    $(document).on("click", ".addBtn", function () {
+        var tenderId = $(this).data("id");
+        $("#ModalReviewId").val(tenderId);
+        $("#uploadModal").modal("show");
+    });
+
+    // Upload files
+    $("#uploadForm").submit(function (e) {
+        e.preventDefault();
+
+        var formData = new FormData(this);
+
+        $.ajax({
+            url: "/Tender/UploadTenderDocsMultiple",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                alert(res.message);
+                if (res.success) {
+                    $("#uploadModal").modal("hide");
+                    $("#uploadForm")[0].reset();
+                    loadTable();
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("Error uploading files: " + error);
+            }
+        });
+    });
+
+    //// View doc
+    //$(document).on("click", ".viewBtn", function () {
+    //    var file = $(this).data("file");
+    //    if (file) {
+    //        window.open("/Tender/ViewTenderDoc?fileName=" + file, "_blank");
+    //    } else {
+    //        alert("No document found!");
+    //    }
+    //});
+
+    // initialize if you want initial load
+    $(document).ready(function () {
+        // loadTable(); // optional to run initial search
+    });
+
+    function formatJsonDate(jsonDate) {
+        if (!jsonDate) return "";
+
+        // extract ticks: /Date(123456)/
+        var match = jsonDate.match(/\/Date\((\d+)\)\//);
+        if (!match) return "";
+
+        var timestamp = parseInt(match[1]);
+        var date = new Date(timestamp);
+
+        // invalid date check
+        if (date.getFullYear() < 1900) return "";
+
+        var dd = ('0' + date.getDate()).slice(-2);
+        var mm = ('0' + (date.getMonth() + 1)).slice(-2);
+        var yyyy = date.getFullYear();
+
+        return dd + "/" + mm + "/" + yyyy;
+    }
+
+    $(document).on("click", ".viewBtn", function () {
+        debugger;
+        var tenderId = $(this).data("id");
+
+        $.ajax({
+            url: "/Tender/GetAllDocsByTender",
+            type: "GET",
+            data: { tenderId: tenderId },
+            success: function (res) {
+                debugger;
+
+                if (!res.success || res.list.length === 0) {
+                    alert("No documents found!");
+                    return;
+                }
+
+                $("#docList").empty();
+
+                $.each(res.list, function (i, d) {
+                    $("#docList").append(
+                        `<li class="list-group-item">
+                        <a href="/Tender/ViewTenderDoc?fileName=${d.DocumentName}"
+                           target="_blank">${d.DocumentName}</a>
+                     </li>`
+                    );
+                });
+
+                $("#viewAllDocsModal").modal("show");
+            }
+        });
+    });
+
+
+
+</script>
+
+

@@ -1,0 +1,484 @@
+﻿@model HRModel.Project.ProjectModel
+@{
+    ViewBag.Title = "ProjectDetailMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<style>
+    .table td, .table th {
+        padding: 5px !important;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: white !important;
+    }
+
+    .form-control {
+        padding: 2px !important;
+        font-size: 13px !important;
+    }
+
+    select.form-control:not([size]):not([multiple]) {
+        height: 25px !important;
+    }
+    .HeadingStyle {
+    border: 1px solid #a59b9b;
+    background-color: #958c7c;
+}
+    .LinkHeading {
+    color: white;
+    text-align: left;
+    padding: 5px;
+}
+</style>
+<div style="font-size: 13px!important;">
+    <div class="breadcrumbs">
+        <div class="col-sm-12">
+            <div class="page-header float-left">
+                <div class="page-title">
+                    <h1>Project Detail</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body card-block">
+                @using (Html.BeginForm("ProjectDetailMaster", "Project", FormMethod.Get))
+            {
+                    <div class="row">
+                        <div class="col-md-1"><label for="text-input" class="form-control-label">Project</label></div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(x => x.SearchProjectName, "", new { @placeholder = "Enter Project Name", @class = "form-control" })
+                        </div>
+                        <div class="col-md-1"><label for="text-input" class="form-control-label">Client</label></div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(x => x.SearchClientName, "", new { @placeholder = "Enter Clinet Name", @class = "form-control" })
+                        </div>
+                        <div class="col-md-1"><label for="text-input" class="form-control-label">Status</label></div>
+                        <div class="col-md-3">
+                            @{var ProjectStatusList = new SelectList(new[] { new SelectListItem { Text = "All", Value = "All" }, new SelectListItem { Text = "Open", Value = "Open" }, new SelectListItem { Text = "Close", Value = "Close" } }, "Value", "Text");}
+                            @Html.DropDownListFor(model => model.SearchProjectStatus, ProjectStatusList, new { @class = "form-control", required = "" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="text-align:center;">
+                            <button type="submit" class="btn btn-primary" value="Search" name="btnsearch">
+                                Submit
+                            </button>
+                            @if (Model.AdminUserId == 1)
+                            {
+                                <button type="button" class="btn btn-success" onclick="OpenPopupForAddNew()">
+                                    Add New
+                                </button>
+                            }
+                        </div>
+                    </div>
+                                }
+            </div>
+        </div>
+    </div>
+    <div id="bodySection">
+        <div class="content mt-3">
+            @if (Model.ProjectDetailsList != null && Model.ProjectDetailsList.Count != 0)
+            {
+                <div class="animated fadeIn">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="text-align:right;">
+                                <span style="color:maroon;">Click on 'Action' to update</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    @{int i = 0; }
+                                    @if (Model.ProjectDetailsList.Count != 0)
+                                    {
+                                        <tr class="bg-warning">
+                                            <th class="Center" style="width:5%">
+                                                S.&nbsp;No.
+                                            </th>
+                                            <th class="Center" style="width:25%">
+                                                Client / Project Name
+                                            </th>
+                                            <th class="Center" style="width:30%">
+                                                Description
+                                            </th>
+                                            <th class="Center" style="width:20%">
+                                                Assign
+                                            </th>
+                                            <th class="Center" style="width:10%">
+                                                Last Update
+                                            </th>
+                                            <th class="Center" style="width:10%">
+                                                Action
+                                            </th>
+                                        </tr>
+
+                                        foreach (var item in Model.ProjectDetailsList)
+                                        {
+                                            <tr>
+                                                <td class="Center">
+                                                    @{i = 1 + i; }
+                                                    @i
+                                                </td>
+                                                <td class="left">
+                                                    @item.ClientName<br />@item.ProjectName
+                                                </td>
+                                                <td class="left">
+                                                    @Html.Raw(item.ProjectDescription)
+                                                </td>
+                                                <td class="left">
+                                                    @item.AssignEmpName
+                                                </td>
+                                                <td class="left">
+                                                    @item.LastUpdateWithBy
+                                                </td>
+                                                <td class="Center">
+                                                    <a style="cursor:pointer;color:blue;" onclick="OpenPopupForUpdate(@item.ProjectId)">
+                                                        @Html.Raw("Update")
+                                                    </a>
+                                                    |
+                                                    <a style="cursor:pointer;" onclick="ChangeStatus(@item.ProjectId,'@item.ProjectStatus')">
+                                                        @Html.Raw(item.ProjectStatus == "Open" ? "<span style='color:green;'>Open</span>" : "<span style='color:red;'>Close</span>")
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            @Html.Partial("_NorecordAlertlPartial")
+                                                        }
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            if (Model.btnsearch == "Search")
+                                                            {
+                                                                <div class="row">
+                                                                    <div class="col-md-12 text-center">
+                                                                        No record found
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        }
+        </div>
+    </div>
+    <a data-toggle="modal" data-target="#AddNewProjectPopup" id="AddNewProjectPopupID"></a>
+    <div class="modal fade" id="AddNewProjectPopup" tabindex="-1" role="dialog" aria-labelledby="largeModa111lLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="largeModa111lLabel">Update</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                @using (Html.BeginForm("ProjectDetailMaster", "Project", FormMethod.Post, new { @id = "Addform1" }))
+            {
+                    <div class="modal-body">
+                        <span style="color:red;" id="ListItemMsgId"></span>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <b>Client</b><br />
+                                @Html.HiddenFor(model => model.ClientId, new { style = "width:0px;height:0px;", required = "" })
+                                @Html.TextBoxFor(model => model.ClientDetail, new { @class = "form-control", onkeypress = "getvalue(0);", @data_val = "true", onchange = "getvalue1(0);" })
+                                @Html.ValidationMessageFor(model => model.ClientId, "Please select Client", new { @id = "ClientIdMsg" })
+                                <span style="font-size: 9px;color:blue;">(Enter minimum 3 characters to search)</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <b>Project Name</b><br />
+                                @Html.TextBoxFor(m => m.ProjectName, new { @class = "form-control txt", @maxlength = "100", @placeholder = "Enter Project Name", @data_val = "true", @data_val_required = "" })
+                                @Html.ValidationMessageFor(m => m.ProjectName, "Please Enter Project Name", new { @id = "ProjectNameMsg" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <b>Project Description</b><br />
+                                @Html.TextAreaFor(m => m.ProjectDescription, new { @class = "form-control txt", @placeholder = "Enter Project Description", @data_val = "true", @data_val_required = "", @style = "height:150px;" })
+                                @Html.ValidationMessageFor(m => m.ProjectDescription, "Please Enter Project Description", new { @id = "ProjectDescriptionMsg" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <span style="color:red;" id="ListItemMsgId"></span><br />
+                            <span>Employee list for assign project</span>
+                            <div style="width:100%;height:250px;overflow-y: auto;overflow-x: hidden;border:1px solid gray;padding:5px;">
+                                <table class="table table-bordered table-hover" id="tableListId">
+                                    <tr class="bg-warning">
+                                        <th style="width:5%"> S.No.</th>
+                                        <th style="width:5%"> Select</th>
+                                        <th style="width:90%"> Employee</th>
+                                    </tr>
+                                    @foreach (var item in Model.ActiveEmployeeList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                    {
+                                        @Html.HiddenFor(x => Model.ActiveEmployeeList[item.Index - 1].EmpId, new { @value = Model.ActiveEmployeeList[item.Index - 1].EmpId })
+                                        <tbody>
+                                            <tr>
+                                                <td class="Center" style="vertical-align:middle;">@item.Index</td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @Html.CheckBoxFor(x => Model.ActiveEmployeeList[item.Index - 1].CheckEmpId)
+                                                </td>
+                                                <td class="left" style="vertical-align:middle;">
+                                                    @Html.Raw(item.Data.EmpName)
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    }
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="BtnSubmitProjectID">Submit</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <a data-target="#ProjectDivPoup" data-toggle="modal" id="ProjectDivPoupId"></a>
+    <div class="modal fade" id="ProjectDivPoup" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true" data-backdrop="static">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="largeModalLabel"></h5>
+                    <button type="button" class="close" onclick="ClosePopupForUpdate()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="ProjectCDDetail">
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="PoupCancelId" style="display:none;" data-dismiss="modal">Cancel</button>
+                    @*<button type="button" class="btn btn-secondary" id="PoupCancelId" style="display:none;" onclick="ClosedPopupAndReload()">Cancel</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <style>
+        .ui-autocomplete {
+            position: absolute;
+            cursor: default;
+            z-index: 4000 !important;
+        }
+    </style>
+    <style>
+        .ui-autocomplete {
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: absolute;
+        }
+
+        * html .ui-autocomplete {
+            height: 100px;
+        }
+    </style>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+    <script src="~/Scripts/tinymce/tinymce.min.js"></script>
+    <script src="~/Scripts/tinymce/plugins/table/plugin.dev.js"></script>
+    <script type="text/javascript">
+    function OpenPopupForAddNew() {
+        tinymce.remove();
+        tinymce.init({
+            selector: '#ProjectDescription',
+            height: 200,
+            theme: 'modern',
+            plugins: [
+              'advlist autolink lists link image charmap print preview hr anchor pagebreak',
+              'searchreplace wordcount visualblocks visualchars code fullscreen',
+              'insertdatetime media nonbreaking save table contextmenu directionality',
+              'emoticons template paste textcolor colorpicker textpattern imagetools'
+            ],
+            toolbar1: 'insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image',
+            toolbar2: 'print preview media | forecolor backcolor emoticons',
+            image_advtab: true
+        });
+        $("#ClientId").val("");
+        $("#ClientDetail").val("");
+        $("#ClientIdMsg").html("");
+        $("#ProjectName").val("");
+        $("#ProjectNameMsg").html("");
+        $("#ProjectDescription").val("");
+        $("#ProjectDescriptionMsg").html("");
+        $("#ListItemMsgId").html("");
+        //var tinymce_editor_id = 'ProjectDescription';
+        //tinymce.get(tinymce_editor_id).setContent('');
+
+        var TableRowCount = $('#tableListId tbody').find("tr").length;
+        for (var i = 0; i <= TableRowCount; i++) {
+            var TRr_V = $("#ActiveEmployeeList_" + i + "__CheckEmpId").is(':checked');
+            if (TRr_V == true) {
+                $("#ActiveEmployeeList_" + i + "__CheckEmpId").prop('checked', false);
+            }
+        }
+
+        $("#AddNewProjectPopupID")[0].click();
+    }
+    </script>
+    <script>
+    $('#ClientDetail').autocomplete(
+                      {
+                          source: '@Url.Action("AutoCompleteClient", "Common")',
+                          select: function (event, ui) {
+                              if (ui.item) {
+
+
+                                  $('#ClientId').val(ui.item.id);
+
+                              }
+                          },
+                          minLength: 3
+                      });
+    function getvalue(id) {
+        $("#ClientId").val("");
+        $("#ClientDetail").text("");
+    }
+    function getvalue1(id) {
+        if ($("#ClientDetail").val() == "") {
+            $("#ClientId").val("");
+        }
+    }
+    </script>
+    <script>
+    $("#BtnSubmitProjectID").click(function (e) {
+        $("#ListItemMsgId").text("");
+        $("#ProjectDescriptionMsg").html("");
+        var TableRowCount = $('#tableListId tbody').find("tr").length;
+        var ValidationMessage = "No";
+        for (var i = 0; i <= TableRowCount; i++) {
+            var TRr_V = $("#ActiveEmployeeList_" + i + "__CheckEmpId").is(':checked');
+            if (TRr_V == true) {
+                ValidationMessage = "Yes";
+            }
+        }
+        if (ValidationMessage == "No") {
+            $("#ListItemMsgId").text("Please select atleast one employee.");
+            $("#ListItemMsgId").focus();
+            alert("Please select atleast one employee.");
+            e.preventDefault();
+        }
+        if ($('#ProjectName').val() == "") {
+            $("#ProjectNameMsg").removeClass("field-validation-valid");
+            $("#ProjectNameMsg").addClass("field-validation-error");
+            $("#ProjectNameMsg").html("Please Enter Project Name");
+            e.preventDefault();
+        }
+        if ($('#ClientId').val() == "") {
+            $("#ClientIdMsg").removeClass("field-validation-valid");
+            $("#ClientIdMsg").addClass("field-validation-error");
+            $("#ClientIdMsg").html("Please select Client");
+            e.preventDefault();
+        }
+        var content = tinyMCE.get('ProjectDescription').getContent(), patt;
+        patt = /^<p>(&nbsp;\s)+(&nbsp;)+<\/p>$/g;
+        if (content == '' || patt.test(content)) {
+            $("#ProjectDescriptionMsg").removeClass("field-validation-valid");
+            $("#ProjectDescriptionMsg").addClass("field-validation-error");
+            $("#ProjectDescriptionMsg").html("Please Enter Project Description");
+            $("#ProjectDescription").focus();
+            e.preventDefault();
+        }
+    });
+    </script>
+    <script>
+    function OpenPopupForUpdate(ProjectId) {
+        $('.loaderimgmain').show();
+        $("#ProjectCDDetail").html("");
+        $("#ProjectCDDetail").load('/Project/GetProjectDetailsForUpdate?ProjectId=' + ProjectId, function (responseTxt, statusTxt, xhr) {
+            $("#ProjectId").text(ProjectId);
+            $("#largeModalLabel").text("Project Details");
+
+            $("#CommentsType").val("Save");
+            $("#SubmitBtnID_Save").show();
+            $("#SubmitBtnID_Received").hide();
+            $("#SubmitBtnID_Send").hide();
+            $("#DivSubject").hide();
+            $("#Subject").val("");
+            tinymce.remove();
+            tinymce.init({
+                selector: '#Matters',
+                height: 200,
+                theme: 'modern',
+                plugins: [
+                  'advlist autolink lists link image charmap print preview hr anchor pagebreak',
+                  'searchreplace wordcount visualblocks visualchars code fullscreen',
+                  'insertdatetime media nonbreaking save table contextmenu directionality',
+                  'emoticons template paste textcolor colorpicker textpattern imagetools'
+                ],
+                toolbar1: 'insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image',
+                toolbar2: 'print preview media | forecolor backcolor emoticons',
+                image_advtab: true
+            });
+            //tinymce.triggerSave();
+            //var tinymce_editor_id1 = 'Matters';
+            //tinymce.get(tinymce_editor_id1).setContent('');
+            $("#SendToDivId").hide();
+            $("#SendTo").val("");
+            $("#SendToMsg").html("");
+
+            $('.loaderimgmain').hide();
+            $("#ProjectDivPoupId")[0].click();
+        });
+    }
+    function InitTinyMCE() {
+
+        $('#Matters').tinymce({
+            // Location of TinyMCE script
+            script_url: '@Url.Content("~/Scripts/tinymce/tinymce.min.js")',
+            height: 200,
+            theme: 'modern',
+            plugins: [
+              'advlist autolink lists link image charmap print preview hr anchor pagebreak',
+              'searchreplace wordcount visualblocks visualchars code fullscreen',
+              'insertdatetime media nonbreaking save table contextmenu directionality',
+              'emoticons template paste textcolor colorpicker textpattern imagetools'
+            ],
+            toolbar1: 'insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image',
+            toolbar2: 'print preview media | forecolor backcolor emoticons',
+            image_advtab: true
+
+        });
+    }
+    function ClosePopupForUpdate() {
+        //$("#ProjectCDDetail").html("");
+        $("#PoupCancelId")[0].click();
+    }
+    </script>
+    <script>
+    function ChangeStatus(ProjectId, ProjectStatus) {
+        var r = confirm("Are you sure you want to " + (ProjectStatus == "Open" ? "Close" : "Open") + "?");
+            if (r == true) {
+                $('.loaderimgmain').show();
+                var url = '/Project/ProjectChangeStatus?ProjectId=' + ProjectId + '&ProjectStatus=' + ProjectStatus;
+                window.location = url;
+            }
+        }
+    </script>
+    <script>
+    function ClosedPopupAndReload() {
+        $('.loaderimgpopup').show();
+        var url = '/Project/ClosedPopupAndReload';
+        window.location = url;
+    }
+    </script>
+}

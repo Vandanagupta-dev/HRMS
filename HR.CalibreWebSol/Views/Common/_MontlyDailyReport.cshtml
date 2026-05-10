@@ -1,0 +1,52 @@
+﻿@model HRModel.Common.MonthlyReportModel
+
+@if (Model.TMDailyReports22 != null && Model.TMDailyReports22.Count != 0 && Model.TMDailyReports22[0].Date != null && Model.TMDailyReports22[0].Date != "")
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr class="bg-warning" style="font-size:13px;">
+                <th> S.No.</th>
+                <th> Date of Work</th>
+
+                <th>Activity</th>
+                <th>Status</th>
+                <th>Number</th>
+                <th>Remarks</th>
+                <th>Time Spent (Min.)</th>
+
+            </tr>
+        </thead>
+
+        <tbody class="bg-white">
+            @foreach (var item in Model.TMDailyReports22.Select((x, j) => new { Data = x, Index = j + 1 }))
+            {
+                <tr class="bg-white" style="font-size:12px;">
+                    <td class="Center" style="vertical-align:middle;">@item.Index</td>
+                    <td style="vertical-align:middle;">@Html.Raw(item.Data.Date)</td>
+                    <td class="" style="vertical-align:middle;">@Html.Raw(item.Data.Activity)</td>
+                    <td class="Center" style="vertical-align:middle;"> @item.Data.Statuslist </td>
+                    <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Numberlist)</td>
+                    <td class="" style="vertical-align:middle;">@Html.Raw(@item.Data.Remarks)</td>
+                    <td class="Center" style="vertical-align:middle;">@item.Data.TimeSpentlist</td>
+
+
+                </tr>
+            }
+
+            <!-- नया row for Total -->
+            <tr class="" style="font-weight: bold;">
+                <td colspan="6" class="text-right">Total Time Spent (Min.):</td>
+                <td class="Center">@Model.TMDailyReports22.Sum(x => int.Parse(x.TimeSpentlist))</td>
+            </tr>
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-12 text-center">
+            No record found
+        </div>
+    </div>
+}
+

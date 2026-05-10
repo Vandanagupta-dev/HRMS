@@ -1,0 +1,302 @@
+﻿@model HRModel.CompSecurityDataViewModel
+@{
+    ViewBag.Title = "Company Issued Security List";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+
+
+<div class="breadcrumbs">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h5>Company Issued Security</h5>
+        </div>
+    </div>
+</div>
+<!-- SEARCH SECTION -->
+<div class="card mb-3">
+    <div class="card-header bg-light">
+        <strong>Search Filters</strong>
+    </div>
+    <div class="card-body">
+        @using (Html.BeginForm("CompanySecurityList", "Investment", FormMethod.Get))
+        {
+            <div class="row">
+                <div class="col-md-3">
+                    <input type="text" name="searchTerm"
+                           class="form-control"
+                           placeholder="Company / Symbol"
+                           value="@Request["searchTerm"]" />
+                </div>
+
+                <div class="col-md-3">
+                    <input type="text" name="securityType"
+                           class="form-control"
+                           placeholder="Security Type"
+                           value="@Request["securityType"]" />
+                </div>
+
+                <div class="col-md-3">
+                    <input type="text" name="trendingSymbol"
+                           class="form-control"
+                           placeholder="Trending Symbol"
+                           value="@Request["trendingSymbol"]" />
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-outline-primary w-25">Search</button>
+                    <a href="@Url.Action("CompanySecurityList","Investment")"
+                       class="btn btn-outline-secondary w-25">Clear</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<!-- INPUT FORM -->
+<div class="card mb-3 shadow-sm">
+    <div class="card-header bg-warning">
+        <strong>Add / Update Company Security</strong>
+    </div>
+
+    <div class="card-body">
+        @using (Html.BeginForm("CompanySecurityList", "Investment", FormMethod.Post,
+            new { id = "validationform" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.CompSecData_Pk, new { id = "compid" })
+
+            <div class="row mb-2">
+                <div class="col-md-3">
+                    <label>Company Name</label>
+                    @Html.TextBoxFor(m => m.CompanyName, new { @class = "form-control", id = "txtCompName", placeholder = "Enter company name", maxlength = "300" })
+                    <span id="errorCName" class="text-danger d-block"></span>
+                </div>
+                <div class="col-md-3">
+                    <label>Security Type</label>
+                    @Html.DropDownList(
+                  "securityType",
+                  (List<SelectListItem>)ViewBag.SecurityTypeList,
+                  "-- Select Security Type --",
+                  new { @class = "form-control", @id = "txtSecurityType" }
+              )
+
+                    <span id="errorSecuritytype" class="text-danger d-block"></span>
+                </div>
+
+                <div class="col-md-2">
+                    <label>ISIN</label>
+                    @Html.TextBoxFor(m => m.ISIN, new { @class = "form-control", id = "txtSISIN", maxlength = "50" })
+                    <span id="errorISIN" class="text-danger d-block"></span>
+                </div>
+                <div class="col-md-2">
+                    <label>Trading Symbol (BSE)</label>
+                    @Html.TextBoxFor(m => m.TradingSymbol_BSE, new { @class = "form-control", id = "txtBSE", maxlength = "100" })
+                    @*<span id="errortradingSymbol" class="text-danger d-block"></span>*@
+                </div>
+                <div class="col-md-2">
+                    <label>Script Code</label>
+                    @Html.TextBoxFor(m => m.Script_Code, new { @class = "form-control", id = "scriptCode", maxlength = "100" })
+                    @*<span id="errorScriptCode" class="text-danger d-block"></span>*@
+                </div>
+            </div>
+
+            <div class="row mb-1">
+                <div class="col-md-3">
+                    <label>Trading Symbol (NSE)</label>
+                    @Html.TextBoxFor(m => m.TradingSymbol_NSE, new { @class = "form-control", id = "txtNSE", maxlength = "100" })
+                    @*<span id="errorNSE" class="text-danger d-block"></span>*@
+                </div>
+                <div class="col-md-3">
+                    <label>Trading Symbol (F&O)</label>
+                    @Html.TextBoxFor(m => m.TradingSymbol_FO, new { @class = "form-control", id = "txtSymbol", maxlength = "100" })
+                    @*<span id="errorFO" class="text-danger d-block"></span>*@
+                </div>
+
+
+
+                <div class="col-md-3 text-center mb-2">
+                    <button type="button" class="btn btn-outline-primary w-50" id="btnSave" style=" margin-top: 29px;">Save</button>
+                    <button type="button" class="btn btn-outline-info d-none w-50" id="btnUpdate" style=" margin-top: 29px;">Update</button>
+                </div>
+
+            </div>
+
+        }
+    </div>
+    
+    </div>
+    <div class="card">
+        <div class="card-header  text-center">
+            <strong>Company Security Data List</strong>
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-striped ">
+                <thead class="bg-warning">
+                    <tr class="text-center">
+                        <th>S. No.</th>
+                        <th>Company Name</th>
+                        <th>Security Type</th>
+                        <th>Script Code</th>
+                        <th>ISIN</th>
+                        <th>BSE</th>
+                        <th>NSE</th>
+                        <th>F&O</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.CompanyList != null && Model.CompanyList.Any())
+                    {
+                        int sr = 1;
+                        foreach (var item in Model.CompanyList)
+                        {
+                            <tr>
+                                <td>@sr</td>
+                                <td>@item.CompanyName</td>
+                                <td>@item.SecurityType</td>
+                                <td>@item.Script_Code</td>
+                                <td>@item.ISIN</td>
+                                <td>@item.TradingSymbol_BSE</td>
+                                <td>@item.TradingSymbol_NSE</td>
+                                <td>@item.TradingSymbol_FO</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-success"
+                                            onclick="EditData('@item.CompSecData_Pk', '@item.CompanyName',
+                                        '@item.TradingSymbol_BSE','@item.TradingSymbol_NSE',
+                                        '@item.TradingSymbol_FO','@item.SecurityType',
+                                        '@item.Script_Code','@item.ISIN')">
+                                        Edit
+                                    </button>
+                                </td>
+                            </tr>
+                            sr++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-danger">
+                                No record found
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+
+
+        function EditData(id, cname, BSE, NSE, FO, securitytype, scriptcode, ISIN) {
+            $('#compid').val(id);
+            $('#txtCompName').val(cname);
+
+            $('#scriptCode').val(scriptcode);
+            $('#txtSISIN').val(ISIN);
+            $('#txtBSE').val(BSE);
+            $('#txtNSE').val(NSE);
+            $('#txtSymbol').val(FO);
+            $('#txtSecurityType').val(securitytype).change();
+            $('#btnSave').addClass('d-none');
+            $('#btnUpdate').removeClass('d-none');
+            $('html, body').animate({ scrollTop: $("form").offset().top }, 500);
+        }
+
+        $('#btnSave').on('click', function () {
+            submitForm();
+        });
+
+
+        $('#btnUpdate').on('click', function () {
+            submitForm();
+        });
+
+        function submitForm() {
+            if (validateForm()) {
+                $('#validationform').submit();
+            }
+        }
+
+        function validateForm() {
+            let isValid = true;
+
+            // Clear all errors
+            $('.text-danger').text('');
+
+            if ($.trim($('#txtCompName').val()) === '') {
+                $('#errorCName').text('Please enter company name');
+                isValid = false;
+            }
+
+            if ($.trim($('#txtSecurityType').val()) === '') {
+                $('#errorSecuritytype').text('Please enter Security type');
+                isValid = false;
+            }
+
+
+            //if ($.trim($('#txtBSE').val()) === '') {
+            //    $('#errortradingSymbol').text('Please enter trading symbol (BSE)');
+            //    isValid = false;
+            //}
+
+            //if ($.trim($('#scriptCode').val()) === '') {
+            //    $('#errorScriptCode').text('Please enter Script code');
+            //    isValid = false;
+            //}
+            //if ($.trim($('#txtNSE').val()) === '') {
+            //    $('#errorNSE').text('Please enter trading symbol (NSE)');
+            //    isValid = false;
+
+            //}
+            //if ($.trim($('#txtSymbol').val()) === '') {
+            //    $('#errorFO').text('Please enter trading symbol (F&O)');
+            //    isValid = false;
+
+            //}
+            //if ($.trim($('#txtSISIN').val()) === '') {
+            //    $('#errorISIN').text('Please enter ISIN');
+            //    isValid = false;
+            //}
+
+            return isValid;
+        }
+
+        // 🔥 TYPE KARTE HI ERROR REMOVE (GENERIC & BEST)
+        $('#validationform input').on('input', function () {
+            let id = $(this).attr('id');
+
+            switch (id) {
+                case 'txtCompName':
+                    $('#errorCName').text('');
+                    break;
+                case 'txtSecurityType':
+                    $('#errorSecuritytype').text('');
+                    break;
+
+                //case 'txtBSE':
+                //    $('#errortradingSymbol').text('');
+                //    break;
+                //case 'scriptCode':
+                //    $('#errorScriptCode').text('');
+                //    break;
+                //case 'txtNSE':
+                //    $('#errorNSE').text('');
+                //    break;
+                //case 'txtSymbol':
+                //    $('#errorFO').text('');
+                //    break;
+                //case 'txtSISIN':
+                //    $('#errorISIN').text('');
+                //    break;
+            }
+        });
+        $(document).ready(function () {
+            setTimeout(function () {
+                $('.alert-success').fadeOut('slow');
+            }, 3000);
+        });
+    </script>

@@ -1,0 +1,291 @@
+﻿@model HRModel.JDReport.JDTMMappingModel
+@{
+    ViewBag.Title = "JDTMMapping";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="page-header float-left">
+        <div class="page-title">
+            <h1>Job Description & Team Member Mapping</h1>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12" style="margin-bottom: -31px;">
+    <div class="card">
+        <div class="card-body card-block" style="padding-bottom: 0px;">
+            @using (Html.BeginForm("JDTMMapping", "JDReport", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col-md-0.5"><label for="text-input" class="form-control-label">Status</label></div>
+                        <div class="col-md-1">
+                            @*@Html.LabelFor(m => m.EmpStatus, "Status")*@
+                            @Html.DropDownListFor(x => x.EmpStatus, null, new { data_val = false, @class = "form-control", @required = "" })
+                        </div>
+                        <div class=" col-md-1.5" style="text-align:left;"><label class="form-control-label">Team Member</label></div>
+                        <div class="col-md-2" @*style="text-align:right;"*@>
+                            @*@Html.LabelFor(m => m.EmpId, "Team Member")*@
+                            @Html.DropDownListFor(x => x.EmpId,null, "--Select--", new { @class = "form-control dd" })
+                        </div>
+                        <div class="col col-md-1" style="text-align:left;"><label class="form-control-label">Description</label></div>
+                        <div class="col-md-3" @*style="text-align:right;"*@>
+                            @*@Html.LabelFor(m => m.JDHeading, "Description")*@
+                            @Html.DropDownListFor(x => x.JDDetailed, ViewBag.allJD as SelectList, "--Select--", new { @class = "form-control dd" })
+                        </div>
+                        <div class="col-md-3" @*style="margin-top: 29px;"*@>
+                            <input type="submit" class="btn btn-primary" name="btnsearch" value="Search" />
+                            <input type="button" class="btn btn-success RemoveValidationErrorAdd" data-toggle="modal" data-target="#AddData" value="Add New" />
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="breadcrumbs">
+    <div class="page-header Center">
+        <div class="page-title">
+            <h1 class="text-center">Job Description & Team Member Mapping List</h1>
+        </div>
+    </div>
+</div>
+@*<hr />
+<h4 class="text-center">Job Description & Team Member Mapping List</h4>*@
+<table class="table table-bordered">
+    <thead class="table-dark" style="background-color: #b5aa8c !important;">
+        <tr>
+            <th style="width:5%">S. No.</th>
+            <th style="width:20%">Team Member </th>
+            <th style="width:70%"> Job Description </th>
+            <th style="width:5%">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.JDTMMappingLists != null && Model.JDTMMappingLists.Any())
+        {
+            int i = 1;
+            foreach (var item in Model.JDTMMappingLists)
+            {
+                <tr>
+                    <td style="text-align:center">@i</td>
+                    <td>@item.EmpName</td>
+                    <td>@item.JDHeading - @item.JDDetailed</td>
+                    <td style="text-align:center; color:red;font:bold;">
+                        <a data-toggle="modal" data-target="#myModalDelete" data-id="@item.JDTMMappingId_Pk">
+                            Remove
+                        </a>
+                    </td>
+
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr><td colspan="14" class="text-center">No records found</td></tr>
+        }
+    </tbody>
+</table>
+
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:40%;">
+        @using (Html.BeginForm("JDTMMapping", "JDReport", FormMethod.Post, new
+        {
+            id = "forminput",@*onsubmit = "return AjaxPost(this)"*@ }))
+        {
+            @Html.AntiForgeryToken()
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add New</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="border-bottom: 1px solid black;">
+                        <div class="col-lg-12">
+                            <div class="col-md-6" @*style="text-align:right;"*@>
+                                @Html.LabelFor(m => m.EmpId, "Team Member")
+                                @Html.DropDownListFor(x => x.TeamMemberId_Fk, ViewBag.EmpId_2 as SelectList, "--Select--", new { @class = "form-control dd" })
+                                @Html.ValidationMessageFor(a => a.TeamMemberId_Fk, "", new { @class = "text-danger" })
+
+                            </div>
+                            @*<div class="col col-md-2" style="text-align:left;"><label class="form-control-label">Description</label></div>*@
+                            <div class="col-md-6" @*style="text-align:right;"*@>
+                                @Html.LabelFor(m => m.JDHeading, "Description")
+                                @Html.DropDownListFor(x => x.JobDescId_fk, ViewBag.allJD as SelectList, "--Select--", new { @class = "form-control dd" })
+                                @Html.ValidationMessageFor(a => a.JobDescId_fk, "", new { @class = "text-danger" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit" />
+                                <input type="submit" class="btn btn-primary" name="Submit" value="Submit" id="btnSubmit1" style="display:none;" />
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="myModalDelete">
+    <div class="modal-dialog modal-s">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="p-2 myModelHeader">
+                <h4 class="fw-bolder text-dark">Remove</h4>
+            </div>
+           
+            <!-- Modal body -->
+            <div class="modal-body">
+                <hr />
+                @using (Html.BeginForm("DeleteJD", "JDReport", FormMethod.Post, new { }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.JDTMMappingId_Pk, new { @class = "form-control", id = "DeleteId" })
+                    <div class="row" style="text-align:center;">
+                        <p style="text-align: center; color: red; padding-left: 125px;">Are you sure you want to delete?</p>
+                    </div>
+                    <hr />
+                    <div class=" text-center">
+                        <button type="submit" class="btn btn-save">Yes</button>
+                        <button type="button" class="btn btn-Close" data-dismiss="modal">No</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/Scripts/jquery-3.7.1.min.js")
+    @Scripts.Render("~/Scripts/jquery.validate.js")
+    @Scripts.Render("~/Scripts/jquery.validate.unobtrusive.js")
+    @Scripts.Render("~/Scripts/jquery.validate.min.js")
+    @Scripts.Render("~/Scripts/jquery.validate.unobtrusive.min.js")
+    <!-- Add Bootstrap JS here if not in layout -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>  <!-- Or your local path -->
+    <script>
+        $('#myModalDelete').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var id = button.data('id'); // Extract info from data-* attributes
+            $('#DeleteId').val(id);
+        });
+    </script>
+
+
+    @*<script>
+        $("#EmpStatus").change(function () {
+            // debugger;
+            // alert("Hi");
+            $('#EmpId').html("");
+            var items = '<option>Select</option>';
+            if ($('#EmpStatus').val() != "0" && $('#EmpStatus').val() != "" && $('#EmpStatus').val() != "Select") {
+
+                $.getJSON('/JDReport/BindState?CId=' + $('#EmpStatus').val(), function (data) {
+
+                    $.each(data, function (i, v) {
+
+                        items += "<option value='" + v.Value + "'>" + v.Text + "</option>";
+
+                    });
+                    $('#EmpId').html(items);
+                });
+            }
+            else {
+                $('#EmpId').html(items);
+
+            }
+        });
+    </script>*@
+
+
+    <script>
+        $("#EmpStatus").change(function () {
+            // debugger;
+            // alert("Hi");
+            $('#EmpId').html("");
+            var items = '<option>Select</option>';
+            if ($('#EmpStatus').val() != "0" && $('#EmpStatus').val() != "" && $('#EmpStatus').val() != "Select") {
+                // पैरामीटर को 'status' में बदलें (CId से)
+                $.getJSON('/JDReport/GetEmpIdList?status=' + $('#EmpStatus').val(), function (data) {
+                    $.each(data, function (i, v) {
+                        items += "<option value='" + v.Value + "'>" + v.Text + "</option>";
+                    });
+                    $('#EmpId').html(items);
+                });
+            } else {
+                $('#EmpId').html(items);
+            }
+        });
+        // पेज लोड पर अगर EmpStatus सेट है, तो change ट्रिगर करें
+        //$(document).ready(function () {
+        //    if ($('#EmpStatus').val() && $('#EmpStatus').val() != "Select") {
+        //        $('#EmpStatus').trigger('change');
+        //    }
+        //});
+    </script>
+
+
+
+
+    @*<script>
+        // Function to populate EmpId dropdown
+        function populateEmpId(options, selectedValue) {
+            var dropdown = $('#EmpId');
+            dropdown.empty();
+            dropdown.append('<option value="">--Select--</option>');
+            $.each(options, function(index, item) {
+                var isSelected = (item.Value === selectedValue) ? 'selected' : '';
+                dropdown.append('<option value="' + item.Value + '" ' + isSelected + '>' + item.Text + '</option>');
+            });
+        }
+
+        // Function to fetch EmpId list via AJAX
+        function fetchEmpIdList(status, selectedEmpId) {
+            $.ajax({
+                url: '@Url.Action("GetEmpIdList", "JDReport")', // Replace "YourControllerName" with actual controller name, e.g., "Home"
+                type: 'GET',
+                data: { status: status },
+                success: function(data) {
+                    populateEmpId(data, selectedEmpId);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching EmpId list:', error);
+                    // Optionally, show an alert or handle error
+                }
+            });
+        }
+
+        // On change of EmpStatus
+        $('#EmpStatus').change(function() {
+            var selectedStatus = $(this).val();
+            var selectedEmpId = $('#EmpId').val(); // Preserve current selection
+            if (selectedStatus) {
+                fetchEmpIdList(selectedStatus, selectedEmpId);
+            } else {
+                // If no status selected, clear EmpId
+                populateEmpId([], '');
+            }
+        });
+
+        // On document ready, load default (Active) list
+        $(document).ready(function() {
+            var initialStatus = $('#EmpStatus').val() || '1'; // Default to '1' (Active) if none selected
+            fetchEmpIdList(initialStatus, '@(Model.EmpId?.ToString() ?? "")'); // Pass initial EmpId if set
+        });
+        </script>*@
+}

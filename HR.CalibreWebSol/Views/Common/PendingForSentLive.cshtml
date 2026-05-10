@@ -1,0 +1,562 @@
+﻿@model HRModel.Common.TaskModel
+@{
+    ViewBag.Title = "PendingForSentLive";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+@Html.TextBox("LastVersionNoId", "", new { @style = "display:none" })
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>
+                    Pending for Proposed for Live
+                    @if (Model.IsPendingOutTime == 1)
+                    {
+                        @Html.Raw("&nbsp;&nbsp;&nbsp;&nbsp;<a href='/Attendance/UpdatePendingOutTime' style='color:blue;text-decoration:underline;'>Pending Outtime</a>")
+                    }
+                </h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12" style="padding-bottom:0px;">
+    <div class="card" style="padding-top:0px;">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("PendingForSentLive", "Common", FormMethod.Get, new { enctype = "multipart/form-data" }))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Module</label></div>
+                    <div class="col-md-2">
+                        <div class="input-group">
+                            @Html.DropDownListFor(x => x.ModuleId, null, "--Select--", new { @id = "ModuleId_U_S", @data_val = false, @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-4 centerdiv_500">
+                        <button name="Search" value="Search" type="submit" class="btn btn-primary btn">
+                            Search
+                        </button>
+                    </div>
+                    <div class="col-md-5 right" style="color:maroon; padding-bottom:5px;">
+                        Click on date to change the status
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection" style="padding-top:0px;">
+    <div class="content mt-3" style="padding-top:0px;">
+        @using (Html.BeginForm("PendingForLiveAcceptPost_Employee", "Common", FormMethod.Post, new { @id = "Form2", enctype = "multipart/form-data", }))
+        {
+            if (Model.TaskDataList != null && Model.TaskDataList.Count != 0)
+            {
+                @Html.HiddenFor(x => x.ModuleId, new { @id = "LblModuleId" })
+                <div class="animated fadeIn">
+                    @*<div class="row">
+                            <div class="col-md-12 right" style="color:maroon;">
+                                Click on date to change the status
+                            </div>
+                        </div>*@
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" style="font-size:13px">
+                                    <tr class="bg-warning">
+                                        <th style="vertical-align:middle;width:8%">
+                                            S.&nbsp;No.
+                                        </th>
+                                        <th style="vertical-align:middle;width:8%">
+                                            Task&nbsp;Id
+                                        </th>
+                                        <th style="vertical-align:middle;width:10%">
+                                            Date
+                                        </th>
+                                        <th style="vertical-align:middle;width:10%">
+                                            Module <hr /> Sub Module
+                                        </th>
+                                        <th>
+                                            Page Name
+                                        </th>
+                                        <th style="vertical-align:middle;width:32%">
+                                            Description of Work
+                                        </th>
+                                        <th style="vertical-align:middle;width:10%">
+                                            Date of Start <hr />Completion Date
+                                        </th>
+                                        @*<th style="vertical-align:middle;width:8%">
+                                                Status
+                                            </th>*@
+                                        <th style="vertical-align:middle;width:8%">
+                                            Expected Time
+                                        </th>
+                                        <th style="vertical-align:middle;width:20%">
+                                            Comment / Doc
+                                        </th>
+                                        <th style="vertical-align:middle;width:10%">
+                                            Select
+                                        </th>
+                                    </tr>
+                                    @{var Emplist = Model.TaskDataList.Select(x => new { x.EmpId, x.EmpName }).Distinct();}
+                                    @foreach (var item2 in Emplist)
+                                    {
+                                        <tr>
+                                            <td colspan="10" style="padding-left:50px;" class="bg-light Bold">
+                                                @item2.EmpName
+                                            </td>
+                                        </tr>
+                                        foreach (var item in Model.TaskDataList.Where(x => x.EmpId == item2.EmpId))
+                                        {
+                                            <tr>
+                                                <td class="Center" style="vertical-align:middle">
+
+                                                    @{ count = count + 1;}
+                                                    @count
+                                                    <div style="display:none">
+                                                        <span id="ExpectedTime_@count">@item.ExpectedTime</span>
+                                                    </div>
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle">
+                                                    @item.TaskId
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle">
+                                                    <a class="RemoveValidationErrorAdd" style="text-decoration:none;cursor:pointer;color:blue" onclick="UpdateStatus(@item.TaskId,'@item.LastVersion','@item.VersionUploadOn')">@item.WorkDate</a>
+                                                </td>
+                                                <td style="vertical-align:middle">
+                                                    @item.ModuleName<hr />@item.SubModuleName
+                                                </td>
+                                                @*<td style="vertical-align:middle">
+                                                        @item.SubModuleName
+                                                    </td>*@
+                                            <td>
+                                                @*@if (!string.IsNullOrEmpty(item.PageFile))
+        {
+            <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+        }
+        else
+        {
+            @item.PageName
+        }*@
+
+                                                @if (!string.IsNullOrEmpty(item.PageFile))
+                                                {
+                                                    <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+                                                }
+                                                else
+                                                {
+                                                    if (!string.IsNullOrEmpty(item.PageName))
+                                                    {
+                                                        @item.PageName
+                                                    }
+                                                    else if (!string.IsNullOrEmpty(item.PageNameDes))
+                                                    {
+                                                        @item.PageNameDes
+                                                        
+                                                    }
+                                                }
+                                            </td>
+                                                <td style="vertical-align:middle">
+                                                    @item.Description
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle">
+                                                    @item.StartDate<hr />@item.CompletionDate
+                                                </td>
+                                                @*<td class="Center" style="vertical-align:middle">
+                                                        @item.CompletionDate
+                                                    </td>*@
+                                                @*<td style="vertical-align:middle">
+                                                        @item.Status
+                                                    </td>*@
+                                                <td class="Center" style="vertical-align:middle">
+                                                    @item.ExpectedTime
+                                                </td>
+                                                <td>
+                                                    @if (@item.LastComment != "")
+                                                    {
+                                                        <span class="pull-left">@item.LastComment&nbsp;<br /></span>
+                                                        <a onclick="MoreComment(@item.TaskId,'@item.LastVersion')" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                                    }
+                                                    @if (item.DocumentLists.Count != 0)
+                                                    {
+                                                        <br />
+                                                        int FileCOunt = 0;
+                                                        foreach (var item1 in item.DocumentLists)
+                                                        {
+                                                            FileCOunt = FileCOunt + 1;
+                                                            <a href="@item1.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                            if (FileCOunt < item.DocumentLists.Count)
+                                                            {
+                                                                <span> | </span>
+                                                            }
+                                                        }
+                                                    }
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle">
+                                                    @Html.Hidden("TaskDataList[" + (count - 1) + "].TaskId", item.TaskId, new { })
+                                                    @Html.Hidden("TaskDataList[" + (count - 1) + "].EmpId", item.EmpId, new { })
+                                                    @Html.CheckBox("TaskDataList[" + (count - 1) + "].SelectRow", new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + (count - 1) })
+                                                </td>
+                                            </tr>
+                                                            }
+                                                        }
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.ModuleId != 0)
+                    {
+                        <div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-4" style="border:1px;border-color:black;">
+                                        <div class="col-md-4"><label for="text-input" class="form-control-label">Live Date</label></div>
+                                        <div class="col-md-4">
+                                            @Html.TextBox("ProposedDateForLive", "", new { @disabled = "disabled", @Value = DateTime.Now.ToString("dd/MM/yyyy"), @class = "form-control", @required = "", @placeholder = "ProposedDateForLive" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="col-md-4"><label for="text-input" class="form-control-label">Version No</label></div>
+                                        <div class="col-md-4">
+                                            @Html.TextBoxFor(x => x.VersionNoTotal, "", new { @placeholder = "Enter Version No", @class = "form-control OnlyDecimal", @required = "", @onkeyup = "return nospacetxt(event)", @oncopy = "return false", @oncut = "return false", @onpaste = "return false", @onDrop = "return false", @autocomplete = "off" })
+                                            <span>@Html.ValidationMessageFor(x => x.VersionNoTotal, "", new { @id = "VersionNoTotal_Err" })</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label id="LastVersionNo_Cheak" style="display:none;">@Model.TaskDataList[0].LastVersion</label>
+                                        <span>@Html.Raw("Last Version uploaded - " + Model.TaskDataList[0].LastVersion + " on " + Model.TaskDataList[0].VersionUploadOn)</span>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12" style="text-align:center;">
+                                    <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit_Checkbox" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="row">
+                                                                <div class="col-md-12 text-center">
+                                                                    No record found
+                                                                </div>
+                                                            </div>
+                                                            }
+                                                        }
+    </div>
+</div>
+
+
+
+<a data-target="#UpdateTask" data-toggle="modal" id="UpdateTaskId"></a>
+<div class="modal fade" id="UpdateTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Action on Task</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("PendingForSentLive", "Common", FormMethod.Post, new { @id = "Form1", enctype = "multipart/form-data", }))
+            {
+                @Html.HiddenFor(x => x.TaskId, new { @id = "TaskId_U" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Document</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.TaskDocument, null, new { @type = "file", @class = "form-control", @onchange = "return ValidateExtension()" })
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Live Date</label></div>
+                            <div class="col-md-4">
+                                @Html.TextBox("ProposedDateForLive", "", new { @disabled = "disabled", @Value = DateTime.Now.ToString("dd/MM/yyyy"), @class = "form-control", @required = "", @placeholder = "ProposedDateForLive" })
+                            </div>
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Version No</label></div>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(x => x.VersionNo, "", new { @placeholder = "Enter Version No", @class = "form-control OnlyDecimal", @required = "", @onkeyup = "return nospacetxt(event)", @oncopy = "return false", @oncut = "return false", @onpaste = "return false", @onDrop = "return false", @autocomplete = "off" })
+                                @Html.ValidationMessageFor(x => x.VersionNo, "", new { @id = "VersionNo_Err" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12"><span id="VerId"></span></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnUpdate">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="MoreCommentId">
+                    @Html.Partial("_MoreComment")
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/MyScript.js"></script>
+    <script>
+        function UpdateStatus(TaskId, LastVersion, VersionUploadOn) {
+            $("#TaskId_U").val(TaskId)
+            $("#VerId").text("Last Version uploaded - " + LastVersion + " on " + VersionUploadOn)
+            $("#LastVersionNoId").text(LastVersion)
+            $("#UpdateTaskId")[0].click();
+        }
+    </script>
+    <script>
+        function nospacetxt(x) {
+            if (x.keyCode == 32) {
+                alert("No Space Allowed In A Textbox ..!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script type="text/javascript">
+        function ValidateExtension() {
+            var allowedFiles = [".doc", ".docx", ".pdf", '.jpg', '.jpeg', 'JPEG', '.png', '.bmp', '.gif'];
+            var fileUpload = document.getElementById("Documet");
+            var regex = new RegExp("([a-zA-Z0-9\s_\\.\-:])+(" + allowedFiles.join('|') + ")$");
+            if (!regex.test(fileUpload.value.toLowerCase())) {
+                var msg = "Please upload files having extensions: <b>" + allowedFiles.join(', ') + " only.";
+                alert(msg)
+                $("#Documet").val("");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script>
+        var countDecimals = function (value) {
+            return value.toString().split(".").length;
+        }
+        $("#btnUpdate").click(function (e) {
+            if ($("#Form1").valid()) {
+                debugger;
+                var Check = "Ok"
+                if ($("#VersionNo").val().split(".").length != 3) {
+                    $("#VersionNo_Err").removeClass("field-validation-valid");
+                    $("#VersionNo_Err").addClass("field-validation-error");
+                    $("#VersionNo_Err").html("Version no is not valid");
+                    Check = "no";
+                }
+                else if ($("#VersionNo").val().split(".").length == 3) {
+                    if ($("#VersionNo").val().split(".")[2] == undefined) {
+                        $("#VersionNo_Err").removeClass("field-validation-valid");
+                        $("#VersionNo_Err").addClass("field-validation-error");
+                        $("#VersionNo_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if ($("#VersionNo").val().split(".")[2] == "") {
+                        $("#VersionNo_Err").removeClass("field-validation-valid");
+                        $("#VersionNo_Err").addClass("field-validation-error");
+                        $("#VersionNo_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if (parseInt($("#VersionNo").val().split(".")[1]) > 9) {
+                        $("#VersionNo_Err").removeClass("field-validation-valid");
+                        $("#VersionNo_Err").addClass("field-validation-error");
+                        $("#VersionNo_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if (parseInt($("#VersionNo").val().split(".")[2]) > 9) {
+                        $("#VersionNo_Err").removeClass("field-validation-valid");
+                        $("#VersionNo_Err").addClass("field-validation-error");
+                        $("#VersionNo_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else {
+                        var LastVersionNo = $("#LastVersionNoId").text();
+                        var Split_LastVersionNo = LastVersionNo.split(".");
+
+                        var F_LastVersionNo = "0"; var S_LastVersionNo = "0"; var T_LastVersionNo = "0";
+
+                        F_LastVersionNo = (Split_LastVersionNo[0] == undefined ? "0" : Split_LastVersionNo[0]);
+
+                        S_LastVersionNo = (Split_LastVersionNo[1] == undefined ? "0" : Split_LastVersionNo[1]);
+
+                        T_LastVersionNo = (Split_LastVersionNo[2] == undefined ? "0" : Split_LastVersionNo[2]);
+
+
+                        var LastVersionNoId = "";
+
+                        if (Split_LastVersionNo[2] == undefined) {
+                            if (parseInt(S_LastVersionNo) > 9) {
+                                T_LastVersionNo = S_LastVersionNo.charAt(1);
+                                S_LastVersionNo = S_LastVersionNo.charAt(0);
+                            }
+                            else {
+                                T_LastVersionNo = S_LastVersionNo;
+                                S_LastVersionNo = "0";
+                            }
+                        }
+
+                        LastVersionNoId = F_LastVersionNo + "." + S_LastVersionNo + "." + T_LastVersionNo;
+
+                        var VersionEnter = parseInt($("#VersionNo").val().replace(".", "").replace(".", ""))
+                        var Version = parseInt(LastVersionNoId.replace(".", "").replace(".", ""));
+                        if (VersionEnter <= Version) {
+                            $("#VersionNo_Err").removeClass("field-validation-valid");
+                            $("#VersionNo_Err").addClass("field-validation-error");
+                            $("#VersionNo_Err").html("Version no cant be less than or equal to current version");
+                            Check = "no";
+                            e.preventDefault();
+                        }
+                        if (Check == "no") {
+                            e.preventDefault();
+                        }
+                        else {
+                            return true;
+                        }
+                    }
+                }
+                e.preventDefault();
+            }
+        })
+    </script>
+    <script>
+        function MoreComment(WorkId) {
+            $(".loaderimgmain").show();
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId, function () {
+                $("#MoreCommentShowId")[0].click();
+                $(".loaderimgmain").hide();
+            });
+        }
+    </script>
+    <script>
+        var countDecimals = function (value) {
+            return value.toString().split(".").length;
+        }
+        $("#btnSubmit_Checkbox").click(function (e) {
+            if ($("#Form2").valid()) {
+                debugger;
+                var Check = "Ok"
+                if ($("#VersionNoTotal").val().split(".").length != 3) {
+                    $("#VersionNoTotal_Err").removeClass("field-validation-valid");
+                    $("#VersionNoTotal_Err").addClass("field-validation-error");
+                    $("#VersionNoTotal_Err").html("Version no is not valid");
+                    Check = "no";
+                }
+                else if ($("#VersionNoTotal").val().split(".").length == 3) {
+                    if ($("#VersionNoTotal").val().split(".")[2] == undefined) {
+                        $("#VersionNoTotal_Err").removeClass("field-validation-valid");
+                        $("#VersionNoTotal_Err").addClass("field-validation-error");
+                        $("#VersionNoTotal_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if ($("#VersionNoTotal").val().split(".")[2] == "") {
+                        $("#VersionNoTotal_Err").removeClass("field-validation-valid");
+                        $("#VersionNoTotal_Err").addClass("field-validation-error");
+                        $("#VersionNoTotal_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if (parseInt($("#VersionNoTotal").val().split(".")[1]) > 9) {
+                        $("#VersionNoTotal_Err").removeClass("field-validation-valid");
+                        $("#VersionNoTotal_Err").addClass("field-validation-error");
+                        $("#VersionNoTotal_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else if (parseInt($("#VersionNoTotal").val().split(".")[2]) > 9) {
+                        $("#VersionNoTotal_Err").removeClass("field-validation-valid");
+                        $("#VersionNoTotal_Err").addClass("field-validation-error");
+                        $("#VersionNoTotal_Err").html("Version no is not valid");
+                        Check = "no";
+                    }
+                    else {
+                        var LastVersionNo_Check = $("#LastVersionNo_Cheak").text();
+                        var Split_LastVersionNo = LastVersionNo_Check.split(".");
+
+                        var F_LastVersionNo_Check = "0"; var S_LastVersionNo_Check = "0"; var T_LastVersionNo_Check = "0";
+
+                        F_LastVersionNo_Check = (Split_LastVersionNo[0] == undefined ? "0" : Split_LastVersionNo[0]);
+
+                        S_LastVersionNo_Check = (Split_LastVersionNo[1] == undefined ? "0" : Split_LastVersionNo[1]);
+
+                        T_LastVersionNo_Check = (Split_LastVersionNo[2] == undefined ? "0" : Split_LastVersionNo[2]);
+
+
+                        var LastVersionNoId_check = "";
+
+                        if (Split_LastVersionNo[2] == undefined) {
+                            if (parseInt(S_LastVersionNo_Check) > 9) {
+                                T_LastVersionNo_Check = S_LastVersionNo_Check.charAt(1);
+                                S_LastVersionNo_Check = S_LastVersionNo_Check.charAt(0);
+                            }
+                            else {
+                                T_LastVersionNo_Check = S_LastVersionNo_Check;
+                                S_LastVersionNo_Check = "0";
+                            }
+                        }
+
+                        LastVersionNoId_check = F_LastVersionNo_Check + "." + S_LastVersionNo_Check + "." + T_LastVersionNo_Check;
+
+                        var VersionEnter_Check = parseInt($("#VersionNoTotal").val().replace(".", "").replace(".", ""))
+                        var Version_Check = parseInt(LastVersionNoId_check.replace(".", "").replace(".", ""));
+                        if (VersionEnter_Check <= Version_Check) {
+                            $("#VersionNoTotal_Err").removeClass("field-validation-valid");
+                            $("#VersionNoTotal_Err").addClass("field-validation-error");
+                            $("#VersionNoTotal_Err").html("Version no cant be less than or equal to current version");
+                            Check = "no";
+                            e.preventDefault();
+                        }
+                        if (Check == "no") {
+                            e.preventDefault();
+                        }
+                        else {
+                            return true;
+                        }
+                    }
+                }
+                e.preventDefault();
+            }
+        })
+    </script>
+    <script>
+        $('#btnSubmit_Checkbox').click(function (e) {
+            var check_Box = "No";
+
+            var checkboxes = document.getElementsByClassName('ChildMainThChkId');
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    if (checkboxes[i].checked == true) {
+                        if (checkboxes[i].value != "on") {
+                            check_Box = "Yes";
+                        }
+                    }
+                }
+            }
+            if (check_Box == "No") {
+                alert("Please select atleast one data");
+                e.preventDefault();
+            }
+        })
+    </script>
+}

@@ -1,0 +1,215 @@
+﻿
+@{
+    ViewBag.Title = "HolidayMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.Admin.MobileAppVersionTrackModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Mobile App Version Master</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FILTER SECTION -->
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("MobileAppVersionMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-md-3">
+                        <label class="form-control-label">Platform</label>
+                        @Html.DropDownListFor(x => x.PlayStore,
+                            new SelectList(new[]
+                            {
+                                new SelectListItem { Text = "Android", Value = "Android" },
+                                new SelectListItem { Text = "iOS", Value = "iOS" }
+                            }, "Value", "Text"),
+                            "--All--",
+                            new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-4 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            Search
+                        </button>
+
+                        <button type="button" class="btn btn-success"
+                                onclick="ClearVersionForm()"
+                                data-toggle="modal"
+                                data-target="#AddVersionModal">
+                            Add New
+                        </button>
+                    </div>
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- TABLE SECTION -->
+<div class="content mt-3">
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-info">@TempData["Msg"]</div>
+    }
+
+    @if (Model.VersionList != null && Model.VersionList.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <tr class="bg-warning">
+                    <th style="width:5%">S.No</th>
+                    <th>Platform</th>
+                    <th>Version</th>
+                    <th>Remarks</th>
+                    <th>Update Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                @{
+                    int i = 0;
+                }
+
+                @foreach (var item in Model.VersionList)
+                {
+                    i++;
+                    <tr>
+                        <td>@i</td>
+                        <td>@item.PlayStore</td>
+                        <td>@item.VersionNo</td>
+                        <td>@item.Remarks</td>
+                        <td>
+                            @(item.UpdateOn.HasValue
+                                ? item.UpdateOn.Value.ToString("dd/MM/yyyy hh:mm tt")
+                                : "")
+                        </td>
+                        <td>
+                            @(item.IsActive ? "Active" : "Inactive")
+                        </td>
+                        <td>
+                            <a style="cursor:pointer;color:blue"
+                               onclick="GetVersionDetail(@item.MA_VersionTrackId_Pk)">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="text-center">No record found</div>
+    }
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="AddVersionModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 id="versionModalTitle">Add Version</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            @using (Html.BeginForm("MobileAppVersionMaster", "Admin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(x => x.MA_VersionTrackId_Pk, new { id = "txtVersionId" })
+
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-4">Platform</div>
+                        <div class="col-md-8">
+                            @Html.DropDownListFor(x => x.PlayStore,
+                                new SelectList(new[]
+                                {
+                                    new SelectListItem { Text = "Android", Value = "Android" },
+                                    new SelectListItem { Text = "iOS", Value = "iOS" }
+                                }, "Value", "Text"),
+                                "--Select--",
+                                new { @class = "form-control", required = "required", id = "PlayStore" })
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-md-4">Version</div>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(x => x.VersionNo,
+                                new { @class = "form-control", type = "number", step = "0.01", id = "VersionNo" })
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-md-4">Remarks</div>
+                        <div class="col-md-8">
+                            @Html.TextAreaFor(x => x.Remarks,
+                                new { @class = "form-control", rows = 3, id = "Remarks" })
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-md-4">Status</div>
+                        <div class="col-md-8">
+                            @Html.DropDownListFor(x => x.IsActive,
+         Model.StatusList.Select(x => new System.Web.Mvc.SelectListItem
+         {
+             Text = x.Text,
+             Value = x.Value
+         }),
+         new { @class = "form-control", id = "IsActive" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function GetVersionDetail(id) {
+    $.get('@Url.Action("EditMobileAppVersion","Admin")', { id: id }, function (data) {
+
+        console.log(data);
+
+        $("#txtVersionId").val(data.MA_VersionTrackId_Pk);
+        $("#ddlPlatform").val(data.PlayStore);
+        $("#VersionNo").val(data.VersionNo);
+        $("#Remarks").val(data.Remarks);
+        $("#IsActive").val(data.IsActive ? "true" : "false");
+
+        $("#versionModalTitle").text("Edit Version");
+        $('#AddVersionModal').modal('show');
+    });
+}
+
+    function ClearVersionForm() {
+        $("#txtVersionId").val(0);
+        $("#PlayStore").val("");
+        $("#VersionNo").val("");
+        $("#Remarks").val("");
+        $("#IsActive").val("true");
+        $("#versionModalTitle").text("Add Version");
+    }
+</script>
+
+
+

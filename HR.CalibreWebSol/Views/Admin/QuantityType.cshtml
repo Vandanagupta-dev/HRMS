@@ -1,0 +1,199 @@
+﻿@{
+    ViewBag.Title = "QuantityType";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.QuantityTypeModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Quantity Type</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("QuantityType", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-0"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Quantity&nbsp;Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.QuantityType, "", new { @class = "form-control", @placeholder = "Type here to search" })
+                        </div>
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <button type="submit" class="btn btn-primary" name="BtnSearch" value="Search">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-info" data-toggle="modal" data-target="#AddQuantityType" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.QuantityTypelist != null && Model.QuantityTypelist.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center"style="width:5%;">S.&nbsp;No.</th>
+                                        <th class="Center"style="width:12%;">Quantity Type</th>
+                                        <th class="Center"style="width:7%;">Action</th>
+                                    </tr>                 
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.QuantityTypelist)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="Center">
+                                                @item.QuantityType
+                                            </td>
+                                            <td class="Center">
+                                                <a style="text-decoration:none;color:blue;" class="Pointer" onclick="EditData(@item.QuantityTypeId,'@item.QuantityType')">Edit</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div class="modal fade" id="AddQuantityType" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Quantity Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("AddUpdateQuantityType", "Admin", FormMethod.Post, new { @id = "form2" }))
+                {
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Quantity Type</label></div>
+                        <div class="col-12 col-md-6">
+                            @Html.TextBoxFor(m => m.QuantityType, "", new { @class = "form-control txt1", @id = "txtQtype", @placeholder = "Enter QuantityType." })
+                            @Html.ValidationMessage("QuantityType", "Please enter quantity type.", new { @id = "QuantityTypeMsg" })
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+<a data-toggle="modal" data-target="#EditQuantityType" id="EditQuantityTypeId"></a>
+<div class="modal fade" id="EditQuantityType" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Quantity Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("AddUpdateQuantityType", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {
+                    @Html.HiddenFor(m => m.QuantityTypeId)
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Quantity Type</label></div>
+                        <div class="col-12 col-md-6">
+                            @Html.TextBoxFor(m => m.QuantityType, "", new { @class = "form-control txt2", @id = "txtQuantityType", @placeholder = "Enter Quantity Type." })
+                            @Html.ValidationMessage("QuantityType", "Please enter quantity type.", new { @id = "Quantity1TypeMsg" })
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function EditData(Qid, qtype) {
+            $("#QuantityTypeId").val(Qid);
+            $("#txtQuantityType").val(qtype)
+            $("#EditQuantityTypeId")[0].click();
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#txt1').val("");
+            $('#txt2').val("");
+        })
+        $("#btnUpdate").click(function (e) {
+            if ($('#txtQuantityType').val() == "") {
+                $("#Quantity1TypeMsg").removeClass("field-validation-valid");
+                $("#Quantity1TypeMsg").addClass("field-validation-error");
+                $("#Quantity1TypeMsg").html("Please enter quantity type.");
+                e.preventDefault();
+            }
+        })
+        $("#btnAdd").click(function (e) {
+            if ($('#txtQtype').val() == "") {
+                $("#QuantityTypeMsg").removeClass("field-validation-valid");
+                $("#QuantityTypeMsg").addClass("field-validation-error");
+                $("#QuantityTypeMsg").html("Please enter quantity type.");
+                e.preventDefault();
+            }          
+        })
+    </script>
+}
+
+
+
+

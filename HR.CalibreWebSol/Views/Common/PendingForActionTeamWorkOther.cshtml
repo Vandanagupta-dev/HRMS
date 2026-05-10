@@ -1,0 +1,117 @@
+﻿@model HRModel.Common.TeamWorkModel
+@{
+    ViewBag.Title = "PendingForActionTeamWorkOther";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Team All Work Pending For Action </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Admin == 1)
+{
+    <div class="" style="text-align: end; padding-right: 40px; margin-bottom: -38px;">
+        <button onclick="location.href='@Url.Action("PendingForActionTeamWork", "Common")'" class="btn btn-primary" name="Action" value="admin">Back</button>
+    </div>
+}
+<div id="bodySection">
+    <div class="content mt-3">
+        @using (Html.BeginForm("PendingForActionTeamWorkOther", "Common", FormMethod.Post))
+        {
+            if (Model.TeamWorkList != null && Model.TeamWorkList.Count != 0)
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning" style="font-size:13px;">
+                                            <th style="width:5%">S. No.</th> 
+                                            <th style="width:10%"> Project  </th>
+                                            <th style="width:8%">  Submitter </th>
+                                            <th style="width:25%"> Description </th>
+                                            <th style="width:15%"> Link  </th>
+                                            <th style="width:10%"> File </th>
+                                            <th style="width:8%">  Status  </th>
+                                            <th style="width:25%"> Reply </th>
+                                            <th style="width:5%">  Action </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (int index = 0; index < Model.TeamWorkList.Count; index++)
+                                        {
+                                            <tr style="font-size:12px;">
+                                                <td class="text-center">@((index + 1))</td>
+                                                <td>@Model.TeamWorkList[index].ProjectName</td>
+                                                <td>@Model.TeamWorkList[index].Submitter</td>
+                                                <td>@Model.TeamWorkList[index].WorkDesc</td>
+                                                <td>@Model.TeamWorkList[index].LinkURL</td>
+                                                @*<td>@Model.TeamWorkList[index].Document</td>*@
+                                                <td style="text-align:center">
+                                                    @if (!string.IsNullOrEmpty(Model.TeamWorkList[index].Document))
+                                                    {
+                                                        <a href="@Url.Action("DownloadFile", "Common", new { fileName = Model.TeamWorkList[index].Document })" target="_blank" style="color: blue; text-align:center">
+                                                            @*@Model.TeamWorkList[index].Document*@
+                                                            Document
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span>No File</span>
+                                                    }
+                                                </td>
+
+                                                <td width="12%">
+                                                    @Html.DropDownListFor(m => m.TeamWorkList[index].WorkStatus, new SelectList(Model.TeamWorkList[index].WorkStatusSelectList, "Value", "Text", Model.TeamWorkList[index].WorkStatus.ToString()),
+                                                    "-- Select Status --", new { @class = "form-control" })
+                                                </td>
+
+                                                <td>
+                                                    @Html.TextBoxFor(m => m.TeamWorkList[index].Reply, new { @class = "form-control form-control-sm", maxlength = 200, autocomplete = "off" })
+                                                </td>
+
+                                                <td>
+                                                    @Html.HiddenFor(m => m.TeamWorkList[index].TeamWorkId_Pk)
+                                                    <button type="submit" name="saveIndex" value="@index" class="btn btn-success btn-sm">Save</button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+            else
+            {
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        No record found
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+
+
+
+
+
+
+

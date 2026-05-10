@@ -1,0 +1,366 @@
+﻿
+@{
+    ViewBag.Title = "BankDetail";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.ProfileInfo.BankModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Bank Detail</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("BankDetail", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form1" }))
+            {@Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateid" })
+                @Html.HiddenFor(m => m.EmpId, new { id = "txtEmpId" })
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Account No</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.AccountNo, "", new { @placeholder = "Enter Account No", @required = "", @class = "form-control OnlyNumber", @maxlength = "16", @minlength = "6" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">IFSC Code</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.IFSCCode, "", new { @placeholder = "Enter IFSC Code", @required = "", @class = "form-control", @maxlength = "20", @minlength = "11" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AccountNo, "Please Enter Account No.", new { @id = "AccountNo_msg" })</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.IFSCCode, "Please Enter IFSC Code", new { @id = "IFSCCode_msg" })</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Bank Name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.BankName, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Bank Name" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Document if any?</label></div>
+                        <div class="col-12 col-md-4">
+                            <input type="file" id="EduFile1" name="EduFile1" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.BankName, "Please Enter Bank Name", new { @id = "BankName_msg" })</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Bank Address</label></div>
+                        <div class="col-12 col-md-10">
+                            @Html.TextBoxFor(m => m.BankAddress, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Bank Address" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-10">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.BankAddress, "Please Enter Bank Address", new { @id = "BankAddress_msg" })</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Active From</label></div>
+                        @Html.HiddenFor(m => m.ActiveFrom_New)
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(model => model.ActiveFrom, new { @required = "", @placeholder = "dd/mm/yyyy", @class = "form-control" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Active To</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(model => model.ActiveTo, new {@placeholder = "dd/mm/yyyy", @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ActiveFrom, "Please Enter Date", new { @id = "ActiveFrom_msg" })</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(model => model.ActiveTo, "", new { @id = "ActiveTo_msg" })</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12" id="SaveRow">
+                        <div class="col col-md-12 Center">
+                            <input id="submit_btn" type="submit" class="btn btn-success" value="Save" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12" id="UpdateRow" style="display:none">
+                        <div class="col col-md-12 Center">
+                            <input id="btnCancel" type="button" class="btn btn-secondary" value="Cancel" />
+                            <input id="btnUpdate" type="submit" class="btn btn-success" value="Update" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.bankLists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S. No.</th>
+                                        <th class="Center" style="width:20%;">Bank Name</th>
+                                        <th class="Center" style="width:12%;">Account No.</th>
+                                        <th class="Center" style="width:8%;">IFSC Code</th>
+                                        <th class="Center" style="width:30%;">Address</th>
+                                        <th class="Center" style="width:8%;">Active From</th>
+                                        <th class="Center" style="width:7%;">Active To</th>
+                                        <th class="Center" style="width:7%;">Status</th>
+                                        <th class="Center" style="width:10%;">Document </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.bankLists)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                <a class="Pointer" style="color:blue;" onclick="UpdateIt('@item.EmpId','@item.UpdateId','@item.AccountNo','@item.IFSCCode','@item.BankName','@item.BankAddress','@item.ActiveFrom','@item.ActiveTo')">@item.BankName</a>
+
+                                            </td>
+                                            <td>
+                                                @item.AccountNo
+                                            </td>
+                                            <td>
+                                                @item.IFSCCode
+                                            </td>
+                                            <td>
+                                                @item.BankAddress
+                                            </td>
+                                            <td style="text-align:center;">
+                                                @item.ActiveFrom
+                                            </td>
+                                            <td style="text-align:center;">
+                                                @item.ActiveTo
+                                            </td>
+                                            <td style="text-align:center;">
+                                                @item.IsActive
+                                            </td>
+                                            <td class="Center">
+                                                @if (item.RefDocument != null)
+                                                {
+                                                    <a class="Pointer" style="color:blue;" href="@item.RefDocument" target="_blank">View</a>
+                                                }
+                                                else
+                                                {
+                                                    <a class="Pointer RemoveValidationErrorEdit" style="text-decoration:none;color:blue;" data-toggle="modal" data-target="#UploadDoc" onclick="UpdateFile(@item.UpdateId,@item.EmpId)">Upload</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+
+    </div>
+</div>
+<div class="modal fade" id="UploadDoc" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%">
+        @using (Html.BeginForm("UploadBankDoc", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form1" }))
+        {@Html.ValidationSummary(true)
+            
+            @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateidnew" })
+            @Html.HiddenFor(m => m.EmpId ,new { id = "EmpId1" })
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Upload Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Select File</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="EduFile" id="EduFile" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("EduFile", "Please Select File")</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $("#ActiveFrom").inputmask("dd/mm/yyyy");
+        $("#ActiveTo").inputmask("dd/mm/yyyy");
+    </script>
+    <script>
+        function UpdateFile(Id,EmpId)
+        {
+            $("#txtUpdateidnew").val(Id)
+            $("#EmpId1").val(EmpId)
+        }
+    </script>
+    <script>
+        function UpdateIt(EMpId, UpdateId, AccountNo, IFSCCode, BankName, BankAddress, ActiveFrom, ActiveTo) {
+            
+            $('#AccountNo').val(AccountNo);
+            $("#IFSCCode").val(IFSCCode);
+            $("#BankName").val(BankName);
+            $("#BankAddress").val(BankAddress);
+            $("#ActiveFrom").val(ActiveFrom);
+            $("#ActiveTo").val(ActiveTo);
+            $("#txtUpdateid").val(UpdateId);
+            $("#txtEmpId").val(EMpId);
+            $("#UpdateRow").show();
+            $("#SaveRow").hide();
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+        }
+    </script>
+    <script>
+        $("#btnCancel").click(function () {
+            $("#UpdateRow").hide();
+            $("#SaveRow").show();
+            $('#AccountNo').val("");
+            $("#IFSCCode").val("");
+            $("#BankName").val("");
+            $("#BankAddress").val("");
+            $("#ActiveFrom").val("");
+            $("#ActiveTo").val("");
+            $("#txtUpdateid").val(0);
+            $("#txtEmpId").val(0);
+        })
+    </script>
+    <script>
+        $("#submit_btn","#btnUpdate").click(function (e) {
+            debugger;
+            $("#ActiveTo_msg").text("");
+            var startdate = $("#ActiveFrom").val();
+            var enddate = $("#ActiveTo").val();
+            if ($('#ActiveTo').val() != "")
+            {
+                if (startdate > enddate) {
+                    $("#ActiveTo_msg").removeClass("field-validation-valid");
+                    $("#ActiveTo_msg").addClass("field-validation-error");
+                    $("#ActiveTo_msg").text("Active To Date must be greater than Active From date");
+                    e.preventDefault();
+                }
+                else {
+                    $("#ActiveTo_msg").removeClass("field-validation-valid");
+                }
+            }
+
+            var Olddate = $("#ActiveFrom_New").val();
+            var Newdate = $("#ActiveFrom").val();
+            if ($('#ActiveFrom').val() != "")
+            {
+                if (Olddate > Newdate) 
+                {
+                    $("#ActiveFrom_msg").removeClass("field-validation-valid");
+                    $("#ActiveFrom_msg").addClass("field-validation-error");
+                    $("#ActiveFrom_msg").text("Testing");
+                    e.preventDefault();
+                }
+                else 
+                {
+                    $("#ActiveFrom_msg").removeClass("field-validation-valid");
+                    $("#ActiveFrom_msg").addClass("field-validation-error");
+               
+                }
+            }
+        })
+    </script>
+    @*<script>
+            $("#btnUpdate").click(function (e) {
+                debugger;
+                $("#ActiveTo_msg").text("");
+                var startdate = $("#ActiveFrom").val();
+                var enddate = $("#ActiveTo").val();
+                if ($('#ActiveTo').val() != "")
+                {
+                     if (startdate > enddate) {
+                       $("#ActiveTo_msg").removeClass("field-validation-valid");
+                       $("#ActiveTo_msg").addClass("field-validation-error");
+                       $("#ActiveTo_msg").text("Active To Date must be greater than Active From date");
+                       e.preventDefault();
+                    }
+                    else {
+                    $("#ActiveTo_msg").removeClass("field-validation-valid");
+                   }
+                }
+
+                var Olddate = $("#ActiveFrom_New").val();
+                var Newdate = $("#ActiveFrom").val();
+                if ($('#ActiveFrom').val() != "")
+                {
+                    if (Olddate > Newdate) 
+                    {
+                        $("#ActiveFrom_msg").removeClass("field-validation-valid");
+                        $("#ActiveFrom_msg").addClass("field-validation-error");
+                        $("#ActiveFrom_msg").text("Testing");
+                        e.preventDefault();
+                    }
+                    else 
+                    {
+                        $("#ActiveFrom_msg").removeClass("field-validation-valid");
+                        $("#ActiveFrom_msg").addClass("field-validation-error");
+               
+                    }
+                }
+               
+            })
+    </script>*@
+}
+
+
+
+

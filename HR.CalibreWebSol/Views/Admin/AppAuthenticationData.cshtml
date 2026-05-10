@@ -1,0 +1,217 @@
+﻿@{
+    ViewBag.Title = "App Authentication Data";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.AppAuthenticationDataModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>App Authentication Data</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("AppAuthenticationData", "Admin", FormMethod.Get))
+            {   <div class="row">
+                <div class="col-lg-12">
+                    <div class="col col-md-2"><label class="form-control-label">App Name</label></div>
+                    <div class="col-12 col-md-3">
+                        @Html.DropDownListFor(m => m.AppId, null, "--All--", new { @data_val = "false", @class = "form-control", })
+                    </div>
+                    <div class="col col-md-2"><label class="form-control-label">Service Name</label></div>
+                    <div class="col-12 col-md-3">
+                        @Html.TextBoxFor(m => m.ServiceName, "", new { @data_val = "false", @class = "form-control", @placeholder = "Enter Service Name to Search" })
+                    </div>
+                    <div class="col col-md-1 centerdiv_500">
+                        <button type="submit" class="btn btn-sm btn-primary" name="Search" value="Search">Search</button>
+                    </div>
+                    <div class="col-12 col-md-1 centerdiv_500">
+                        <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#AddData">Add New</button>
+                        
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.AppAuthenticationDataList != null && Model.AppAuthenticationDataList.Count != 0)
+        {
+            <div class="row">
+                <div class="col-md-12 right" style="color:maroon;">
+                    Login Id and password will auto generate
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:20%;">App Name</th>
+                                        <th class="Center" style="width:20%;">Service Name</th>
+                                        <th class="Center" style="width:20%;">Login Id</th>
+                                        <th class="Center" style="width:30%;">Password</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.AppAuthenticationDataList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.AppName
+
+                                            </td>
+                                            <td>
+                                                @item.ServiceName
+                                            </td>
+                                            <td>
+                                                @item.AppLoginId
+                                            </td>
+                                            <td class="Center">
+                                                <a class="Pointer" style="text-decoration:none;color:blue;" onclick="Edit(@item.Id)">@item.AppPassword</a>
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Service</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("AppAuthenticationData", "Admin", FormMethod.Post))
+                {@Html.ValidationSummary(true)
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">App Name</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.AppId_N, null, "--Select--", new { @class = "form-control", @required = "", })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Service Name</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(x => x.ServiceName, "", new { @class = "form-control", @required = "", @placeholder = "Enter Service Name" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AppId_N, "Please Select App Name")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ServiceName, "Please Enter Service Name")</small>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col col-md-12 Center">
+                                    <input id="save" type="submit" class="btn btn-success" value="Save" />
+
+                                </div>
+                            </div>
+                        </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ShowPassword" id="ShowPasswordId"></a>
+<div class="modal fade" id="ShowPassword" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">App Password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-md-12 Center">
+                        Password - <span id="PassId"></span>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="modal-footer">
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        function Edit(Id) {
+            $.getJSON('/Admin/GetAppPassword?Id=' + Id, function (data) {
+                $("#PassId").text(data);
+                $("#ShowPasswordId")[0].click();
+            })
+        }
+
+    </script>
+
+}
+
+
+
+

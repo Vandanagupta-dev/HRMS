@@ -1,0 +1,390 @@
+﻿
+@{
+    ViewBag.Title = "AttendanceStatusByRM";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@{ int sno = 0;}
+@model HRModel.AttReportModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Mark your Team Attendance</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @Html.TextBox("TodayDate", "", new { @Value = DateTime.Now.ToString("dd/MM/yyyy"), @style = "display:none" })
+            @using (Html.BeginForm("AttendanceStatusByRM", "Attendance", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"><label class="form-control-label">User Name</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        @if (Model.IsAdmin == 1)
+                        {
+                            <div class="col col-md-1"><label class="form-control-label">Reporting</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(x => x.ReportingManagerEmpId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                            </div>
+                        }
+                        <div class="col col-md-1"><label class="form-control-label">From Date</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(m => m.WrkDate, "", new { @data_val = "fasle", @id = "sWrkDate", @class = "form-control tt", @placeholder = "dd/mm/yyyy", @style = "background-color:white" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">To Date</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(m => m.WrkDate1, "", new { @data_val = "fasle", @id = "sWrkDate1", @class = "form-control tt", @placeholder = "dd/mm/yyyy", @style = "background-color:white" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-3">
+
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-2">
+                            @Html.ValidationMessageFor(m => m.WrkDate, "", new { @id = "WrkDate_Err" })
+                        </div>
+                        <div class="col col-md-1"></div>
+                        <div class="col-12 col-md-2">
+                            @Html.ValidationMessageFor(m => m.WrkDate1, "", new { @id = "WrkDate_Err1" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-12 Center">
+                            <button value="Search" class="btn btn-primary" id="searchOrder" name="attUpdate" type="submit">Search</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @using (Html.BeginForm("AttendanceStatusByRM", "Attendance", FormMethod.Post))
+        {
+            if (Model.AttendanceReportList.Count != 0 && Model.AttendanceReportList[0].EmpName != null && Model.AttendanceReportList[0].EmpName != "")
+            {
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="DataTableId" class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning">
+                                            <th style="width:5%"> S.No.</th>
+                                            <th style="width:15%">Emp. Code</th>
+                                            @if (Model.IsAdmin == 1)
+                                            {
+                                                <th style="width:30%"> Name</th>
+                                                <th style="width:30%"> Reporting Manager</th>
+                                            }
+                                            else
+                                            {
+                                                <th style="width:60%"> Name</th>
+                                            }
+                                            <th style="width:10%"> Date</th>
+                                            <th style="width:10%;" class="Th_Item_E">
+                                                Select All <input id="ChildMainThChkId" type="checkbox" onchange="ChildcheckAll(this)" name="chk[]" />
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.AttendanceReportList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                    {
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[item.Index - 1].WrkDate, new { @value = Model.AttendanceReportList[item.Index - 1].WrkDate })
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[item.Index - 1].EmpId, new { @value = Model.AttendanceReportList[item.Index - 1].EmpId })
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[item.Index - 1].AttStatus, new { @value = Model.AttendanceReportList[item.Index - 1].AttStatus })
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[item.Index - 1].Efficiency, new { @value = Model.AttendanceReportList[item.Index - 1].Efficiency })
+                                            @Html.HiddenFor(x => Model.AttendanceReportList[item.Index - 1].SystemStatus, new { @value = Model.AttendanceReportList[item.Index - 1].SystemStatus })
+
+                                            <tr>
+                                                <td class="Center" style="vertical-align:middle;">@item.Index</td>
+                                                <td class="left" style="vertical-align:middle;">
+                                                    @Html.Raw(item.Data.EmpCode)
+                                                </td>
+                                                @if (Model.IsAdmin == 1)
+                                                {
+                                                    <td class="left" style="vertical-align:middle;">
+                                                        @Html.Raw(item.Data.EmpName)
+                                                    </td>
+                                                    <td class="left" style="vertical-align:middle;">
+                                                        @Html.Raw(item.Data.ReportingManagerEmpName)
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td class="left" style="vertical-align:middle;">
+                                                        @Html.Raw(item.Data.EmpName)
+                                                    </td>
+                                                }
+                                                <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.WrkDate)</td>
+                                                <td class="Center">
+                                                    @if (@item.Data.RMStatus == null)
+                                                    {
+                                                        @Html.CheckBoxFor(x => Model.AttendanceReportList[item.Index - 1].UserStatus, new { @class = "ChildMainThChkId", @id = "ChkBoxID_" + (@item.Index - 1), @onchange = "ChildSingleCheck(this)" })
+                                                    }
+                                                    else
+                                                    {
+                                                        @item.Data.RMStatus
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-body card-block">
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-2"><label class="form-control-label">Action</label></div>
+                                        <div class="col-12 col-md-3">
+                                            @Html.DropDownListFor(m => m.SelectedStatusByRM, null, "--Select--", new { @required = "", @class = "form-control" })
+                                        </div>
+                                        <div class="col col-md-2"><label class="form-control-label">Location</label></div>
+                                        <div class="col-12 col-md-5">
+                                            @Html.DropDownListFor(x => x.LocationId, null, "--Select--", new { @class = "form-control", @required = "" })
+                                        </div>
+
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-2"></div>
+                                        <div class="col-12 col-md-3">
+                                            @Html.ValidationMessageFor(m => m.SelectedStatusByRM, "Please Select Action")
+                                        </div>
+                                        <div class="col col-md-2"></div>
+                                        <div class="col-12 col-md-5">
+                                            @Html.ValidationMessageFor(m => m.LocationId, "Please Select Location")
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-12 Center">
+                                            <button type="submit" class="btn btn-primary" name="cmd" style="margin-bottom:20px">Update</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            else
+            {
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        No record found
+                    </div>
+                </div>
+            }
+
+        }
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $("#sWrkDate").inputmask("dd/mm/yyyy");
+        $("#sWrkDate1").inputmask("dd/mm/yyyy");
+        $("#TodayDate").inputmask("dd/mm/yyyy");
+    </script>
+    <script>
+        function checkAll(ele) {
+            var checkboxes = document.getElementsByClassName('innercheckbox');
+            if (ele.checked) {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = true;
+                    }
+                }
+            } else {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    console.log(i)
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = false;
+                    }
+                }
+            }
+        }
+
+        function ChildcheckAll(ele) {
+            if (ele.checked) {
+                $(".ChildMainThChkId").prop('checked', true)
+            }
+            else {
+                $(".ChildMainThChkId").prop('checked', false)
+            }
+        }
+        function ChildSingleCheck(ele) {
+            var TableRowCount = $('#DataTableId tbody').find("tr").length;
+            var Count = TableRowCount - 1;
+            var Count1 = 0;
+            for (var i = 0; i < Count; i++) {
+                if ($("#ChkBoxID_" + i).is(':checked')) {
+                    Count1 += 1;
+                }
+            }
+            if (Count1 != (TableRowCount - 1)) {
+                $("#ChildMainThChkId").prop('checked', false)
+            }
+            if (Count1 == (TableRowCount - 1)) {
+                $("#ChildMainThChkId").prop('checked', true)
+            }
+        }
+        function AllCheck(countid) {
+
+            var SkillId = countid == "" ? 0 : parseInt(countid)
+            if ($("#AllCheckBox").is(':checked')) {
+                var CheckCount = $("input:checkbox").size()
+                if (CheckCount == 1) {
+                    $("#AllCheckBox").attr('checked', false)
+                }
+                else {
+                    $("input:checkbox").attr('checked', true)
+                    for (var i = 0; i <= SkillId; i++) {
+                        $("#Item_E_" + i + "_Check").attr('checked', true)
+                    }
+
+                }
+            }
+            else {
+                $("input:checkbox").attr('checked', false)
+
+            }
+        }
+        function CheckboxClicked(Id) {
+            var TableRowCount = $('#MBList_Table_Id tbody').find("tr").length;
+            var AllChecked = "";
+
+            if ($("#Item_E_" + Id + "_Check").is(':checked')) {
+                $("#Item_E_" + Id + "_Check").attr('checked', true)
+            }
+            else {
+                AllChecked = "No";
+                $("#Item_E_" + Id + "_Check").attr('checked', false)
+            }
+            if (AllChecked == "Yes") {
+                $("#AllCheckBox").attr('checked', true)
+            }
+            else {
+                $("#AllCheckBox").attr('checked', false)
+            }
+
+        }
+    </script>
+    <script>
+        function isFutureDate(idate) {
+            var today = new Date().getTime(),
+                idate = idate.split("/");
+
+            idate = new Date(idate[2], idate[1] - 1, idate[0]).getTime();
+            return (today - idate) < 0 ? true : false;
+        }
+
+        $("#search").click(function (e) {
+            $("#FromDatemsg").text("");
+            if ($("#FromDate").val() != "") {
+                if (isFutureDate($("#FromDate").val())) {
+                    $("#FromDatemsg").text("Future Date not Allowed");
+                    $("#FromDatemsg").removeClass("field-validation-valid");
+                    $("#FromDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#FromDatemsg").removeClass("field-validation-valid");
+                $("#FromDatemsg").addClass("field-validation-error");
+                $("#FromDatemsg").text("Please enter Date");
+            }
+        })
+        $("#search").click(function (e) {
+            $("#ToDatemsg").text("");
+            var startdate = $("#ToDate").val();
+            var enddate = $("#ToDate").val();
+            if (startdate > enddate) {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("To Date must be greater than start date");
+                e.preventDefault();
+            }
+            if ($("#ToDate").val() != "") {
+                if (isFutureDate($("#ToDate").val())) {
+                    $("#ToDatemsg").text("Future Date not Allowed");
+                    $("#ToDatemsg").removeClass("field-validation-valid");
+                    $("#ToDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("Please enter Date");
+            }
+        })
+
+    </script>
+    <script>
+        $("#searchOrder").click(function (e) {
+            var TodayDate = new Date($('#TodayDate').val().split("/")[2], $('#TodayDate').val().split("/")[1] - 1, $('#TodayDate').val().split("/")[0]);
+            var EnterDate = new Date($('#sWrkDate').val().split("/")[2], $('#sWrkDate').val().split("/")[1] - 1, $('#sWrkDate').val().split("/")[0]);
+            var EnterDate1 = new Date($('#sWrkDate1').val().split("/")[2], $('#sWrkDate1').val().split("/")[1] - 1, $('#sWrkDate1').val().split("/")[0]);
+            if (EnterDate > TodayDate) {
+                $("#WrkDate_Err").removeClass("field-validation-valid");
+                $("#WrkDate_Err").addClass("field-validation-error");
+                $("#WrkDate_Err").text("Future date  not allowed");
+                e.preventDefault();
+            }
+            else {
+
+            }
+            if (EnterDate > EnterDate1) {
+                $("#WrkDate_Err1").removeClass("field-validation-valid");
+                $("#WrkDate_Err1").addClass("field-validation-error");
+                $("#WrkDate_Err1").text("From date cannot be greater than from To date");
+                e.preventDefault();
+            }
+            else {
+
+            }
+
+        })
+    </script>    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

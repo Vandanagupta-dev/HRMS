@@ -1,0 +1,213 @@
+﻿
+@{
+    ViewBag.Title = "EmpCodeApproval";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.Admin.AddUserModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Generate User Code</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("EmpCodeApproval", "Admin", FormMethod.Get))
+            {   <div class="row">
+                <div class="col-lg-12">
+                    <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                    <div class="col-12 col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                    </div>
+                    <div class="col col-md-2"><label class="form-control-label">Status</label></div>
+                    <div class="col-12 col-md-3">
+                        @Html.DropDownListFor(x => x.ApprovedId, null, new { @class = "form-control", @data_val = false })
+                    </div>
+                    <div class="col col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                    </div>
+
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.UserLists != null && Model.UserLists.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="DataTableId" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:35%;">User Name</th>
+                                        <th class="Center" style="width:10%;">Mobile No.</th>
+                                        <th class="Center" style="width:15%;">Email Id</th>
+                                        <th class="Center" style="width:10%;">User Type</th>
+                                        <th class="Center" style="width:10%;">Joining Date</th>
+                                        <th class="Center" style="width:8%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int j = 0; j < Model.UserLists.Count; j++)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.UserLists[j].EmpName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.UserLists[j].MobileNo)
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(Model.UserLists[j].OfficialEmailId))
+                                                {
+                                                    @Html.DisplayFor(modelItem => modelItem.UserLists[j].OfficialEmailId)
+                                                }
+                                                else if (!string.IsNullOrEmpty(Model.UserLists[j].PersonalEmailId))
+                                                {
+                                                    @Html.DisplayFor(modelItem => modelItem.UserLists[j].PersonalEmailId)
+                                                }
+                                                else if (!string.IsNullOrEmpty(Model.UserLists[j].AlternateEmailId))
+                                                {
+                                                    @Html.DisplayFor(modelItem => modelItem.UserLists[j].AlternateEmailId)
+                                                }                                                
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.UserLists[j].UserTypeName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.UserLists[j].JoiningDate)
+                                            </td>
+                                            <td class="Center">
+                                                @if (string.IsNullOrEmpty(Model.UserLists[j].EmpCode))
+                                                {
+                                                    <a class="Pointer RemoveValidationErrorEdit linkAbutton" onclick="UpdateEmp(@Model.UserLists[j].EmpId,'@Model.UserLists[j].JoiningDate')">Approve</a>
+                                                }
+
+                                            </td>
+
+                                        </tr>
+                                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        @Html.Partial("_NorecordAlertlPartial")
+                                                    }
+    </div>
+</div>
+
+
+
+<a data-toggle="modal" data-target="#UpdateUser" id="UpdateUserId"></a>
+<div class="modal fade" id="UpdateUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("EmpCodeApproval", "Admin", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form3" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.EmpIdUpdate)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Update User</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Role Name</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.RoleId, null, "--Select--", new { @required = "", @class = "form-control" })
+                                
+                            </div>
+                            <div class="col col-md-2"> Date of Joining</div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.DOJ, "", new { @required = "", @class = "form-control", @placeholder = "dd/mm/yyyy", @id = "DOJ_E" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.RoleId, "Please select role")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DOJ, "Please enter date of joining")</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            
+                            <div class="col-12 col-md-12 Center">
+                                <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                            </div>
+                            
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#DOJ_E").inputmask("dd/mm/yyyy");
+        });
+</script>
+    <script>
+        function UpdateEmp(EmpId, JoiningDate) {
+            $("#EmpIdUpdate").val(EmpId);
+            $("#DOJ_E").val(JoiningDate);
+            $("#UpdateUserId")[0].click();
+        }
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

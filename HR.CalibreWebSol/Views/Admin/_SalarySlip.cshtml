@@ -1,0 +1,485 @@
+﻿@model HR.DataBase.Sp_SearchbyJoiningDateAndRelievingDate_Result
+@using System.Globalization;
+@{CultureInfo cultureInfo = new CultureInfo("hi-IN");}
+<div id="PrintDataDiv">
+    <div>
+        <table style="width:100%;" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="text-align:left;width:25%;">
+                    <img src="@Request.Url.Scheme://@Request.Url.Authority/images/calibrelogo.png" style="width:110px;height:100px;" alt="Calibre Websol" />
+                </td>
+                <td style="text-align:right;width:75%;vertical-align: bottom;">
+                    <div class="calibre2">
+                        <span class="calibre3">Calibre Websol Pvt. Ltd. </span><br />
+                        <span class="calibre4">www.calibrewebsol.com</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <hr class="hr_New" />
+
+        <br />
+        <div class="Salary">
+            Salary Slip
+        </div>
+        <div class="clear">
+            <br /><br />
+        </div>
+        <table style="width:100%;" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="width:30%;border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Name
+                </td>
+                <td style="width:20%;border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    @Model.EmpName
+                </td>
+                <td style="width:30%;border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Emp ID
+                </td>
+                <td style="width:20%;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @Model.EmpCode
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Designation
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    @Model.Designation
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    PAN
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @Model.PanNo
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Bank Name
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    @Model.BankName
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Bank Account No
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @Model.AccountNo
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    Month
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    @Model.MonthYear
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    Payable Days
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-bottom: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @Model.PayableDays
+                </td>
+            </tr>
+        </table>
+        <div class="clear">
+            <br /><br />
+        </div>
+        <table style="width:100%;" cellpadding="0" cellspacing="0">
+            <tr>
+                <td colspan="2" style="width:45%;text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;text-align:center;">
+                    <b>Earning</b>
+                </td>
+                <td style="width:10%;">
+                    &nbsp;
+                </td>
+                <td colspan="2" style="width:45%;text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;text-align:center;">
+                    <b>Deduction</b>
+                </td>
+            </tr>
+            <tr>
+                <td style="width:35%;border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Basic
+                </td>
+                <td style="width:10%;text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.Basic) != 0)
+                    {
+                        @Html.Raw(Model.Basic.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td style="width:10%;">
+                    &nbsp;
+                </td>
+                <td style="width:35%;border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Income Tax
+                </td>
+                <td style="width:10%;text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.TDS) != 0)
+                    {
+                        @Html.Raw(Model.TDS.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    House Rent Allowance
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.HRA) != 0)
+                    {
+                        @Html.Raw(Model.HRA.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Employee Provident Fund (EPF)
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.EmpPF) != 0)
+                    {
+                        @Html.Raw(Model.EmpPF.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Fixed Dearness Allowance
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.DA) != 0)
+                    {
+                        @Html.Raw(Model.DA.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Employee State Insurance (ESIC)
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.EmpESIC) != 0)
+                    {
+                        @Html.Raw(Model.EmpESIC.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Additional Allowance
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.AdditionalAllowance) != 0)
+                    {
+                        @Html.Raw(Model.AdditionalAllowance.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(@Model.Advance) != 0)
+                    {
+                        @Html.Raw("Advance")
+                    }
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(@Model.Advance) != 0)
+                    {
+                        @Html.Raw(Model.Advance.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Medical Reimbursement
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.Medical) != 0)
+                    {
+                        @Html.Raw(Model.Medical.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(@Model.Other) != 0)
+                    {
+                        @Html.Raw("Other")
+                    }
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(@Model.Other) != 0)
+                    {
+                        @Html.Raw(Model.Other.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Conveyance
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.Conveyance) != 0)
+                    {
+                        @Html.Raw(Model.Conveyance.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Food Allowance
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.FoodAllowance) != 0)
+                    {
+                        @Html.Raw(Model.FoodAllowance.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Monthly Performance Incentive
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.MonthlyIncentive) != 0)
+                    {
+                        @Html.Raw(Model.MonthlyIncentive.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Night Shift Allowance
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.NightShiftAllowance) != 0)
+                    {
+                        @Html.Raw(Model.NightShiftAllowance.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    Bonus
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    @if (Convert.ToDecimal(Model.Bonus) != 0)
+                    {
+                        @Html.Raw(Model.Bonus.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                    }
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;padding:5px;">
+                    &nbsp;
+                </td>
+            </tr>
+            <tr>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    <b>Total</b>
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    <b>
+                        @if (Convert.ToDecimal(Model.Total) != 0)
+                        {
+                            @Html.Raw(Model.Total.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                        }
+                    </b>
+                </td>
+                <td>
+                    &nbsp;
+                </td>
+                <td style="border-left: 1px solid #101010;border-top: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    <b>Total</b>
+                </td>
+                <td style="text-align:right;border-left: 1px solid #101010;border-top: 1px solid #101010;border-right: 1px solid #101010;border-bottom: 1px solid #101010;padding:5px;">
+                    <b>
+                        @if (Convert.ToDecimal(Model.DeductionsTotal) != 0)
+                        {
+                            @Html.Raw(Model.DeductionsTotal.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                        }
+                    </b>
+                </td>
+            </tr>
+
+        </table>
+        <div class="clear">
+            <br /><br />
+        </div>
+        <div class="amount">
+            <div class="Payable" style="">
+                Payable Amount: ₹
+                @if (Convert.ToDecimal(Model.NetPayment) != 0)
+                {
+                    @Html.Raw(Model.NetPayment.Value.ToString("C", cultureInfo).Replace("₹", "").Replace(".00", "").Trim())
+                } /- (@Model.PayableAmount_Rupees)
+            </div>
+        </div>
+
+        <div class="clear">
+            <br /><br /><br /><br /><br />
+        </div>
+
+        <div class="This">
+            This is a computer generated statement. Hence no signature required
+        </div>
+        <div class="clear">
+            <br /><br /><br /><br /><br /><br /><br />
+        </div>
+        <div class="move">
+            Let's move together
+        </div>
+        <hr class="hr_New" />
+        <div class="regd">
+            <p class="regd1">Regd Office: S-528, Near-Gas Godown, School Block, Shakarpur, Delhi - 110092, INDIA</p>
+            <p class="regd1">Corp Office: S-521, Near Mother Dairy Booth, School Block, Shakarpur, Delhi - 110092, INDIA</p>
+            <!--<p class="regd1">Tel. No: +91-11-22481501 Corporate Identity No: U72200DL2012PTC230040</p>-->
+            <p class="regd1">Corporate Identity No: U72200DL2012PTC230040</p>
+        </div>
+
+    </div>
+    <style>
+        body {
+            margin-top: 0px;
+        }
+
+        .calibre2 {
+            font-family: Monotype Corsiva;
+            color: #228B22;
+        }
+
+        .calibre3 {
+            font-size: 30px;
+            color: #228B22;
+            font-weight: bold;
+        }
+
+        .calibre4 {
+            font-size: 25px;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        .hr {
+            color: #8B0000:;
+        }
+
+        .hr_New {
+            width: 100%;
+            background-color: #8b0000;
+            border: 0;
+            border-top: 1px solid rgba(0,0,0,.1);
+        }
+
+        .Salary {
+            width: 100%;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+            /*text-decoration: underline;
+        text-underline-position: under;*/
+        }
+
+        .amount {
+            width: 100%;
+        }
+
+        .amount1 {
+            width: 10%;
+            float: left;
+        }
+
+        .Payable {
+            width: 90%;
+            float: left;
+            font-size: 19px;
+            font-weight: 500;
+        }
+
+        .Nine {
+            text-decoration-line: underline;
+            text-decoration-style: double;
+            text-decoration-color: blue;
+        }
+
+        .This {
+            width: 100%;
+            text-align: center;
+            font-size: 19px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+
+        .move {
+            width: 100%;
+            text-align: center;
+            font-family: Monotype Corsiva;
+            font-size: 24px;
+            font-weight: bold;
+            color: #00008B;
+        }
+
+        .regd {
+            width: 100%;
+            text-align: center;
+            /*font-family:Times New Roman;*/
+        }
+
+        .regd1 {
+            line-height: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            font-family: Times New Roman;
+            font-style: italic;
+        }
+    </style>
+</div>

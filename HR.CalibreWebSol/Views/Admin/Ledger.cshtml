@@ -1,0 +1,155 @@
+﻿@model HRModel.Admin.AmountLagerWithfinancialyearModel
+@{
+    ViewBag.Title = "Ledger";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";   
+}
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Ledger</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("Ledger", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Fin&nbsp;Year</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchFinYear, null, new { @required = "", @class = "form-control", id = "FinYearSearch" })
+                    </div>                   
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Team&nbsp;Member</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.SearchEmployee, null, "--Select One--", new {data_val = false, @class = "form-control" , @required = "" })                      
+                    </div>
+                    <div class="col-md-2 centerdiv_500">
+                        <button type="submit" class="btn  btn-primary" name="BtnSearch" value="Search" id="BtnSearchNewId">
+                            Search
+                        </button>                                            
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.AmountLagerWithfinancialyearList != null && Model.AmountLagerWithfinancialyearList.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div style="color:red;text-align:right;border-radius:4px;width:100%;">
+                            <span>Amount in Rs.</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th style="">S. No.</th>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>Balance</th>                                       
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.AmountLagerWithfinancialyearList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="Center">
+                                                @item.dates                                              
+                                            </td>
+                                            <td  class="left">
+                                                @if (!string.IsNullOrEmpty(item.FileName))
+                                                {
+                                                    <a href="@item.FileName" target="_blank" style="color:blue;">@Html.Raw(item.details)</a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw(item.details)
+                                                }
+                                            </td>
+                                            <td class="Center">                                           
+                                                @if (Convert.ToDecimal(item.debit) != 0)
+                                                {
+                                                    @Html.Raw(item.debit.ToString().Replace(".00", ""))
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("")
+                                                }                                                                                          
+                                            </td>
+                                            <td class="Center">
+                                                @if(Convert.ToDecimal(item.credit)!=0)
+                                                {
+                                                    @Html.Raw(item.credit.ToString().Replace(".00",""))
+                                                }
+                                                else
+                                                {
+                                                @Html.Raw("")
+                                                }                                              
+                                           </td>
+                                            <td class="Center">
+                                                @if(Convert.ToDecimal(item.balances)!=0)
+                                                {
+                                                    @Html.Raw(item.balances.ToString().Replace(".00",""))
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("")
+                                                }
+                                            </td>
+                                        </tr>
+                                                    }
+                                    <tr class="bg-Active">
+                                        <td colspan="3" class="Center"><b>Total</b></td>
+                                        <td class="Center">@Model.AmountLagerWithfinancialyearList.Sum(x => x.debit).ToString().Replace(".00", "")</td>
+                                        <td class="Center">@Model.AmountLagerWithfinancialyearList.Sum(x => x.credit).ToString().Replace(".00", "")</td>
+                                        <td></td>                                                                                                                   
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+
+    </div>
+</div>
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+<script>   
+    $("#FinYearSearch").change(function () {
+        $.getJSON('/Admin/GetWagesRegisterEmployeeNew?FinYear=' + $("#FinYearSearch").val(), function (data) {
+            var items = '<option value="0">--All--</option>';
+            $.each(data, function (i, result) {
+                items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+            });
+            $('#SearchEmployee').html("");
+            $('#SearchEmployee').html(items);
+        })
+    });
+ </script>
+}

@@ -1,0 +1,193 @@
+﻿@model HRModel.GSTR.GSTRUploadModel
+@{
+    ViewBag.Title = "GSTRTDSReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>GSTR 2 - TDS Report</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" id="Autoheight1">
+            <main class="container clear" style="max-width:unset!important;">
+                <div style="margin:auto; border:1px solid gray; padding:5px;">
+                    @using (Html.BeginForm("GSTRTDSReport", "GSTR", FormMethod.Get))
+                    {
+                        <div class="group" style="padding-top:10px;padding-bottom:10px;">
+                            <div style="overflow-y:auto">
+                                <table border="0" style="width:100%;" class="removetablecss">
+                                    <tr>
+                                        <td>
+                                            <b>Fin&nbsp;Year</b>
+                                        </td>
+                                        <td>
+                                            @Html.DropDownList("SearchFinYear", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                        </td>
+                                        <td>
+                                            <b>Month</b>
+                                        </td>
+                                        <td>
+                                            @Html.DropDownList("SearchMonth", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4">
+                                            &nbsp;
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <b>View</b>
+                                        </td>
+                                        <td>
+                                            @{var ViewList = new SelectList(new[] { new SelectListItem { Text = "Detailed", Value = "1" }, new SelectListItem { Text = "Consolidated", Value = "2" } }, "Value", "Text");}
+                                            @Html.DropDownListFor(model => model.SearchView, ViewList, new { @class = "form-control", style = "width:130px;", required = "" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4" style="text-align:center;">
+                                            <button type="submit" class="btn btn-primary" name="btnsearch" value="Search">
+                                                Search
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div id="DataListDivId">
+                    @if (Model.GSTRDetailsList!=null && Model.GSTRDetailsList.Count != 0)
+                    {
+                        <div class="animated fadeIn">
+                            <div id="DivExport" style="text-align:right;">
+                                <a onclick="tableToExcel('bootstrap-data-table', 'GSTRReport')" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>
+                                <a onclick="GeneratePDF('ExporttoPDFDiv', 'GSTRReport', '@Request.Url.Scheme://@Request.Url.Authority@Request.Url.AbsolutePath');" style="cursor:pointer;"><img src="~/images/pdf.jpg" width="25" height="25" /></a>
+                                <a id="PdfFileDownload" href="#" target="_blank" download></a>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12" id="ExporttoPDFDiv">
+                                    <table id="bootstrap-data-table" class="table table-striped table-bordered table-responsive" style="background-color:white">
+                                        <thead>
+                                            <tr class="bg-warning">
+                                                <th style="text-align:center;" colspan="16">
+                                                    GSTR for the year - <b id="DisplayYearTxtId"></b> and Month - <b id="DisplayMonthTxtId"></b> and Type <b id="DisplayGSTRTypeTxtId">TDS</b>
+                                                </th>
+                                            </tr>
+                                            <tr class="bg-warning">
+                                                <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                                                <th style="text-align:center;width:10%;">GSTIN of Deductor</th>
+                                                <th style="text-align:center;width:10%;">Deductor's Name</th>
+                                                <th style="text-align:center;width:10%;">Tax period of GSTR 7</th>                                                                                                                                                                                              
+                                                <th style="text-align:center;width:5%;">Taxable Value (Rs)</th>
+                                                <th style="text-align:center;width:5%;">Integrated Tax  (Rs)</th>
+                                                <th style="text-align:center;width:5%;">Central Tax (Rs)</th>
+                                                <th style="text-align:center;width:5%;">State/UT tax (Rs)</th>                                                                                              
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.GSTRDetailsList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                            {
+                                                <tr>
+                                                    <td style="text-align:center;">
+                                                        @item.Index
+                                                    </td>
+                                                    <td style="text-align:center;">
+                                                        @item.Data.GSTINofDeductor
+                                                    </td>
+                                                    <td style="text-align:center;">
+                                                        @item.Data.DeductorsName
+                                                    </td>                                                    
+                                                    <td style="text-align:center;">
+                                                        @item.Data.TaxPeriodofGSTR7
+                                                    </td> 
+                                                    <td style="text-align:right;">
+                                                        @item.Data.Taxable_Value
+                                                    </td>
+                                                    <td style="text-align:right;">
+                                                        @item.Data.Tax_Amount_Integrated_Tax
+                                                    </td>
+                                                    <td style="text-align:right;">
+                                                        @item.Data.Tax_Amount_Central_Tax
+                                                    </td>
+                                                    <td style="text-align:right;">
+                                                        @item.Data.Tax_Amount_State_tax
+                                                    </td>                                                    
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        if (Model.btnsearch == "Search")
+                        {
+                            <div class="text-center">
+                                <span>No record found</span>
+                            </div>
+                        }
+                    }
+                </div>                                
+            </main>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#SearchFinYear").change(function () {
+            $("#DataListDivId").hide();
+        });
+        $("#SearchMonth").change(function () {
+            $("#DataListDivId").hide();
+        });
+    });   
+    $(document).ready(function () {
+        $("#DisplayYearTxtId").html($("#SearchFinYear option:selected").text());
+        $("#DisplayMonthTxtId").html($("#SearchMonth option:selected").text());
+    });   
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+          , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns=""><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+          , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+          , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            if (!table.nodeType) table = document.getElementById(table)
+            var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+            window.location.href = uri + base64(format(template, ctx))
+        }
+    })()
+        function GeneratePDF(ExportDiv, ReportName, UrL) {
+            $('.loaderimg').show();
+            var test = "<html><head><title></title><link href='@Request.Url.Scheme://@Request.Url.Authority/assets/scss/bootstrap/bootstrap.css' rel='stylesheet' /></head><body><div style='text-align:center;'>" + $('#' + ExportDiv).html() + "</body></html>";
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: '/PDF/printpdf',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Id: test, ReportName: ReportName, UrL: UrL, Orientation:"Landscape" }),
+                dataType: "json",
+                success: function (data) {
+                    var a = document.getElementById('PdfFileDownload'); //or grab it by tagname etc
+                    a.href = data;
+                    $('#PdfFileDownload')[0].click();
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                }
+            });
+        }
+</script>
+}

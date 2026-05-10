@@ -1,0 +1,323 @@
+﻿
+@{
+    ViewBag.Title = "RestrictINTIME";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.ProfileInfo.RestrictINTIME
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Restrict In Time</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("RestrictINTIME", "PersonalInfo", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        @*<div class="col col-md-1"><label class="form-control-label">User&nbsp;Status</label></div>
+                        <div class="col-12 col-md-2">
+                            @{
+                                var domainsList2 = new SelectList(new[] {
+
+                                     new SelectListItem { Text = "Active", Value = "1" },
+                                     new SelectListItem { Text = "De-Active", Value = "2"},
+                                }, "Value", "Text", new { required = "" });
+                            }
+                            @Html.DropDownListFor(m => m.employeeStatus, domainsList2, new { @data_val = false, @class = "form-control" })
+                        </div>*@
+                       <div class="col col-md-1"><label class="form-control-label">From&nbsp;Date</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(model => model.FromDate, new { @placeholder = "", type = "date", min = "1900-01-01", max = "2100-12-31", @class = "form-control" })<br />
+                            @*@Html.ValidationMessageFor(model => model.FromDate, "", new { @id = "FromDatemsg" })*@
+                            @Html.ValidationMessageFor(m => m.FromDate, "Please Enter Date")
+                        </div>
+                        <div class="col col-md-1" style="text-align:center;"><label class="form-control-label">To</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(model => model.ToDate, new { @placeholder = "dd/mm/yyyy", type = "date", min = "1900-01-01", max = "2100-12-31", @class = "form-control" })<br />
+                            @*@Html.ValidationMessageFor(model => model.ToDate, "", new { @id = "ToDatemsg" })*@
+                            @Html.ValidationMessageFor(m => m.ToDate, "Please Enter Date")
+                        </div>
+                        @*<div class="col col-md-1"><label class="form-control-label">Job&nbsp;Status</label></div>
+                            <div class="col-12 col-md-2">
+                                @Html.DropDownListFor(m => m.JobStatus, null, "--All--", new { @data_val = false, @class = "form-control" })
+                            </div>*@
+                        <div class="col-12 col-md-4 centerdiv_500">
+                            <input type="submit" class="btn btn-primary" name="Search" value="Search" />
+                            <input type="button" class="btn btn-success RemoveValidationErrorAdd" data-toggle="modal" data-target="#AddData" value="Add New" />
+                        </div>
+                    </div>
+                </div>
+              }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.RestrictINTIMEListsDetails != null && Model.RestrictINTIMEListsDetails.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:5%;">S.No.</th>
+                                        <th class="Center" style="width:15%;">Date</th>
+                                        <th class="Center" style="width:20%;">Employee</th>
+                                        <th class="Center" style="width:45%;">Reason</th>
+                                        <th class="Center" style="width:15%;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.RestrictINTIMEListsDetails)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="Center">
+                                                @item.RestrictionDate
+                                            </td>
+                                            <td class="Center">
+                                               @item.EmpName
+                                            </td>
+                                            <td class="Center">
+                                               @item.Reason
+                                            </td>
+                                            <td class="Center">
+                                                @*@item.RestrictionStatus*@
+                                                <a onclick="StatusChange(@item.ID,@item.RestrictionStatus)" class="Pointer" style="text-decoration:none;color:blue;">
+                                                @if(@item.RestrictionStatus==1)
+                                                {
+                                                    @Html.Raw("Enable")
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("Disable")
+                                                }
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+
+
+
+
+    </div>
+</div>
+
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:70%;">
+        @using (Html.BeginForm("RestrictINTIME", "PersonalInfo", FormMethod.Post))
+
+        { @Html.ValidationSummary(true)
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add New</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Employee</label></div>
+                            <div class="col-12 col-lg-4" style="text-align:right;">
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control dd", @required = "" })
+                                @Html.ValidationMessageFor(m => m.EmpId, "Please Select Employee")
+                            </div>
+                         </div>
+                     </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Date From</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(x => x.DateIN, "", new { @class = "form-control",type="date", min = "1900-01-01", max = "2100-12-31" , @required = "", @placeholder = "Enter Date" })
+                                @Html.ValidationMessageFor(m => m.DateIN, "" )
+                            </div>
+
+                            <div class="col col-lg-2" style="text-align:center;"><label class="form-control-label">To</label></div>
+                            <div class="col-12 col-lg-4">
+                                @Html.TextBoxFor(x => x.TODate1, "", new { @class = "form-control", type = "date", min = "1900-01-01", max = "2100-12-31" , @required = "", @placeholder = "Enter Date" })
+                                @Html.ValidationMessageFor(m => m.TODate1, "")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-2" style="text-align:left;"><label class="form-control-label">Reason</label></div>
+                            <div class="col-12 col-lg-10">
+                                @Html.TextBoxFor(x => x.Reason, null, new { @placeholder = "Enter Reason", @class = "form-control", @required = "" })
+                                @Html.ValidationMessageFor(m => m.Reason, "Please Enter Reason")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-lg-12 Center">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+
+                <div class="modal-footer">
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+<a data-toggle="modal" data-target="#ViewPopupYesNo" id="btnyesnopopup"></a>
+<div id="ViewPopupYesNo" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Confirmation</h5>
+            </div>
+            <div class="modal-body">
+                @Html.HiddenFor(m => m.ID, new { @id = "txtdptid" })
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;" id="divmessage">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                </div>
+
+                <div class="row">
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-success" id="btnYes">
+                            YES
+                        </button>
+                        <button class="btn btn-danger" data-dismiss="modal">
+                            NO
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="text-align:center;"> </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+
+<script type="text/javascript">
+        //$("#FromDate").inputmask("dd/mm/yyyy");
+        //$("#ToDate").inputmask("dd/mm/yyyy");
+        //$("#DateIN").inputmask("dd/mm/yyyy");
+        //$("#TODate1").inputmask("dd/mm/yyyy");
+</script>
+
+<script>
+        function StatusChange(id, Status) {
+            var ab = "";
+            if (Status == 1)
+                ab = "Disable"
+            else
+                ab = "Enable"
+            //var re = confirm("Are you sure want to " + ab)
+            $('#txtdptid').val(id);
+            $("#divmessage").html("Are you sure want to " + ab + "?");
+            $("#ViewPopupYesNo").show();
+            $('#btnyesnopopup')[0].click();
+            //if (re == true) {
+            //    $.getJSON('/PersonalInfo/StatusChangeEmployee?Id=' + id, function (data) {
+            //        if (data == "ok") {
+            //            window.location.reload();
+            //        }
+            //    })
+            //}
+        }
+        $('#btnYes').click(function (e) {
+            $(".loaderimgpopup").show();
+            $("#ViewPopupYesNo").hide();
+            var Did = $('#txtdptid').val();
+            window.location = '/PersonalInfo/StatusChangeEmployeeRSIntime?RSId=' + Did;
+
+
+        });
+</script>
+
+<script>
+        $("#Btnsearch").click(function (e) {
+            $("#FromDatemsg").text("");
+            if ($("#FromDate").val() != "") {
+                if (isFutureDate($("#FromDate").val())) {
+                    $("#FromDatemsg").text("Future Date not Allowed");
+                    $("#FromDatemsg").removeClass("field-validation-valid");
+                    $("#FromDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#FromDatemsg").removeClass("field-validation-valid");
+                $("#FromDatemsg").addClass("field-validation-error");
+                $("#FromDatemsg").text("Please enter Date");
+            }
+
+            $("#ToDatemsg").text("");
+            var startdate = $("#ToDate").val();
+            var enddate = $("#ToDate").val();
+            if (startdate > enddate) {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("To Date must be greater than start date");
+                e.preventDefault();
+            }
+            if ($("#ToDate").val() != "") {
+                if (isFutureDate($("#ToDate").val())) {
+                    $("#ToDatemsg").text("Future Date not Allowed");
+                    $("#ToDatemsg").removeClass("field-validation-valid");
+                    $("#ToDatemsg").addClass("field-validation-error");
+                    e.preventDefault();
+                }
+            }
+            else {
+                $("#ToDatemsg").removeClass("field-validation-valid");
+                $("#ToDatemsg").addClass("field-validation-error");
+                $("#ToDatemsg").text("Please enter Date");
+            }
+        })
+    </script>
+    
+   
+}
+
+

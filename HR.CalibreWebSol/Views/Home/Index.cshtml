@@ -1,0 +1,869 @@
+﻿@model HRModel.LoginModel
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<style>
+    @@font-face {
+        font-family: 'password';
+        font-style: normal;
+        font-weight: 400;
+        src: url(../fonts/Password/password.ttf);
+    }
+</style>
+<link href="~/Content/Zooming/ImgZooming.css" rel="stylesheet" />
+<script src="~/Content/Zooming/ImgZooming.js"></script>
+<div style="margin-top:0px;">
+    @using (Html.BeginForm("Index", "Home", FormMethod.Post, new { @class = "form-signin", id = "LoginForm1", autocomplete = "off" }))
+    {
+        <style>
+            .wrapper input[type="text"] {
+                position: relative;
+            }
+
+            input {
+                font-family: 'FontAwesome';
+            }
+            /* This is for the placeholder */
+
+            .wrapper:before {
+                font-family: 'FontAwesome';
+                color: red;
+                position: relative;
+                left: -5px;
+                content: "\f007";
+            }
+
+            .field-icon {
+                margin-left: -22px;
+                margin-top: 10px;
+                position: relative;
+            }
+        </style>
+
+        <div style="border-radius: 5px;">
+            <div class="login-form table-responsive" id="LogincontainerID" style="border:unset!important;">
+                <div class="login-logo">
+                    <a href="@Url.Action("Index","Home")">
+                        @*<img data-toggle="magnify" src="Image.png" />*@
+                        <img class="align-content" src="~/images/calibrelogo.png" style="width: 110px;height: 100px;" alt="">
+                    </a>
+                </div>
+                <form>
+                    <div class="form-group">
+                        @if (!string.IsNullOrEmpty(Convert.ToString(TempData["Msg"])))
+                        {
+                            @Html.Partial("ErrorAlert")
+                        }
+                    </div>
+                    <div class="col-md-12">
+                        <div style="text-align:center;color: #317eac;font-size:25px;">
+                            My Business
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div style="text-align:center;color: #317eac;font-size:25px;">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon" style="background-color:white;"><i class="fa fa-user fa-w-16 fa-fw"></i></span>
+                                @Html.TextBoxFor(a => a.Loginid, new { @style = "", @class = "form-control", placeholder = "Enter Your Login Id", id = "username", onkeyup = "return toUpper(this.id)", autofocus = "autofocus", title = "Please enter your login id.", autocomplete = "off" })
+                                <input autocomplete="new-password" id="UserOriginalPassword_New" name="UserOriginalPassword_New" style="display: none;" type="password" />
+                            </div>
+                            @Html.ValidationMessageFor(a => a.Loginid)
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon" style="background-color:white;"><i class="fa fa-key fa-w-16 fa-fw"></i></span>
+                                @Html.HiddenFor(a => a.Password, new { @class = "form-control", placeholder = "Enter Your Password", autofocus = "autofocus", title = "Please enter your password." })
+                                @Html.TextBoxFor(a => a.UserOriginalPassword, new { @style = "", @class = "form-control", placeholder = "Enter Your Password", autofocus = "autofocus", title = "Please enter your password.", autocomplete = "off", @readonly = "readonly" })
+                                <span onclick="showtoggle('UserOriginalPassword')" id="stId" class="fa fa-fw fa-eye-slash field-icon"></span>
+                                <span onclick="hidetoggle('UserOriginalPassword')" id="htId" class="fa fa-fw fa-eye field-icon Hide"></span>
+                            </div>
+                            @Html.ValidationMessageFor(a => a.UserOriginalPassword)
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="input-group">
+                                @Html.TextBox("CatptchText", "", new { @required = "", @style = "width: 50%;float:left;", @placeholder = "Enter Captcha", @class = "form-control captchacss OnlyNumber", @maxlength = "10", autocomplete = "off" })
+                                <input tabindex="-1" readonly type="text" id="txtCaptcha" class="captchacss"
+                                       style="background-image: url('../../Images/Captcha.JPG');font-size:x-large; width: 50%;float:left;color:blue; text-align: center; border: none; font-weight: bold; font-family: Modern;border-radius:5px;" />
+                                @Html.Raw("&nbsp;")
+                            </div>
+                            @Html.ValidationMessage("CatptchText", "Please Enter Captcha", new { @id = "CatptchTextId" })
+                        </div>
+                    </div>
+                    <div class="col-md-12 Center">
+                        <button type="submit" class="btn btn-success btn-flat m-b-30" id="BtnLogin" style="text-transform:unset;padding:5px;background-color:#535653;border-radius:5px;width:150px;">
+                            <span class="input-group-addon" style="background-color:#535653;padding:.1rem .4rem;color:white;border:unset;"><i class="fa fa-user fa-fw"></i></span>
+                            Sign in
+                        </button>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="pull-right" style="text-transform:unset;">
+                            <a style="text-decoration:none;color:blue;cursor:pointer;" onclick="ForgotPassPopUp()">Forgot Password?</a>
+                            &nbsp;
+                            @if (Model.UnLockCount == "1")
+                            {
+                                <a id="unlock" onclick="UnlockAccountPopUp()" style="text-decoration:none;color:blue;cursor:pointer;">Unlock Account?</a>
+                            }
+                        </label>
+                    </div>
+
+                </form>
+            </div>
+            <div style="font-weight:normal;border-top: 1px solid black;">
+                <div class="Center" style="color:black;font-size: 13px;padding-top:5px;padding-bottom:5px;"><span>&copy; 2024. All rights reserved</span></div>
+                <div class="Center" style="color:black;font-size: 13px;padding-top:5px;padding-bottom:5px;"><span>Version @HR.SharedService.VersionNo.Number Dated: @HR.SharedService.VersionNo.Dated</span></div>
+                <div class="Center" style="color:black;font-size: 13px;padding-top:5px;padding-bottom:5px;">
+                    <span>
+                        Powered by:- <a href="https://www.calibrewebsol.com" style="font-size:13px;color:black;" target="_blank;">&nbsp;M/s&nbsp;Calibre&nbsp;Websol&nbsp;Pvt.&nbsp;Ltd.</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<a data-toggle="modal" data-target="#ForgotPassPopUp" id="ForgotPassPopUpID"></a>
+<div class="modal fade" id="ForgotPassPopUp" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg shortpopupcss" role="document">
+        @using (Html.BeginForm("ForgetPassword", "Home", FormMethod.Post, new { @id = "Form2" }))
+        {@Html.ValidationSummary(true)
+            <div class="modal-content" id="ForgetPasswordDiv">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Forget Password</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">                    
+                    <div class="row">
+                        <div class="col col-md-12 Center">
+                            <span id="Error_msg1" style="color:red">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-user"></i></span>
+                                    @Html.TextBoxFor(m => m.F_LoginId, "", new { @tabindex = "1", @required = "", @placeholder = "Login Id", @class = "form-control txt", @onkeypress = "ClearMsg1()", @maxlength = "20", @onkeyup = "return toUpper(this.id)" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.F_LoginId, "Please enter Login Id", new { @style = "color:red;" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-mobile"></i></span>
+                                    @Html.TextBoxFor(m => m.F_MobileNo, "", new { @tabindex = "2", @required = "", @placeholder = "Mobile No", @class = "form-control OnlyNumber txt", @onkeypress = "ClearMsg1()", @maxlength = "10", @minlength = "10" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.F_MobileNo, "", new { @style = "color:red;" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-envelope"></i></span>
+                                    @Html.TextBoxFor(m => m.F_EmialId, "", new { @tabindex = "3", @required = "", @placeholder = "Enter Personal Email Id", @class = "form-control txt", @onkeypress = "ClearMsg1()", @maxlength = "100" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.F_EmialId, "", new { @style = "color:red;" })
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            @Html.TextBox("CatptchText_F", "", new { @tabindex = "4", @required = "", @style = "display: initial", @placeholder = "Enter Captch Here", @class = "form-control OnlyNumber txt", @onkeypress = "ClearMsg()", @maxlength = "20" })
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <input tabindex="-1" readonly class="form-control" type="text" id="txtCaptcha_F"
+                                   style="font-size:x-large;display: initial;color:blue; background-image: url('../../Images/Captcha.JPG');
+                                    text-align: center; border: none; font-weight: bold; font-family: Modern;height: 38px;" />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-offset-3 col-md-9" style="text-align:left">
+                            @Html.ValidationMessage("CatptchText_F", "Please Enter Captcha", new { @id = "CatptchText_FId", @style = "color:red;" })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button tabindex="6" type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input tabindex="5" type="submit" class="btn btn-success" value="Submit" id="btnForgot" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#UnlockAccountPopUp" id="UnlockAccountPopUpID"></a>
+<div class="modal fade" id="UnlockAccountPopUp" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="width:30%">
+        @using (Html.BeginForm("UnlockAccount", "Home", FormMethod.Post, new { @id = "Form3" }))
+        {
+            @Html.ValidationSummary(true)
+            <div class="modal-content" id="UnlockAccountDiv">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Unlock Account</h5>
+                    <button type="button" id="UnlockCloseId" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-md-12 Center">
+                            <span id="Error_msg2" style="color:red">&nbsp;</span><br />
+                            <span id="Error_msg5" style="color:blue">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-user"></i></span>
+                                    @Html.TextBoxFor(m => m.F_LoginId, "", new { @tabindex = "1", @required = "", @id = "LoginId_U", @placeholder = "Login Id", @class = "form-control txt", @onkeypress = "ClearMsg1()", @maxlength = "20", @onkeyup = "return toUpper(this.id)" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.F_LoginId, "", new { @style = "color:red;" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-key"></i></span>
+                                    @Html.TextBoxFor(m => m.UniquePin, "", new { @tabindex = "2", @style = "display: initial", @placeholder = "Unique Pin", @class = "form-control txt", @onkeypress = "ClearMsg2()", @maxlength = "10" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.UniquePin, "", new { @style = "color:red;" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            @Html.TextBox("CatptchText_U", "", new { @tabindex = "3", @required = "", @style = "max-width: 280px;display: initial", @placeholder = "Enter Captch Here", @class = "form-control OnlyNumber txt", @onkeypress = "ClearMsg2()", @maxlength = "20" })
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <input tabindex="-1" readonly class="form-control" type="text" id="txtCaptcha_U"
+                                   style="font-size:x-large;display: initial;color:blue; background-image: url('../../Images/Captcha.JPG');
+                                    text-align: center; border: none; font-weight: bold; font-family: Modern;height: 38px;" />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-offset-3 col-md-9" style="text-align:left">
+                            @Html.ValidationMessage("CatptchText_U", new { @id = "CatptchText_UId", @style = "color:red;" })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <a style="text-decoration:none;color:blue;cursor:pointer;" onclick="ForgotUniquePinPopUp()">Forgot Unique Pin?</a>
+                    <button tabindex="6" type="button" class="btn btn-secondary" data-dismiss="modal" id="btnUnlockcancel">Cancel</button>
+                    <input tabindex="5" type="submit" class="btn btn-success" value="Submit" id="btnUnlock" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<a class="modal fade" data-toggle="modal" data-target="#UnlockSuccess" id="UnlockSuccessId"></a>
+<div id="UnlockSuccess" class="modal  fade" data-backdrop="static">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header Center">
+                <div class="Center">
+                    <h4 class="modal-title">Alert!</h4>
+                </div>
+
+
+            </div>
+            <div class="modal-body Center">
+                <div style="color:green;font-size:large;text-align:center;">
+                    Your account’s locked is removed. Please login.
+                </div>
+                <div>
+                    &nbsp;
+                </div>
+                <div class="Center">
+                    <button id="okbtn" type="button" class="btn btn-success">Ok</button>
+                </div>
+
+                <button id="okbtn1" type="button" data-dismiss="modal" style="display:none;"></button>
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ForgotUniquePinPopUp" id="ForgotUniquePinPopUpID"></a>
+<div class="modal fade" id="ForgotUniquePinPopUp" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg shortpopupcss" role="document">
+        @using (Html.BeginForm("ForgetUniquePin", "Home", FormMethod.Post, new { @id = "Form4" }))
+        {@Html.ValidationSummary(true)
+            <div class="modal-content" id="ForgetUniquePinwordDiv">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Forget Unique Pin</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-md-12 Center">
+                            <span id="Error_msg4" style="color:red">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-user"></i></span>
+                                    @Html.TextBoxFor(m => m.F_LoginId, "", new { @id= "UF_LoginId", @tabindex = "1", @required = "", @placeholder = "Login Id", @class = "form-control txt", @onkeypress = "ClearMsg1()", @maxlength = "20", @onkeyup = "return toUpper(this.id)" })
+                                </div>                                
+                            </div>
+                            @Html.ValidationMessageFor(m => m.F_LoginId, "Please enter Login Id", new { @style = "color:red;" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-mobile"></i></span>
+                                    @Html.TextBoxFor(m => m.F_MobileNo, "", new { @id = "UF_MobileNo", @tabindex = "2", @required = "", @placeholder = "Mobile No", @class = "form-control OnlyNumber txt", @onkeypress = "ClearMsg1()", @maxlength = "10", @minlength = "10" })
+                                </div>                                
+                            </div>
+                            @Html.ValidationMessageFor(m => m.F_MobileNo, "", new { @style = "color:red;" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-envelope"></i></span>
+                                    @Html.TextBoxFor(m => m.F_EmialId, "", new { @id = "UF_EmialId", @tabindex = "3", @required = "", @placeholder = "Enter Personal Email Id", @class = "form-control txt", @onkeypress = "ClearMsg1()", @maxlength = "100" })
+                                </div>                                
+                            </div>
+                            @Html.ValidationMessageFor(m => m.F_EmialId, "", new { @style = "color:red;" })
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            @Html.TextBox("F_CatptchText", "", new { @id = "UF_CatptchText", @tabindex = "4", @required = "", @style = "display: initial", @placeholder = "Enter Captch Here", @class = "form-control OnlyNumber txt", @onkeypress = "ClearMsg()", @maxlength = "20" })
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <input tabindex="-1" readonly class="form-control" type="text" id="UF_txtCaptcha"
+                                   style="font-size:x-large;display: initial;color:blue; background-image: url('../../Images/Captcha.JPG');
+                                    text-align: center; border: none; font-weight: bold; font-family: Modern;height: 38px;" />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-offset-3 col-md-9" style="text-align:left">
+                            @Html.ValidationMessage("F_CatptchText", "Please Enter Captcha", new { @id = "UF_CatptchTextId", @style = "color:red;" })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button tabindex="6" type="button" class="btn btn-secondary" data-dismiss="modal" id="btnuniquePinClose">Cancel</button>
+                    <input tabindex="5" type="submit" class="btn btn-success" value="Submit" id="btnuniquePin" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ChangePinPopUp" id="ChangePinPopUpID"></a>
+<div class="modal fade" id="ChangePinPopUp" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="width:30%">
+        @using (Html.BeginForm("UnlockAccount", "Home", FormMethod.Post, new { @id = "Form6" }))
+        {
+            @Html.ValidationSummary(true)
+            <div class="modal-content" id="ChangePinDiv">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Change Unique Pin</h5>
+                    <button type="button" id="UnlockCloseId" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col col-md-12 Center">
+                            <span id="Error_msg6" style="color:blue">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-key"></i></span>
+                                    @Html.TextBoxFor(m => m.UniquePin, "", new { @id= "Old_UniquePin", @tabindex = "2", @style = "display: initial", @placeholder = "Old Unique Pin", @class = "form-control txt", @onkeypress = "ClearMsg2()", @maxlength = "10" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.UniquePin, "", new { @style = "color:red;" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-addon" style="width:50px;"><i class="fa fa-key"></i></span>
+                                    @Html.TextBoxFor(m => m.UniquePin, "", new { @id = "New_UniquePin", @tabindex = "2", @style = "display: initial", @placeholder = "New Unique Pin", @class = "form-control txt", @onkeypress = "ClearMsg2()", @maxlength = "10" })
+                                </div>
+                                @Html.ValidationMessageFor(m => m.UniquePin, "", new { @style = "color:red;",id= "New_UniquePinMsg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            @Html.TextBox("CatptchText_UN", "", new { @tabindex = "3", @required = "", @style = "max-width: 280px;display: initial", @placeholder = "Enter Captch Here", @class = "form-control OnlyNumber txt", @onkeypress = "ClearMsg2()", @maxlength = "20" })
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <input tabindex="-1" readonly class="form-control" type="text" id="txtCaptcha_UN"
+                                   style="font-size:x-large;display: initial;color:blue; background-image: url('../../Images/Captcha.JPG');
+                                    text-align: center; border: none; font-weight: bold; font-family: Modern;height: 38px;" />
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-md-offset-3 col-md-9" style="text-align:left">
+                            @Html.ValidationMessage("CatptchText_UN", new { @id = "CatptchText_UNId", @style = "color:red;" })
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button tabindex="6" type="button" class="btn btn-secondary" data-dismiss="modal" id="btnChangePincancel">Cancel</button>
+                    <input tabindex="5" type="submit" class="btn btn-success" value="Submit" id="btnChangePin" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function showtoggle(toggleId) {
+            $("#" + toggleId).css("font-family", "inherit");
+            $("#stId").hide();
+            $("#htId").show();
+        }
+        function hidetoggle(toggleId) {
+            $("#" + toggleId).css("font-family", "password");
+            $("#stId").show();
+            $("#htId").hide();
+        }
+
+        $(window).load(function () {
+            $("#UserOriginalPassword").removeProp("readonly");
+        })
+        $("#UserOriginalPassword_New").val("••••••••••");
+        if ($("#UserOriginalPassword").val() != "") {
+            $("#UserOriginalPassword").css("font-family", "password");
+        }
+        $("#UserOriginalPassword").keyup(function () {
+            if ($("#UserOriginalPassword").val() != "") {
+                $("#UserOriginalPassword").css("font-family", "password");
+            }
+            else {
+                $("#UserOriginalPassword").css("font-family", "inherit");
+            }
+            var space = $("#UserOriginalPassword").val();
+            $("#UserOriginalPassword").val(space.replace(/ /g, "•"));
+        })
+        if ($(window).width() <= 767) {
+            $("#UserOriginalPassword").prop("type", "password");
+            $("#UserOriginalPassword").attr("autocomplete", "new-password");
+        }
+        else {
+            $("#UserOriginalPassword").prop("type", "text");
+            $("#UserOriginalPassword").attr("autocomplete", "off");
+        }
+
+        $("#UniquePin").keyup(function () {
+            if ($("#UniquePin").val() != "") {
+                $("#UniquePin").css("font-family", "password");
+            }
+            else {
+                $("#UniquePin").css("font-family", "inherit");
+            }
+        })
+        $("#Old_UniquePin").keyup(function () {
+            if ($("#Old_UniquePin").val() != "") {
+                $("#Old_UniquePin").css("font-family", "password");
+            }
+            else {
+                $("#Old_UniquePin").css("font-family", "inherit");
+            }
+        })
+        $("#New_UniquePin").keyup(function () {
+            if ($("#New_UniquePin").val() != "") {
+                $("#New_UniquePin").css("font-family", "password");
+            }
+            else {
+                $("#New_UniquePin").css("font-family", "inherit");
+            }
+        })
+    </script>
+    <script>
+        $("#BtnLogin").click(function (e) {
+            if ($("#LoginForm1").valid()) {
+                var str1 = removeSpaces(document.getElementById('txtCaptcha').value);
+                var str2 = removeSpaces(document.getElementById('CatptchText').value);
+                if (str1 != str2) {
+                    $("#CatptchText").val("");
+                    $("#CatptchTextId").addClass("field-validation-error").removeClass("field-validation-valid");
+                    $("#CatptchTextId").text("Captcha is not correct");
+                    DrawCaptcha();
+                    $("#CatptchText").focus();
+                    e.preventDefault();
+                }
+                else {
+                    $("#Password").val($("#UserOriginalPassword").val());
+                    var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                    var Epass = Base64.encode($("#UserOriginalPassword").val());
+                    $("#UserOriginalPassword").val(Epass.replace(/=/g, ""));
+                    $("#UserOriginalPassword").val("••••••••••");
+                    $("#UserOriginalPassword").prop("type", "password");
+                }
+            }
+        })
+        
+    </script>
+    <script type="text/javascript">
+        DrawCaptcha();
+        function DrawCaptcha() {
+            var a = Math.ceil(Math.random() * 10) + '';
+            var b = Math.ceil(Math.random() * 10) + '';
+            var c = Math.ceil(Math.random() * 10) + '';
+            var d = Math.ceil(Math.random() * 10) + '';
+            var code = a.substring(0, 1) + ' ' + b.substring(0, 1) + ' ' + ' ' + c.substring(0, 1) + ' ' + d.substring(0, 1);
+            document.getElementById("txtCaptcha").value = code
+        }
+        function removeSpaces(string) {
+            return string.split(' ').join('');
+        }
+        DrawCaptcha_F();
+        function DrawCaptcha_F() {
+            var a = Math.ceil(Math.random() * 10) + '';
+            var b = Math.ceil(Math.random() * 10) + '';
+            var c = Math.ceil(Math.random() * 10) + '';
+            var d = Math.ceil(Math.random() * 10) + '';
+            //var e = Math.ceil(Math.random() * 2) + '';
+            //var f = Math.ceil(Math.random() * 2) + '';
+            //var g = Math.ceil(Math.random() * 2) + '';
+            //var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d + ' ' + e + ' ' + f + ' ' + g;
+            var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d;
+            document.getElementById("txtCaptcha_F").value = code
+        }
+        DrawCaptcha_U();
+        function DrawCaptcha_U() {
+            var a = Math.ceil(Math.random() * 10) + '';
+            var b = Math.ceil(Math.random() * 10) + '';
+            var c = Math.ceil(Math.random() * 10) + '';
+            var d = Math.ceil(Math.random() * 10) + '';
+            //var e = Math.ceil(Math.random() * 2) + '';
+            //var f = Math.ceil(Math.random() * 2) + '';
+            //var g = Math.ceil(Math.random() * 2) + '';
+            //var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d + ' ' + e + ' ' + f + ' ' + g;
+            var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d;
+            document.getElementById("txtCaptcha_U").value = code
+        }
+        UF_DrawCaptcha();
+        function UF_DrawCaptcha() {
+            var a = Math.ceil(Math.random() * 10) + '';
+            var b = Math.ceil(Math.random() * 10) + '';
+            var c = Math.ceil(Math.random() * 10) + '';
+            var d = Math.ceil(Math.random() * 10) + '';
+            //var e = Math.ceil(Math.random() * 2) + '';
+            //var f = Math.ceil(Math.random() * 2) + '';
+            //var g = Math.ceil(Math.random() * 2) + '';
+            //var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d + ' ' + e + ' ' + f + ' ' + g;
+            var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d;
+            document.getElementById("UF_txtCaptcha").value = code
+        }
+        DrawCaptcha_UN();
+        function DrawCaptcha_UN() {
+            var a = Math.ceil(Math.random() * 10) + '';
+            var b = Math.ceil(Math.random() * 10) + '';
+            var c = Math.ceil(Math.random() * 10) + '';
+            var d = Math.ceil(Math.random() * 10) + '';
+            //var e = Math.ceil(Math.random() * 2) + '';
+            //var f = Math.ceil(Math.random() * 2) + '';
+            //var g = Math.ceil(Math.random() * 2) + '';
+            //var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d + ' ' + e + ' ' + f + ' ' + g;
+            var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d;
+            document.getElementById("txtCaptcha_UN").value = code
+        }
+    </script>
+    <script>
+        $("#btnForgot").click(function (e) {
+            if ($("#Form2").valid()) {
+                var str1 = removeSpaces(document.getElementById('txtCaptcha_F').value);
+                var str2 = removeSpaces(document.getElementById('CatptchText_F').value);
+                if (str1 != str2) {
+                    $("#CatptchText_F").val("");
+                    $("#CatptchText_FId").addClass("field-validation-error").removeClass("field-validation-valid")
+                    $("#CatptchText_FId").text("Captcha is not correct")
+                    DrawCaptcha_F();
+                    return false;
+                    e.preventDefault();
+                }
+                else {
+                    $(".loaderimgpopup").show();
+                    var LoginId = $("#F_LoginId").val();
+                    var MobileNo = $("#F_MobileNo").val();
+                    var EmailId = $("#F_EmialId").val();
+                    var ForgotDetail = LoginId + "|" + MobileNo + "|" + EmailId;
+                    $.getJSON('/Home/ForgotPassword?ForgotDetail= ' + ForgotDetail, function (data) {
+                        if (data == "Error") {
+                            $("#Error_msg1").text("Your information is incorrect. Please try again with correct information.")
+                            $(".loaderimgpopup").hide();
+                            DrawCaptcha_F();
+                        }
+                        else if (data == "Ok") {
+                            $("#Error_msg1").text("Your new password is sent by email, please check your email id.")
+                            $(".loaderimgpopup").hide();
+                        }
+                        else {
+                            $(".loaderimgpopup").hide();
+                            $("#Error_msg1").text(data)
+                            DrawCaptcha_F();
+                        }
+                    });
+                }
+
+                e.preventDefault();
+            }
+        })
+    </script>
+    <script>
+        function toUpper(txt) {
+            document.getElementById(txt).value = document.getElementById(txt).value.toUpperCase();
+            return true;
+        }
+
+    </script>
+    <script>
+        function ClearMsg() {
+            $("#Error_msg").text("");
+            $("#Error_msg").append("&nbsp;");
+
+        }
+        function ClearMsg2() {
+            $("#Error_msg2").text("");
+            $("#Error_msg2").append("&nbsp;");
+        }
+    </script>
+    <script>
+        $("#okbtn").click(function (e) {
+            $("#btnUnlockcancel")[0].click();
+            $("#okbtn1")[0].click();
+        })
+        $("#btnUnlock").click(function (e) {
+
+            if ($("#Form3").valid()) {
+                var str1 = removeSpaces(document.getElementById('txtCaptcha_U').value);
+                var str2 = removeSpaces(document.getElementById('CatptchText_U').value);
+                if (str1 != str2) {
+
+                    $("#CatptchText_U").val("");
+                    $("#CatptchText_UId").addClass("field-validation-error").removeClass("field-validation-valid")
+                    $("#CatptchText_UId").text("Captcha is not correct")
+                    DrawCaptcha_U();
+                    return false;
+                    e.preventDefault();
+                }
+                else {
+                    var LoginId = $("#LoginId_U").val();
+                    var UniquePin = $("#UniquePin").val();
+                    var UnlockDetail = LoginId + "|" + UniquePin;
+                    $.getJSON('/Home/UnlockAccount?UnlockDetail= ' + UnlockDetail, function (data) {
+                        if (data != "Ok") {
+                            $("#Error_msg2").text(data)
+                            $("#UniquePin").val("");
+                            $("#CatptchText_U").val("");
+                            DrawCaptcha_U();
+                        }
+                        else if (data == "Ok") {
+                            $("#UnlockCloseId")[0].click();
+                            $("#UnlockSuccessId")[0].click();
+                            $("#LoginId_U").val("");
+                            $("#UniquePin").val("");
+                            $("#CatptchText_U").val("");
+                        }
+                    });
+                }
+                e.preventDefault();
+            }
+        })
+    </script>
+
+    <script>
+        var notify = [];
+        setInterval(function (e) {
+            $.getJSON("/Home/GetNotificationList", function (data) {
+                $.each(data, function (index, item) {
+                    var notification = new Notification(item.title, {
+                        icon: '/images/calibrelogo.png',
+                        body: item.desc
+                    });
+                    notification.onclick = function () {
+                        if (item.url != "")
+                            window.open(item.url);
+                    };
+                    notify.push(notification);
+                });
+            });
+        }, 5000);
+        function removeAllNotifys() {
+            for (var i = 0; i < notify.length; i++) {
+                notify[i].close(); 
+            }
+        }
+        window.onbeforeunload = removeAllNotifys;
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            if (Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+        });
+    </script>
+<script>
+    function ForgotPassPopUp()
+    {
+        $("#ForgetPasswordDiv .field-validation-error").addClass("field-validation-valid");
+        $("#ForgetPasswordDiv .field-validation-valid").removeClass("field-validation-error");
+        $("#F_LoginId").val("");
+        $("#F_MobileNo").val("");
+        $("#F_EmialId").val("");
+        $("#CatptchText_F").val("");
+        $("#F_LoginId").focus();
+        $("#ForgotPassPopUpID")[0].click();
+    }
+    function UnlockAccountPopUp() {
+        $("#UnlockAccountDiv .field-validation-error").addClass("field-validation-valid");
+        $("#UnlockAccountDiv .field-validation-valid").removeClass("field-validation-error");
+        $("#LoginId_U").val("");
+        $("#UniquePin").val("");
+        $("#CatptchText_U").val("");
+        $("#LoginId_U").focus();
+        $("#Error_msg5").text("");
+        $("#UnlockAccountPopUpID")[0].click();
+    }
+    function ForgotUniquePinPopUp() {
+        $("#ForgetUniquePinwordDiv .field-validation-error").addClass("field-validation-valid");
+        $("#ForgetUniquePinwordDiv .field-validation-valid").removeClass("field-validation-error");
+        $("#UF_LoginId").val("");
+        $("#UF_MobileNo").val("");
+        $("#UF_EmialId").val("");
+        $("#UF_CatptchText").val("");
+        $("#UF_LoginId").focus();
+        $("#Error_msg4").text("");
+        $("#ForgotUniquePinPopUpID")[0].click();
+    }
+    $("#btnuniquePin").click(function (e) {
+        if ($("#Form4").valid()) {
+            var str1 = removeSpaces(document.getElementById('UF_txtCaptcha').value);
+            var str2 = removeSpaces(document.getElementById('UF_CatptchText').value);
+            if (str1 != str2) {
+                $("#UF_CatptchText").val("");
+                $("#UF_CatptchTextId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#UF_CatptchTextId").text("Captcha is not correct")
+                UF_DrawCaptcha();
+                return false;
+                e.preventDefault();
+            }
+            else {
+                $(".loaderimgpopup").show();
+                var LoginId = $("#UF_LoginId").val();
+                var MobileNo = $("#UF_MobileNo").val();
+                var EmailId = $("#UF_EmialId").val();
+                var ForgotDetail = LoginId + "|" + MobileNo + "|" + EmailId;
+                $.getJSON('/Home/ForgotUniquePin?ForgotDetail= ' + ForgotDetail, function (data) {
+                    if (data == "Error") {
+                        $("#Error_msg4").text("Your information is incorrect. Please try again with correct information.")
+                        $(".loaderimgpopup").hide();
+                        UF_DrawCaptcha();
+                    }
+                    else if (data == "Ok") {
+                        $("#Error_msg5").html("Your Unique Pin is sent by email, please check your email id.<br/> Change your Unique Pin <a style='color:red;cursor:pointer;' onclick='ChangePin()'>Click here</a>")
+                        $(".loaderimgpopup").hide();
+                        $("#btnuniquePinClose")[0].click();
+                    }
+                    else {
+                        $(".loaderimgpopup").hide();
+                        $("#Error_msg4").text(data)
+                        UF_DrawCaptcha();
+                    }
+                });
+            }
+
+            e.preventDefault();
+        }
+    })
+    function ChangePin() {
+        $("#ChangePinDiv .field-validation-error").addClass("field-validation-valid");
+        $("#ChangePinDiv .field-validation-valid").removeClass("field-validation-error");
+
+        $("#Old_UniquePin").val("");
+        $("#New_UniquePin").val("");
+        $("#CatptchText_UN").val("");
+        $("#Old_UniquePin").focus();
+        $("#ChangePinPopUpID")[0].click();
+    }
+    $("#btnChangePin").click(function (e) {
+        if ($("#Form6").valid()) {
+            var str1 = removeSpaces(document.getElementById('txtCaptcha_UN').value);
+            var str2 = removeSpaces(document.getElementById('CatptchText_UN').value);
+            if (str1 != str2) {
+
+                $("#CatptchText_UN").val("");
+                $("#CatptchText_UNId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#CatptchText_UNId").text("Captcha is not correct")
+                DrawCaptcha_UN();
+                return false;
+                e.preventDefault();
+            }
+            else {
+                var LoginId = $("#UF_LoginId").val();
+                var Old_UniquePin = $("#Old_UniquePin").val();
+                var New_UniquePin = $("#New_UniquePin").val();
+                var UnlockDetail = LoginId + "|" + Old_UniquePin + "|" + New_UniquePin;
+                $.getJSON('/Home/ChangePin?ChangeDetail= ' + UnlockDetail, function (data) {
+                    if (data == "Ok") {
+                        $("#btnChangePincancel")[0].click();
+                        $("#Error_msg5").html("Your Unique Pin is changed successfully.")
+                    }
+                    else {
+                        $("#Error_msg6").text(data);
+                        $(".loaderimgpopup").hide();
+                    }
+                });
+            }
+            e.preventDefault();
+        }
+    })
+</script>
+}

@@ -1,0 +1,833 @@
+﻿@model HRModel.Common.ReviewTaskModel
+@{
+    ViewBag.Title = "L1Testing";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int c = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Testing L1</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("L1Testing", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Emp Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary btn">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                @if (Model.ReviewTaskDataList != null && Model.ReviewTaskDataList.Count != 0)
+                {
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" style="font-size:13px">
+                            <tr class="bg-warning">
+                                <th style="vertical-align:middle;width:8%;">
+                                    S.&nbsp;No.
+                                </th>
+                                <th style="vertical-align:middle;width:8%;">
+                                    Task Id
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Module <hr /> Sub Module
+                                </th>
+                                <th style="vertical-align:middle;width:32%">
+                                    Page Name / Description of Work
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Start Date <hr /> Completion Date
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Expected Time <hr />Actual Time
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Testing Date
+                                </th>
+                                <th style="vertical-align:middle;width:20%;">
+                                    Comment
+                                </th>
+                            </tr>
+                            @{var Emplist = Model.ReviewTaskDataList.Select(x => new { x.EmpId, x.EmpName }).Distinct();}
+                            @foreach (var item in Emplist)
+                            {
+                                <tr>
+                                    <td colspan="10" style="padding-left:50px;font-weight:bold;" class="success">
+                                        @item.EmpName
+                                    </td>
+                                </tr>
+                                foreach (var item1 in Model.ReviewTaskDataList.Where(x => x.EmpId == item.EmpId).OrderByDescending(x => x.TaskId))
+                                {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @{ c = c + 1;}
+                                            @c
+                                        </td>
+                                        <td style="vertical-align:middle;width:8%">
+                                            @item1.TaskId
+                                        </td>
+                                        <td style="vertical-align:middle;width:8%">
+                                            @item1.ModuleName <hr />@item1.SubModuleName
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @*@if (!string.IsNullOrEmpty(item1.PageFile))
+        {
+            <a class="Pointer" style="color:blue;" href="@item1.PageFile" target="_blank">@item1.PageName</a>
+        }
+        else
+        {
+            <b>@item1.PageName</b>
+        }*@
+                                            @if (!string.IsNullOrEmpty(item1.PageFile))
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item1.PageFile" target="_blank">@item1.PageName</a>
+                                            }
+                                            else
+                                            {
+                                                if (!string.IsNullOrEmpty(item1.PageName))
+                                                {
+                                                    @item1.PageName
+                                                }
+                                                else if (!string.IsNullOrEmpty(item1.PageNameDes))
+                                                {
+                                                    @Html.Raw(item1.PageNameDes + " / " + " ")
+
+                                                }
+                                            }
+
+                                            @item1.Description
+                                            @if (item1.IsMonthlyReport == 0)
+                                            {
+                                                <a onclick="OpenEditPage(@item1.TaskId)" style="text-decoration:none;cursor:pointer;color:blue">Edit</a>
+                                            }
+                                        </td>
+                                        <td style="width:8%;vertical-align:middle" class="Center">
+                                            @item1.DateOfStart
+                                            <hr />
+                                            @item1.CompetionDate
+                                            @if (@item1.RevisedCompletionDate != @item1.CompetionDate)
+                                            {
+                                                <span style="border-top:1px solid black">@item1.RevisedCompletionDate</span>
+                                            }
+                                        </td>
+                                        <td style="width:8%;vertical-align:middle" class="Center">
+                                            @item1.ExpectedTime <hr />@item1.ActulaTime
+                                        </td>
+
+                                        <td style="width:8%;vertical-align:middle" class="Center">
+                                            @item1.TestingDate
+                                        </td>
+                                        <td>
+                                            <span class="pull-left">@item1.LatestComment</span><a onclick="MoreComment(@item1.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                            @if (item1.DocumentLists.Count != 0)
+                                            {<br />
+                                                int FileCOunt = 0;
+                                                foreach (var item2 in item1.DocumentLists)
+                                                {
+                                                    FileCOunt = FileCOunt + 1;
+                                                    <a href="@item2.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                    if (FileCOunt < item1.DocumentLists.Count)
+                                                    {
+                                                        <span> | </span>
+                                                    }
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        No record found
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("L1Testing", "Common", FormMethod.Post, new { @id = "Form1", enctype = "multipart/form-data", }))
+            {@Html.HiddenFor(m => m.TaskId)
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Comment</label></div>
+                    <div class="col-md-10">
+                        @Html.TextAreaFor(x => x.Comment, new { @class = "form-control", })
+                        @Html.ValidationMessageFor(x => x.Comment, "", new { @id = "CommentId" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Document</label></div>
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(m => m.TaskDocument, null, new { @type = "file", @class = "form-control", @onchange = "return ValidateExtension()" })
+                    </div>
+                </div>
+                <div class="row" id="ActualTimeSpentDivId">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Time spent</label></div>
+                    <div class="col-md-10">
+                        <span class="input-group-btn" style="width:150px;float:left;">
+                            @Html.TextBoxFor(m => m.ActualTimeSpent, "", new { @style = "width:100%", @required = "", @class = "form-control", @placeholder = "Time in minute", onkeypress = "return isNumber(event)" })
+                        </span>
+                        @Html.TextBoxFor(m => m.ActualTimeSpentInHR, "", new { @style = "width:50%", @disabled = "disabled", @required = "", @class = "form-control", @placeholder = "Time in hour" })
+                        @Html.ValidationMessageFor(x => x.ActualTimeSpent, "Please Enter Time")
+                    </div>
+                </div>
+                @if (Model.EmpId_Admin == 1)
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            Whether it will go for live &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Html.RadioButton("IsItWillLive", "2", new { id = "IsItWillLive1", @checked = true }) Yes
+                            @Html.RadioButton("IsItWillLive", "1", new { id = "IsItWillLive2" }) No
+                        </div>
+                    </div>
+                }
+                <div>
+                    Previus Comment
+                    <div id="MoreCommentId">
+                        @Html.Partial("_MoreComment")
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                @*<button type="submit" class="btn btn-success" name="btnSent" value="NotLive" id="btnNotLive">Not Live</button>*@
+                <input type="submit" class="btn btn-success" value="Submit" id="submitbtn" />
+                <input type="submit" class="btn btn-primary" name="btnSent" value="Submit Without Comment" id="btnSentWithoutComment" />
+                <input type="submit" class="btn btn-danger" name="btnSent" value="Reject" id="btnReject" />
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        }
+        </div>
+    </div>
+</div>
+
+ 
+
+<a data-target="#EditNewTask" data-toggle="modal" id="EditNewTaskd"></a>
+<div class="modal fade" id="EditNewTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Edit Task</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("TaskMasterPostForUpdate", "Common", FormMethod.Post))
+            {
+                @Html.HiddenFor(x => x.TaskId, new { @id = "TaskIdForEdit" })
+
+                <div class="modal-body">
+                    <div class="row">
+                        <span id="PageNameStatus" class="text-danger"></span>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Developer</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownList("DeveloperId", null, "--Select--", new { @class = "form-control", @id = "DeveloperIdForEdit", required = "" })
+
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownList("ModuleId", null, "--Select--", new { @required = "", @class = "form-control", @id = "ModuleIdForEdit" })
+                            @Html.ValidationMessage("ModuleId", "Please Select Module")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownList("SubModuleId", null, "--Select--", new { @required = "", @class = "form-control", @id = "SubModuleIdForEdit" })
+                            @Html.ValidationMessage("SubModuleId", "Please Select Sub Module")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Page Name</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownList("PageNameId", null, "--Select--", new { @required = "", @class = "form-control", @id = "PageNameIdForEdit" })
+                            @Html.ValidationMessage("PageNameId", "Please Select Page Name")
+
+
+                        </div>
+
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Page Name</label></div>
+                        <div class="col-md-4">
+                            <div id="PageNameDesContainer">
+                                @Html.TextBoxFor(m => m.PageNameDes, new { @required = "", @class = "form-control", @placeholder = "Enter Page Name", @id = "PageNameDesEdit" })
+                                @Html.ValidationMessageFor(x => x.PageNameDes, "Please Select Page Name")
+                            </div>
+                        </div>
+                    </div>
+                       
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Expected Time</label></div>
+                            <div class="col-md-10">
+                                <div class="input-group">
+                                    <span class="input-group-btn" style="width:50%">
+                                        @Html.TextBox("ExpectedTime", "", new { @style = "width:100%", @required = "", @class = "form-control OnlyNumber", @placeholder = "Time in minute", @id = "ExpectedTimeForEdit" })
+                                    </span>
+                                    @Html.TextBox("ExpectedTimeInHR", "", new { @disabled = "disabled", @required = "", @class = "form-control", @placeholder = "Time in hour", @id = "ExpectedTimeInHRForEdit" })
+                                    @Html.ValidationMessage("ExpectedTime", "Please Enter Time")
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Description </label></div>
+                            <div class="col-md-10">
+                                @Html.TextArea("Description", new { @required = "", @class = "form-control", @placeholder = "Enter task description", @id = "DescriptionForEdit" })
+                                @Html.ValidationMessage("Description", "Please Enter description")
+                            </div>
+                        </div>
+                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+@*<div class="modal fade" id="EditNewTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="largeModalLabel">Edit Task</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                @using (Html.BeginForm("TaskMasterPostForUpdate", "Common", FormMethod.Post))
+                {
+                    @Html.HiddenFor(x => x.TaskId, new { @id = "TaskIdForEdit" })
+
+                    <div class="modal-body">
+                        <div class="row">
+                            <span id="PageNameStatus" class="text-danger"></span>
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Developer</label></div>
+                            <div class="col-md-4">
+                                @Html.DropDownList("DeveloperId", null, "--Select--", new { @class = "form-control", @id = "DeveloperIdForEdit", required = "" })
+
+                            </div>
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Module</label></div>
+                            <div class="col-md-4">
+                                @Html.DropDownList("ModuleId", null, "--Select--", new { @required = "", @class = "form-control", @id = "ModuleIdForEdit" })
+                                @Html.ValidationMessage("ModuleId", "Please Select Module")
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Module</label></div>
+                            <div class="col-md-4">
+                                @Html.DropDownList("SubModuleId", null, "--Select--", new { @required = "", @class = "form-control", @id = "SubModuleIdForEdit" })
+                                @Html.ValidationMessage("SubModuleId", "Please Select Sub Module")
+                            </div>
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Page Name</label></div>
+                            <div class="col-md-4">
+                                @Html.DropDownList("PageNameId", null, "--Select--", new { @required = "", @class = "form-control", @id = "PageNameIdForEdit" })
+                                @Html.ValidationMessage("PageNameId", "Please Select Page Name")
+
+
+
+                                <div id="PageNameDesContainer">
+                                    @Html.TextBoxFor(m => m.PageNameDes, new { @required = "", @class = "form-control", @placeholder = "Enter Page Name", @id = "PageNameDesEdit" })
+                                    @Html.ValidationMessageFor(x => x.PageNameDes, "Please Select Page Name")
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Expected Time</label></div>
+                            <div class="col-md-10">
+                                <div class="input-group">
+                                    <span class="input-group-btn" style="width:50%">
+                                        @Html.TextBox("ExpectedTime", "", new { @style = "width:100%", @required = "", @class = "form-control OnlyNumber", @placeholder = "Time in minute", @id = "ExpectedTimeForEdit" })
+                                    </span>
+                                    @Html.TextBox("ExpectedTimeInHR", "", new { @disabled = "disabled", @required = "", @class = "form-control", @placeholder = "Time in hour", @id = "ExpectedTimeInHRForEdit" })
+                                    @Html.ValidationMessage("ExpectedTime", "Please Enter Time")
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Description </label></div>
+                            <div class="col-md-10">
+                                @Html.TextArea("Description", new { @required = "", @class = "form-control", @placeholder = "Enter task description", @id = "DescriptionForEdit" })
+                                @Html.ValidationMessage("Description", "Please Enter description")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>*@
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function isNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+        $('#ActualTimeSpent').keyup(function (e) {
+            var hours = Math.trunc($("#ActualTimeSpent").val() / 60);
+            var minutes = $("#ActualTimeSpent").val() % 60;
+            console.log(hours + ":" + minutes);
+            var total = (hours + ":" + minutes);
+            $("#ActualTimeSpentInHR").val(total);
+        });
+    </script>
+    <script type="text/javascript">
+        function ValidateExtension() {
+            var allowedFiles = [".doc", ".docx", ".pdf", '.jpg', '.jpeg', 'JPEG', '.png', '.bmp', '.gif'];
+            var fileUpload = document.getElementById("Documet");
+            var regex = new RegExp("([a-zA-Z0-9\s_\\.\-:])+(" + allowedFiles.join('|') + ")$");
+            if (!regex.test(fileUpload.value.toLowerCase())) {
+                var msg = "Please upload files having extensions: <b>" + allowedFiles.join(', ') + " only.";
+                alert(msg)
+                $("#Documet").val("");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script>
+        function MoreComment(WorkId) {
+            $('.loaderimgmain').show();
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId, function (data) {
+                $.ajax({
+                    type: "GET",
+                    url: '/Common/GetForUpdateActualTimeSpent',
+                    data: { WorkId: WorkId },
+                    dataType: "json",
+                    success: function (data) {
+                        if (data.ActualTimeSpent_ShowHide == "Yes") {
+                            $("#ActualTimeSpentDivId").hide();
+                        }
+                        if (data.ActualTimeSpent_ShowHide == "No") {
+                            $("#ActualTimeSpentDivId").show();
+                        }
+                        $("#TaskId").val(WorkId);
+                        $("#MoreCommentShowId")[0].click();
+                        $('.loaderimgmain').hide();
+                    },
+                    error: function (jqXHR, exception) {
+                        $(".loaderimgmain").hide();
+                        alert("Error occured.");
+                    }
+                });
+            });
+        }
+    </script>
+    <script>
+        $("#submitbtn").click(function (e) {
+            var Comment = $("#Comment").val();
+            if (Comment == "") {
+
+                $("#CommentId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#CommentId").text("Please Enter Comment")
+                e.preventDefault();
+            }
+
+        })
+        $("#btnNotLive").click(function (e) {
+            var Comment = $("#Comment").val();
+            if (Comment == "") {
+
+                $("#CommentId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#CommentId").text("Please Enter Comment")
+                e.preventDefault();
+            }
+
+        })
+        $("#btnReject").click(function (e) {
+            var Comment = $("#Comment").val();
+            if (Comment == "") {
+
+                $("#CommentId").addClass("field-validation-error").removeClass("field-validation-valid")
+                $("#CommentId").text("Please Enter Comment")
+                e.preventDefault();
+            }
+
+        })
+        $("#Comment").keyup(function () {
+            $("#CommentId").addClass("field-validation-valid").removeClass("field-validation-error")
+
+        })
+    </script>
+    <script>
+        $("#ModuleIdForEdit").change(function () {
+            var Da = $("#ModuleIdForEdit").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubModuleIdForEdit').html("");
+                    $('#SubModuleIdForEdit').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubModuleIdForEdit').html("");
+                $('#SubModuleIdForEdit').html(item1);
+            }
+        })
+    </script>
+    <script>
+        $("#SubModuleIdForEdit").change(function () {
+            var SubModuleId = $("#SubModuleIdForEdit").val()
+            if (SubModuleId != "") {
+                $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#PageNameIdForEdit').html("");
+                    $('#PageNameIdForEdit').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#PageNameIdForEdit').html("");
+                $('#PageNameIdForEdit').html(item1);
+            }
+
+        })
+    </script>
+
+
+
+
+
+    <script>
+        $('#ExpectedTimeForEdit').keyup(function (e) {
+            var hours = Math.trunc($("#ExpectedTimeForEdit").val() / 60);
+            var minutes = $("#ExpectedTimeForEdit").val() % 60;
+            console.log(hours + ":" + minutes);
+            var total = (hours + ":" + minutes);
+            $("#ExpectedTimeInHRForEdit").val(total);
+        });
+
+        function OpenEditPage(TaskId) {
+            $.get("/Common/GetTaskDetail?TaskId=" + TaskId, function (data) {
+                $("#TaskIdForEdit").val(data.WorkId);
+                $("#DeveloperIdForEdit").val(data.EmpId);
+                $("#ModuleIdForEdit").val(data.ModuleId);
+
+                var Da = $("#ModuleIdForEdit").val();
+                if (Da != "") {
+                    $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data1) {
+                        var items = '<option value>--Select--</option>';
+                        $.each(data1, function (i, result) {
+                            if (data.SubModuleId == result.Value) {
+                                items += "<option value='" + result.Value + "' Selected>" + result.Text + "</option>";
+                            } else {
+                                items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                            }
+                        });
+                        $('#SubModuleIdForEdit').html("");
+                        $('#SubModuleIdForEdit').html(items);
+
+                        // Hide SubModule if value is 0 or null
+                        if (data.SubModuleId == 0 || data.SubModuleId == null) {
+                            $('#SubModuleIdForEdit').parent().hide();  // Hide col-md-4
+                            $('#SubModuleIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                        }
+                    });
+                } else {
+                    var item1 = '<option value>--Select--</option>';
+                    $('#SubModuleIdForEdit').html("");
+                    $('#SubModuleIdForEdit').html(item1);
+
+                    // Hide SubModule if value is 0 or null
+                    if (data.SubModuleId == 0 || data.SubModuleId == null) {
+                        $('#SubModuleIdForEdit').parent().hide();  // Hide col-md-4
+                        $('#SubModuleIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                    }
+                }
+
+                var SubModuleId = data.SubModuleId;
+                if (SubModuleId != "") {
+                    $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data1) {
+                        var items = '<option value>--Select--</option>';
+                        $.each(data1, function (i, result) {
+                            if (data.PageNameId == result.Value) {
+                                items += "<option value='" + result.Value + "' Selected>" + result.Text + "</option>";
+                            } else {
+                                items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                            }
+                        });
+                        $('#PageNameIdForEdit').html("");
+                        $('#PageNameIdForEdit').html(items);
+
+                        // Hide PageName if value is 0 or null
+                        if (data.PageNameId == 0 || data.PageNameId == null) {
+                            $('#PageNameIdForEdit').parent().hide();  // Hide col-md-4
+                            $('#PageNameIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                        }
+                    });
+                } else {
+                    var item1 = '<option value>--Select--</option>';
+                    $('#PageNameIdForEdit').html("");
+                    $('#PageNameIdForEdit').html(item1);
+
+                    // Hide PageName if value is 0 or null
+                    if (data.PageNameId == 0 || data.PageNameId == null) {
+                        $('#PageNameIdForEdit').parent().hide();  // Hide col-md-4
+                        $('#PageNameIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                    }
+                }
+
+                $("#ExpectedTimeForEdit").val(data.ExpectedTimeInMinute);
+                var hours = Math.trunc($("#ExpectedTimeForEdit").val() / 60);
+                var minutes = $("#ExpectedTimeForEdit").val() % 60;
+                console.log(hours + ":" + minutes);
+                var total = (hours + ":" + minutes);
+                $("#ExpectedTimeInHRForEdit").val(total);
+                $("#DescriptionForEdit").val(data.Description);
+              
+
+               
+                if (!data.PagenameDec) {
+                    $('#PageNameDesContainer').hide();
+                    
+                    $("#PageNameDesEdit").val(data.PagenameDec);
+                } else {
+                    $('#PageNameDesContainer').show();
+                    
+                    $("#PageNameDesEdit").val(data.PagenameDec);
+                }
+
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+                $("#EditNewTaskd")[0].click();
+            });
+        }
+    </script>
+
+
+
+    @*<script>
+            $('#ExpectedTimeForEdit').keyup(function (e) {
+                var hours = Math.trunc($("#ExpectedTimeForEdit").val() / 60);
+                var minutes = $("#ExpectedTimeForEdit").val() % 60;
+                console.log(hours + ":" + minutes);
+                var total = (hours + ":" + minutes);
+                $("#ExpectedTimeInHRForEdit").val(total);
+            });
+
+            function OpenEditPage(TaskId) {
+                $.get("/Common/GetTaskDetail?TaskId=" + TaskId, function (data) {
+                    $("#TaskIdForEdit").val(data.WorkId);
+                    $("#DeveloperIdForEdit").val(data.EmpId);
+                    $("#ModuleIdForEdit").val(data.ModuleId);
+
+                    var Da = $("#ModuleIdForEdit").val();
+                    if (Da != "") {
+                        $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data1) {
+                            var items = '<option value>--Select--</option>';
+                            $.each(data1, function (i, result) {
+                                if (data.SubModuleId == result.Value) {
+                                    items += "<option value='" + result.Value + "' Selected>" + result.Text + "</option>";
+                                } else {
+                                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                                }
+                            });
+                            $('#SubModuleIdForEdit').html("");
+                            $('#SubModuleIdForEdit').html(items);
+
+                            // Hide SubModule if value is 0 or null
+                            if (data.SubModuleId == 0 || data.SubModuleId == null) {
+                                $('#SubModuleIdForEdit').parent().hide();  // Hide col-md-4
+                                $('#SubModuleIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                            }
+                        });
+                    } else {
+                        var item1 = '<option value>--Select--</option>';
+                        $('#SubModuleIdForEdit').html("");
+                        $('#SubModuleIdForEdit').html(item1);
+
+                        // Hide SubModule if value is 0 or null
+                        if (data.SubModuleId == 0 || data.SubModuleId == null) {
+                            $('#SubModuleIdForEdit').parent().hide();  // Hide col-md-4
+                            $('#SubModuleIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                        }
+                    }
+
+                    var SubModuleId = data.SubModuleId;
+                    if (SubModuleId != "") {
+                        $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data1) {
+                            var items = '<option value>--Select--</option>';
+                            $.each(data1, function (i, result) {
+                                if (data.PageNameId == result.Value) {
+                                    items += "<option value='" + result.Value + "' Selected>" + result.Text + "</option>";
+                                } else {
+                                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                                }
+                            });
+                            $('#PageNameIdForEdit').html("");
+                            $('#PageNameIdForEdit').html(items);
+
+                            // Hide PageName if value is 0 or null
+                            if (data.PageNameId == 0 || data.PageNameId == null) {
+                                $('#PageNameIdForEdit').parent().hide();  // Hide col-md-4
+                                $('#PageNameIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                            }
+                        });
+                    } else {
+                        var item1 = '<option value>--Select--</option>';
+                        $('#PageNameIdForEdit').html("");
+                        $('#PageNameIdForEdit').html(item1);
+
+                        // Hide PageName if value is 0 or null
+                        if (data.PageNameId == 0 || data.PageNameId == null) {
+                            $('#PageNameIdForEdit').parent().hide();  // Hide col-md-4
+                            $('#PageNameIdForEdit').parent().prev().hide();  // Hide col-md-2 (label)
+                        }
+                    }
+
+                    $("#ExpectedTimeForEdit").val(data.ExpectedTimeInMinute);
+                    var hours = Math.trunc($("#ExpectedTimeForEdit").val() / 60);
+                    var minutes = $("#ExpectedTimeForEdit").val() % 60;
+                    console.log(hours + ":" + minutes);
+                    var total = (hours + ":" + minutes);
+                    $("#ExpectedTimeInHRForEdit").val(total);
+                    $("#DescriptionForEdit").val(data.Description);
+                    $("#PageNameDesEdit").val(data.PagenameDec);
+                    alert(data.PagenameDec);
+
+                    // Hide PageNameDesEdit if PagenameDec is empty or null
+                    if (!data.PagenameDec || data.PagenameDec.trim() === "") {
+                        $('#PageNameDesEdit').hide();
+
+                    } else {
+                        $('#PageNameDesEdit').show();
+                    }
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                    $("#EditNewTaskd")[0].click();
+                });
+            }
+        </script>*@
+
+
+
+
+
+
+
+
+    @*<script>
+            $('#ExpectedTimeForEdit').keyup(function (e) {
+                var hours = Math.trunc($("#ExpectedTimeForEdit").val() / 60);
+                var minutes = $("#ExpectedTimeForEdit").val() % 60;
+                console.log(hours + ":" + minutes);
+                var total = (hours + ":" + minutes);
+                $("#ExpectedTimeInHRForEdit").val(total);
+            });
+            function OpenEditPage(TaskId) {
+                $.get("/Common/GetTaskDetail?TaskId=" + TaskId, function (data) {
+                    $("#TaskIdForEdit").val(data.WorkId);
+                    $("#DeveloperIdForEdit").val(data.EmpId);
+                    $("#ModuleIdForEdit").val(data.ModuleId);
+
+
+                    var Da = $("#ModuleIdForEdit").val();
+                    if (Da != "") {
+                        $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data1) {
+                            var items = '<option value>--Select--</option>';
+                            $.each(data1, function (i, result) {
+                                if (data.SubModuleId == result.Value) {
+                                    items += "<option value='" + result.Value + "' Selected>" + result.Text + "</option>";
+                                }
+                                else {
+                                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                                }
+                            });
+                            $('#SubModuleIdForEdit').html("");
+                            $('#SubModuleIdForEdit').html(items);
+                        })
+                    }
+                    else {
+                        var item1 = '<option value>--Select--</option>';
+                        $('#SubModuleIdForEdit').html("");
+                        $('#SubModuleIdForEdit').html(item1);
+                    }
+
+
+                    var SubModuleId = data.SubModuleId;
+                    if (SubModuleId != "") {
+                        $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data1) {
+                            var items = '<option value>--Select--</option>';
+                            $.each(data1, function (i, result) {
+                                if (data.PageNameId == result.Value) {
+                                    items += "<option value='" + result.Value + "' Selected>" + result.Text + "</option>";
+                                }
+                                else {
+                                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                                }
+                            });
+                            $('#PageNameIdForEdit').html("");
+                            $('#PageNameIdForEdit').html(items);
+                        })
+                    }
+                    else {
+                        var item1 = '<option value>--Select--</option>';
+                        $('#PageNameIdForEdit').html("");
+                        $('#PageNameIdForEdit').html(item1);
+                    }
+
+                    $("#ExpectedTimeForEdit").val(data.ExpectedTimeInMinute);
+                    var hours = Math.trunc($("#ExpectedTimeForEdit").val() / 60);
+                    var minutes = $("#ExpectedTimeForEdit").val() % 60;
+                    console.log(hours + ":" + minutes);
+                    var total = (hours + ":" + minutes);
+                    $("#ExpectedTimeInHRForEdit").val(total);
+                    $("#DescriptionForEdit").val(data.Description);
+                    $("#PageNameDesEdit").val(data.PagenameDec);
+                    try { $(".SearchableDropdown").select2(); } catch (err) { }
+                    $("#EditNewTaskd")[0].click();
+                });
+            }
+        </script>*@
+}

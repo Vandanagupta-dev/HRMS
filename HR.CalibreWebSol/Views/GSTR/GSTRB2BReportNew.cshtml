@@ -1,0 +1,332 @@
+﻿@model HRModel.GSTR.GSTRUploadModel
+@{
+    ViewBag.Title = "GSTRB2BReportNew";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>GSTR 2 - B2B Report New</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" id="Autoheight1">
+            <main class="container clear" style="max-width:unset!important;">
+                <div style="margin:auto; border:1px solid gray; padding:5px;">
+                    @using (Html.BeginForm("GSTRB2BReportNew", "GSTR", FormMethod.Get))
+                    {
+                        <div class="row" style="padding-top:10px;width:100%">
+                            <div class="col-md-12" style="width:100%;">
+                                <div class="col-md-1" style="padding-left:15px;padding-right:0px">
+                                    <label class="form-control-label"><b>Fin&nbsp;Year</b></label>
+                                </div>
+                                <div class="col-md-2" style="padding-left:0px;padding-right:0px">
+                                    @Html.DropDownList("SearchFinYear", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                </div>
+                                <div class="col-md-1" style="padding-left:0px;padding-right:0px">
+                                    <label class="form-control-label"><b>Month</b></label>
+                                </div>
+                                <div class="col-md-2" style="padding-left:0px;padding-right:0px">
+                                    @Html.DropDownList("SearchMonth", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                </div>
+                                <div class="col-md-1" style="padding-left:0px;padding-right:0px">
+                                    <label class="form-control-label"><b>Ordering</b></label>
+                                </div>
+                                <div class="col-md-1" style="padding-left:0px;padding-right:100px">
+                                    @{var OrderingList = new SelectList(new[] { new SelectListItem { Text = "Date", Value = "1" }, new SelectListItem { Text = "Supplier", Value = "2" } }, "Value", "Text");}
+                                    @Html.DropDownListFor(model => model.SearchOrdering, OrderingList, new { @class = "form-control", style = "width:130px;", required = "" })
+                                    @Html.HiddenFor(modal => modal.SearchGSTRTypeId, new { @id = "SearchGSTRTypeId1" })
+                                    @Html.DropDownList("SearchGSTRTypeId", null, "--Select--", new { @data_val = "true", @class = "form-control", style = "width:130px;display:none;", disabled = "disabled" })
+                                </div>
+                                <div class="col-md-1" style="padding-left:40px;padding-right:0px">
+                                    <label class="form-control-label"><b>View</b></label>
+                                </div>
+                                <div class="col-md-2" style="padding-left:15px;padding-right:0px">
+                                    @{var ViewList = new SelectList(new[] { new SelectListItem { Text = "Detailed", Value = "1" }, new SelectListItem { Text = "Consolidated", Value = "2" } }, "Value", "Text");}
+                                    @Html.DropDownListFor(model => model.SearchView, ViewList, new { @class = "form-control", style = "width:130px;", required = "" })
+                                </div>
+                                <div class="col-md-1" style="float:right;">
+                                    <button type="submit" class="btn btn-primary" name="btnsearch" value="Search">
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        @*<div class="row" style="padding-top:10px;padding-left: 40px;padding-bottom:0px;">
+                            <div class="col-md-12" style="text-align:center;">
+                                <button type="submit" class="btn btn-primary" name="btnsearch" value="Search">
+                                    Search
+                                </button>
+                            </div>
+                        </div>*@
+                    }
+                </div>
+                <div id="DataListDivId">
+                    @if (Model.GSTRDetailsList != null && Model.GSTRDetailsList.Count != 0)
+                    {
+                        <div class="animated fadeIn">
+                            <div id="DivExport" style="text-align:right;">
+                                <a onclick="tableToExcel('bootstrap-data-table', 'GSTRReport')" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>
+                                <a onclick="GeneratePDF('ExporttoPDFDiv', 'GSTRReport', '@Request.Url.Scheme://@Request.Url.Authority@Request.Url.AbsolutePath');" style="cursor:pointer;"><img src="~/images/pdf.jpg" width="25" height="25" /></a>
+                                <a id="PdfFileDownload" href="#" target="_blank" download></a>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12" id="ExporttoPDFDiv">
+                                    <table id="bootstrap-data-table" class="table table-striped table-bordered table-responsive" style="background-color:white">
+                                        <thead>
+                                            <tr class="bg-warning">
+                                                <th style="text-align:center;" colspan="16">
+                                                    GSTR for the Year <b id="DisplayYearTxtId"></b> <span id="Lbl_Show">and Month <b id="DisplayMonthTxtId"></b></span> and Type <b id="DisplayGSTRTypeTxtId"></b>
+                                                </th>
+                                            </tr>
+                                            <tr class="bg-warning">
+                                                <th style="text-align:center;width:3%;">S.&nbsp;No.</th>
+                                                <th style="text-align:center;width:8%;">GSTIN of Supplier</th>
+                                                <th style="text-align:center;width:12%;">Trade/Legal Name of the Supplier</th>
+                                                <th style="text-align:center;width:10%;">Invoice Number</th>
+                                              
+                                                <th style="text-align:center;width:5%;">Invoice Date</th>
+                                                <th style="text-align:center;width:5%;">Invoice Value (Rs)</th>
+                                                @if (Model.SearchView == 1)
+                                                {
+                                                  <th style="text-align:center;width:5%;">Place of Supply</th>
+                                                  
+                                                  <th style="text-align:center;width:5%;">Rate (%)</th>
+                                                }
+                                                <th style="text-align:center;width:5%;">Taxable Value (Rs)</th>
+                                                <th style="text-align:center;width:5%;">Integrated Tax  (Rs)</th>
+                                                <th style="text-align:center;width:5%;">Central Tax (Rs)</th>
+                                                <th style="text-align:center;width:5%;">State/UT Tax (Rs)</th>
+                                                @if (Model.SearchView == 1)
+                                                {
+                                                    <th style="text-align:center;width:5%;">Invoice Type</th>
+                                                    <th style="text-align:center;width:5%;">Supply Attract Reverse Charge</th>
+                                                }
+                                                <th style="text-align:center;width:5%;">Cess  (Rs)</th>
+                                                @if (Model.SearchView == 1)
+                                                {
+                                                  <th style="text-align:center;width:10%;">Counter Party Return Status</th>
+                                                }
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.GSTRDetailsList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                            {
+                                            <tr>
+                                                <td style="text-align:center;">
+                                                    @item.Index
+                                                </td>
+                                                <td style="text-align:center;">
+                                                    @item.Data.GSTINofSupplier
+                                                </td>
+                                                <td style="text-align:left;">
+                                                    @item.Data.Trade_Legal_name_of_the_Supplier
+                                                </td>
+                                                <td style="text-align:center;">
+                                                    @item.Data.Invoice_details_Invoice_number
+                                                </td>
+
+                                                <td style="text-align:center;">
+                                                    @item.Data.Invoice_details_Invoice_Date_Str
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    @item.Data.Invoice_details_Invoice_Value
+                                                </td>
+                                                @if (Model.SearchView == 1)
+                                                {
+                                                    <td style="text-align:center;">
+                                                        @item.Data.Place_of_supply
+                                                    </td>
+
+                                                    <td style="text-align:right;">
+                                                        @item.Data.Rate_Per
+                                                    </td>
+                                                }
+                                                <td style="text-align:right;">
+                                                    @item.Data.Taxable_Value
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    @item.Data.Tax_Amount_Integrated_Tax
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    @item.Data.Tax_Amount_Central_Tax
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    @item.Data.Tax_Amount_State_UT_tax
+                                                </td>
+                                                @if (Model.SearchView == 1)
+                                                {
+                                                    <td style="text-align:center;">
+                                                        @item.Data.Invoice_details_Invoice_type
+                                                    </td>
+                                                    <td style="text-align:center;">
+                                                        @item.Data.Supply_Attract_Reverse_Charge
+                                                    </td>
+                                                }
+                                                <td style="text-align:right;">
+                                                    @item.Data.Tax_Amount_Cess
+                                                </td>
+                                                @if (Model.SearchView == 1)
+                                                {
+                                                    <td style="text-align:left;">
+                                                        @item.Data.Counter_Party_Return_status
+                                                    </td>
+                                                }
+                                            </tr>
+                                            }
+                                        <tr>
+                                            <td style="text-align:center;">
+                                                @Html.Raw("&nbsp;")
+                                            </td>
+                                            <td style="text-align:center;">
+                                                @Html.Raw("<b>TOTAL</b>")
+                                            </td>
+                                            <td style="text-align:left;">
+                                                @Html.Raw("&nbsp;")
+                                            </td>
+                                            <td style="text-align:center;">
+                                                @Html.Raw("&nbsp;")
+                                            </td>
+
+                                            <td style="text-align:center;">
+                                                @Html.Raw("&nbsp;")
+                                            </td>
+                                            <td style="text-align:right;">
+                                                @Model.GSTRDetailsList.Sum(x => x.Invoice_details_Invoice_Value)
+                                            </td>
+                                            @if (Model.SearchView == 1)
+                                            {
+                                                <td style="text-align:left;">
+                                                    @Html.Raw("&nbsp;")
+                                                </td>
+
+                                                <td style="text-align:right;">
+                                                    @Html.Raw("&nbsp;")
+                                                </td>
+                                            }
+                                            <td style="text-align:right;">
+                                                @Model.GSTRDetailsList.Sum(x => x.Taxable_Value)
+                                            </td>
+                                            <td style="text-align:right;">
+                                                @Model.GSTRDetailsList.Sum(x => x.Tax_Amount_Integrated_Tax)
+                                            </td>
+                                            <td style="text-align:right;">
+                                                @Model.GSTRDetailsList.Sum(x => x.Tax_Amount_Central_Tax)
+                                            </td>
+                                            <td style="text-align:right;">
+                                                @Model.GSTRDetailsList.Sum(x => x.Tax_Amount_State_UT_tax)
+                                            </td>
+
+                                            @if (Model.SearchView == 1)
+                                            {
+                                                <td style="text-align:center;">
+                                                    @Html.Raw("&nbsp;")
+                                                </td>
+                                                <td style="text-align:center;">
+                                                    @Html.Raw("&nbsp;")
+                                                </td>
+                                            }
+                                            <td style="text-align:right;">
+                                                @Model.GSTRDetailsList.Sum(x => x.Tax_Amount_Cess)
+                                            </td>
+                                            @if (Model.SearchView == 1)
+                                            {
+                                                <td style="text-align:left;">
+                                                    @Html.Raw("&nbsp;")
+                                                </td>
+                                            }
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        if (Model.btnsearch == "Search")
+                        {
+                            <div class="text-center">
+                                <span>No record found</span>
+                            </div>
+                        }
+                    }
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+    $(document).ready(function () {
+        $("#SearchFinYear").change(function () {
+            $("#DataListDivId").hide();
+        });
+        $("#SearchMonth").change(function () {
+            $("#DataListDivId").hide();
+        });
+        $("#SearchOrdering").change(function () {
+            $("#DataListDivId").hide();
+        });
+    });
+    $(document).ready(function () {
+        $("#SearchGSTRTypeId").change(function () {
+            $("#DataListDivId").hide();
+        });
+    });
+    $(document).ready(function () {
+        $("#DisplayGSTRTypeTxtId").html($("#SearchGSTRTypeId option:selected").text());
+        $("#DisplayYearTxtId").html($("#SearchFinYear option:selected").text());
+        $("#DisplayMonthTxtId").html($("#SearchMonth option:selected").text());
+
+        if($("#SearchMonth option:selected").text()=="--All--")
+        {
+            $("#Lbl_Show").hide();
+        }
+        else
+        {
+            $("#Lbl_Show").show();
+        }
+    });
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+          , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns=""><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+          , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+          , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            if (!table.nodeType) table = document.getElementById(table)
+            var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+            window.location.href = uri + base64(format(template, ctx))
+        }
+    })()
+        function GeneratePDF(ExportDiv, ReportName, UrL) {
+            $('.loaderimg').show();
+            var test = "<html><head><title></title><link href='@Request.Url.Scheme://@Request.Url.Authority/assets/scss/bootstrap/bootstrap.css' rel='stylesheet' /></head><body><div style='text-align:center;'>" + $('#' + ExportDiv).html() + "</body></html>";
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: '/PDF/printpdf',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ Id: test, ReportName: ReportName, UrL: UrL, Orientation:"Landscape" }),
+                dataType: "json",
+                success: function (data) {
+                    var a = document.getElementById('PdfFileDownload'); //or grab it by tagname etc
+                    a.href = data;
+                    $('#PdfFileDownload')[0].click();
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                }
+            });
+        }
+    </script>
+}
+

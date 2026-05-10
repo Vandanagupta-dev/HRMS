@@ -1,0 +1,47 @@
+﻿@{ int c = 0;}
+@if (ViewBag.Comment != null)
+{
+    <div class="content mt-3">
+        <div class="animated fadeIn">
+            <div class="row">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <tr class="bg-warning">
+                                <th>
+                                    S.&nbsp;No
+                                </th>
+                                <th>
+                                    Comment By
+                                </th>
+                                <th>
+                                    Comment Date
+                                </th>
+                                <th>
+                                    Comment
+                                </th>
+                            </tr>
+                            @foreach (var item1 in ViewBag.Comment)
+                {
+                                <tr>
+                                    <td class="Center" style="width:5%;vertical-align:middle">
+                                        @{c = c + 1;}
+                                        @c
+                                    </td>
+                                    <td style="width:20%;vertical-align:middle">
+                                        @item1.CommentBy
+                                    </td>
+                                    <td style="width:20%;vertical-align:middle">
+                                        @item1.CommentDate
+                                    </td>
+                                    <td style="vertical-align:middle">
+                                        @item1.Comments
+                                    </td>
+                                </tr>
+                                            }
+                        </table>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+}

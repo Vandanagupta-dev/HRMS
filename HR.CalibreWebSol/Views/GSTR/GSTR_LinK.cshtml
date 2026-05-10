@@ -1,0 +1,391 @@
+﻿@model HRModel.GSTR.GSTR_LinK_Modal
+@{
+    ViewBag.Title = "GSTR_LinK";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>GSTR LINK</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" id="Autoheight1">
+            <main class="container clear" style="max-width:unset!important;">
+                <div style="margin:auto; border:1px solid gray; padding:5px;">
+                    @using (Html.BeginForm("GSTR_LinK", "GSTR", FormMethod.Get))
+                    {
+                        <div class="row">
+                            <div class="col-md-12" style="padding-top:10px;padding-bottom:10px;">
+                                <div class="col-md-8" style="overflow-y:auto">
+                                    <table border="0" style="width:100%;" class="removetablecss">
+                                        <tr>
+                                            <td>
+                                                <b>Fin&nbsp;Year</b>
+                                            </td>
+                                            <td>
+                                                @Html.DropDownList("SearchFinYear", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                            </td>
+                                            <td>
+                                                <b>Month</b>
+                                            </td>
+                                            <td>
+                                                @Html.DropDownList("SearchMonth", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                            </td>
+                                            <td>
+                                                <button type="submit" class="btn btn-primary" name="btnsearch" value="Search" >
+                                                    Search
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-4"></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div>
+                    <div class="animated fadeIn">
+                        <div class="row">
+                            @using (Html.BeginForm("GSTR_LinK", "GSTR", FormMethod.Post))
+                            {
+                                @Html.HiddenFor(x => x.FinYear, new { @Value = Model.SearchFinYear })
+                                @Html.HiddenFor(x => x.Month, new { @Value = Model.SearchMonth })
+                               <div class="col-md-12">
+                                <div class="col-md-7">
+                                    @if (Model.GSTRLINKDetailsList != null && Model.GSTRLINKDetailsList.Count != 0)
+                                    {
+                                        <table id="bootstrap-data-table" class="table table-striped table-bordered table-responsive" style="background-color:white">
+                                            <thead>
+                                                <tr class="bg-warning">
+                                                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                                                    <th style="text-align:center;width:10%;">GSTIN of supplier</th>
+                                                    <th style="text-align:center;width:10%;">Trade/Legal name of the Supplier</th>
+                                                    <th style="text-align:center;width:10%;">Invoice number</th>
+                                                    <th style="text-align:center;width:10%;">Invoice Date<hr />Claim Date</th>
+                                                    <th style="text-align:center;width:5%;">Invoice Value (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Taxable Value (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Integrated Tax  (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Central Tax (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">State/UT tax (Rs)</th>
+                                                    <th style="text-align:center;width:10%;">Cess (Rs)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model.GSTRLINKDetailsList.Count == 0)
+                                                {
+                                                    <tr>
+                                                        <td colspan="11" style="text-align:center;">
+                                                            @Html.Raw("No Data found!")
+                                                        </td>
+                                                    </tr>
+                                                }
+                                              @for (int i = 0; i < Model.GSTRLINKDetailsList.Count; i++)
+                                              {
+                                                <tr>
+                                                       <td style="text-align:center;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].GSTR2B2BId_New)
+                                                           <input type="radio" name="GSTRLINKID" value="@Model.GSTRLINKDetailsList[i].GSTR2B2BId_New">
+                                                       </td>
+                                                       <td style="text-align:center;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].GSTINofSupplier)
+                                                           @Model.GSTRLINKDetailsList[i].GSTINofSupplier
+                                                       </td>
+                                                       <td style="text-align:left;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Trade_Legal_name_of_the_Supplier)
+                                                           @Model.GSTRLINKDetailsList[i].Trade_Legal_name_of_the_Supplier
+                                                       </td>
+                                                       <td style="text-align:center;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].IInvoice_number)
+                                                           @Model.GSTRLINKDetailsList[i].IInvoice_number
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Invoice_Date)
+                                                           @Model.GSTRLINKDetailsList[i].Invoice_Date
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Invoice_Value)
+                                                           @Model.GSTRLINKDetailsList[i].Invoice_Value
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Taxable_Value)
+                                                           @Model.GSTRLINKDetailsList[i].Taxable_Value
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Integrated_Tax)
+                                                           @Model.GSTRLINKDetailsList[i].Integrated_Tax
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Central_Tax)
+                                                           @Model.GSTRLINKDetailsList[i].Central_Tax
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].State_UT_tax)
+                                                           @Model.GSTRLINKDetailsList[i].State_UT_tax
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.GSTRLINKDetailsList[i].Claim_Cess)
+                                                           @Model.GSTRLINKDetailsList[i].Claim_Cess
+                                                       </td>
+                                                </tr>
+                                              }
+                                            </tbody>
+                                        </table>
+                                    }
+                                </div>
+                                <div class="col-md-5">
+                                    @if (Model.GSTRLINKDetailsList != null && Model.GSTRLINKDetailsList.Count != 0)
+                                    {
+                                        <table style="width:100%;margin-bottom: 0px!important;" class="table table-bordered table-striped">
+                                            <thead>
+                                                <tr class="bg-warning">
+                                                    <th style="text-align:center;width:5%">S.&nbsp;No.</th>
+                                                    <th style="text-align:center;width:35%">Date</th>
+                                                    <th style="text-align:center;width:5%">Type</th>
+                                                    <th style="text-align:center;width:5%">Vender</th>
+                                                    <th style="text-align:center;width:5%">Amount</th>
+                                                    <th style="text-align:center;width:10%">% CGST</th>
+                                                    <th style="text-align:center;width:10%">% IGST</th>
+                                                    <th style="text-align:center;width:10%">% SGST</th>
+                                                    <th style="text-align:center;width:5%">CGST</th>
+                                                    <th style="text-align:center;width:5%">IGST</th>
+                                                    <th style="text-align:center;width:5%">SGST</th>
+                                                    <th style="text-align:center;width:10%">Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model.ClaimDetailsList.Count == 0)
+                                                {
+                                                    <tr>
+                                                        <td colspan="12" style="text-align:center;">
+                                                            @Html.Raw("No Data found!")
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            @for (int i = 0; i < Model.ClaimDetailsList.Count; i++)
+                                            {
+                                                  <tr>
+                                                       <td style="text-align:center;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].ClaimID)
+                                                           <input type="radio" name="ClaimID" value="@Model.ClaimDetailsList[i].ClaimID">
+                                                       </td>
+                                                       <td style="text-align:center;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Date)
+                                                           @Convert.ToDateTime(Model.ClaimDetailsList[i].Date).ToString("dd-MM-yyyy")
+                                                       </td>
+                                                       <td style="text-align:left;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Type)
+                                                           @Model.ClaimDetailsList[i].Type
+                                                       </td>
+                                                       <td style="text-align:center;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Vender)
+                                                           @Model.ClaimDetailsList[i].Vender
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Amount)
+                                                           @Model.ClaimDetailsList[i].Amount
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Percent_CGST)
+                                                           @Model.ClaimDetailsList[i].Percent_CGST
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Percent_IGST)
+                                                           @Model.ClaimDetailsList[i].Percent_IGST
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Percent_SGST)
+                                                           @Model.ClaimDetailsList[i].Percent_SGST
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].CGST)
+                                                           @Model.ClaimDetailsList[i].CGST
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].IGST)
+                                                           @Model.ClaimDetailsList[i].IGST
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].SGST)
+                                                           @Model.ClaimDetailsList[i].SGST
+                                                       </td>
+                                                       <td style="text-align:right;">
+                                                           @Html.HiddenFor(model => model.ClaimDetailsList[i].Total)
+                                                           @Model.ClaimDetailsList[i].Total
+                                                       </td>
+                                                   </tr>
+                                            }
+                                            </tbody>
+                                        </table>
+                                    }
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                @if ((Model.GSTRLINKDetailsList != null && Model.GSTRLINKDetailsList.Count != 0) && (Model.GSTRLINKDetailsList != null && Model.GSTRLINKDetailsList.Count != 0))
+                                {
+                                    <input type="submit" value="Submit" name="Submit" class="btn btn-success" id="Btn_GSTR_LINK" />
+                                }
+                            </div>
+                            }
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                    @if (Model.GSTRLINKDetailsList != null && Model.GSTRLINKDetailsList.Count != 0)
+                                    {
+                                        <table id="bootstrap-data-table" class="table table-striped table-bordered table-responsive" style="background-color:white">
+                                            <thead>
+                                                <tr class="bg-warning">
+                                                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                                                    <th style="text-align:center;width:5%;">GSTIN of supplier</th>
+                                                    <th style="text-align:center;width:5%;">Trade/Legal name of the Supplier</th>
+                                                    <th style="text-align:center;width:5%;">Invoice number</th>
+                                                    <th style="text-align:center;width:5%;">Invoice Date<hr />Claim Date</th>
+                                                    <th style="text-align:center;width:5%;">Invoice Value (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Taxable Value (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Integrated Tax  (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Central Tax (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">State/UT tax (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Cess (Rs)</th>
+                                                    <th style="text-align:center;width:5%;">Date</th>
+                                                    <th style="text-align:center;width:5%;">Type</th>
+                                                    <th style="text-align:center;width:5%;">Vender</th>
+                                                    <th style="text-align:center;width:5%;">Amount</th>
+                                                    <th style="text-align:center;width:5%;">% CGST</th>
+                                                    <th style="text-align:center;width:5%;">% IGST</th>
+                                                    <th style="text-align:center;width:5%;">% SGST</th>
+                                                    <th style="text-align:center;width:2%;">CGST</th>
+                                                    <th style="text-align:center;width:3%;">IGST</th>
+                                                    <th style="text-align:center;width:2%;">SGST</th>
+                                                    <th style="text-align:center;width:3%;">Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model.UploadGSTRDetailsList.Count == 0)
+                                                {
+                                                    <tr>
+                                                        <td colspan="22" style="text-align:center;">
+                                                            @Html.Raw("No Data found!")
+                                                        </td>
+                                                    </tr>
+                                                }
+                                                @foreach (var item in Model.UploadGSTRDetailsList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                                {
+                                                  <tr>
+                                                        <td style="text-align:center;">
+                                                            @item.Index
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.GSTINofSupplier
+                                                        </td>
+                                                        <td style="text-align:left;width:15%;">
+                                                            @item.Data.Trade_Legal_name_of_the_Supplier
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                           @item.Data.IInvoice_number
+                                                        </td>
+                                                        <td style="text-align:center;width:7%;">
+                                                            @item.Data.Invoice_Date
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Invoice_Value
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Taxable_Value
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Taxable_Value
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Integrated_Tax
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @@item.Data.Central_Tax
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Claim_Cess
+                                                        </td>
+                                                        <td style="text-align:left;width:10%;">
+                                                            @item.Data.DateNew
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                           @item.Data.Type
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Vender
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Amount
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Percent_CGST
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.Percent_IGST
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                           @item.Data.Percent_SGST
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                           @item.Data.CGST
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                            @item.Data.IGST
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                           @item.Data.SGST
+                                                        </td>
+                                                        <td style="text-align:center;">
+                                                           @item.Data.Total
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                     }
+                             </div>
+                        </div>
+                    </div>
+                    @*@if (Model.btnsearch == "Search")
+                        {
+                          <div class="text-center">
+                                    <span>No record found</span>
+                          </div>
+                        }*@
+                </div>
+            </main>
+         </div>
+    </div>
+</div>
+
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#SearchFinYear").change(function () {
+            $("#DataListDivId").hide();
+        });
+        $("#SearchMonth").change(function () {
+            $("#DataListDivId").hide();
+        });
+    });
+    $("#Btn_GSTR_LINK").click(function (e) {
+        if ($("input[name='GSTRLINKID']:checked").val() == undefined) {
+            alert("Please select GSTR detail");
+            e.preventDefault();
+        }
+      else if ($("input[name='ClaimID']:checked").val() == undefined) {
+            alert("Please select Upload / Purchase And Expense");
+            e.preventDefault();
+        }        
+    })
+</script>
+
+}

@@ -1,0 +1,868 @@
+﻿@{
+    ViewBag.Title = "MarkAttendance";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.AttReportModel
+<label id="lblgoogleapikey" style="display:none;">@HR.DBService.PhysicalFilePath.GoogleApiKey</label>
+        <div class="breadcrumbs">
+            <div class="col-sm-12">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>Mark Attendance</h1>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body card-block">
+                    <div class="row">
+
+                        <div class="col-lg-12" id="InOutTimeDivId" style="margin-bottom:10px;margin-top:10px;display:none;">
+                            <div class="col col-md-1 Center"></div>
+                            <div class="col col-md-2 Center">
+                                <div id="Intime1" style="display:block;text-align:center;">
+                                    <p>
+                                        <a href="#" style="margin-bottom:20px; cursor:pointer;" data-toggle="modal" data-target="#InTimePopup">
+                                            <u>
+                                                <img style="height:100px;width:100px;text-align:center;" onclick="Location(@Model.EmpId1)" src="~/images/Intime1.png" />
+                                            </u>
+                                        </a>
+                                    </p>
+                                </div>
+                                <div id="Intime2" style="display:none;text-align:center;">
+                                    <img style="height:100px;width:100px;text-align:center;" src="~/images/Intime.png" />
+                                </div>
+                            </div>
+                            <div class="col col-md-6">
+
+                            </div>
+                            <div class="col col-md-2 Center">
+                                <div id="Outtime1" style="display:none;text-align:center;">
+                                    <p>
+                                        <a style="margin-bottom:20px; cursor:pointer;" href="@Url.Action("MarkAttendance/1", "Attendance")">
+                                            <u>
+                                                <img style="height:80px;width:80px;margin-top:10px;text-align:center;" src="~/images/Outtime1.png" />
+                                            </u>
+                                        </a>
+                                    </p>
+                                </div>
+                                <div id="Outtime2" style="display:block;text-align:center;">
+                                    <img style="height:80px;width:80px;margin-top:10px;text-align:center;" src="~/images/Outtime.png" />
+                                </div>
+                            </div>
+                            <div class="col col-md-1">
+
+                            </div>
+                        </div>
+                        <div class="col-lg-12 Center" id="InOutTimeDivId1" style="margin-bottom:10px;margin-top:10px;display:none;color:red">
+                            <div class="col col-md-12 Center" style="margin-bottom:10px;margin-top:10px;display:none;color:red">
+                                Please turn on your location
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12" id="InOutTimeDivId2" style="margin-bottom:10px;margin-top:10px;">
+
+                            <div class="col col-md-12" style="margin-bottom:10px;margin-top:10px;">
+                                <span style="color:green">Fetching your location</span><img src="~/images/loadg.gif" height="100" style="padding-top:5px" />
+                            </div>
+                        </div>
+                        <div class="col-lg-12" id="InOutTimeDivIdLoc" style="margin-bottom:10px;margin-top:10px;display:none;">
+                            <div class="col-md-12">
+                                <div id="map-canvas" style="width:100%;height:350px;"></div>
+                            </div>
+                            <div class="col-md-12">
+                                &nbsp;
+                            </div>
+                            <div class="col-md-12">
+                                @Html.TextBoxFor(model => model.gUILocation, new { @class = "textbox", style = "width:100%;", @disabled = "disabled", @placeholder = "Your Current Location" })
+                                @Html.HiddenFor(model => model.gUILatitude, new { @class = "textbox" })
+                                @Html.HiddenFor(model => model.gUILongitude, new { @class = "textbox" })
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="modal fade" id="InTimePopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" >
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="mediumModalLabel"> Mark Your In Time</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    @using (Html.BeginForm("MarkAttendance", "Attendance", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(model => model.gUILocation, new { @class = "textbox", @id = "InTimegUILocation" })
+                        @Html.HiddenFor(model => model.gUILatitude, new { @class = "textbox", @id = "InTimegUILatitude" })
+                        @Html.HiddenFor(model => model.gUILongitude, new { @class = "textbox", @id = "InTimegUILongitude" })
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        <div class="modal-body">
+
+                            <div class="row">
+                                <div class="col-md-12 Center">
+                                    <span id="MessageId">&nbsp;</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col col-md-1"><label class="form-control-label">Location:</label></div>
+                                <div class="col-12 col-md-11">
+                                    @Html.HiddenFor(model => model.EmpId)
+                                    @Html.DropDownListFor(model => model.LocationId, (SelectList)ViewBag.LocationId, "--Select--", new { @class = "form-control", style = "color:black" })
+
+                                </div>
+                                
+                            </div>
+                            <div class="row">
+                                <div class="col col-md-1"></div>
+                                <div class="col-12 col-md-11">
+                                    <small class="form-text text-muted">@Html.ValidationMessageFor(model => model.LocationId, "", new { @id = "IntimeLocationmsg" })</small>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <div class="Center">
+                                <button type="submit" class="btn btn-success" value="Intime" name="cmd" id="BtnInTimeNew">In Time</button>
+                                <button class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <a data-toggle="modal" data-target="#PopupOut" id="OpenPopupId"></a>
+        <div class="modal fade" id="PopupOut" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="mediumModalLabel"> Mark Your Out Time</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        @using (Html.BeginForm("MarkAttendance", "Attendance", FormMethod.Post, new { @id = "Form4" }))
+            {
+                            @Html.HiddenFor(model => model.gUILocation, new { @class = "textbox", @id = "OutTimegUILocation" })
+                            @Html.HiddenFor(model => model.gUILatitude, new { @class = "textbox", @id = "OutTimegUILatitude" })
+                            @Html.HiddenFor(model => model.gUILongitude, new { @class = "textbox", @id = "OutTimegUILongitude" })
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+
+                            <div class="row">
+                                <div class="col col-md-1"><label class="form-control-label">Location</label></div>
+                                <div class="col-12 col-md-5">
+                                    @Html.HiddenFor(model => model.EmpId)
+                                    @Html.HiddenFor(model => model.OutTimeLocationId, new { @id = "OutTimeLocationId1" })
+                                    @Html.DropDownListFor(model => Model.LocationId, null, "---Select---", new { @id = "NewLocationId", @class = "form-control dd" })
+
+                                </div>
+                                <div class="col col-md-1"><label class="form-control-label">Status</label></div>
+                                <div class="col-12 col-md-5">
+                                    @Html.DropDownList("TimeOver", new List<SelectListItem> { new SelectListItem{ Text="Time Over", Value = "1" }, new SelectListItem{ Text="Time Not Over", Value = "2" } }, "--Select--", new { @class = "form-control dd", id = "TimeOverdrp", style = "color:black;", onchange = string.Format("ddListChange()") })
+                                    <div class="col col-md-1"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col col-md-1"></div>
+                                <div class="col-12 col-md-5">
+                                    <small class="form-text text-muted">@Html.ValidationMessageFor(model => model.LocationId, "Please select Location", new { @id = "NewLocationIdMsg" })</small>
+                                </div>
+                                <div class="col col-md-1"></div>
+                                <div class="col-12 col-md-5">
+                                    <small class="form-text text-muted">@Html.ValidationMessageFor(model => model.TimeOver)</small>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col col-md-12 Center">
+
+                                    <button type="submit" id="btncheckout1" class="btn btn-success" value="Outtime" name="cmd">Out Time</button>
+                                    <button type="submit" class="btn btn-success" id="btncheckout2" value="Outtime" style="display:none;" name="cmd">Out Time</button>
+                                    <button type="submit" class="btn btn-danger" data-dismiss="modal">Cancel </button>
+
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        &nbsp;
+                    </div>
+                </div>
+            </div>
+        </div>
+        @section Scripts {
+            @Scripts.Render("~/bundles/jqueryval")
+<script>
+    var GOOGLE_MAP_KEY = $("#lblgoogleapikey").text();
+    function loadScript() {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://maps.googleapis.com/maps/api/js?' + '&key=' + GOOGLE_MAP_KEY + '&sensor=true';
+        document.body.appendChild(script);
+    }
+    window.onload = loadScript();
+</script>
+<script src="~/assets/js/geolocation.js"></script>
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    geoFindMe();
+                });
+            </script>
+
+            <script src="~/Scripts/Inputmask.js"></script>
+
+            @if (ViewBag.OpenPopup != null)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#drpouttime').val($('#OutTimeLocationId1').val());
+                        $('#OpenPopupId')[0].click();
+                    });
+                </script>
+            }
+            @if (ViewBag.OpenPopupFirst != null)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#OpenPopupFirstId')[0].click();
+                    });
+                </script>
+            }
+            @if (ViewBag.CheckinTime != null)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+
+                        $('#Outtime1').attr("style", "display:block;");
+                        $('#Outtime2').attr("style", "display:none;");
+                    });
+                </script>
+            }
+            @if (ViewBag.CheckinTime == null)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:block;");
+                        $('#Intime2').attr("style", "display:none;");
+
+                        $('#Outtime1').attr("style", "display:none;");
+                        $('#Outtime2').attr("style", "display:block;");
+                    });
+                </script>
+            }
+            @if (ViewBag.CheckOutTime != null)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Outtime1').attr("style", "display:none;");
+                        $('#Outtime2').attr("style", "display:block;");
+
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                    });
+                </script>
+            }
+            @if (ViewBag.TimeNotOverFirst == "YesNotOver")
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:block;");
+                        $('#Intime2').attr("style", "display:none;");
+
+                        $('#Outtime1').attr("style", "display:none;");
+                        $('#Outtime2').attr("style", "display:block;");
+                    });
+                </script>
+            }
+
+            @if (ViewBag.TimeNotOverFirst == "YesOutTime")
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display: none;");
+                        $('#Intime2').attr("style", "display: block;");
+
+                        $('#Outtime1').attr("style", "display: block;");
+                        $('#Outtime2').attr("style", "display: none;");
+                    });
+                </script>
+            }
+            <script type="text/jscript">
+                $("#RemarksLocation").hide();
+                $('#remarksid').hide();
+                function DiffrentLocation(id) {
+                    if (($('#OutTimeLocationId1').val()) == ($('#NewLocationId').val()) || $('#NewLocationId').val() == "") {
+                        $("#NewLocationIdMsg").text("Please select Location.");
+                        $("#RemarksLocation").hide();
+                        $('#remarksid').hide();
+                    }
+
+                    else {
+                        if (($('#NewLocationId').val()) != "")
+                            $("#RemarksLocation").show();
+                    }
+                }
+            </script>
+            @if (ViewBag.TimeNotOverFirst2 == "YesNotOver2")
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display: none;");
+                        $('#Intime2').attr("style", "display: block;");
+
+                        $('#Outtime1').attr("style", "display: block;");
+                        $('#Outtime2').attr("style", "display: none;");
+                    });
+                </script>
+            }
+            <script>
+                $("#btncheckout1").click(function (e) {
+                    var oloc = $('#gUILocation').val();//OutTime
+                    var olat = $('#gUILatitude').val();
+                    var olong = $('#gUILongitude').val();
+                    $('#OutTimegUILocation').val(oloc);
+                    $('#OutTimegUILatitude').val(olat);
+                    $('#OutTimegUILongitude').val(olong);
+                    if ($("#OuttimeSystemdrp").val() == "") {
+                        $("#OnlyforCustom2").hide();
+                        $("#OnlyforCustomVal").show();
+                        $("#OnlyforCustomVal1").hide();
+                        $("#OuttimeSystemmsg").text("Please select type of out time.");
+                        $("#OuttimeSystemmsg").removeClass("field-validation-valid");
+                        $("#OuttimeSystemmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                    var LID = $("#OutTimeLocationId1").val();
+                    var CId = $("#NewLocationId").val();
+                    var Rem = $('#RemarksDiffrentlocation').val();
+                    if (LID != CId && Rem == "") {
+                        $("#ReasonchangelocationVal").show();
+                        $("#changeouttimeVal").show();
+                        $("#changeIntimeVal").show();
+                        $("#RemarksDiffrentlocationmsg").text("Please select type of out time.");
+                        $("#RemarksDiffrentlocationmsg").removeClass("field-validation-valid");
+                        $("#RemarksDiffrentlocationmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                    if (LID == CId) {
+                        $("#ReasonchangelocationVal").hide();
+                        $("#changeouttimeVal").hide();
+                        $("#changeIntimeVal").hide();
+                        $("#RemarksDiffrentlocationmsg").text("");
+                    }
+                    if ($("#Form4").valid()) {
+                        var OT = $("#OuttimeSystemdrp").val();
+
+                        if (OT == 2) {
+                            var OutTime = $("#txtOutTime").val();
+                            $.getJSON('/Admin/CheckOutTime?OutTime=' + OutTime, function (Result) {
+                                if (Result == "Save") {
+                                    $("#btncheckout2")[0].click();
+                                }
+                                else if (Result != "Save") {
+                                    $('#IntimeDisplay').text(Result);
+                                    $('#OutCheckPopup')[0].click();
+                                }
+                            });
+                        }
+                        else {
+                            $("#btncheckout2")[0].click();
+                        }
+                    }
+                    e.preventDefault();
+                })
+            </script>
+            @if (ViewBag.CheckFirstDayOuttime == "Yes")
+    {
+                <script>
+                    $(document).ready(function () {
+                        window.location.href = "@Url.Action("UpdateOutTime","Admin")";
+                    })
+                </script>
+            }
+            <script>
+                $("#OuttimeSystemdrp").change(function () {
+                    if ($("#OuttimeSystemdrp").val() == "") {
+                        $("#OnlyforCustom2").hide();
+                        $("#OnlyforCustomVal").show();
+                        $("#OnlyforCustomVal1").hide();
+                        $("#OuttimeSystemmsg").text("Please select type of out time.");
+                        $("#OuttimeSystemmsg").removeClass("field-validation-valid");
+                        $("#OuttimeSystemmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                    if ($("#OuttimeSystemdrp").val() == "1") {
+                        $("#OnlyforCustom2").hide();
+                        $("#OnlyforCustomVal").show();
+                        $("#OnlyforCustomVal1").hide();
+                    }
+                    if ($("#OuttimeSystemdrp").val() == "2") {
+                        $("#OnlyforCustom2").show();
+                        $("#OnlyforCustomVal").show();
+                        $("#OnlyforCustomVal1").show();
+                    }
+
+                });
+            </script>
+            <script>
+                $("#IntimeSystemdrp").change(function () {
+                    if ($("#IntimeSystemdrp").val() == "") {
+                        $("#OnlyforCustomIn").hide();
+                        $("#OnlyforCustomValIn").show();
+                        $("#OnlyforCustomVal1In").hide();
+                        $("#IntimeSystemmsg").text("Please select type of in time.");
+                        $("#IntimeSystemmsg").removeClass("field-validation-valid");
+                        $("#IntimeSystemmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                    if ($("#IntimeSystemdrp").val() == "1") {
+                        $("#OnlyforCustomIn").hide();
+                        $("#OnlyforCustomValIn").show();
+                        $("#OnlyforCustomVal1In").hide();
+                    }
+                    if ($("#IntimeSystemdrp").val() == "2") {
+                        $("#OnlyforCustomIn").show();
+                        $("#OnlyforCustomValIn").show();
+                        $("#OnlyforCustomVal1In").show();
+                    }
+
+                });
+            </script>
+            <script>
+                $("#BtnInTimeNew").click(function (e) {
+                    var iloc = $('#gUILocation').val();//Intime
+                    var ilat = $('#gUILatitude').val();
+                    var ilong = $('#gUILongitude').val();
+                    $('#InTimegUILocation').val(iloc);
+                    $('#InTimegUILatitude').val(ilat);
+                    $('#InTimegUILongitude').val(ilong);
+                    if ($("#IntimeSystemdrp").val() == "") {
+                        $("#OnlyforCustomIn").hide();
+                        $("#OnlyforCustomValIn").show();
+                        $("#OnlyforCustomVal1In").hide();
+                        $("#IntimeSystemmsg").text("Please select type of in time.");
+                        $("#IntimeSystemmsg").removeClass("field-validation-valid");
+                        $("#IntimeSystemmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                    if ($("#IntimeSystemdrp").val() == "2") {
+                        if ($("#txtInTime").val() == "") {
+                            $("#OnlyforCustomVal1In").show();
+                            $("#Intimemsg").text("Please enter your in time.");
+                            $("#Intimemsg").removeClass("field-validation-valid");
+                            $("#Intimemsg").addClass("field-validation-error");
+                            e.preventDefault();
+                        }
+                    }
+                    if ($("#LocationId").val() == "") {
+                        $("#IntimeLocationmsg").text("Please select location.");
+                        $("#IntimeLocationmsg").removeClass("field-validation-valid");
+                        $("#IntimeLocationmsg").addClass("field-validation-error");
+                        e.preventDefault();
+                    }
+                })
+            </script>
+            <script>
+                function Location(EmpId) {
+                    $.ajax({
+                        type: "GET",
+                        url: '/Admin/CheckLocation',
+                        data: { EmpId: EmpId },
+                        dataType: "json",
+                        success: function (data) {
+                            $('#LocationId').val(data.LocationId);
+                        },
+                        error: function (result) {
+                        }
+                    });
+                }
+            </script>
+            <script>
+                $("#NewLocationId").change(function (e) {
+                    var LID = $("#OutTimeLocationId1").val();
+                    var CId = $("#NewLocationId").val();
+                    var Rem = $('#RemarksDiffrentlocation').val();
+                    if (LID != CId) {
+                        $('#Reasonchangelocation').show();
+                        $('#changeouttime').show();
+                        $("#ReasonchangelocationVal").hide();
+                        $("#changeouttimeVal").hide();
+                        $("#changeIntimeVal").hide();
+                        $("#RemarksDiffrentlocationmsg").text("");
+                    }
+                    else if (LID == CId) {
+                        $('#Reasonchangelocation').hide();
+                        $('#changeouttime').hide();
+                        $("ReasonchangelocationVal").hide();
+                        $("#changeouttimeVal").hide();
+                        $("#changeIntimeVal").hide();
+                        $("#RemarksDiffrentlocationmsg").text("");
+                    }
+                    else {
+                        $("ReasonchangelocationVal").hide();
+                        $("#changeouttimeVal").hide();
+                        $("#changeIntimeVal").hide();
+                        $("#RemarksDiffrentlocationmsg").text("");
+                    }
+                })
+            </script>
+            <script>
+                $("#TimeOverdrp").change(function () {
+                    var D1 = $("#TimeOverdrp").val();
+                    if (D1 == 1) {
+                        var TaskCompleteCount = $("#OutTimePendencyId").val();
+                        if (TaskCompleteCount > 0) {
+                            $('#Intime1').attr("style", "display:none;");
+                            $('#Intime2').attr("style", "display:block;");
+                            $("#PopClose")[0].click();
+                        }
+                        switch (TaskCompleteCount) {
+                            case "1":
+                                {
+                                    $("#RmOutimePopup")[0].click();
+                                    break;
+                                }
+
+
+                            case "2":
+                                {
+                                    $("#TaskErrorId")[0].click();
+                                    break;
+                                }
+
+                            case "3":
+                                {
+                                    $("#TaskPendingForRevId")[0].click();
+                                    break;
+                                }
+                            case "4":
+                                {
+                                    $("#PendingForL2ReviewId")[0].click();
+                                    break;
+                                }
+                            case "5":
+                                {
+                                    $("#TaskPendingForTestingId")[0].click();
+                                    break;
+                                }
+                            case "6":
+                                {
+                                    $("#PendingForLiveId")[0].click();
+                                    break;
+                                }
+                            case "7":
+                                {
+                                    $("#EmpStatusUpdationId")[0].click();
+                                    break;
+                                }
+                            case "8":
+                                {
+                                    $("#PendingForRepositoryId")[0].click();
+                                    break;
+                                }
+                            case "9":
+                                {
+                                    $("#TaskCErrorId")[0].click();
+                                    break;
+                                }
+                            case "10":
+                                {
+                                    $("#PendingForCommunicationReplyId_100")[0].click();
+                                    break;
+                                }
+                            case "11":
+                                {
+                                    $("#PendingReviewWeeklyReportId")[0].click();
+                                    break;
+                                }
+                            case "12":
+                                {
+                                    $("#PendingRepositoryFailId")[0].click();
+                                    break;
+                                }
+                            case "13":
+                                {
+                                    $("#PendingVersionAcceptanceId")[0].click();
+                                    break;
+                                }
+                            case "14":
+                                {
+                                    $("#PendingAppCrashId")[0].click();
+                                    break;
+                                }
+                            case "15":
+                                {
+                                    $("#PendingFailTaskCompleteId")[0].click();
+                                    break;
+                                }
+                            case "16":
+                                {
+                                    $("#PendingForCommunicationReplyId_101")[0].click();
+                                    break;
+                                }
+                            case "17":
+                                {
+                                    $("#PendingForCommunicationReplyId_102")[0].click();
+                                    break;
+                                }
+                            case "18":
+                                {
+                                    $("#PendingForCommunicationReplyId_103")[0].click();
+                                    break;
+                                }
+                            case "19":
+                                {
+                                    $("#ProposeTOLiveAcceptanceId")[0].click();
+                                    break;
+                                }
+                            default:
+                                return true;
+                        }
+                    }
+                    else
+                        $("#ActivityRow").hide();
+                })
+            </script>
+
+            @if (Model.PendencyId == 1)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $("#PendingOutimePopup")[0].click();
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                    });
+                </script>
+            }
+            @if (Model.OuttimeCount == 0 && Model.RMOuttimeCount > 1)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $("#RmOutimePopup")[0].click();
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 2)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $("#TaskErrorId")[0].click();
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 7)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#EmpStatusUpdationId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 3)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#TaskPendingForRevId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 5)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#TaskPendingForTestingId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 6)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForLiveId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendingForRepository == 1)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForRepositoryId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 4)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForL2ReviewId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 8)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForRepositoryId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 9)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForCommunicationReplyId_100")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 10)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingReviewWeeklyReportId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 11)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingVersionAcceptanceId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 12)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingRepositoryFailId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 13)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingAppCrashId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 14)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingFailTaskCompleteId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 15)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForCommunicationReplyId_101")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 16)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForCommunicationReplyId_102")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 17)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingForCommunicationReplyId_103")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 18)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#ProposeTOLiveAcceptanceId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 19)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingSentAttendanceReportId")[0].click();
+                    });
+                </script>
+            }
+            @if (Model.PendencyId == 20)
+    {
+                <script>
+                    $(document).ready(function () {
+                        $('#Intime1').attr("style", "display:none;");
+                        $('#Intime2').attr("style", "display:block;");
+                        $("#PendingSentWorkReportId")[0].click();
+                    });
+                </script>
+            }
+        }

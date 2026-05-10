@@ -1,0 +1,113 @@
+﻿
+@{
+    ViewBag.Title = "locationMappingReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@model HRModel.LocationMappingModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Location&nbsp;Mapping&nbsp;Report</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("locationMappingReport", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Emp&nbsp;Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(m => m.DDEmpName, ViewBag.DDEmpName as SelectList, "--Select--", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.DDEmpName)
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">Year</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(m => m.DDYear, ViewBag.DDYear as SelectList, new { @class = "form-control", data_val = "false" })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">Month</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(m => m.DDMonth, ViewBag.DDMonth as SelectList, new { @class = "form-control", data_val = "false" })
+                        </div>
+                        <div class="col-md-1 centerdiv_500">
+                            <button value="Search" class="btn btn-primary" id="searchOBId" name="search" type="submit">Search</button>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.LocationMappingDetailList != null && Model.LocationMappingDetailList.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped" style="font-size:13px">
+                                <tr style="text-align:center;" class="bg-warning">
+                                    <th style="width:8%;">S. No.</th>
+                                    <th style="width:40%;">Employee&nbsp;Name</th>
+                                    <th style="width:10%;"> Date</th>
+                                    <th style="width:42%;">Location</th>
+                                </tr>
+                                @{int i = 0;}
+                                @foreach (var item in Model.LocationMappingDetailList)
+                {
+                                    <tr>
+                                        <td class="Center">
+                                            @{i = 1 + i;}
+                                            @i
+                                        </td>
+                                        <td>
+                                            @item.EmpName
+
+                                        </td>
+
+                                        <td class="Center">
+                                            @string.Format("{0:d}", @item.FromDate)
+                                        </td>
+                                        <td>
+                                            @item.Location
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                                            }
+                                            else
+                                            {
+                                                <div class="row">
+                                                    <div class="col-md-12 text-center">
+                                                        No record found
+                                                    </div>
+                                                </div>
+                                            }
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+
+

@@ -1,0 +1,296 @@
+﻿@{
+    ViewBag.Title = "EducationType";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.EducationTypeModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Edit Education Type</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("EducationType", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Education Type</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.EducationTypeSearch, "", new { @class = "form-control", @maxlength = "100", @placeholder = "Type here to search" })
+                        </div>
+
+                        <div class="col-12 col-md-5 centerdiv_500">
+                            <button type="submit" class="btn btn-primary">
+                                Search
+                            </button>
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddDepartment" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+@if (Model.EducationTypeList.Count != 0)
+{
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning">
+                                <th class="Center" style="width:8%;">S.No.</th>
+                                <th class="Center" style="width:72%;">Education Type</th>
+                                <th class="Center" style="width:10%;">Status</th>
+                                <th class="Center" style="width:10%;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.EducationTypeList)
+                            {
+                                <tr>
+                                    <td class="Center">
+                                        @{ i = 1 + i;}
+                                        @i
+                                    </td>
+                                    <td>
+                                        @item.EducationTypeName
+                                    </td>
+                                    <td class="Center">
+                                        @if (item.Status == 1)
+                                        {
+                                            <span style="cursor:pointer;color:green" onclick="StatusChange(@item.ETId,@item.Status)">Active</span>
+                                        }
+
+                                        else
+                                        {
+                                            <span style="cursor:pointer;color:#ff6a00" onclick="StatusChange(@item.ETId,@item.Status)">InActive</span>
+                                        }
+                                    </td>
+                                    <td class="Center">
+                                        <a class="RemoveValidationErrorEdit" style="cursor:pointer;color:blue;" onclick="EditData(@item.ETId,'@item.EducationTypeName')">Edit</a>
+                                    </td>
+                                </tr>
+                                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+                                        }
+
+                                        else
+                                        {
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    No record found
+                                                </div>
+                                            </div>
+                                        }
+
+
+
+
+    </div>
+</div>
+
+<div class="modal fade" id="AddDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Education Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("EducationType", "Admin", FormMethod.Post, new { @id = "form2" }))
+                {@Html.ValidationSummary(true)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Education Type</label></div>
+                        <div class="col-12 col-md-6">
+                            @Html.TextBoxFor(m => m.EducationType, "", new { @class = "form-control txt", @maxlength = "100", @onkeypress = "ClearIt()", @id = "txtEducationType", @placeholder = "Enter Education Type" })
+
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.EducationType)</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Save" id="btnAdd" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#EditDepartment" id="EditDepartmentId"></a>
+<div class="modal fade" id="EditDepartment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Edit Education Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("EducationType", "Admin", FormMethod.Post, new { @id = "form3" }))
+                {@Html.ValidationSummary(true)
+                    @Html.HiddenFor(m => m.ETId)
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <span id="MessageId">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-3"><label class="form-control-label">Education Type</label></div>
+                        <div class="col-12 col-md-6">
+                            @Html.TextBoxFor(m => m.EducationType, "", new { @class = "form-control", @maxlength = "100", @onkeypress = "ClearIt()", @id = "txtEducationTypeEdit", @required = "", @placeholder = "Enter Education Type" })
+
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.EducationType)</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col col-md-12" style="text-align:center">
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate" />
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+<a data-toggle="modal" data-target="#ViewPopupYesNo" id="btnyesnopopup"></a>
+<div id="ViewPopupYesNo" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" role="document" style="width:50%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Confirmation</h5>
+
+            </div>
+            <div class="modal-body">
+                @Html.HiddenFor(m => m.ETId, new { @id = "txtdptid" })
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;" id="divmessage">
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-success" id="btnYes">
+                            YES
+                        </button>
+                        <button class="btn btn-danger" data-dismiss="modal">
+                            NO
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function StatusChange(id,Status)
+        {
+            var ab = "";
+            if (Status == 1)
+                ab = "Deactivate"
+            else
+                ab = "Activate"
+            //var re = confirm("Are you sure want to " + ab)
+            $('#txtdptid').val(Did);
+            $("#divmessage").html("Are you sure want to " + ab + "?");
+            $("#ViewPopupYesNo").show();
+            $('#btnyesnopopup')[0].click();
+        }
+       
+        $('#btnYes').click(function (e) {
+            $("#ViewPopupYesNo").hide();
+            var Did = $('#txtdptid').val();
+            $.getJSON('/Admin/EducationTypeStatusChange?Id=' + Did, function (data) {
+                    if(data== "ok")
+                    {
+                        window.location.reload();
+                    }
+                })
+
+
+        });
+    </script>
+    <script>
+        function EditData(Id, Name) {
+            $("#EducationTypeId").val(Id);
+            $("#txtEducationTypeEdit").val(Name)
+            $("#EditDepartmentId")[0].click();
+        }
+    </script>
+
+}
+
+
+
+

@@ -1,0 +1,133 @@
+﻿@if (ViewBag.AttendanceForTheMonth.Count != 0)
+{
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header" id="Link_Attendance_for_the_month" style="cursor:pointer;display:none;" onclick="$('#Link_Attendance_for_the_month').hide(); $('#Link_Attendance_for_the_month1').show(); $('#Div_Attendance_for_the_month').show();">
+                    <strong>Attendance for the month</strong>
+                    <img src="~/images/down_arrow.png" style="float:right;" />
+                </div>
+                <div class="card-header" id="Link_Attendance_for_the_month1" style="cursor:pointer;" onclick="$('#Link_Attendance_for_the_month').show(); $('#Link_Attendance_for_the_month1').hide(); $('#Div_Attendance_for_the_month').hide();">
+                    <strong>Attendance for the month</strong>
+                    <img src="~/images/up_arrow.png" style="float:right;" />
+                </div>
+                <div class="card-body card-block" id="Div_Attendance_for_the_month" style="padding-top:0px;">
+                    <script src="https://use.fontawesome.com/735c7c57ab.js"></script>
+                    <div class="table-responsive" style="font-size:12px;">
+                        <div style="text-align:right;font-style:italic;font-weight:bold;">
+                            @Html.Raw("As on " + ViewBag.AttendanceForTheMonth_AsOnDate)
+                        </div>
+                        <table class="table table-bordered" style="width:100%">
+                            <tr class="bg-success">
+                                <th style="width:25%;">
+                                    @if (ViewBag.AttendanceForTheMonth_Type == "Previous")
+                                    {
+                                        <a class="Pointer" style="text-decoration:none" id="Prev" onclick="GetMonthAttendanceforthemonth('Previous')"><span class="glyphicon glyphicon-chevron-left" style="color:white"><<</span></a>
+                                    }
+                                    else
+                                    {
+                                        <span class="glyphicon glyphicon-chevron-right" style="color:white">&nbsp;</span>
+                                    }
+                                </th>
+                                <th style="width:50%;">
+                                    <span style="color:white">@ViewBag.AttendanceForTheMonth_Month_Year</span>
+                                </th>
+                                <th style="width:25%;">
+                                    @if (ViewBag.AttendanceForTheMonth_Type == "Current")
+                                    {
+                                        <a id="Next" style="text-decoration:none" class="Pointer" onclick="GetMonthAttendanceforthemonth('Current')"><span class="glyphicon glyphicon-chevron-right" style="color:white">>></span></a>
+                                    }
+                                    else
+                                    {
+                                        <span class="glyphicon glyphicon-chevron-right" style="color:white">&nbsp;</span>
+                                    }
+                                </th>
+                            </tr>
+                        </table>
+                        @foreach (var item in ViewBag.AttendanceForTheMonth)
+                        {
+                            <table class="table table-bordered" style="width:100%">
+                                <tr class="bg-warning">
+                                    <th style="width:20%;">
+                                        No. of Day
+                                    </th>
+                                    <th style="width:20%;">
+                                        Sunday / Holiday
+                                    </th>
+                                    <th style="width:20%;">
+                                        Present
+                                    </th>
+                                    <th style="width:20%;">
+                                        Leave
+                                    </th>
+                                    <th style="width:20%;">
+                                        Yet to update
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="Center">
+                                        @item.NoOfDay
+                                    </td>
+                                    <td class="Center">
+                                        @item.Sunday (Sunday)+@item.SS (Second Saturday)+@item.Holiday (Holiday)+@item.DS (Other Saturday)=@Convert.ToInt32(item.Sunday + item.SS + item.Holiday + item.DS)
+                                    </td>
+                                    <td class="Center">
+                                        @item.PresentTxt
+                                    </td>
+                                    <td class="Center">
+                                        @item.LeaveTxt
+                                    </td>
+                                    <td class="Center">
+                                        @item.YetToUpdate
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="table table-bordered" style="width:100%">
+                                <tr class="bg-warning">
+                                    <th style="width:20%;">
+                                        Total Time Required
+                                    </th>
+                                    <th style="width:20%;">
+                                        Total Time (Presence)
+                                    </th>
+                                    <th style="width:20%;">
+                                        Yet to update
+                                    </th>
+                                    <th style="width:20%;" rowspan="2" colspan="2">
+                                        Additional Time Required
+                                    </th>
+                                </tr>
+                                <tr class="bg-warning">
+                                    <th style="width:20%;">
+                                        (Present) * 9 hrs. 00 Min.
+                                    </th>
+                                    <th style="width:20%;">
+                                        System Calculated
+                                    </th>
+                                    <th style="width:20%;">
+                                        (Yet to update) * 9 hrs. 00 Min.
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="Center">
+                                        @item.TotalTimeRequired
+                                    </td>
+                                    <td class="Center">
+                                        @item.TotalTimePresense
+                                    </td>
+                                    <td class="Center">
+                                        @item.YetToUpdateTime
+                                    </td>
+                                    <td class="Center">
+                                        @item.AdditionalTimeRequired
+                                    </td>
+                                </tr>
+                            </table>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

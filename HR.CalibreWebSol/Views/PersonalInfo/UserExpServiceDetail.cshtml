@@ -1,0 +1,751 @@
+﻿
+@{
+    ViewBag.Title = "UserExpServiceDetail";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.EmploymentServiceModel
+
+<div class="breadcrumbs" style="width:95%;">
+    <div class="col-sm-6">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>User Woek Exp. Detail</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 right">
+        @if (!string.IsNullOrEmpty(Convert.ToString(@Session["ProfileViewBack"])))
+        {
+            <a style="cursor:pointer;color:blue;" href="@Session["ProfileViewBack"]">Back to search</a>
+        }
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UserExpServiceDetail", "PersonalInfo", FormMethod.Get))
+            {@Html.ValidationSummary(true)
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Emp Name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                        <div class="col col-md-6 centerdiv_500">
+                            <input type="submit" class="btn btn-info" value="Search" name="Search" />
+                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddEmployment">Add New</button>
+                        </div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.Search != null)
+        {
+            if (Model.EmploymentList!=null &&  Model.EmploymentList.Count != 0)
+            {
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th style="width:5%">
+                                            S.&nbsp;No.
+                                        </th>
+                                        <th style="width:30%">
+                                            Company Name
+                                        </th>
+                                        <th style="width:14%">
+                                            Designation
+                                        </th>
+                                        <th style="width:8%">
+                                            From
+                                        </th>
+                                        <th style="width:8%">
+                                            To
+                                        </th>
+                                        <th>
+                                            Duration
+                                        </th>
+                                        <th style="width:10%">
+                                            Action
+                                        </th>
+                                        <th style="width:5%">
+                                            Doc
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.EmploymentList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+
+                                                @{ i = 1 + i;}
+                                                <span style="display:none">
+                                                    <label id="CompanyName1_@i">@item.CompanyName</label>
+                                                    <label id="Designation1_@i">@item.Designation</label>
+                                                    <label id="From1_@i">@item.FromDate</label>
+                                                    <label id="To1_@i">@item.ToDate</label>
+                                                    <label id="CompanyAddress1_@i">@item.CompanyAddress</label>
+                                                    <label id="CompanyContact1_@i">@item.CompanyContactNo</label>
+                                                    <label id="Comments1_@i">@item.Comments</label>
+                                                    <label id="ReasonToLeave1_@i">@item.ReasonToLeave</label>
+                                                    <label id="AnnualCTC1_@i">@item.AnnualCTC</label>
+                                                    <label id="GrossMonthlySalary1_@i">@item.GrossMonthlySalary</label>
+                                                    <label id="NetMonthlySalary1_@i">@item.NetMonthlySalary</label>
+                                                </span>
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.CompanyName
+                                            </td>
+                                            <td>
+                                                @item.Designation
+                                            </td>
+                                            <td class="Center">
+                                                @item.FromDate
+                                            </td>
+                                            <td class="Center">
+                                                @item.ToDate
+                                            </td>
+                                            <td class="Center">
+
+                                                @item.Duration
+                                            </td>
+                                            <td class="Center">
+                                                <a class="Pointer" style="text-decoration:none;color:blue;" onclick="ShowDetail1(@i,@item.EmpId)">Detail</a>@* | <a class="Pointer RemoveValidationErrorEdit" style="text-decoration:none" onclick="Edit1(@item.EmploymentId,@i)">Edit </a>*@
+                                            </td>
+                                            <td class="Center">
+                                                @if (item.OfferLater != null)
+                                                {
+                                                    @*<a href="@item.LastMonthSalarySlipLoc" class="Pointer" style="text-decoration:none" target="_blank">View</a>*@
+                                                    <a class="Pointer" style="text-decoration:none;color:blue;" data-toggle="modal" data-target="#ViewDocument" onclick="ViewDoc('@item.OfferLaterLoc','@item.ExprienceLatterLoc','@item.LastMonthSalarySlipLoc','@item.ReleavingLatterLoc')">View</a>
+                                                }
+                                                else
+                                                {
+                                                    <a class="Pointer RemoveValidationErrorEdit" style="text-decoration:none;color:blue;" data-toggle="modal" data-target="#UploadDoc" onclick="UpdateFile(@item.EmploymentId)">Upload</a>
+                                                }
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                        }
+                                                    }
+    </div>
+</div>
+
+
+
+
+<div class="modal fade" id="AddEmployment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("UserExpServiceDetail", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form2" }))
+        {@Html.ValidationSummary(true)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add User Work Exp. Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Employee Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.AEmpId, null, "--Select--", new { @class = "form-control", @required = "", })
+                            </div>
+                            
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AEmpId, "Please select employee")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Company Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.CompanyName, "", new { @required = "", @class = "form-control txt", @maxlength = "100", @id = "txtCompanyName", @placeholder = "Enter Company Name" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Designation</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.Designation, "", new { @required = "", @class = "form-control txt", @maxlength = "100", @id = "txtDesignation", @placeholder = "Enter Designation" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.CompanyName, "Please Enter Company Name")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Designation, "Please Enter Designation")</small>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">From Date</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.FromDate, "", new { @required = "", @class = "form-control txt", @id = "txtFromDate", @placeholder = "dd/mm/yyyy" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">To Date</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.ToDate, "", new { @required = "", @class = "form-control txt", @id = "txtToDate", @placeholder = "dd/mm/yyyy" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FromDate, "", new { @id = "msgFrom" })</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ToDate, "", new { @id = "msgTo" })</small>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Reason to Leave</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.ReasonToLeave, "", new { @required = "", @class = "form-control txt", @id = "txtReasonToLeave", @placeholder = "Enter Reason to leave previous Company" })
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Salary Detail</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.AnnualCTC, "", new { @required = "", @class = "form-control txt OnlyDecimal", @id = "txtAnnualCTC", @placeholder = "Annual CTC (In Lakh)", @maxlength = "8", onkeypress = "return isDecimalNumber(event)" })<br />
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.GrossMonthlySalary, "", new { @required = "", @class = "form-control txt OnlyDecimal", @id = "txtGrossMonthlySalary", @placeholder = "Monthly CTC In Thousand", @maxlength = "8", onkeypress = "return isDecimalNumber(event)" })<br />
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.NetMonthlySalary, "", new { @required = "", @class = "form-control txt OnlyDecimal", @id = "txtNetMonthlySalary", @placeholder = "Net Monthly CTC In Thousand", @maxlength = "8", onkeypress = "return isDecimalNumber(event)" })<br />
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Company Address</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.CompanyAddress, "", new { @required = "", @class = "form-control txt", @maxlength = "100", @id = "txtCompanyAddress", @placeholder = "Please Enter Company Address" })
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-9">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.CompanyAddress, "Please Enter Company Address")</small>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Company Contact No</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.CompanyContactNo, "", new { @required = "", @class = "form-control OnlyNumber txt", @maxlength = "10", @minlength = "10", @id = "txtCompanyContact", @placeholder = "91XXXXXXXX", onkeypress = "return isNumber(event)" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Document if any?</label></div>
+                            <div class="col-12 col-md-4">
+                                <label class="radio-inline Title">
+                                    <input required class="abcd" type="radio" name="DocCheck" value="YesDoc">Yes
+                                </label>
+                                <label class="radio-inline">
+                                    <input required class="abcd" type="radio" name="DocCheck" value="NoDoc">No
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.CompanyContactNo, "Please Enter Contact No")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessage("DocCheck", "Please Select Yes/No")</small>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="Hide" id="UploadSection">
+                            <div class="col-lg-12">
+                                <div class="col col-md-3"><label class="form-control-label">Offer Letter</label></div>
+                                <div class="col-12 col-md-3">
+                                    <input type="file" name="OfferLater" required="" accept="application/msword, application/pdf, image/*" />
+                                </div>
+                                <div class="col col-md-3"><label class="form-control-label">Experience Letter</label></div>
+                                <div class="col-12 col-md-3">
+                                    <input type="file" name="ExprienceLatter" required="" accept="application/msword, application/pdf, image/*" />
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="col col-md-3"><label class="form-control-label">Salary Slip(Last Month)</label></div>
+                                <div class="col-12 col-md-3">
+                                    <input type="file" name="SalarySlip" required="" accept="application/msword, application/pdf, image/*" />
+                                </div>
+                                <div class="col col-md-3"><label class="form-control-label">Relieving Letter</label></div>
+                                <div class="col-12 col-md-3">
+                                    <input type="file" name="ReleavingLatter" required="" accept="application/msword, application/pdf, image/*" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-12 Hide" id="NotUploadSection">
+                            <div class="col col-md-3"><label class="form-control-label">Reason</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.CompanyAddress, "", new { @required = "", @class = "form-control txt", @maxlength = "100", @id = "txtCompanyAddress", @placeholder = "Please Enter Company Address" })
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Comments</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.Comments, "", new { @class = "form-control txt", @maxlength = "100", @id = "txtComments", @placeholder = "Enter Comments" })
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnAdd" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<a data-toggle="modal" data-target="#ViewEmployment" id="ViewEmploymentId"></a>
+<div class="modal fade" id="ViewEmployment" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("UserExpServiceDetail", "PersonalInfo", FormMethod.Post, new { @id = "form3" }))
+        {@Html.ValidationSummary(true)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">User Work Exp. Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Company Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.CompanyName, "", new { @disabled = "disabled", @required = "", @class = "form-control txt", @maxlength = "100", @id = "ViewCompanyName", @placeholder = "Enter Company Name" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Designation</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.Designation, "", new { @disabled = "disabled", @required = "", @class = "form-control txt", @maxlength = "100", @id = "ViewDesignation", @placeholder = "Enter Designation" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.CompanyName, "Please Enter Company Name")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Designation, "Please Enter Designation")</small>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">From Date</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.FromDate, "", new { @disabled = "disabled", @required = "", @class = "form-control txt", @id = "ViewFromDate", @placeholder = "dd/mm/yyyy" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">To Date</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.ToDate, "", new { @disabled = "disabled", @required = "", @class = "form-control txt", @id = "ViewToDate", @placeholder = "dd/mm/yyyy" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FromDate, "Please Enter From Date")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ToDate, "Please Enter To Date")</small>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Reason to Leave</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.ReasonToLeave, "", new { @disabled = "disabled", @required = "", @class = "form-control txt", @id = "ViewReasonToLeave", @placeholder = "Enter Reason to leave previous Company" })
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Salary Detail</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.AnnualCTC, "", new { @disabled = "disabled", @required = "", @class = "form-control txt OnlyDecimal", @id = "ViewAnnualCTC", @placeholder = "Enter Annual CTC", onkeypress = "return isDecimalNumber(event)" })<br />
+                                @Html.Raw("(In Lakh)")
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.GrossMonthlySalary, "", new { @disabled = "disabled", @required = "", @class = "form-control txt OnlyDecimal", @id = "ViewGrossMonthlySalary", @placeholder = "Enter Gross Monthly Salary", onkeypress = "return isDecimalNumber(event)" })<br />
+                                @Html.Raw("(In Thousand)")
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.NetMonthlySalary, "", new { @disabled = "disabled", @required = "", @class = "form-control txt OnlyDecimal", @id = "ViewNetMonthlySalary", @placeholder = "Enter Net Monthly Salary", onkeypress = "return isDecimalNumber(event)" })<br />
+                                @Html.Raw("(In Thousand)")
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Company Address</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.CompanyAddress, "", new { @disabled = "disabled", @required = "", @class = "form-control txt", @maxlength = "100", @id = "ViewCompanyAddress", @placeholder = "Please Enter Company Address" })
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-9">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.CompanyAddress, "Please Enter Company Address")</small>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Company Contact No</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(m => m.CompanyContactNo, "", new { @disabled = "disabled", @required = "", @class = "form-control OnlyNumber txt", @maxlength = "10", @minlength = "10", @id = "ViewCompanyContact", @placeholder = "91XXXXXXXX", onkeypress = "return isNumber(event)" })
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.CompanyContactNo, "Please Enter Contact No")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessage("DocCheck", "Please Select Yes/No")</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Comments</label></div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.Comments, "", new { @disabled = "disabled", @class = "form-control txt", @maxlength = "100", @id = "ViewComments", @placeholder = "Enter Comments" })
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div class="modal fade" id="UploadDoc" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        @using (Html.BeginForm("UploadExprienceDoc1", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form1" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.Update_EmployementId)
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Upload Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-4"><label class="form-control-label">Offer Letter</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="OfferLetter" id="OfferLetter" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-5"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("OfferLetter", "Please Select Offer Letter")</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-4"><label class="form-control-label">Experience Letter</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="ExperienceLetter" id="ExperienceLetter" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-5"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("ExperienceLetter", "Please Select Experience Letter")</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-4"><label class="form-control-label">Salary Slip(Last Month)</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="SalarySlip" id="SalarySlip" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-5"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("SalarySlip", "Please Select Salary Slip")</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col col-md-1"></div>
+                        <div class="col col-md-4"><label class="form-control-label">Relieving Letter</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="ReleavingLetter" id="ReleavingLetter" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-5"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("ReleavingLetter", "Please Select Relieving Letter")</small>
+                        </div>
+                        <div class="col col-md-1"></div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div class="modal fade" id="ViewDocument" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Document Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col col-md-1 col-md-offset-1">1.</div>
+                    <div class="col-12 col-md-6">
+                        <a href="Offer" class="Pointer" style="text-decoration:none;color:blue;" target="_blank"> Offer Later</a>
+                    </div>
+                    <div class="col col-md-2">
+                        <a title="Download" download href="Offer" class="Pointer" style="text-decoration:none"><img src="~/images/dwnld.png" width="20" height="20" /></a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col col-md-1 col-md-offset-1">2.</div>
+                    <div class="col-12 col-md-6">
+                        <a href="Exprience" class="Pointer" style="text-decoration:none;color:blue;" target="_blank"> Experience Later</a>
+                    </div>
+                    <div class="col col-md-2">
+                        <a title="Download" download href="Exprience" class="Pointer" style="text-decoration:none"><img src="~/images/dwnld.png" width="20" height="20" /></a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col col-md-1 col-md-offset-1">3.</div>
+                    <div class="col-12 col-md-6">
+                        <a href="Slip" class="Pointer" style="text-decoration:none;color:blue;" target="_blank"> Salary Slip(Last Month)</a>
+                    </div>
+                    <div class="col col-md-2">
+                        <a title="Download" download href="Slip" class="Pointer" style="text-decoration:none"><img src="~/images/dwnld.png" width="20" height="20" /></a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col col-md-1 col-md-offset-1">4.</div>
+                    <div class="col-12 col-md-6">
+                        <a href="Releaving" class="Pointer" style="text-decoration:none;color:blue;" target="_blank">Relieving Latter</a>
+                    </div>
+                    <div class="col col-md-2">
+                        <a title="Download" download href="Releaving" class="Pointer" style="text-decoration:none"><img src="~/images/dwnld.png" width="20" height="20" /></a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+<script type="text/javascript">
+        $(document).ready(function () {
+
+            $("#txtFromDate").inputmask("dd/mm/yyyy");
+            $("#txtToDate").inputmask("dd/mm/yyyy");
+            
+        });
+</script>
+
+<script>
+        function isNumber(evt) {
+            evt = (evt) ? evt : window.event;
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+        function isDecimalNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 46 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+</script>
+    <script>
+                                    function ShowDetail(Id, EmpId) {
+                                        $("#ViewEmpId").val(EmpId);
+                                        $("#ViewCompanyName").val($("#CompanyName_" + Id).text());
+                                        $("#ViewDesignation").val($("#Designation_" + Id).text());
+                                        $("#ViewFromDate").val($("#From_" + Id).text());
+                                        $("#ViewToDate").val($("#To_" + Id).text());
+                                        $("#ViewCompanyAddress").val($("#CompanyAddress_" + Id).text());
+                                        $("#ViewCompanyContact").val($("#CompanyContact_" + Id).text());
+                                        $("#ViewComments").val($("#Comments_" + Id).text());
+
+                                        $("#ViewEmploymentId")[0].click();
+                                    }
+    </script>
+    <script>
+                                    function ShowDetail1(Id, EmpId) {
+                                        $("#ViewEmpId").val(EmpId);
+                                        $("#ViewCompanyName").val($("#CompanyName1_" + Id).text());
+                                        $("#ViewDesignation").val($("#Designation1_" + Id).text());
+                                        $("#ViewFromDate").val($("#From1_" + Id).text());
+                                        $("#ViewToDate").val($("#To1_" + Id).text());
+                                        $("#ViewCompanyAddress").val($("#CompanyAddress1_" + Id).text());
+                                        $("#ViewCompanyContact").val($("#CompanyContact1_" + Id).text());
+                                        $("#ViewComments").val($("#Comments1_" + Id).text());
+                                        $("#ViewReasonToLeave").val($("#ReasonToLeave1_" + Id).text());
+                                        $("#ViewAnnualCTC").val($("#AnnualCTC1_" + Id).text());
+                                        $("#ViewGrossMonthlySalary").val($("#GrossMonthlySalary1_" + Id).text());
+                                        $("#ViewNetMonthlySalary").val($("#NetMonthlySalary1_" + Id).text());
+                                        $("#ViewEmploymentId")[0].click();
+                                    }
+    </script>
+    <script>
+                                    $('input[type=radio][name=DocCheck]').on('change', function () {
+                                        var checktext = $('.abcd:checked').val();
+                                        if (checktext == "YesDoc") {
+                                            $("#UploadSection").addClass("Show").removeClass("Hide")
+                                            $("#NotUploadSection").addClass("Hide").removeClass("Show")
+                                        }
+                                        else if (checktext == "NoDoc") {
+                                            $("#NotUploadSection").addClass("Show").removeClass(".Hide")
+                                            $("#UploadSection").addClass("Hide").removeClass("Show")
+                                        }
+
+                                    })
+    </script>
+    <script>
+                                    function UpdateFile(Id) {
+                                        $("#Update_EmployementId").val(Id)
+                                    }
+    </script>
+    <script>
+                                    function ViewDoc(offerLater, ExpLatter, SalarySlip, ReleavingLatter) {
+                                        $("a[href='Offer']").attr('href', offerLater)
+                                        $("a[href='Exprience']").attr('href', ExpLatter)
+                                        $("a[href='Slip']").attr('href', SalarySlip)
+                                        $("a[href='Releaving']").attr('href', ReleavingLatter)
+
+                                    }
+    </script>
+
+}

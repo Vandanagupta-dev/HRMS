@@ -1,0 +1,715 @@
+﻿@model HRModel.Home.ModelLanding
+@{int i = 0; }
+<div class="row">
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                @Html.HiddenFor(x => x.DateType)
+                <tr>
+                    <th>
+                        @if (Model.DateType == "Next")
+                        {
+                            <a class="Pointer" style="text-decoration:none" id="Prev" onclick="NextAdminCalender('')">Current 7 Days</a>
+                        }
+                    </th>
+                    <th colspan="6">
+                        <span style="color:white">&nbsp;</span>
+                    </th>
+                    <th>
+                        @if (Model.DateType != "Next")
+                        {
+                            <a id="Next" style="text-decoration:none" class="Pointer" onclick="NextAdminCalender('Next')">Next 7 Days</a>
+                        }
+
+                    </th>
+                </tr>
+
+                @foreach (var item in Model.AdminCalendarList)
+                {
+                    { i = i + 1; }
+                    if (i == 1)
+                    {
+                        <tr style="@(i==1 ? "background-color:lightgray":"")">
+                            <td style="font-weight:bold">
+                                @item.Location
+                            </td>
+                            <td class="Center" style="@(item.Date1 == "Sunday" ? "color:green" : "color:black")">
+                                <span id="spn_Date1">@Html.Raw(item.Date1)</span>
+                            </td>
+                            <td class="Center" style="@(item.Date2 == "Sunday" ? "color:darkgreen" : "color:black")">
+                                <span id="spn_Date2">@Html.Raw(item.Date2)</span>
+                            </td>
+                            <td class="Center" style="@(item.Date3 == "Sunday" ? "color:darkgreen" : "color:black")">
+                                <span id="spn_Date3">@Html.Raw(item.Date3)</span>
+                            </td>
+                            <td class="Center" style="@(item.Date4 == "Sunday" ? "color:darkgreen" : "color:black")">
+                                <span id="spn_Date4">@Html.Raw(item.Date4)</span>
+                            </td>
+                            <td class="Center" style="@(item.Date5 == "Sunday" ? "color:darkgreen" : "color:black")">
+                                <span id="spn_Date5">@Html.Raw(item.Date5)</span>
+                            </td>
+                            <td class="Center" style="@(item.Date6 == "Sunday" ? "color:darkgreen" : "color:black")">
+                                <span id="spn_Date6">@Html.Raw(item.Date6)</span>
+                            </td>
+                            <td class="Center" style="@(item.Date7 == "Sunday" ? "color:darkgreen" : "color:black")">
+                                <span id="spn_Date7">@Html.Raw(item.Date7)</span>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        if (item.LocationId != 0)
+                        {
+                        <tr>
+                            
+
+                            <td>
+                                @item.Location
+                            </td>
+                            <td class="Center" style="@(item.Date1 == "Sunday" ? "color:red" : "color:black")">
+                                @if (item.Date1 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim() == "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim()) == 0)
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim())<0?0:Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+
+                                    }
+                                    else
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',0)"> @item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim())>0 )
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',1)"> @item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red"> @(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim())<0?0:Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+
+                                   @Html.Raw("/")
+                                    if (item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',2)"> @item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange"> @(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim())<0?0:Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',3)"> @item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+
+                                }
+                            </td>
+                            <td class="Center" style="@(item.Date2 == "Sunday" ? "color:red" : "color:black" )">
+                                @if (item.Date2 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',0)">@item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',1)">@item.Date2.Split('/').ToArray().GetValue(1).ToString()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red"> @(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',2)">@item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',3)"> @item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+                                }                              
+
+                            </td>
+                            <td class="Center" style="@(item.Date3 == "Sunday" ? "color:red" : "color:black" )">
+                                @if (item.Date3 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',0)">@item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green"> @(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',1)">@item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red"> @(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',2)">@item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',3)"> @item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+                                }
+                            </td>
+                            <td class="Center" style="@(item.Date4 == "Sunday" ? "color:red" : "color:black" )">
+                                @if (item.Date4 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',0)">@item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim())<0?0:Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',1)">@item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',2)">@item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange"> @(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',3)"> @item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;">@(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+                                }
+                            </td>
+                            <td class="Center" style="@(item.Date5 == "Sunday" ? "color:red" : "color:black" )">
+                                @if (item.Date5 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',0)">@item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',1)">@item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+                                   @Html.Raw("/")
+                                    if (item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',2)">@item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',3)"> @item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+                                }
+                            </td>
+                            <td class="Center" style="@(item.Date6 == "Sunday" ? "color:red" : "color:black" )">
+                                @if (item.Date6 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',0)">@item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',1)">@item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',2)">@item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',3)"> @item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+
+                                }
+
+                            </td>
+                            <td class="Center" style="@(item.Date7 == "Sunday" ? "color:red" : "color:black" )">
+                                @if (item.Date7 == "Sunday")
+                                {
+                                    @Html.Raw("Sunday")
+                                }
+                                else
+                                {
+                                    if (item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',0)">@item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                    }
+                                  @Html.Raw("/")
+                                    if (item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',1)">@item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',2)">@item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                    }
+                                    @Html.Raw("/")
+                                    if (item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                    {
+                                        <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getPresentDetail(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',3)"> @item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                        }
+                        else
+                        {
+                            <tr>
+
+
+                                <td>
+                                    @item.Location
+                                </td>
+                                <td class="Center" style="@(item.Date1 == "Sunday" ? "color:red" : "color:black")">
+                                    @if (item.Date1 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim() == "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim())==0)
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        else
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',0)"> @item.Date1.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',1)"> @item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red"> @(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+
+                                        @Html.Raw("/")
+                                        if (item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',2)"> @item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange"> @(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date1.Substring(0,10)',4)"> @item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date1.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+
+                                    }
+                                </td>
+                                <td class="Center" style="@(item.Date2 == "Sunday" ? "color:red" : "color:black" )">
+                                    @if (item.Date2 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',0)">@item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',1)">@item.Date2.Split('/').ToArray().GetValue(1).ToString()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red"> @(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',2)">@item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date2.Substring(0,10)',4)"> @item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;">@(Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date2.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+                                    }
+
+                                </td>
+                                <td class="Center" style="@(item.Date3 == "Sunday" ? "color:red" : "color:black" )">
+                                    @if (item.Date3 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',0)">@item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green"> @(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',1)">@item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red"> @(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',2)">@item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date3.Substring(0,10)',4)"> @item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date3.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+                                    }
+                                </td>
+                                <td class="Center" style="@(item.Date4 == "Sunday" ? "color:red" : "color:black" )">
+                                    @if (item.Date4 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',0)">@item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',1)">@item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',2)">@item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date4.Substring(0,10)',4)"> @item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date4.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+                                    }
+                                </td>
+                                <td class="Center" style="@(item.Date5 == "Sunday" ? "color:red" : "color:black" )">
+                                    @if (item.Date5 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',0)">@item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',1)">@item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',2)">@item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date5.Substring(0,10)',4)"> @item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date5.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+                                    }
+                                </td>
+                                <td class="Center" style="@(item.Date6 == "Sunday" ? "color:red" : "color:black" )">
+                                    @if (item.Date6 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',0)">@item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',1)">@item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',2)">@item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date6.Substring(0,10)',4)"> @item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date6.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+
+                                    }
+
+                                </td>
+                                <td class="Center" style="@(item.Date7 == "Sunday" ? "color:red" : "color:black" )">
+                                    @if (item.Date7 == "Sunday")
+                                    {
+                                        @Html.Raw("Sunday")
+                                    }
+                                    else
+                                    {
+                                        if (item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:green" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',0)">@item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:green">@(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(0).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:red" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',1)">@item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:red">@(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(1).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:orange" data-toggle="modal" data-target="#UpdateDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',2)">@item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:orange">@(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(2).ToString().Trim()))</span>
+                                        }
+                                        @Html.Raw("/")
+                                        if (item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim() != "0" && Convert.ToInt32(item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim())>0)
+                                        {
+                                            <a style="cursor:pointer;font:bold;color:blue;" data-toggle="modal" data-target="#AttendanceDetail" onclick="getUpdateEmployee(@item.LocationId,'@Model.AdminCalendarList[0].Date7.Substring(0,10)',4)"> @item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim()</a>
+                                        }
+                                        else
+                                        {
+                                            <span style="cursor:pointer;font:bold;color:blue;"> @(Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim()) < 0 ? 0 : Convert.ToInt32(@item.Date7.Split('/').ToArray().GetValue(3).ToString().Trim()))</span>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                }
+            </table>
+        </div>
+    </div>
+</div>
+

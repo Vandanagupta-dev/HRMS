@@ -1,0 +1,73 @@
+﻿@if (Convert.ToString(Session["LoadMatchPassword"]) != "1" && Convert.ToString(Session["PendingOuttimeCount"]) != "1")
+{
+    <header style="background: #004b8e;">
+        <nav id="cssmenu" class="Menucontainer">
+            <div id="head-mobile"><a style="color:white;" href="javascript:void(0)" onclick="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("Landing","Home")'">HR Calibre Websol</a></div>
+            <div class="Menubutton"></div>
+            <ul>
+                @if (Session["MenuList"] != null)
+                {
+                    foreach (var item in Session["MenuList"] as IEnumerable<HRModel.MenuList>)
+                    {
+                        if (((IEnumerable<HRModel.MenuList>)Session["MenuList"]).Where(x => (x.ParentId.Equals(@item.MenuId))).Count() == 0 && @item.Level == 1)
+                        {
+                            <li>
+                                <a href="javascript:void(0)" onclick="javascript:$('.loaderimgmain').show(); window.location='/@item.Url'">@item.DisplayName </a>
+                            </li>
+                        }
+                        if (((IEnumerable<HRModel.MenuList>)Session["MenuList"]).Where(x => (x.ParentId.Equals(@item.MenuId))).Count() > 0 && @item.Level == 1)
+                        {
+                            <li class="has-sub">
+                                <span class="submenu-button"></span><a href="#">@item.DisplayName</a>
+                                <ul>
+                                    @foreach (var ChildItem in Session["MenuList"] as IEnumerable<HRModel.MenuList>)
+                                    {
+                                        if (@ChildItem.ParentId == @item.MenuId)
+                                        {
+                                            if (((IEnumerable<HRModel.MenuList>)Session["MenuList"]).Where(x => (x.ParentId.Equals(@ChildItem.MenuId))).Count() == 0 && @ChildItem.Level == 2)
+                                            {
+                                                <li><a href="javascript:void(0)" onclick="javascript:$('.loaderimgmain').show(); window.location='/@ChildItem.Url'"><span>@ChildItem.DisplayName</span></a></li>
+                                            }
+                                            if (((IEnumerable<HRModel.MenuList>)Session["MenuList"]).Where(x => (x.ParentId.Equals(@ChildItem.MenuId))).Count() > 0 && @ChildItem.Level == 2)
+                                            {
+                                                <li class="has-sub">
+                                                    <span class="submenu-button"></span><a href="#">@ChildItem.DisplayName</a>
+                                                    <ul>
+                                                        @foreach (var ChildItem1 in Session["MenuList"] as IEnumerable<HRModel.MenuList>)
+                                                        {
+                                                            if (@ChildItem1.ParentId == @ChildItem.MenuId)
+                                                            {
+                                                                <li><a href="javascript:void(0)" onclick="javascript:$('.loaderimgmain').show(); window.location='/@ChildItem.Url'"><span>@ChildItem.DisplayName</span></a></li>
+                                                            }
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+                                        }
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    }
+                }
+                <li style="float:right;background-color:maroon;">
+                    <a style="cursor:pointer;" data-toggle="modal" data-target="#LogOutPopupDiv"><i class="fa fa-power-off"></i>&nbsp;&nbsp;Logout</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+}
+else
+{
+    <header style="background: #004b8e;">
+        <nav id="cssmenu" class="Menucontainer">
+            <div id="head-mobile"><a style="color:white;" href="javascript:void(0)" onclick="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("Landing","Home")'">HR Calibre Websol</a></div>
+            <div class="Menubutton"></div>
+            <ul>
+                <li style="float:right;background-color:maroon;">
+                    <a style="cursor:pointer;" data-toggle="modal" data-target="#LogOutPopupDiv"><i class="fa fa-power-off"></i>&nbsp;&nbsp;Logout</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+}

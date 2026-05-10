@@ -1,0 +1,201 @@
+﻿@model HRModel.Admin.WorkLocationModel
+@{
+    ViewBag.Title = "WorkLocationMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("WorkLocationMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Work Location</label></div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(x => x.LocationNameS, "", new { @placeholder = "Enter Work Location", @class = "form-control" })
+                    </div>
+                    <div class="col-md-7 centerdiv_500">
+                        <button type="submit" class="btn btn-primary">
+                            Submit
+                        </button>
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddLocation">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.WorkLocationList!=null && Model.WorkLocationList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                @{int i = 0; }
+                                @if (Model.WorkLocationList.Count != 0)
+                                {
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%">
+                                            S.&nbsp;No.
+                                        </th>
+                                        <th class="Center" style="width:70%">
+                                            Work Location
+                                        </th>
+                                        <th class="Center" style="width:10%">
+                                            Status
+                                        </th>
+                                        <th class="Center" width=":10%">
+                                            Action
+                                        </th>
+                                    </tr>
+
+                                    foreach (var item in Model.WorkLocationList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{i = 1 + i; }
+                                                @i
+                                            </td>
+                                            <td class="left">
+                                                @item.LocationName
+                                            </td>
+                                            <td class="Center">
+                                                @if (item.Status == 1)
+                        {
+                                                    <span class="RemoveValidationErrorEdit" style="cursor:pointer;color:green" onclick="StatusChange(@item.LocationId,@item.Status)">Active</span>
+                                                }
+
+                                                else
+                                                {
+                                                    <span class="RemoveValidationErrorEdit" style="cursor:pointer;color:#ff6a00" onclick="StatusChange(@item.LocationId,@item.Status)">InActive</span>
+                                                }
+                                            </td>
+                                            <td class="Center">
+                                                <a class="RemoveValidationErrorEdit" data-toggle="modal" data-target="#EditWorkLocation" style="cursor:pointer;color:blue" onclick="EditData(@item.LocationId)">Edit</a>
+                                            </td>
+                                        </tr>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.Partial("_NorecordAlertlPartial")
+                                                    }
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                    }
+    </div>
+</div>
+<div class="modal fade" id="AddLocation" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Work Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("WorkLocationMaster", "Admin", FormMethod.Post, new { @id = "Form1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Work Location</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.LocationName, new { @class = "form-control txt", @maxlength = "100", @placeholder = "Enter Work Location" })
+                            @Html.ValidationMessageFor(m => m.LocationName, "Please Enter Work Location")
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="EditWorkLocation" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Update Work Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("UpdateWorkLocation", "Admin", FormMethod.Post, new { @id = "Form2" }))
+            {@Html.HiddenFor(m => m.LocationId, new { @id = "HiddLocationId" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Work Location</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.LocationName, new { @class = "form-control", @maxlength = "100", @id = "txtWorkLocationEdit", @placeholder = "Enter Work Location" })
+                            @Html.ValidationMessageFor(m => m.LocationName, "Please Enter Work Location")
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function EditData(LocationId) {
+            $.ajax({
+                type: "GET",
+                url: '/Admin/EditLocation',
+                data: { LocationId: LocationId },
+                dataType: "json",
+                success: function (data) {
+                    $("#HiddLocationId").val(data.LocationId);
+                    $("#txtWorkLocationEdit").val(data.LocationName);
+                },
+                error: function (jqXHR, exception) {
+                    $('#error').html("Primitive Functions not allowed.")
+                    $('.loaderimg').hide()
+                }
+            });
+        }
+    </script>
+    <script>
+        function StatusChange(id, Status) {
+            var ab = "";
+            if (Status == 1)
+                ab = "Deactivate"
+            else
+                ab = "Activate"
+            var re = confirm("Are you sure want to " + ab)
+            if (re == true) {
+                $.getJSON('/Admin/StatusWorkLocation?Id=' + id, function (data) {
+                    if (data == "ok") {
+                        window.location.reload();
+                    }
+                })
+            }
+        }
+    </script>
+}

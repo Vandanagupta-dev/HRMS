@@ -1,0 +1,281 @@
+﻿@model HRModel.Common.PickTaskModel
+@{
+    ViewBag.Title = "PickTask";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pick Task</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("TaskMaster", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Module Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.ModuleId, null, "--Select--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2 centerdiv_500">
+                        <button type="submit" class="btn btn-primary">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.PickTaskDataList!=null && Model.PickTaskDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12 right" style="color:maroon;">
+                        Click on Pick Task for action
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="font-size:13px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle;width:8%;">
+                                        S.&nbsp;No.
+                                    </th>
+                                    <th style="vertical-align:middle;width:15%;">
+                                        Module Name
+                                    </th>
+                                    <th style="vertical-align:middle;width:15%;">
+                                        Sub Module Name
+                                    </th>
+                                    <th style="vertical-align:middle;width:40%;">
+                                        Task Description
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%;">
+                                        Create Date
+                                    </th>
+                                    <th style="vertical-align:middle;width:12%;">
+                                        Action
+                                    </th>
+                                </tr>
+                                @foreach (var item in Model.PickTaskDataList)
+                                {
+                                    <tr>
+                                        <td class="text-center">
+                                            @{count = count + 1; }
+                                            @count
+                                        </td>
+                                        <td>
+                                            @item.ModuleName
+                                        </td>
+                                        <td>
+                                            @item.SubModuleName
+                                        </td>
+                                        <td>
+                                            @item.TaskDescription
+                                        </td>
+                                        <td class="text-center">
+                                            @item.CreateDate
+                                        </td>
+                                        <td class="text-center">
+                                            <a style="color:blue;cursor:pointer" onclick="PickTask(@item.UnAssignTaskId,@item.ModuleId,@item.SubModuleId,'@item.TaskDescription',@item.PageNameId,'@item.ExpectedTime')">Pick Task</a>
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+<a data-toggle="modal" data-target="#PickTaskId" id="PickTaskId_N"></a>
+<div class="modal fade" id="PickTaskId" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Pick Task</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("PickTask", "Common", FormMethod.Post, new { @id = "Form1" }))
+            {@Html.HiddenFor(x => x.UnAssignTaskId)
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.ModuleId, null, "--All--", new { @disabled = "", @id = "ModuleId_U", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.ModuleId, "Please Select Module")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Sub Module</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.SubModuleId, null, "--Select--", new { @disabled = "", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.SubModuleId, "Please Select Sub Module")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Page Name</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.PageNameId, null, "--Select--", new { @disabled = "", @required = "", @class = "form-control", })
+                            @Html.ValidationMessageFor(x => x.PageNameId, "Please Select Page Name")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Expected Time</label></div>
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-btn" style="width:50%">
+                                    @Html.TextBoxFor(m => m.ExpectedTime, "", new { @disabled = "", @maxlength = "4", @style = "width:100%", @required = "", @class = "form-control", @placeholder = "Time in minute" })
+                                </span>
+                                @Html.TextBoxFor(m => m.ExpectedTimeInHR, "", new { @disabled = "disabled", @required = "", @class = "form-control", @placeholder = "Time in hour" })<br />
+                                @Html.ValidationMessageFor(x => x.ExpectedTime, "Please Enter Time")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Description </label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.Description, new { @required = "", @class = "form-control", @placeholder = "Enter task description" })
+                            @Html.ValidationMessageFor(x => x.Description, "Please Enter description")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <style>
+        .modal-lg {
+            width: 60%;
+        }
+    </style>
+    <script>
+        $('#ExpectedTime').keyup(function (e) {
+            var hours = Math.trunc($("#ExpectedTime").val() / 60);
+            var minutes = $("#ExpectedTime").val() % 60;
+            console.log(hours + ":" + minutes);
+            var total = (hours + ":" + minutes);
+            $("#ExpectedTimeInHR").val(total);
+        });
+    </script>
+    <script>
+        $("#ModuleId").change(function () {
+            var Da = $("#ModuleId").val();
+            if (Da != "") {
+                $.getJSON('/Common/GetSubModule?ModuleId=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#SubModuleId').html("");
+                    $('#SubModuleId').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#SubModuleId').html("");
+                $('#SubModuleId').html(item1);
+            }
+        })
+    </script>
+    <script>
+        $("#SubModuleId").change(function () {
+            var SubModuleId = $("#SubModuleId").val()
+            if (SubModuleId != "") {
+                $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#PageNameId').html("");
+                    $('#PageNameId').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#PageNameId').html("");
+                $('#PageNameId').html(item1);
+            }
+
+        })
+    </script>
+    <script>
+        $("#PageNameId").change(function () {
+            var PageNameId = $("#PageNameId").val()
+            if (PageNameId != "") {
+                $.getJSON('/Common/GetPageNameStatus?PageNameId=' + PageNameId, function (data) {
+                    if (data == 1) {
+                        $("#PageNameStatus").text("");
+                    }
+                    else {
+                        $("#PageNameStatus").text("Alert : You can not add task under this Page Name, Its Disable");
+                    }
+                })
+            }
+            else {
+                $("#PageNameStatus").text("");
+            }
+
+        })
+    </script>
+    <script>
+        function PickTask(UnAssignTaskId, ModuleId, SubModuleId, TaskDescription,PageNameId,ExpectedTime) {
+
+            $("#UnAssignTaskId").val(UnAssignTaskId)
+            $("#ModuleId_U").val(ModuleId)
+            $.getJSON('/Common/GetSubModule?ModuleId=' + ModuleId, function (data) {
+                var items = '<option value>--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                });
+                $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+                    $('#PageNameId').html("");
+                    $('#PageNameId').html(items);
+                    $('#PageNameId').val(PageNameId)
+                })
+                $('#SubModuleId').html("");
+                $('#SubModuleId').html(items);
+                $("#SubModuleId").val(SubModuleId)
+                $("#Description").val(TaskDescription);
+                $("#ExpectedTime").val(ExpectedTime);
+                var hours = Math.trunc(ExpectedTime / 60);
+                var minutes = ExpectedTime % 60;
+                console.log(hours + ":" + minutes);
+                var total = (hours + ":" + minutes);
+                $("#ExpectedTimeInHR").val(total);
+
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+                $("#PickTaskId_N")[0].click();
+            })
+
+        }
+    </script>
+}

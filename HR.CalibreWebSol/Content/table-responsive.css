@@ -1,0 +1,59 @@
+@media only screen and (max-width: 768px) {
+    td, th {
+        padding: 5px;
+    }
+
+    table {
+        border: 1px solid #dcdcdc !important;
+    }
+
+    td, tr {
+        display: block !important;
+    }
+
+    thead tr,.removeheaderonresponsive {
+        position: absolute !important;
+        top: -9999px !important;
+        left: -9999px !important;
+    }
+
+    tr {
+        border: 1px solid #dddddd !important;
+    }
+
+        tr + tr {
+            margin-top: 0.1em !important;
+        }
+
+    td {
+        border: none !important;
+        border-bottom: 1px solid #dcdcdc !important;
+        position: relative !important;
+        background-color: #FFFFFF !important;
+        text-align: left !important;
+        vertical-align: middle !important;
+       
+        /*padding-left: 50% !important;*/
+    }
+
+        td:before {
+            content: attr(data-label) !important;
+            font-weight: bold !important;
+            display: inline-block !important;
+            width: 100% !important;
+            height: 20px !important;
+      
+            /*margin-left: -100% !important;
+            border-right: 1px solid #dcdcdc !important;*/
+        }
+
+
+
+    tr:nth-child(odd) {
+        height: 100% !important;
+    }
+
+    tr:nth-child(even) {
+        height: 100% !important;
+    }
+}

@@ -1,0 +1,63 @@
+﻿@{
+    var controller = HttpContext.Current.Request.RequestContext.RouteData.Values["Controller"].ToString();
+    var action = HttpContext.Current.Request.RequestContext.RouteData.Values["Action"].ToString();
+    string layout = "";
+    if (controller == "Admin")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "Attendance")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "Common")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "GSTR")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "Leave")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "Manage")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "PersonalInfo")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "Project")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    else if (controller == "Report")
+    {
+        layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+
+
+    else if (controller == "Home")
+    {
+        if (action == "Index")
+        {
+            layout = "~/Views/Shared/_Layout.cshtml";
+        }
+        else if (action == "LogOut")
+        {
+            layout = "~/Views/Shared/_Layout.cshtml";
+        }
+        else
+        {
+            layout = "~/Views/Shared/_MainLayout.cshtml";
+        }
+    }
+    else
+    {
+        layout = "~/Views/Shared/_Layout.cshtml";
+    }
+    Layout = layout;
+}

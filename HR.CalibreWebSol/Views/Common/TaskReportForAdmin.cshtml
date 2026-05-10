@@ -1,0 +1,271 @@
+﻿@model HRModel.Common.TaskReportForAdminModel
+@{
+    ViewBag.Title = "TaskReportForAdmin";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int c = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Task Detail</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("TaskReportForAdmin", "Common", FormMethod.Get))
+            {
+                @Html.HiddenFor(x => x.SearchType)
+                <div class="row">
+                    <div class="col-md-2"><label for="text-input" class="form-control-label">Emp Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-5 centerdiv_500">
+                        <button type="submit" class="btn btn-primary btn">
+                            Submit
+                        </button>
+                        @*<button type="button" class="btn btn-info btn" data-toggle="modal" data-target="#AddNewTask" name="btnAdd" id="btnAdd1">
+                                Add New
+                            </button>*@
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12 Center">
+                @{int colSpan = 0;}
+                @if (Model.SearchType == 1)
+                {
+                    { colSpan = 6; }
+                    <div class="col-md-12 bg-info" style="color:white;">Task Yet to Start </div>
+                }
+                else if (Model.SearchType == 2)
+                {
+                    { colSpan = 8; }
+                    <div class="col-md-12 bg-info" style="color:white;">Task In In-Progress </div>
+                }
+                else if (Model.SearchType == 3)
+                {
+                    { colSpan = 10; }
+                    <div class="col-md-12 bg-info" style="color:white;">Task Pending for Upload In Testing </div>
+                }
+                else if (Model.SearchType == 4)
+                {
+                    { colSpan = 11; }
+                    <div class="col-md-12 bg-info" style="color:white;">Task Pending for Upload In Live </div>
+                }
+                else if (Model.SearchType == 5)
+                {
+                    { colSpan = 12; }
+                    <div class="col-md-12 bg-info" style="color:white;">Task Pending for Repository</div>
+                }
+            </div>
+        </div>
+        @if (Model.TaskReportForAdminList.Count != 0)
+        {
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" style="font-size:13px">
+                    <tr class="bg-warning">
+                        <th style="vertical-align:middle">
+                            S.&nbsp;No.
+                        </th>
+                        <th style="vertical-align:middle">
+                            Task&nbsp;Id
+                        </th>
+                        <th style="vertical-align:middle">
+                            Module
+                        </th>
+                        <th style="vertical-align:middle">
+                            Sub Module
+                        </th>
+                        <th style="vertical-align:middle">
+                            Page Name / Description of Work
+                        </th>
+                        @if (Model.SearchType != 1)
+                        {
+                            <th style="vertical-align:middle">
+                                Start Date
+                            </th>
+                            if (Model.SearchType != 2)
+                            {
+                                <th style="vertical-align:middle">
+                                    Completion Date
+                                </th>
+                                if (Model.SearchType != 3)
+                                {
+                                    <th style="vertical-align:middle">
+                                        Testing Date
+                                    </th>
+                                    if (Model.SearchType != 4)
+                                    {
+                                        <th style="vertical-align:middle">
+                                            Live Date
+                                        </th>
+                                    }
+                                }
+                            }
+                            <th style="vertical-align:middle">
+                                Expected Time
+                            </th>
+                            if (Model.SearchType != 2)
+                            {
+                                <th style="vertical-align:middle">
+                                    Actual Time
+                                </th>
+                            }
+                        }
+                        <th style="vertical-align:middle">
+                            Comment
+                        </th>
+                    </tr>
+                    @{var Emplist = Model.TaskReportForAdminList.Select(x => new { x.EmpId, x.EmpName }).Distinct();}
+                    @foreach (var item in Emplist)
+                    {
+                        <tr>
+                            <td colspan="@colSpan" style="padding-left:50px;" class="bg-light Bold">
+                                @item.EmpName
+                            </td>
+                        </tr>
+                        foreach (var item1 in Model.TaskReportForAdminList.Where(x => x.EmpId == item.EmpId))
+                        {
+                            <tr>
+                                <td class="Center">
+                                    @{ c = c + 1;}
+                                    @c
+                                </td>
+                                <td>
+                                    @item1.TaskId
+                                </td>
+                                <td>
+                                    @item1.Module
+                                </td>
+                                <td>
+                                    @item1.SubModule
+                                </td>
+                                <td>
+                                    @*@if (!string.IsNullOrEmpty(item1.PageFile))
+        {
+            <a class="Pointer" style="color:blue;" href="@item1.PageFile" target="_blank">@item1.PageName</a>
+        }
+        else
+        {
+            <b>@item1.PageName</b>
+        }*@
+
+                                    @if (!string.IsNullOrEmpty(item1.PageFile))
+                                    {
+                                        <a class="Pointer" style="color:blue;" href="@item1.PageFile" target="_blank">@item1.PageName</a>
+                                    }
+                                    else
+                                    {
+                                        if (!string.IsNullOrEmpty(item1.PageName))
+                                        { 
+                                            @Html.Raw(item1.PageName + " / " + " ")
+                                        }
+                                        else if (!string.IsNullOrEmpty(item1.PageNameDes))
+                                        {
+                                            @Html.Raw(item1.PageNameDes + " / " + " ")
+
+                                        }
+                                    }
+
+                                    @item1.WorkDescription
+                                </td>
+                                @if (Model.SearchType != 1)
+                                {
+                                    <td>
+                                        @item1.StartDate
+                                    </td>
+                                    if (Model.SearchType != 2)
+                                    {
+                                        <td>
+                                            @item1.CompetionDate
+                                        </td>
+                                        if (Model.SearchType != 3)
+                                        {
+                                            <td>
+                                                @item1.TestingDate
+                                            </td>
+                                            if (Model.SearchType != 4)
+                                            {
+                                                <td>
+                                                    @item1.LiveDate
+                                                </td>
+                                            }
+                                        }
+                                    }
+                                    <td>
+                                        @item1.ExpectedTime
+                                    </td>
+                                    if (Model.SearchType != 2)
+                                    {
+                                        <td>
+                                            @item1.ActualTime
+                                        </td>
+                                    }
+                                }
+                                <td style="width:20%">
+                                    <span class="pull-left">@item1.LatestComment</span><a onclick="MoreComment(@item1.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Comments</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="MoreCommentId">
+                    @Html.Partial("_MoreComment")
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <style>
+        .modal-lg {
+            width: 50%
+        }
+    </style>
+    <script>
+        function MoreComment(WorkId) {
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWorkAdmin?WorkId=' + WorkId)
+            $("#WorkId_A").val(WorkId)
+            $("#MoreCommentShowId")[0].click();
+        }
+    </script>
+}

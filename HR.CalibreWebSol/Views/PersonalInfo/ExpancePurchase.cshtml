@@ -1,0 +1,627 @@
+﻿@model HRModel.Admin.ExpensePurchaseModel
+@{
+
+
+
+    ViewBag.Title = "ExpancePurchase";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+<div class="breadcrumbs" width="48"  height="48">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Expense/Purchase </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm("UpdateExpansePurchaseData", "PersonalInfo", FormMethod.Post))
+{
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body card-block" id="DivUpdationForm">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-2">
+                            <label class="form-control-label">Date Of Purchase</label>
+                        </div>
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(m => m.dateofPurchase, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "dd/mm/yyyy" })
+                            @Html.ValidationMessageFor(x => x.dateofPurchase, "Please enter Date", new { @id = "SalesDate_TxtMsg1" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">Party</label>
+                        </div>
+                        <div class="col-md-5">
+                            @Html.HiddenFor(model => model.ClientId, new { style = "width:0px;height:0px;" })
+                            @Html.TextBoxFor(model => model.ClientDetail, new { data_val = false, @class = "form-control TxtSlt", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                            @Html.ValidationMessageFor(model => model.ClientId, "Please select Client", new { @id = "ClientDetailMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="col-md-2"><label class="form-control-label">Ref No./ BillNo</label></div>
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(m => m.RefrenceNo, "", new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.RefrenceNo, "Please enter Ref No. / Bill No.", new { @id = "RefrenceNo_TxtMsg2" })
+                        </div>
+
+                        <div class="col-md-2"><label class="form-control-label">Account Head</label></div>
+                        <div class="col-md-2">
+                            @Html.HiddenFor(model => model.headid, new { style = "width:0px;height:0px;"})
+                            @Html.DropDownListFor(x => x.AccountHeadId, null, "--Select--", new { data_val = false, @class = "form-control TxtSlt", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                            @Html.ValidationMessageFor(x => x.headid, "Please enter Account Head", new { @id = "AccountHeadId_TxtMsg3" })
+                        </div>
+                        <div class="col-md-2"><label class="form-control-label">Bill Amount</label></div>
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(m => m.GrossAmount, "", new { required = "", @class = "form-control", maxlength = "16", onkeypress = "javascript:return isNumber(event)", })
+                            @Html.ValidationMessageFor(x => x.GrossAmount, "Please enter Bill Amount", new { @id = "GrossAmountxtMsg1" })
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="col-md-2">
+                            <label class="form-control-label">Round Off</label>
+                        </div>
+                        <div class="col-md-2">
+                            @Html.TextBoxFor(m => m.roundoff, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "", onkeypress = "javascript:return isNumberMinus(event)", })
+                            @Html.ValidationMessageFor(x => x.roundoff, "please enter roundoff", new { @id = "roundoffMsg" })
+                        </div>
+
+
+
+                        <div class="col-md-2"><label class="form-control-label">Description</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.Description, new { @class = "form-control", maxlength = "20", required = "required", @placeholder = "" })
+                            @Html.ValidationMessageFor(x => x.Description, "please enter Description", new { @id = "DescriptionMsg" })
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                        <div class="col-12 col-md-3">
+                            &nbsp;
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                        <div class="col-12 col-md-3">
+                            &nbsp;
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12">
+
+                    <div class="col-md-12" style="text-align:center;">
+                        <button type="submit" class="btn btn-primary" name="btnsearch" id="submit12">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                        <div class="col-12 col-md-3">
+                            &nbsp;
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">&nbsp;</label></div>
+                        <div class="col-12 col-md-3">
+                            &nbsp;
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12">
+
+                        <div class="row" id="ExpensiveListDiv1" style="display:none">
+                            <div class="col-lg-12">
+
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-2"><label class="form-control-label">HSN Code</label></div>
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(m => m.HSNCODE, new { @class = "form-control", maxlength = "10", required = "required", @placeholder = "",  })
+                                            @Html.ValidationMessageFor(x => x.HSNCODE, "Please enter HSN Code", new { @id = "HSNCODEMsg" })
+                                        </div></div></div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-2"><label class="form-control-label">Quantity</label></div>
+                                            <div class="col-md-3">
+                                                @Html.TextBoxFor(m => m.Quantity, "", new { @required = "", @class = "form-control", @data_val = "true", maxlength = "10", Onblur = "fun()", onkeypress = "javascript:return isNumber(event)", })
+                                                @Html.ValidationMessageFor(x => x.Quantity, "Please enter Quantity", new { @id = "QuantityMsg" })
+                                            </div>
+                                            <div class="col-md-2"><label class="form-control-label">Rate</label></div>
+                                            <div class="col-md-3">
+                                                @Html.TextBoxFor(m => m.Rate, "", new { @required = "", @class = "form-control", @data_val = "true", maxlength = "10", Onblur = "fun()", onkeypress = "javascript:return isNumber(event)", })
+                                                @Html.ValidationMessageFor(x => x.Rate, "Please enter Rate", new { @id = "RateMsg", })
+                                            </div>
+                                        </div>
+                                    
+
+
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-2"><label class="form-control-label">Amount</label></div>
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(m => m.Amount, "", new { required = "", @class = "form-control", maxlength = "16", })
+                                            @Html.ValidationMessageFor(x => x.Amount, "Please enter amount", new { @id = "AmountMsg" })
+                                        </div>
+                                        
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="col col-md-2"><label class="form-control-label">%Tax IGST </label></div>
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(m => m.IGSTTax, new { @class = "form-control", maxlength = "10", @placeholder = "", Onblur = "fnIGSTTax()", onkeypress = "javascript:return isNumber(event)", })
+
+                                        </div>
+                                        <div class="col col-md-2"><label class="form-control-label">% Tax CGST</label></div>
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(m => m.Taxcgst, new { @class = "form-control", maxlength = "10", @placeholder = "", onkeypress = "javascript:return isNumber(event)", Onblur = "fnTaxcgst()", })
+                                        </div>
+
+
+
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-2"><label class="form-control-label"> IGST Amount</label></div>
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(m => m.IGSTAmount, new { @class = "form-control", maxlength = "10", @placeholder = "" })
+                                            @Html.ValidationMessageFor(x => x.IGSTAmount, "", new { @id = "IGSTAmountMsg" })
+                                        </div>
+                                        <div class="col-md-2"><label class="form-control-label">CGST Amount</label></div>
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(m => m.cgstAmount, "", new { @class = "form-control", })
+                                            @Html.ValidationMessageFor(x => x.cgstAmount, "", new { @id = "cgstAmountMsg" })
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+
+                                        <div class="col col-md-2"><label class="form-control-label">% Tax SGST</label></div>
+                                        <div class="col-11 col-md-3">
+                                            @Html.TextBoxFor(m => m.Taxsgst, "", new { @class = "form-control", @data_val = "true", onkeypress = "javascript:return isNumber(event)", Onblur = "fnTaxsgst()", })
+
+                                        </div>
+                                        <div class="col col-md-2"><label class="form-control-label">% Tax CESS</label></div>
+                                        <div class="col-12 col-md-3">
+                                            @Html.TextBoxFor(m => m.taxCess, "", new { @class = "form-control", @data_val = "true", onkeypress = "javascript:return isNumber(event)", Onblur = "fntaxCess()", })
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+
+                                        <div class="col col-md-2"><label class="form-control-label">SGST Amount</label></div>
+                                        <div class="col-12 col-md-3">
+                                            @Html.TextBoxFor(m => m.sgstAmount, "", new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(x => x.sgstAmount, "", new { @id = "sgstAmountMsg" })
+                                        </div>
+                                        <div class="col col-md-2"><label class="form-control-label">CESS Amount</label></div>
+                                        <div class="col-12 col-md-3">
+                                            @Html.TextBoxFor(m => m.taxCessAmount, "", new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(x => x.taxCessAmount, "", new { @id = "taxCessAmountMsg" })
+                                        </div>
+                                       </div></div>
+
+
+
+
+                                        <div class="col-md-12">
+
+                                            <div class="col-md-12" style="text-align:center;">
+                                                <button type="submit" class="btn btn-primary" name="btnsearch" id="additem">
+                                                    Add in List
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+
+
+
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row" id="divoldaddress" style="display:none;">
+        <div class="col-lg-12">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning" style="font-size:13px;">
+                                <th class="Center" style="width:8%" rowspan="2">S. No.</th>
+
+                                <th style="width:10%" rowspan="2">
+                                  HSNCode
+                                </th>
+                                <th style="width:10%" rowspan="2">
+                                    Amount
+                                </th>
+                                <th style="width:10%">
+                                    IGST Amount
+                                </th>
+                                <th style="width:6%">
+                               CGST Amount
+                                </th>
+                                <th style="width:6%">
+                                    SGST Amount
+                                </th>
+                                <th style="width:6%" rowspan="2">
+                                    CESS Amount
+                                </th>
+                                <th style="width:6%" rowspan="2">
+                                    Total
+                                </th>
+                                <
+                            </tr>
+                            <tr class="bg-warning" style="font-size:13px;"></tr>
+                        </thead>
+                        <tbody id="oldbodytr">
+                            <tr><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="col-md-12" style="text-align:center;">
+            <button type="submit" class="btn btn-primary" name="btnsearch" id="bty" style="display:none">
+                submit
+            </button>
+        </div>
+    </div>
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+    <style>
+        .ui-autocomplete {
+            position: absolute;
+            cursor: default;
+            z-index: 4000 !important;
+        }
+    </style>
+    <style>
+        .ui-autocomplete {
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: absolute;
+        }
+
+        * html .ui-autocomplete {
+            height: 100px;
+        }
+    </style>
+    <link href="~/Content/Smooth.css" rel="stylesheet" />
+    <script type="text/javascript">
+
+
+        function isNumberMinus(evt) {
+            var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+            if (iKeyCode != 45 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+                return false;
+
+            return true;
+        }
+        function isNumber(evt) {
+            var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+            if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+                return false;
+
+            return true;
+        }
+
+        $(document).ready(function () {
+            $("#dateofPurchase").inputmask("dd/mm/yyyy");
+            $("#submit12").click(function (e) {
+                var validation = "No";
+                $('#Amount').prop("readonly", "readonly");
+                $('#IGSTAmount').prop("readonly", "readonly");
+                $('#cgstAmount').prop("readonly", "readonly");
+                $('#sgstAmount').prop("readonly", "readonly")
+                $('#taxCessAmount').prop("readonly", "readonly");
+                if ($('#dateofPurchase').val() == "") {
+                    $("#SalesDate_TxtMsg1").removeClass("field-validation-valid");
+                    $("#SalesDate_TxtMsg1").addClass("field-validation-error");
+                    $("#SalesDate_TxtMsg1").html("Please enter date of puchase ");
+                    e.preventDefault();
+                    validation = "Yes";
+                }
+                if ($('#RefrenceNo').val() == "") {
+                    $("#RefrenceNo_TxtMsg2").removeClass("field-validation-valid");
+                    $("#RefrenceNo_TxtMsg2").addClass("field-validation-error");
+                    $("#RefrenceNo_TxtMsg2").html("Please enter Reference no");
+                    e.preventDefault();
+                    validation = "Yes";
+                }
+                if ($('#AccountHeadId').val() == "") {
+                    $("AccountHeadId_TxtMsg3").removeClass("field-validation-valid");
+                    $("#AccountHeadId_TxtMsg3").addClass("field-validation-error");
+                    $("#AccountHeadId_TxtMsg3").html("Please enter AccountHeadId");
+                    e.preventDefault();
+                    validation = "Yes";
+                }
+                if ($('#ClientId').val() == "") {
+                    $("#ClientDetailMsg").removeClass("field-validation-valid");
+                    $("#ClientDetailMsg").addClass("field-validation-error");
+                    $("#ClientDetailMsg").html("Please enter ClientId");
+                    e.preventDefault();
+                    validation = "Yes";
+                }
+                
+                if ($('#GrossAmount').val() == "") {
+                    $("#GrossAmountxtMsg1").removeClass("field-validation-valid");
+                    $("#GrossAmountxtMsg1").addClass("field-validation-error");
+                    $("#GrossAmountxtMsg1").html("Please enter Bill Amount");
+                    e.preventDefault();
+                    validation = "Yes";
+                }
+
+
+               if ($('#Description').val() == "") {
+                    $("#DescriptionMsg").removeClass("field-validation-valid");
+                    $("#DescriptionMsg").addClass("field-validation-error");
+                    $("#DescriptionMsg").html("Please enter Description ");
+                    e.preventDefault();
+                    validation = "Yes";
+                }
+
+                if (validation == "No") {
+                    $("#submit12").hide();
+                    $('#ExpensiveListDiv1').show();
+                    $('#RefrenceNo').prop("readonly", "readonly");
+                    $('#AccountHeadId').prop("disabled", "disabled");
+                    $('#ClientDetail').prop("readonly", "readonly");
+                    $('#GrossAmount').prop("readonly", "readonly");
+                    $('#dateofPurchase').prop("readonly", "readonly");
+                    $('#roundoff').prop("readonly", "readonly");
+                    $('#Description').prop("readonly", "readonly");
+
+
+                    e.preventDefault();
+                }
+            });
+
+            $("#additem").click(function (e) {
+                debugger;
+                var validation1 = "No";
+                if ($('#HSNCODE').val() == "") {
+                    $("#HSNCODEMsg").removeClass("field-validation-valid");
+                    $("#HSNCODEMsg").addClass("field-validation-error");
+                    $("#HSNCODEMsg").html("Please enter HSN Code");
+                    validation1 = "Yes";
+                    e.preventDefault();
+
+                }
+
+
+
+                if ($('#Quantity').val() == "") {
+                    $("#QuantityMsg").removeClass("field-validation-valid");
+                    $("#QuantityMsg").addClass("field-validation-error");
+                    $("#QuantityMsg").html("Please enter Quantity");
+                    validation1 = "Yes";
+                    e.preventDefault();
+
+                }
+
+
+                if ($('#Rate').val() == "") {
+                    $("#RateMsg").removeClass("field-validation-valid");
+                    $("#RateMsg").addClass("field-validation-error");
+                    $("#RateMsg").html("Please enter Rate");
+                    validation1 = "Yes";
+                    e.preventDefault();
+
+                }
+
+               
+                if (validation1 == "No") {
+                    var items = "";
+                    $("#divoldaddress").show();
+                    var Taxcgst = 0;
+                    if ($("#Taxcgst").val() == "")
+                        Taxcgst = 0;
+                    else
+                        Taxcgst = $("#Taxcgst").val();
+                    if (parseFloat($('#GrossAmount').val()) + parseFloat($("#roundoff").val()) < parseFloat($('#Amount').val())) {
+                        alert("Not Allowed");
+                    }
+                        
+                          
+                    
+                    else {
+
+                    
+
+
+                        var Total_AllData = ($("#lbltotal").text() == "" ? "0" : $("#lbltotal").text() == "undefined" ? "0" : $("#lbltotal").text())
+                        if (Total_AllData == "NaN")
+                            Total_AllData = 0;
+                        if (parseFloat($('#GrossAmount').val()) + parseFloat($("#roundoff").val()) < Total_AllData) {
+
+                            alert("Not Allowed");
+
+                        }
+                        else {
+                            $.getJSON('/PersonalInfo/ExpencePurchase12?Tax_CGST=' + Taxcgst + "&Amount=" + ($("#Amount").val() == "" ? "0" : $("#Amount").val()) + "&Tax_SGST=" + ($("#Taxsgst").val() == "" ? "0" : $("#Taxsgst").val()) + "&Tax_CESS=" + ($("#taxCess").val() == "" ? "0" : $("#taxCess").val()) + "&CGSTAmount=" + ($("#cgstAmount").val() == "" ? "0" : $("#cgstAmount").val()) + "&SGSTAmount=" + ($("#sgstAmount").val() == "" ? "0" : $("#sgstAmount").val()) + "&CessAmount=" + ($("#taxCessAmount").val() == "" ? "0" : $("#taxCessAmount").val()) + "&RoundOff=" + ($("#roundoff").val() == "" ? "0" : $("#roundoff").val()) + "&GrossAmount=" + ($("#GrossAmount").val() == "" ? "0" : $("#GrossAmount").val()) + "&Igsttax=" + ($("#IGSTTax").val() == "" ? "0" : $("#IGSTTax").val()) + "&IgstAmount=" + ($("#IGSTAmount").val() == "" ? "0" : $("#IGSTAmount").val()) + "&HSNCode=" + $("#HSNCODE").val() + "&rate=" + $("#Rate").val() + "&Quantity=" + $("#Quantity").val(), function (data) {
+                                debugger;
+                                var t1 = 0;
+                                var t2 = 0;
+                                var t3 = 0;
+                                var t4 = 0;
+                                var t5 = 0;
+                                var total = 0;
+
+                                var total_All = 0;
+                                $.each(data, function (i, result) {
+
+                                    var total = parseFloat((result.Amount == null ? 0 : result.Amount)) + parseFloat((result.cgstAmount == null ? 0 : result.cgstAmount)) + parseFloat((result.sgstAmount == null ? 0 : result.sgstAmount)) + parseFloat((result.taxCessAmount == null ? 0 : result.taxCessAmount)) + parseFloat((result.IGSTAmount == null ? 0 : result.IGSTAmount)); items += "<tr style='font-size:12px;' class='bg-white'><td class='Center'>" + (i + 1) + "</td>";
+                                    items += "<td>" + result.HSNCODE + "</td> <td class='Center'>" + result.Amount + "</td><td class='Center'>" + result.IGSTAmount + "</td><td class='Center'>" + result.cgstAmount + "</td><td class='Center'>" + result.sgstAmount + "</td><td class='Center'>" + result.taxCessAmount + "</td><td class='Center'>" + parseFloat(total).toFixed(2) + "</td>";
+                                    items += "</tr>";
+                                    t1 += parseInt(result.Amount);
+                                    t2 += parseFloat(result.IGSTAmount);
+                                    t3 += parseFloat(result.cgstAmount);
+                                    t4 += parseFloat(result.sgstAmount);
+                                    t5 += parseFloat(result.taxCessAmount);
+                                    total_All += parseFloat(total);
+
+                                });
+
+                                items += "<tr style='font-size:12px;' class='bg-white'><td class='Center'><b>Total</b></td>";
+                                items += "<td class='Center'></td>";
+                                items += "<td class='Center'>" + t1 + "</td>";
+                                items += "<td class='Center'>" + t2 + "</td>";
+                                items += "<td class='Center'>" + t3 + "</td>";
+                                items += "<td class='Center'>" + t4 + "</td>";
+                                items += "<td class='Center'>" + t5 + "</td>";
+                                items += "<td id='lbltotal' class='Center'>" + parseFloat(total_All).toFixed(2) + "</td>";
+                                items += "</tr>";
+
+                                $('#oldbodytr').html("");
+                                $('#oldbodytr').html(items);
+                                $('#HSNCODE').prop("readonly", "readonly");
+
+                                if (parseFloat($('#GrossAmount').val()) + parseFloat($("#roundoff").val()) == total_All) {
+
+                                    $("#additem").hide();
+                                    $("#bty").show();
+
+                                }
+
+                                else {
+                                    $("#Quantity").val("");
+                                    $("#Rate").val("");
+                                    $("#Amount").val("");
+                                    $("#IGSTTax").val("");
+                                    $("#Taxcgst").val("");
+                                    $("#Taxsgst").val("");
+                                    $("#taxCess").val("");
+                                    $("#cgstAmount").val("");
+                                    $("#sgstAmount").val("");
+                                    $("#taxCessAmount").val("");
+
+                                }
+
+                            })
+                        }
+                    }
+                        e.preventDefault();
+
+                    }
+                
+            });
+        });
+
+        function fnTaxcgst() {
+            var BaseAmount = 0; Taxcgst = 0; cgstAmount = 0;
+            BaseAmount = parseFloat($("#Amount").val() == "" ? "0" : $("#Amount").val());
+            Taxcgst = parseFloat($("#Taxcgst").val() == "" ? "0" : $("#Taxcgst").val());
+            cgstAmount = (BaseAmount * Taxcgst) / 100;
+            $('#cgstAmount').val((cgstAmount == 0 ? "" : (parseFloat(cgstAmount).toFixed(2) == "NaN" ? "" : parseFloat(cgstAmount).toFixed(2))));
+        }
+        function fnTaxsgst() {
+            var BaseAmount = 0; Taxsgst = 0; sgstAmount = 0;
+            BaseAmount = parseFloat($("#Amount").val() == "" ? "0" : $("#Amount").val());
+            Taxsgst = parseFloat($("#Taxsgst").val() == "" ? "0" : $("#Taxsgst").val());
+            sgstAmount = (BaseAmount * Taxsgst) / 100;
+            $('#sgstAmount').val((sgstAmount == 0 ? "" : (parseFloat(sgstAmount).toFixed(2) == "NaN" ? "" : parseFloat(sgstAmount).toFixed(2))));
+        }
+        function fntaxCess() {
+            var BaseAmount = 0; taxCess = 0; taxCessAmount = 0;
+            BaseAmount = parseFloat($("#Amount").val() == "" ? "0" : $("#Amount").val());
+            taxCess = parseFloat($("#taxCess").val() == "" ? "0" : $("#taxCess").val());
+            taxCessAmount = (BaseAmount * taxCess) / 100;
+            $('#taxCessAmount').val((taxCessAmount == 0 ? "" : (parseFloat(taxCessAmount).toFixed(2) == "NaN" ? "" : parseFloat(taxCessAmount).toFixed(2))));
+        }
+        function fnIGSTTax() {
+            var BaseAmount = 0; IGSTTax = 0; IGSTAmount = 0;
+            BaseAmount = parseFloat($("#Amount").val() == "" ? "0" : $("#Amount").val());
+            IGSTTax = parseFloat($("#IGSTTax").val() == "" ? "0" : $("#IGSTTax").val());
+            IGSTAmount = (BaseAmount * IGSTTax) / 100;
+            $('#IGSTAmount').val((IGSTAmount == 0 ? "" : (parseFloat(IGSTAmount).toFixed(2) == "NaN" ? "" : parseFloat(IGSTAmount).toFixed(2))));
+        }
+        function fun() {
+            var Quantity = 0; Rate = 0; Amount = 0;
+            Quantity = parseFloat($("#Quantity").val() == "" ? "0" : $("#Quantity").val());
+            Rate = parseFloat($("#Rate").val() == "" ? "0" : $("#Rate").val());
+            Amount = (Quantity * Rate);
+            $('#Amount').val((Amount == 0 ? "" : (parseFloat(Amount).toFixed(2) == "NaN" ? "" : parseFloat(Amount).toFixed(2))));
+ }
+
+    </script>
+
+    <script>
+    $('#ClientDetail').autocomplete(
+        {
+            source: '@Url.Action("AutoCompleteClient", "Common")',
+            select: function (event, ui) {
+                if (ui.item) {
+                    $('#ClientId').val(ui.item.id);
+                }
+            },
+            minLength: 3
+        });
+    function getvalue(id) {
+        $("#ClientId").val("");
+        $("#ClientDetail").text("");
+    }
+    function getvalue1(id) {
+        if ($("#ClientDetail").val() == "") {
+            $("#ClientId").val("");
+        }
+    }
+
+
+    </script>
+}

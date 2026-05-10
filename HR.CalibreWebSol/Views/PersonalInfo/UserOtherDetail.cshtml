@@ -1,0 +1,806 @@
+﻿@{
+    ViewBag.Title = "UserOtherDetail";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.UserOtherDetailModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Other Detail</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UserOtherDetail", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form1" }))
+            {@Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateid" })
+                @Html.HiddenFor(m => m.EmpId, new { id = "txtEmpId" })
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.DetailTypeId, null, "--Select--", new { @class = "form-control dd", @required = "", })
+                        </div>
+                        <div class="col col-md-2 Hide" id="divTitleMain"><label class="form-control-label" id="titleId"></label></div>
+                        <div class="col-12 col-md-4 Hide" id="divPanNo">
+                            @Html.TextBoxFor(m => m.PanNo, "", new { @required = "", @placeholder = "AAAAA1234A", @class = "form-control", @maxlength = "10", @minlength = "10", onkeyup = "return toUpper(this.id)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divESIC_No">
+                            @Html.TextBoxFor(m => m.ESIC_No, "", new { @required = "", @placeholder = "Enter ESIC No", @class = "form-control", @maxlength = "50", onkeyup = "return toUpper(this.id)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divUAN_NO">
+                            @Html.TextBoxFor(m => m.UAN_NO, "", new { @required = "", @placeholder = "Enter UAN No", @class = "form-control OnlyNumber", @maxlength = "30", onkeyup = "return toUpper(this.id)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divGSTNo">
+                            @Html.TextBoxFor(m => m.GSTNo, "", new { @placeholder = "Enter GST No", @class = "form-control", @maxlength = "15", @minlength = "15", @required = "", onkeyup = "return toUpper(this.id)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divTAN">
+                            @Html.TextBoxFor(m => m.TAN, "", new { @placeholder = "Enter TAN No", @class = "form-control", @maxlength = "9", @minlength = "9", @required = "", onkeyup = "return toUpper(this.id)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divTIN">
+                            @Html.TextBoxFor(m => m.TIN, "", new { @placeholder = "Enter TIN No", @class = "form-control", @maxlength = "9", @minlength = "9", @required = "", onkeyup = "return toUpper(this.id)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divAadhaarNo">
+                            @Html.TextBoxFor(m => m.AadhaarNo, "", new { @placeholder = "Enter Aadhaar No", @class = "form-control OnlyNumber", @maxlength = "12", @minlength = "12", @required = "", onkeyup = "return isNumber(event)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divContactNo">
+                            @Html.TextBoxFor(m => m.ContactNO, "", new { @required = "", @class = "form-control OnlyNumber", @placeholder = "91XXXXXXXX", @maxlength = "10", @minlength = "10", onkeyup = "return isNumber(event)" })
+                        </div>
+                        <div class="col-12 col-md-4 Hide" id="divother">
+                            @Html.TextBoxFor(m => m.DetailType, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Other Detail" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DetailTypeId, "Please select type")</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            @*<small class="form-text text-muted">@Html.ValidationMessageFor(m => m.PanNo, "Please Enter PAN")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.UAN_NO, "Please Enter UAN No")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ESIC_No, "Please Enter ESIC No")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AadhaarNo, "Please Enter Aadhaar No")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.GSTNo, "Please Enter GST No")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.TAN, "Please Enter TAN")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.TIN, "Please Enter TIN")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ContactName, "Please Enter Contact Person Name")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ContactNO, "Please Enter contact Number")</small>
+                        <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.DetailType, "Please Enter Detail")</small>*@
+                            <small class="form-text text-muted"><label id="pancardmsg" style="color:#D95E84; display:block;"></label></small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2 Hide" id="divdocumentTitle"><label class="form-control-label">Document</label></div>
+                        <div class="col-12 col-md-3 Hide" id="divdocument">
+                            <input type="file" id="EduFile1" name="EduFile1" />
+                        </div>
+                        <div class="col col-md-2 Hide" id="divconnametitle"><label class="form-control-label">Contact Person</label></div>
+                        <div class="col-12 col-md-4 Hide" id="divconname">
+                            @Html.TextBoxFor(m => m.ContactName, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Contact Person" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-8"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.ContactName, "Please Contact Person Name")</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12" id="SaveRow">
+                        <div class="col col-md-12 Center">
+                            <input id="save" type="submit" class="btn btn-success" value="Save" />
+                        </div>
+                    </div>
+                    <div class="col-lg-12" id="UpdateRow" style="display:none">
+                        <div class="col col-md-12 Center">
+                            <input id="btnCancel" type="button" class="btn btn-secondary" value="Cancel" />
+                            <input id="btnUpdate" type="submit" class="btn btn-success" value="Update" />
+                            
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.UserOtherDetailLists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th class="Center" style="width:8%">S.No.</th>
+                                    <th class="Center" style="width:20%">Type</th>
+                                    <th class="Center" style="width:72%">Detail</th>
+                                    <th class="Center" style="width:10%">Document </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.UserOtherDetailLists)
+                                {
+                                    <tr>
+                                        <td class="Center">
+                                            @{ i = 1 + i;}
+                                            @i
+                                        </td>
+                                        <td>
+                                            <a class="Pointer" style="color:blue;" onclick="UpdateIt('@item.EmpId','@item.UpdateId','@item.DetailTypeId','@item.DetailType','@item.ContactName')">@item.DetailTypeName</a>
+                                        </td>
+                                        <td>
+                                            @item.DetailType
+                                        </td>
+                                        <td class="Center">
+                                            @if (item.RefDocument != null)
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item.RefDocument" target="_blank">View</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="Pointer RemoveValidationErrorEdit" style="text-decoration:none;color:blue;" data-toggle="modal" data-target="#UploadDoc" onclick="UpdateFile(@item.UpdateId,@item.EmpId)">Upload</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+
+    </div>
+</div>
+
+
+
+
+
+
+<div class="modal fade" id="UploadDoc" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        @using (Html.BeginForm("UploadOtherDetailDoc", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form1" }))
+        {@Html.ValidationSummary(true)
+
+            @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateidnew" })
+            @Html.HiddenFor(m => m.EmpId, new { id = "EmpId1" })
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Upload Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Select File</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="EduFile" id="EduFile" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("EduFile", "Please Select File")</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer Center">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+<script>
+        function toUpper(PanNo) {
+            document.getElementById(PanNo).value = document.getElementById(PanNo).value.toUpperCase();
+            return true;
+        }
+</script>
+<script>
+    $('#PanNo').on('keyup', function () {
+
+            var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test(this.value) && this.value.length;
+            $('#pancardmsg').html('' + (valid ? '' : 'Enter Valid PAN.'));
+        });
+
+</script>
+    <script>
+        $("#DetailTypeId").change(function () {
+            
+            var DeptId = $("#DetailTypeId").val();
+
+            $("#divTitleMain").addClass("Hide").removeClass("Show")
+            $("#divPanNo").addClass("Hide").removeClass("Show")
+
+            $("#divESIC_No").addClass("Hide").removeClass("Show")
+            $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+            $("#divGSTNo").addClass("Hide").removeClass("Show")
+            $("#divTAN").addClass("Hide").removeClass("Show")
+
+            $("#divTIN").addClass("Hide").removeClass("Show")
+            $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+            $("#divContactNo").addClass("Hide").removeClass("Show")
+            $("#divother").addClass("Hide").removeClass("Show")
+
+            $("#divconnametitle").addClass("Hide").removeClass("Show")
+            $("#divconname").addClass("Hide").removeClass("Show")
+            $("#divdocumentTitle").addClass("Hide").removeClass("Show")
+            $("#divdocument").addClass("Hide").removeClass("Show")
+            $("#titleId").html("");
+            
+            
+            //var DeptId = $("#DetailTypeId").val();
+            
+            if (DeptId > 0)
+            {
+                $("#divdocumentTitle").addClass("Show").removeClass("Hide")
+                $("#divdocument").addClass("Show").removeClass("Hide")
+            }
+            if (DeptId ==1) {
+                $("#titleId").html("PAN");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+                $("#divPanNo").addClass("Show").removeClass("Hide")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+                
+            }
+            else if (DeptId == 2) {
+                $("#titleId").html("Aadhar No.");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Show").removeClass("Hide")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 3) {
+                $("#titleId").html("UAN No.");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Show").removeClass("Hide")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 4) {
+                $("#titleId").html("ESIC No.");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Show").removeClass("Hide")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 5) {
+                $("#titleId").html("GST No.");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Show").removeClass("Hide")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 6) {
+                $("#titleId").html("TIN");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Show").removeClass("Hide")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 7) {
+                $("#titleId").html("TAN");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Show").removeClass("Hide")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 8) {
+                $("#titleId").html("Contact No.");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Show").removeClass("Hide")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Show").removeClass("Hide")
+                $("#divconname").addClass("Show").removeClass("Hide")
+
+            }
+            else if (DeptId == 9) {
+                $("#titleId").html("Other");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Show").removeClass("Hide")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else {
+                $("#divTitleMain").addClass("Hide").removeClass("Show")
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+                $("#divdocumentTitle").addClass("Hide").removeClass("Show")
+                $("#divdocument").addClass("Hide").removeClass("Show")
+            }
+
+        })
+        function UpdateFile(Id,EmpId)
+        {
+            $("#txtUpdateidnew").val(Id)
+            $("#EmpId1").val(EmpId)
+        }
+
+    </script>
+    <script>
+        function UpdateIt(EMpId, UpdateId, DetailTypeId, DetailData, COntactName) {
+
+            $('#DetailTypeId').val(DetailTypeId);
+            var DeptId = DetailTypeId;
+            if (DeptId > 0) {
+                $("#divdocumentTitle").addClass("Show").removeClass("Hide")
+                $("#divdocument").addClass("Show").removeClass("Hide")
+            }
+            if (DeptId == 1) {
+                $('#PanNo').val(DetailData);
+                $("#titleId").html("PAN");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+                $("#divPanNo").addClass("Show").removeClass("Hide")
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+            }
+            else if (DeptId == 2) {
+                $("#titleId").html("Aadhar No.");
+                $('#AadhaarNo').val(DetailData);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Show").removeClass("Hide")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 3) {
+                $("#titleId").html("UAN No.");
+                $('#UAN_NO').val(DetailData);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Show").removeClass("Hide")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 4) {
+                $('#ESIC_No').val(DetailData);
+                $("#titleId").html("ESIC No.");
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Show").removeClass("Hide")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 5) {
+                $("#titleId").html("GST No.");
+                $('#GSTNo').val(DetailData);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Show").removeClass("Hide")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 6) {
+                $("#titleId").html("TIN");
+                $('#TIN').val(DetailData);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Show").removeClass("Hide")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 7) {
+                $("#titleId").html("TAN");
+                $('#TAN').val(DetailData);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Show").removeClass("Hide")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else if (DeptId == 8) {
+                $("#titleId").html("Contact No.");
+                $('#ContactNO').val(DetailData);
+                $('#ContactName').val(COntactName);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Show").removeClass("Hide")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Show").removeClass("Hide")
+                $("#divconname").addClass("Show").removeClass("Hide")
+
+            }
+            else if (DeptId == 9) {
+                $("#titleId").html("Other");
+                $('#DetailType').val(DetailData);
+                $("#divTitleMain").addClass("Show").removeClass("Hide")
+
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Show").removeClass("Hide")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+
+            }
+            else {
+                $("#divTitleMain").addClass("Hide").removeClass("Show")
+                $("#divPanNo").addClass("Hide").removeClass("Show")
+
+                $("#divESIC_No").addClass("Hide").removeClass("Show")
+                $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+                $("#divGSTNo").addClass("Hide").removeClass("Show")
+                $("#divTAN").addClass("Hide").removeClass("Show")
+
+                $("#divTIN").addClass("Hide").removeClass("Show")
+                $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+                $("#divContactNo").addClass("Hide").removeClass("Show")
+                $("#divother").addClass("Hide").removeClass("Show")
+
+                $("#divconnametitle").addClass("Hide").removeClass("Show")
+                $("#divconname").addClass("Hide").removeClass("Show")
+            }
+            
+            $("#txtUpdateid").val(UpdateId);
+            $("#txtEmpId").val(EMpId);
+            $("#UpdateRow").show();
+            $("#SaveRow").hide();
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+        }
+    </script>
+    <script>
+        $("#btnCancel").click(function () {
+            $("#UpdateRow").hide();
+            $("#SaveRow").show();
+            $('#DetailTypeId').val("0");
+            $("#DetailType").val("");
+            $("#PanNo").val("");
+            $("#UAN_NO").val("");
+            $("#ESIC_No").val("");
+            $("#AadhaarNo").val("");
+            $("#GSTNo").val("");
+            $("#TAN").val("");
+            $("#TIN").val("");
+            $("#ContactName").val("");
+            $("#ContactNO").val("");
+            $("#txtUpdateid").val(0);
+            $("#txtEmpId").val(0);
+            $("#divTitleMain").addClass("Hide").removeClass("Show")
+            $("#divPanNo").addClass("Hide").removeClass("Show")
+
+            $("#divESIC_No").addClass("Hide").removeClass("Show")
+            $("#divUAN_NO").addClass("Hide").removeClass("Show")
+
+            $("#divGSTNo").addClass("Hide").removeClass("Show")
+            $("#divTAN").addClass("Hide").removeClass("Show")
+
+            $("#divTIN").addClass("Hide").removeClass("Show")
+            $("#divAadhaarNo").addClass("Hide").removeClass("Show")
+
+            $("#divContactNo").addClass("Hide").removeClass("Show")
+            $("#divother").addClass("Hide").removeClass("Show")
+
+            $("#divconnametitle").addClass("Hide").removeClass("Show")
+            $("#divconname").addClass("Hide").removeClass("Show")
+        })
+
+    </script>
+<script>
+                        function isNumber(evt) {
+                            evt = (evt) ? evt : window.event;
+                            var charCode = (evt.which) ? evt.which : evt.keyCode;
+                            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                                return false;
+                            }
+                            return true;
+                        }
+
+</script>
+}
+
+
+
+
+
+
+
+
+
+
+
+

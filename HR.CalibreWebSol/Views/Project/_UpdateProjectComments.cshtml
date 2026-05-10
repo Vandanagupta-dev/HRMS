@@ -1,0 +1,342 @@
+﻿@model HRModel.Project.ProjectModel
+<div class="content mt-3" style="font-size: 12px!important;">
+    <div class="animated fadeIn" id="DivUpdationForm">
+        @using (Html.BeginForm("UpdateProjectComments", "Project", FormMethod.Post, new { enctype = "multipart/form-data", id = "UpdationForm1" }))
+        {
+            @Html.HiddenFor(m => m.ProjectId)
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <span style="color:maroon;">Project details</span>
+                        <table class="table table-bordered table-striped" style="margin-bottom: 2px!important;">
+                            @if (Model.ProjectDetailForUpdateList != null && Model.ProjectDetailForUpdateList.Count != 0)
+                            {
+                                <tr style="background-color:white;">
+                                    <td class="left" style="width:10%">
+                                        Client
+                                    </td>
+                                    <td class="left" style="width:20%">
+                                        @Model.ProjectDetailForUpdateList[0].ClientName
+                                    </td>
+                                    <td class="left" style="width:10%">
+                                        Project Name
+                                    </td>
+                                    <td class="left" style="width:60%">
+                                        @Model.ProjectDetailForUpdateList[0].ProjectName
+                                    </td>
+                                </tr>
+                                <tr style="background-color:white;">
+                                    <td class="left">
+                                        Description
+                                    </td>
+                                    <td class="left" colspan="3">
+                                        @Html.Raw(Model.ProjectDetailForUpdateList[0].ProjectDescription)
+                                    </td>
+                                </tr>
+                                <tr style="background-color:white;">
+                                    <td class="left">
+                                        Assign
+                                    </td>
+                                    <td class="left" colspan="3">
+                                        @Model.ProjectDetailForUpdateList[0].AssignEmpName
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @Html.Partial("_NorecordAlertlPartial")
+                            }
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+            if (Model.ProjectCommentsDetailList != null && Model.ProjectCommentsDetailList.Count != 0)
+            {
+                <span style="color:maroon;">Comments details</span>
+            }
+            <div style="@((Model.ProjectCommentsDetailList != null && Model.ProjectCommentsDetailList.Count != 0)?"height:250px;overflow-y: auto;overflow-x: hidden;border:1px solid gray;padding:5px;":"")">
+                @if (Model.ProjectCommentsDetailList != null && Model.ProjectCommentsDetailList.Count != 0)
+                {
+                    foreach (var item in Model.ProjectCommentsDetailList)
+                    {
+                        <div class="row" style="padding-bottom: 0px!important;">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped" style="margin-bottom: 2px!important;">
+                                        <tr style="background-color:white;">
+                                            <td class="left" style="width:10%">
+                                                By
+                                            </td>
+                                            <td class="left" style="width:80%">
+                                                @Html.Raw(item.CommentBy + " on " + item.CommentOn + " (" + item.CommentsType + ")")
+                                            </td>
+                                        </tr>
+                                        @if (!string.IsNullOrEmpty(item.Subject))
+                                        {
+                                            <tr style="background-color:white;">
+                                                <td class="left">
+                                                    Subject
+                                                </td>
+                                                <td class="left">
+                                                    @Html.Raw(item.Subject)
+                                                </td>
+                                            </tr>
+                                        }
+                                        <tr style="background-color:white;">
+                                            <td class="left">
+                                                Description
+                                            </td>
+                                            <td class="left">
+                                                @Html.Raw(item.Matters)
+                                            </td>
+                                        </tr>
+                                        @if (!string.IsNullOrEmpty(item.Attachment))
+                                        {
+                                            <tr style="background-color:white;">
+                                                <td class="left">
+                                                    Attachment
+                                                </td>
+                                                <td class="left">
+                                                    @{ string[] Attachment_Data = item.Attachment.Split(',');}
+                                                    @foreach (var attitem in Attachment_Data.Select((x, j) => new { Data = x, Index = j + 1 }))
+                                                    {
+                                                        <a href="@HR.SharedService.PhysicalFilePath.ActualPathName@HR.SharedService.PhysicalFilePath.Folder_Project/@attitem.Data" target="_blank" style="color:blue;">Doc&nbsp;@attitem.Index</a>
+                                                    }
+                                                </td>
+                                            </tr>
+                                                        }
+                                        @if (!string.IsNullOrEmpty(item.SendTo))
+                                        {
+                                            <tr style="background-color:white;">
+                                                <td class="left">
+                                                    Send To
+                                                </td>
+                                                <td class="left">
+                                                    @item.SendTo
+                                                </td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                                                        }
+                                                    }
+            </div>
+
+            <div class="HeadingStyle">
+                <a onclick="$('#DivComments_Id').show(); $('#Comments_LinkId1').hide(); $('#Comments_LinkId2').show();" style="cursor:pointer;" id="Comments_LinkId1">
+                    <h5 style="width:95%;font-size: 12px!important;" class="LinkHeading">Click here to <b>OPEN</b> update panel<i class="fa fa-caret-down" style="float:right;"></i></h5>
+                </a>
+                <a onclick="$('#DivComments_Id').hide(); $('#Comments_LinkId1').show(); $('#Comments_LinkId2').hide();" style="cursor:pointer;display:none;" id="Comments_LinkId2">
+                    <h5 style="width:95%;font-size: 12px!important;" class="LinkHeading">Click here to <b>Hide</b> update panel<i class="fa fa-caret-up" style="float:right;"></i></h5>
+                </a>
+            </div>
+            <div id="DivComments_Id" style="display:none;">
+                <div class="row" id="DivSubject">
+                    <div class="col-md-12">
+                        <b>Subject</b><br />
+                        @Html.TextBoxFor(m => m.Subject, new { @class = "form-control txt", @placeholder = "Enter Subject", @data_val = "true", @data_val_required = "" })
+                        @Html.ValidationMessageFor(m => m.Subject, "Please Enter Subject", new { @id = "SubjectMsg" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <b>Matters</b><br />
+                        @Html.TextAreaFor(m => m.Matters, new { @class = "form-control txt", @placeholder = "Enter Matters", @data_val = "true", @data_val_required = "", @style = "height:150px;" })
+                        @Html.ValidationMessageFor(m => m.Matters, "Please Enter Matters", new { @id = "MattersMsg" })
+                    </div>
+                    @Html.Hidden("DocCount", "1")
+                </div>
+                <div class="row" id="DivDocument">
+                    <div class="col-md-12">
+                        <div class="newrow uploaddocument" id="docId1">
+                            <div class="col-md-1">
+                                <label class="form-control-label">Document</label>
+                            </div>
+                            <div class="col-md-11">
+                                <input type="file" id="DocumentTypeList_1_fileUpload" name="DocumentTypeList_1_fileUpload" onchange="RowfileinvalidFormat(1, this)">
+                                &nbsp;&nbsp;<a id='AddId' style='text-decoration:underline;text-align:right;color:blue;' href='javascript:MultiDoc();'>Add New</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">Type</label>
+                        </div>
+                        <div class="col-md-2">
+                            @{var CommentsTypeList = new SelectList(new[] { new SelectListItem { Text = "Save", Value = "Save" }, new SelectListItem { Text = "Received", Value = "Received" }, new SelectListItem { Text = "Send", Value = "Send" } }, "Value", "Text");}
+                            @Html.DropDownListFor(model => model.CommentsType, CommentsTypeList, new { @class = "form-control", required = "" })
+                        </div>
+                        <div class="col-md-9" id="SendToDivId">
+                            <div class="col-md-1">
+                                <label class="form-control-label">To</label>
+                            </div>
+                            <div class="col-md-11">
+                                @Html.TextBoxFor(m => m.SendTo, new { @class = "form-control txt", @placeholder = "Enter Send To with comma (,) if multiple", @data_val = "true", @data_val_required = "" })
+                                @Html.ValidationMessageFor(m => m.SendTo, "Please Enter Send To with comma (,) if multiple", new { @id = "SendToMsg" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="AjaxResult">
+
+                </div>
+                <div class="row" style="text-align:center;display:block;">
+                    <button type="submit" class="btn btn-primary" id="SubmitBtnID_Save" style="width:150px;">
+                        Save
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="SubmitBtnID_Received" style="width:150px;">
+                        Received
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="SubmitBtnID_Send" style="width:150px;">
+                        Send
+                    </button>
+                    <button type="button" class="btn btn-primary" style="width:150px;" onclick="ClosePopupForUpdate()">Cancel</button>
+                    <div class=showpopuploading style="display:none">Show</div>
+                </div>
+            </div>            
+                            }
+    </div>
+</div>
+
+<script>
+    $("#CommentsType").change(function () {
+        $("#SendToDivId").hide();
+        $("#SendTo").val("");
+        $("#DivSubject").hide();
+        $("#Subject").val("");
+        $("#SendToMsg").html("");
+        if ($("#CommentsType").val() == "Save") {
+            $("#SubmitBtnID_Save").show();
+            $("#SubmitBtnID_Received").hide();
+            $("#SubmitBtnID_Send").hide();
+        }
+        if ($("#CommentsType").val() == "Received") {
+            $("#SubmitBtnID_Save").hide();
+            $("#SubmitBtnID_Received").show();
+            $("#SubmitBtnID_Send").hide();
+        }
+        if ($("#CommentsType").val() == "Send") {
+            $("#SubmitBtnID_Save").hide();
+            $("#SubmitBtnID_Received").hide();
+            $("#SubmitBtnID_Send").show();
+            $("#SendToDivId").show();
+            $("#DivSubject").show();
+        }
+    });
+</script>
+<script>
+    $("#SubmitBtnID_Send").click(function (e) {
+        if ($('#Subject').val() == "") {
+            $("#SubjectMsg").removeClass("field-validation-valid");
+            $("#SubjectMsg").addClass("field-validation-error");
+            $("#SubjectMsg").html("Please Enter Subject");
+            $("#Subject").focus();
+            e.preventDefault();
+        }
+        var content = tinyMCE.get('Matters').getContent(), patt;
+        patt = /^<p>(&nbsp;\s)+(&nbsp;)+<\/p>$/g;
+        if (content == '' || patt.test(content)) {
+            $("#MattersMsg").removeClass("field-validation-valid");
+            $("#MattersMsg").addClass("field-validation-error");
+            $("#MattersMsg").html("Please Enter Matters");
+            $("#Matters").focus();
+            e.preventDefault();
+        }
+        if ($('#SendTo').val() == "") {
+            $("#SendToMsg").removeClass("field-validation-valid");
+            $("#SendToMsg").addClass("field-validation-error");
+            $("#SendToMsg").html("Please Enter Send To with comma (,) if multiple");
+            e.preventDefault();
+        }
+    });
+    $("#SubmitBtnID_Received").click(function (e) {
+        var content = tinyMCE.get('Matters').getContent(), patt;
+        patt = /^<p>(&nbsp;\s)+(&nbsp;)+<\/p>$/g;
+        if (content == '' || patt.test(content)) {
+            $("#MattersMsg").removeClass("field-validation-valid");
+            $("#MattersMsg").addClass("field-validation-error");
+            $("#MattersMsg").html("Please Enter Matters");
+            $("#Matters").focus();
+            e.preventDefault();
+        }
+    });
+    $("#SubmitBtnID_Save").click(function (e) {
+        var ValidationMsg = "No";
+        var content = tinyMCE.get('Matters').getContent(), patt;
+        patt = /^<p>(&nbsp;\s)+(&nbsp;)+<\/p>$/g;
+        if (content == '' || patt.test(content)) {
+            $("#MattersMsg").removeClass("field-validation-valid");
+            $("#MattersMsg").addClass("field-validation-error");
+            $("#MattersMsg").html("Please Enter Matters");
+            $("#Matters").focus();
+            e.preventDefault();
+        }
+    });
+</script>
+<script>
+    function RowfileinvalidFormat(RowId, input) {
+        var test = $("#DocumentTypeList_" + RowId + "_fileUpload").val();
+        if (test != "") {
+            ext = test.split(".");
+            ext = ext[ext.length - 1].toLowerCase();
+            var arrayExtensions = ["exe", "cshtml", "sql", "html", "htm", "java"];
+            if (arrayExtensions.lastIndexOf(ext) == 0) {
+                alert("Please check the file / document. It is invalid format.");
+                $("#DocumentTypeList_" + RowId + "_fileUpload").val("");
+            }
+        }
+        else {
+            $("#DocumentTypeList_" + RowId + "_fileUpload").val("");
+        }
+    }
+</script>
+<script type="text/javascript">
+    function MultiDoc() {
+        var RowId = parseInt($("#DocCount").val()) + 1;
+        $("#DocCount").val(RowId);
+        $("#DivDocument").append("<div class='col-md-12'><div class='newrow uploaddocument' id='docId" + RowId + "'><div class='col-md-1'><label class='form-control-label'>Document</label></div><div class='col-md-11'><input type='file' id='DocumentTypeList_" + RowId + "_fileUpload' name='DocumentTypeList_" + RowId + "_fileUpload' onchange='RowfileinvalidFormat(" + RowId + ",this)'>&nbsp;<a class='Pointer' style='text-decoration:underline;color:blue;' href='javascript:MultiDocRemove(" + RowId + ");'>Remove</a></div></div></div>");
+    }
+    function MultiDocRemove(RowId) {
+        $("#docId" + RowId).css("display", "none");
+        $("#docId" + RowId).html("Blank");
+    }
+</script>
+<script>
+    $("#UpdationForm1").submit(function (evt) {
+        $(".loaderimgpopup").show();
+        tinymce.triggerSave();
+        var formData = new FormData($(this)[0]);
+        $.ajax({
+            url: '/Project/UpdateProjectComments',
+            type: 'POST',
+            data: formData,
+            async: false,
+            cache: false,
+            contentType: false,
+            enctype: 'multipart/form-data',
+            processData: false,
+            success: function (response) {
+                if (response.MsgType == "EmailError") {
+                    $("#SendToMsg").removeClass("field-validation-valid");
+                    $("#SendToMsg").addClass("field-validation-error");
+                    $("#SendToMsg").html("Please check email format.");
+                    $(".loaderimgpopup").hide();
+                }
+                if (response.MsgType == "Success") {
+                    window.location = response.URL;
+                }
+                if (response.MsgType == "AppError") {
+                    alert("Submit after some time.");
+                    $(".loaderimgpopup").hide();
+                }
+            }
+        });
+        evt.preventDefault();
+        return false;
+    });
+</script>

@@ -1,0 +1,166 @@
+﻿
+@{
+    ViewBag.Title = "FamilyDetail";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.FamilyDetail
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Family Detail</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("FamilyDetail", "PersonalInfo", FormMethod.Post))
+            {@Html.ValidationSummary(true)
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Family Type</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.FamilyDDId, null, "--Select--", new { @class = "form-control", @required = "", })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyDDId, "Please Select Family Type")</small>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="row Hide" id="UpdateDataRow">
+
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label"><span id="NameOfFamily"></span> Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.FamilyMemberName, "", new { @class = "form-control", @maxlength = "100", @required = "", @placeholder = "Enter name here" })
+                        </div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.FamilyMemberMobile, "", new { @class = "form-control OnlyNumber", @maxlength = "10", @minlength = "10", @placeholder = "Enter mobile no here" })
+                        </div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.FamilyMemberAdhar, "", new { @class = "form-control OnlyNumber", @maxlength = "12", @minlength = "12", @placeholder = "Enter Aadhaar no here" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberName, "Please Enter Name")</small>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberMobile, "Please Enter Valid Mobile Number")</small>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.FamilyMemberAdhar, "Please Enter  Valid Aadhaar Number")</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 Center">
+                        <div class="col col-md-12 Center">
+                            <input id="save" type="submit" class="btn btn-success" value="Save" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    
+
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.FamilyDetailList.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:15%;">Relation</th>
+                                        <th class="Center" style="width:50%;">Name</th>
+                                        <th class="Center" style="width:12%;">Mobile No</th>
+                                        <th class="Center" style="width:15%;">Aadhaar No</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.FamilyDetailList)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.Relation
+                                            </td>
+                                            <td>
+                                                @item.FamilyName
+                                            </td>
+                                            <td>
+                                                @item.MobileNo
+                                            </td>
+                                            <td>
+                                                @item.AdharNo
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#FamilyDDId").change(function () {
+            if ($("#FamilyDDId").val() != "")
+            {
+                $("#UpdateDataRow").addClass("Show").removeClass("Hide")
+                var Name = $("#FamilyDDId option:selected").text();
+                $("#NameOfFamily").text(Name)
+            }
+            else
+            {
+                $("#UpdateDataRow").addClass("Hide").removeClass("Show")
+            }
+
+        })
+</script>
+
+}
+
+
+
+
+
+

@@ -1,0 +1,146 @@
+﻿@model HRModel.Common.WorkRewportModel  
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                @if (Model.WorkReportLIstOfEmp.Count != 0)
+                {
+                    int count = 0;
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" style="font-size:13px">
+                       
+                            <tr class="bg-warning">
+                              @{var pagenamelist=Model.WorkReportLIstOfEmp.Select(x => new { x.PageNameId, x.PageName}).Distinct();}
+                               @foreach (var item3 in pagenamelist)
+                               {
+                                <th colspan="8" class="Center"> 
+                                  Page Name :                            
+                                        @item3.PageName
+                                </th>
+                                }
+                            </tr>
+                       
+                            <tr class="bg-warning">
+                                <th style="vertical-align:middle;width:3%;">
+                                    S.&nbsp;No.
+                                </th>
+                                <th style="vertical-align:middle;width:4%;">
+                                    Task&nbsp;Id
+                                </th>
+                                <th style="vertical-align:middle;width:32%">
+                                     Description of Work
+                                </th>
+                                <th style="vertical-align:middle;width:13%;">
+                                    Team Member
+                                </th>                             
+                                <th style="vertical-align:middle;width:10%;">
+                                    Start Date <hr /> Completion Date
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Expected Time <hr />Actual Time
+                                </th>
+                                <th style="vertical-align:middle;width:10%;">
+                                    Testing Date
+                                </th>
+                                <th style="vertical-align:middle;width:20%;">
+                                    Comment
+                                </th>
+                            </tr>
+                             @{var Emplist = Model.WorkReportLIstOfEmp.Select(x => new {x.EmpId, x.EmpName }).Distinct();}
+                                @foreach (var item in Emplist) { 
+
+                                        foreach (var item1 in Model.WorkReportLIstOfEmp.Where(x => x.EmpId == item.EmpId))
+                                        {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @{ count = count + 1;}
+                                            @count
+                                        </td>
+                                        <td style="vertical-align:middle;width:8%">
+                                            @item1.TaskId
+                                        </td>                                       
+                                        <td style="vertical-align:middle">                                           
+                                            @item1.Description
+                                        </td>   
+                                        <td  class="success">
+                                            @item.EmpName
+                                        </td>                                       
+                                        <td style="vertical-align:middle" class="Center">
+                                            @item1.DateOfStart <hr />@item1.CompetionDate
+                                            @if (@item1.RevisedCompletionDate != @item1.CompetionDate)
+                                            {
+                                                <span style="border-top:1px solid black">@item1.RevisedCompletionDate</span>
+                                            }
+                                        </td>
+                                        <td style="vertical-align:middle" class="Center">
+                                            @item1.ExpectedTime <hr />@item1.ActulaTime
+                                        </td>
+
+                                        <td style="width:8%;vertical-align:middle" class="Center">
+                                            @item1.TestingDate
+                                        </td>
+                                        <td>
+                                            <span class="pull-left">@item1.LatestCommnet</span><a onclick="MoreComment(@item1.TaskId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                            @if (item1.DocumentLists.Count != 0)
+                                            {<br />
+                                                int FileCOunt = 0;
+                                                foreach (var item2 in item1.DocumentLists)
+                                                {
+                                                    FileCOunt = FileCOunt + 1;
+                                                    <a href="@item2.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                    if (FileCOunt < item1.DocumentLists.Count)
+                                                    {
+                                                        <span> | </span>
+                                                    }
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                                    }
+                                                }
+                        </table>
+                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div>
+                                                        No record found
+                                                    </div>
+                                                }
+            </div>
+        </div>
+    </div> 
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId" data-backdrop="static"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" onclick="fnCloseModel2()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("L2Testing", "Common", FormMethod.Post))
+            {@Html.HiddenFor(m => m.TaskId)
+                <div class="modal-body">                                     
+                    <div id="MoreCommentId">
+                        @Html.Partial("_MoreComment")
+                    </div>
+                </div>
+                <div class="modal-footer">                   
+                    <button type="button" class="btn btn-secondary" onclick="fnCloseModel2()">Cancel</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script>
+    function fnCloseModel2() {
+        $("#MoreCommentShow").modal("hide");
+       // window.location.reload();
+    }
+        function MoreComment(WorkId) {
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId)
+            $("#TaskId").val(WorkId);
+            $("#MoreCommentShowId")[0].click();
+        }
+</script>

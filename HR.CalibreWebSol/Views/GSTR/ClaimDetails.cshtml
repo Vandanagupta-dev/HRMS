@@ -1,0 +1,280 @@
+﻿@model HRModel.GSTR.ClaimDetailsModal
+@{
+    ViewBag.Title = "ClaimDetails";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Upload / Purchase And Expense</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="font-size: 13px!important;">
+    <div class="wrapper row3">
+        <div class="rounded" id="Autoheight1">
+            <main class="container clear" style="max-width:unset!important;">
+                <div style="margin:auto; border:1px solid gray; padding:5px;">
+                    @using (Html.BeginForm("ClaimDetailsModal", "GSTR", FormMethod.Get))
+                    {
+                        <div class="group" style="padding-top:10px;padding-bottom:10px;">
+                            <div style="overflow-y:auto">
+                                <table border="0" style="width:100%;" class="removetablecss">
+                                    <tr>
+                                        <td colspan="7">
+                                            <b>Excel format should be :</b> <br />
+                                            <b>1.</b> Check heading it should be in first row.<br />
+                                            <b>2.</b> Heading name should be in same ordering:
+                                            'Date',
+                                            'Type',
+                                            'Vender',
+                                            'Amount',
+                                            '% IGST',
+                                            '% CGST',
+                                            '% SGST',
+                                            'IGST',
+                                            'CGST',
+                                            'SGST',
+                                            'Total'.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="7">
+                                            <hr />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <b>Fin&nbsp;Year</b>
+                                        </td>
+                                        <td>
+                                            @Html.DropDownList("SearchFinYear", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                        </td>
+                                        <td>
+                                            <b>Month</b>
+                                        </td>
+                                        <td>
+                                            @Html.DropDownList("SearchMonth", null, new { @data_val = "true", @class = "form-control", style = "width:130px;" })
+                                            @Html.HiddenFor(modal => modal.SearchGSTRTypeId, new { @id = "SearchGSTRTypeId1" })
+                                            @Html.DropDownList("SearchGSTRTypeId", null, "--Select--", new { @data_val = "true", @class = "form-control", style = "width:130px;display:none;", disabled = "disabled" })
+                                        </td>
+                                        <td>
+                                            <input type="file" id="ExcelToUpload" class="textbox" required="required" title="Please select the file for uploading." style="width:100%;" name="ExcelToUpload" accept=".xls,.xlsx" />
+                                        </td>
+                                       
+                                        <td style="text-align:center;">
+                                            <a href="~/images/GST_Claim.xlsx" target="_blank" style="color:blue;">Click here to download excel</a>
+                                        </td>
+                                    </tr>
+                                    
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="table-responsive" id="DataListDivId" style="display:none;">
+                    <div style="height:250px;overflow-y: scroll;margin:auto; border:1px solid gray; margin-top:10px; margin-bottom:10px;">
+                        <table style="width:100%;margin-bottom: 0px!important;" class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th style="text-align:center;">S.&nbsp;No.</th>
+                                    <th style="text-align:center;">Date</th>
+                                    <th style="text-align:center;">Type</th>
+                                    <th style="text-align:center;">Vender</th>
+                                    <th style="text-align:center;">Amount</th>
+                                    <th style="text-align:center;">% IGST</th>
+                                    <th style="text-align:center;">% CGST</th>
+                                    <th style="text-align:center;">% SGST</th>
+                                    <th style="text-align:center;">IGST</th>
+                                    <th style="text-align:center;">CGST</th>
+                                    <th style="text-align:center;">SGST</th>
+                                    <th style="text-align:center;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ExcelDetail"></tbody>
+                        </table>
+                    </div>
+                    <div style="text-align:center;">
+                        <input type="submit" value="Upload" name="Submit" class="btn btn-success" onclick="ShowPopupForUpdation()" />
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <a data-toggle="modal" href="#ConfirmationPopup" id="ConfirmationPopupID"></a>
+    <div class="modal fade" id="ConfirmationPopup" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmation</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form">
+                        <div style="text-align:center;font-size:15px;color:blue;">
+                            Are you sure to upload Claim Details for the year - <b id="DisplayYearTxtId"></b> and Month - <b id="DisplayMonthTxtId"></b>?
+                        </div>
+                        <div style="text-align:center;">
+                            @using (Html.BeginForm("ClaimDetails", "GSTR", FormMethod.Post))
+                            {
+                                @Html.HiddenFor(model => model.FinYear)
+                                @Html.HiddenFor(model => model.Month)
+                                @Html.HiddenFor(model => model.GSTRTypeId)
+                                <input type="submit" class="btn btn-success" value="Submit" name="Submit" />
+                                <input type="submit" class="btn btn-success" value="Close" name="Close" data-dismiss="modal" />
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="loaderimg" style="display:none">
+                        <div class="loadingoverlay">
+                            <div class="loadingoverlayContent" style="text-align:center;">
+                                Please wait. We are processing your request.<br />
+                                <br />
+                                <img src="~/Images/loading.gif" id="Img1" alt="Processing..." />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/jscript">
+        $(document).ready(function () {
+            $("#SearchFinYear").change(function () {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+            });
+            $("#SearchMonth").change(function () {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+            });
+        });
+        $(document).ready(function () {
+            $("#SearchGSTRTypeId").change(function () {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+            });
+        });
+    </script>
+    <script>
+    function ShowPopupForUpdation()
+    {
+        $("#DisplayGSTRTypeTxtId").html($("#SearchGSTRTypeId option:selected").text());
+        $("#DisplayYearTxtId").html($("#SearchFinYear option:selected").text());
+        $("#DisplayMonthTxtId").html($("#SearchMonth option:selected").text());
+
+        $("#FinYear").val($("#SearchFinYear").val());
+        $("#Month").val($("#SearchMonth").val());
+        $("#ConfirmationPopupID")[0].click();
+    }
+    </script>
+    <script>
+   $('input[id="ExcelToUpload"]').click(function (e) {
+            $("#DataListDivId").hide();
+            $("#ExcelToUpload").val("");
+        });
+   $('input[id="ExcelToUpload"]').change(function (e) {
+       debugger;
+            var fileName = e.target.files[0].name;
+            var ext = fileName.split(".");
+            ext = ext[ext.length - 1].toLowerCase();
+            var Validation = "No";
+            if ($("#SearchFinYear").val() == "0") {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select Fin Year");
+            }
+            if ($("#SearchMonth").val() == "0") {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select Month");
+            }
+            if ($("#SearchGSTRTypeId").val() == "") {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select GSTR Type");
+            }
+            if (ext != "xlsx" && ext != "xls") {
+                $("#DataListDivId").hide();
+                $("#ExcelToUpload").val("");
+                Validation = "Yes";
+                alert("Please select only xlsx File");
+            }
+            if (Validation == "No") {
+                $("#FinYear").val($("#SearchFinYear").val());
+                $("#Month").val($("#SearchMonth").val());
+                $("#GSTRTypeId").val($("#SearchGSTRTypeId1").val());
+                $('.loaderimgmain').show();
+                var formData = new FormData();
+                var PDFFile = document.getElementById("ExcelToUpload").files[0];
+                formData.append("XMLFile", PDFFile);
+
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", "/GSTR/ClaimDetails_Documents?FinYear=" + $("#SearchFinYear").val() + "&Month=" + $("#SearchMonth").val(), true);
+                xhr.addEventListener("load", function (data) {
+                    if (JSON.parse(data.target.responseText).ErrorMessage == "Success") {
+                      if (JSON.parse(data.target.responseText).DataList.length != 0) {
+                            var dvTable = $("#ExcelDetail");
+                            dvTable.html("");
+                            $.each(JSON.parse(data.target.responseText).DataList, function (i, item) {
+                                var table = "<tr>";
+                                table += "<td style='text-align:center;'>" + (i + 1) + "</td>";
+                                table += "<td style='text-align:center;'>" + item.DateNew + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Type + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Vender + "</td>";
+                                table += "<td style='text-align:center;'>" + item.Amount + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.Percent_IGST == null ? "" : item.Percent_IGST) + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.Percent_CGST == null ? "" : item.Percent_CGST) + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.Percent_SGST == null ? "" : item.Percent_SGST) + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.IGST == null ? "" : item.IGST) + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.CGST == null ? "" : item.CGST) + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.SGST == null ? "" : item.SGST) + "</td>";
+                                table += "<td style='text-align:center;'>" + (item.Total == null ? "" : item.Total) + "</td>";
+                             
+                                table += "</tr>";
+                                dvTable.append(table);
+                            });
+                            $("#DataListDivId").show();
+                        }
+                        else
+                        {
+                            alert("Upload data not found!");
+                            $("#DataListDivId").hide();
+                        }
+
+                        $("#ExcelToUpload").val("");
+                        $('.loaderimgmain').hide();
+                    }
+                    if (JSON.parse(data.target.responseText).ErrorMessage == "Error") {
+                        $("#DataListDivId").hide();
+                        $('.loaderimgmain').hide();
+                        $("#ExcelToUpload").val("");
+                        alert(JSON.parse(data.target.responseText).SuccessMessage);
+                    }
+                }, false);
+                xhr.addEventListener("error", function (evt) {
+                    $("#DataListDivId").hide();
+                    $('.loaderimgmain').hide();
+                    $("#ExcelToUpload").val("");
+                    alert("Please check the file.");
+                }, false);
+                xhr.send(formData);
+            }
+        });
+    </script>
+}

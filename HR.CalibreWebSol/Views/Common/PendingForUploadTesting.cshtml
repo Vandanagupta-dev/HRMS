@@ -1,0 +1,319 @@
+﻿@model HRModel.Common.TaskModel
+@{
+    ViewBag.Title = "PendingForUploadTesting";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+@Html.TextBox("LastVersionNoId", "", new { @style = "display:none" })
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Pending for upload in Testing
+                    @if (Model.IsPendingOutTime == 1)
+                    {
+                        @Html.Raw("&nbsp;&nbsp;&nbsp;&nbsp;<a href='/Attendance/UpdatePendingOutTime' style='color:blue;text-decoration:underline;'>Pending Outtime</a>")
+                    }
+                </h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.TaskDataList!=null && Model.TaskDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12 right" style="color:maroon;">
+                        Click on date to change the status
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="font-size:13px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle;width:8%">
+                                        S.&nbsp;No.
+                                    </th>
+                                    <th style="vertical-align:middle;width:8%">
+                                        Task&nbsp;Id
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Date
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Module <hr /> Sub Module
+                                    </th>
+                                    <th>
+                                        Page Name
+                                    </th>
+                                    <th style="vertical-align:middle;width:32%">
+                                        Description of Work
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Date of Start <hr />Completion Date
+                                    </th>
+                                    @*<th style="vertical-align:middle;width:8%">
+                                        Status
+                                    </th>*@
+                                    <th style="vertical-align:middle;width:10%">
+                                        Expected Time
+                                    </th>
+                                    <th style="vertical-align:middle;width:20%">
+                                        Comment / Doc
+                                    </th>
+                                </tr>
+                                @foreach (var item in Model.TaskDataList)
+                {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle">
+
+                                            @{ count = count + 1;}
+                                            @count
+                                            <div style="display:none">
+                                                <span id="ExpectedTime_@count">@item.ExpectedTime</span>
+                                            </div>
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @item.TaskId
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            <a class="RemoveValidationErrorAdd" style="text-decoration:none;cursor:pointer;color:blue" onclick="UpdateStatus(@item.TaskId,'@item.LastVersion','@item.VersionUploadOn')">@item.WorkDate</a>
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.ModuleName <hr />
+                                            @item.SubModuleName
+                                        </td>
+                                        
+                                        <td>
+                                            @*@if (!string.IsNullOrEmpty(item.PageFile))
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+                                            }
+                                            else
+                                            {
+                                                @item.PageName
+                                            }*@
+
+                                            @if (!string.IsNullOrEmpty(item.PageFile))
+                                            {
+                                                <a class="Pointer" style="color:blue;" href="@item.PageFile" target="_blank">@item.PageName</a>
+                                            }
+                                            else
+                                            {
+                                                if (!string.IsNullOrEmpty(item.PageName))
+                                                {
+                                                    @item.PageName
+                                                }
+                                                else if (!string.IsNullOrEmpty(item.PageNameDes))
+                                                {
+                                                    @Html.Raw(item.PageNameDes + " / " + " ")
+
+                                                }
+                                            }
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.Description
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @item.StartDate <hr />@item.CompletionDate
+                                        </td>
+                                        
+                                        @*<td style="vertical-align:middle">
+                                            @item.Status
+                                        </td>*@
+                                        <td class="Center" style="vertical-align:middle">
+                                            @item.ExpectedTime
+                                        </td>
+                                        <td>
+                                            @if (@item.LastComment != "")
+                                            {
+                                                <span class="pull-left">@item.LastComment&nbsp;<br /></span><a onclick="MoreComment(@item.TaskId,'@item.LastVersion')" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                            }
+                                            @if (item.DocumentLists.Count != 0)
+                                            {<br />
+                                                int FileCOunt = 0;
+                                                foreach (var item1 in item.DocumentLists)
+                                                {
+                                                    FileCOunt = FileCOunt + 1;
+                                                    <a href="@item1.DocName" target="_blank" style="text-decoration:none">File @FileCOunt</a>
+                                                    if (FileCOunt < item.DocumentLists.Count)
+                                                    {
+                                                        <span> | </span>
+                                                    }
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+
+
+<a data-target="#UpdateTask" data-toggle="modal" id="UpdateTaskId"></a>
+<div class="modal fade" id="UpdateTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Action on Task</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("PendingForUploadTesting", "Common", FormMethod.Post, new { @id = "Form1", enctype = "multipart/form-data", }))
+            {
+                @Html.HiddenFor(x => x.TaskId, new { @id = "TaskId_U" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Testing Date</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBox("TestingDate", "", new { @disabled = "disabled", @Value = DateTime.Now.ToString("dd/MM/yyyy"), @class = "form-control", @required = "", @placeholder = "TestingDate" })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Document</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.TaskDocument, null, new { @type = "file", @class = "form-control", @onchange = "return ValidateExtension()" })
+                            @Html.Hidden("IsLive", "", new { @Value = "1" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Comment</label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.TaskComment, new { @class = "form-control", @required = "", @placeholer = "Enter Comment" })
+                            @Html.ValidationMessageFor(m => m.TaskComment, "Please Enter Comment")
+                        </div>
+                    </div>
+                    <div class="row" style="display:none;">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Uploaded In Live</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownList("IsLive", null, new { @Value = DateTime.Now.ToString("dd/MM/yyyy"), @class = "form-control", @required = "", })
+                        </div>
+                    </div>
+                    <div class="row whenForLive" style="display:none">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Live Date</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBox("LiveDate", "", new { @disabled = "disabled", @Value = DateTime.Now.ToString("dd/MM/yyyy"), @class = "form-control", @required = "", @placeholder = "LiveDate" })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Version No</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(x => x.VersionNo, "", new { @placeholder = "Enter Version No", @class = "form-control OnlyDecimal", @required = "", })
+                            @Html.ValidationMessageFor(x => x.VersionNo,"",new {@id= "VersionNo_Err"})
+                        </div>
+                    </div>
+                    <div class="row whenForLive" style="display:none">
+                        <div class="col-md-12"><span id="VerId"></span></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnUpdate">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+<a data-target="#MoreCommentShow" data-toggle="modal" id="MoreCommentShowId"></a>
+<div class="modal fade" id="MoreCommentShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">More Comment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="MoreCommentId">
+                    @Html.Partial("_MoreComment")
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function UpdateStatus(TaskId, LastVersion, VersionUploadOn) {
+            $("#TaskId_U").val(TaskId)
+            $("#VerId").text("Last Version uploaded-" + LastVersion + " on " + VersionUploadOn)
+            $("#LastVersionNoId").text(LastVersion)
+            $("#UpdateTaskId")[0].click();
+        }
+    </script>
+    <script>
+        $("#IsLive").change(function () {
+            var IsLive = $("#IsLive").val();
+            if (IsLive == 2) {
+                $(".whenForLive").show();
+            }
+            else {
+                $(".whenForLive").hide();
+            }
+        })
+    </script>
+    <script type="text/javascript">
+        function ValidateExtension() {
+            var allowedFiles = [".doc", ".docx", ".pdf", '.jpg', '.jpeg', 'JPEG', '.png', '.bmp', '.gif'];
+            var fileUpload = document.getElementById("Documet");
+            var regex = new RegExp("([a-zA-Z0-9\s_\\.\-:])+(" + allowedFiles.join('|') + ")$");
+            if (!regex.test(fileUpload.value.toLowerCase())) {
+                var msg = "Please upload files having extensions: <b>" + allowedFiles.join(', ') + " only.";
+                alert(msg)
+                $("#Documet").val("");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script>
+        $("#btnUpdate").click(function (e) {
+            if ($("#Form1").valid()) {
+                var Check = "Ok"
+                var VersionEnter = parseFloat($("#VersionNo").val())
+                var Version = parseFloat($("#LastVersionNoId").text());
+                if (VersionEnter < Version) {
+                    $("#VersionNo_Err").removeClass("field-validation-valid");
+                    $("#VersionNo_Err").addClass("field-validation-error");
+                    $("#VersionNo_Err").html("Version no cant be less than current version");
+                    Check = "no";
+                    e.preventDefault();
+                }
+                if (Check == "no") {
+                    e.preventDefault();
+                }
+                else {
+                    return true;
+                }
+            }
+        })
+    </script>
+<script>
+        function MoreComment(WorkId) {
+            $("#MoreCommentId").load('/Common/GetMoreCommentInDailyWork?WorkId=' + WorkId)
+            //$(".loaderimgpopup").show()
+            $("#MoreCommentShowId")[0].click();
+            //$(".loaderimgpopup").hide()
+        }
+</script>
+}

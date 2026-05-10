@@ -1,0 +1,245 @@
+﻿
+@{
+    ViewBag.Title = "UserListProfile";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.ProfileInfo.EmpProfileModel
+@{ Session["ProfileBack"] = Request.Url.AbsoluteUri;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>User Profile</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UserListProfile", "PersonalInfo", FormMethod.Get))
+            {
+           
+                <div class="row">
+                    <div class="col-md-1">
+                        <label class="form-control-label">User&nbsp;Type</label>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.userType, null, new { @required = "", @class = "form-control", @data_val = true })
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-control-label">Status</label>
+                    </div>
+                    <div class="col-md-3">
+                       @Html.DropDownListFor(x => x.Status, null, new { @required = "", @class = "form-control", @data_val = true })
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-control-label">User&nbsp;Name</label>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--All--", new { @class = "form-control", @data_val = false })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label class="form-control-label">Restrict&nbsp;Communication</label>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(x => x.RestrictCommunication, null, new { @required = "", @class = "form-control", @data_val = true })
+                    </div>
+                    <div class="col-md-7">
+                        <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.EMpProfileLists != null && Model.EMpProfileLists.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr class="bg-warning" style="font-size:14px;">
+                                        <th class="Center" style="width:5%;">S.&nbsp;No.</th>
+                                        <th class="Center" style="width:15%;">Emp.&nbsp;Code</th>
+                                        <th class="Center" style="width:20%;">Emp.&nbsp;Name</th>
+                                        <th class="Center" style="width:30%;">Address</th>
+                                        <th class="Center" style="width:10%;">Mobile&nbsp;No.</th>
+                                        <th class="Center" style="width:15%;">Joining&nbsp;Date</th>
+                                        @if (Model.Status != 1)
+                                        {
+                                            <th class="Center" style="width:15%;">Relieving&nbsp;Date</th>
+                                        }
+                                        <th class="Center" style="width:10%;">Action</th>
+                                        <th class="Center" style="width:10%;">Restrict Communication</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int j = 0; j < Model.EMpProfileLists.Count; j++)
+                                    {
+                                        <tr style="font-size:13px;">
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="Center">
+                                                @Html.DisplayFor(modelItem => modelItem.EMpProfileLists[j].EmpCode)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.EMpProfileLists[j].EmpName)
+                                            </td>
+                                            <td>
+                                                @if(string.IsNullOrEmpty(Model.EMpProfileLists[j].CurrentAddress))
+                                                {
+                                                    @Html.Raw(Model.EMpProfileLists[j].PermanentAddress)
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw(Model.EMpProfileLists[j].CurrentAddress)
+                                                }
+                                            </td>
+                                            <td class="Center">
+                                                @if (Model.EMpProfileLists[j].MobileNo != 0)
+                                                {
+                                                    @Html.DisplayFor(modelItem => modelItem.EMpProfileLists[j].MobileNo)
+                                                }
+                                            </td>
+                                            <td class="Center">
+                                                @Html.DisplayFor(modelItem => modelItem.EMpProfileLists[j].JoiningDate)
+                                            </td>
+                                            @if (Model.Status != 1)
+                                            {
+                                                <td class="Center">
+                                                    @if (Model.EMpProfileLists[j].RelievingDate != null)
+                                                    {
+                                                        @Html.Raw(Convert.ToDateTime(Model.EMpProfileLists[j].RelievingDate).ToString("dd/MM/yyyy"))
+                                                    }
+                                                </td>
+                                            }
+                                            <td class="Center">
+                                                @if (Model.userType == 1 || Model.userType == 2)
+                                                {
+                                                    <a style="cursor:pointer;color:blue;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("UserProfile", "PersonalInfo",new { @EmpId =Model.EMpProfileLists[j].EmpId})'">View</a>
+                                                }
+                                                
+                                            </td>
+                                           <td class="Center">
+                                               <a href="javascript:void(0)" onclick="fnRestrictCommmunication(@Model.EMpProfileLists[j].EmpId,@Model.EMpProfileLists[j].RestrictCommunication)">
+                                                   @if (Model.EMpProfileLists[j].RestrictCommunication == 0)
+                                                   {
+                                                      <span style="color:blue">@Html.Raw("No")</span> 
+                                                   }
+                                                   else
+                                                   {
+                                                      <span style="color:blue"> @Html.Raw("Yes")</span>
+                                                        
+                                                   }
+                                                 </a>
+                                           </td>
+
+                                        </tr>
+                                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>                           }
+
+                                                    else
+                                                    {
+                                                        @Html.Partial("_NorecordAlertlPartial")
+                                                    }
+
+
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#userType").change(function () {
+            var userType = $("#userType").val();
+            var Status = $("#Status").val();
+            var EmpId = $("#EmpId").val();
+            //alert(SubModuleId);
+            if (userType != "" && Status != "") {
+                $.getJSON('/PersonalInfo/GetEMpListbyUserType?userType=' + userType + '&status=' + Status, function (data) {
+                    var items;
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+
+                    $('#EmpId').html("");
+                    $('#EmpId').html(items);
+                })
+            }
+            else {
+                //alert(SubModuleId);
+                var item1 = '<option value>--Select--</option>';
+                $('#EmpId').html("");
+                $('#EmpId').html(item1);
+            }
+
+        })
+        $("#Status").change(function () {
+            var userType = $("#userType").val();
+            var Status = $("#Status").val();
+            var EmpId = $("#EmpId").val();
+            //alert(SubModuleId);
+            if (userType != "" && Status != "") {
+                $.getJSON('/PersonalInfo/GetEMpListbyUserType?userType=' + userType + '&status=' + Status, function (data) {
+                    var items;
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+
+                    $('#EmpId').html("");
+                    $('#EmpId').html(items);
+                })
+            }
+            else {
+                //alert(SubModuleId);
+                var item1 = '<option value>--Select--</option>';
+                $('#EmpId').html("");
+                $('#EmpId').html(item1);
+            }
+
+        })
+
+      
+        function fnRestrictCommmunication(gvrEmp, gvrRestrict)
+        {
+            var url = "/PersonalInfo/updateRestrictCommunicaion?empID=" + gvrEmp + "&RestrictStatus=" + gvrRestrict + "";
+            var con = confirm("Do you want to restrict Communication!");
+            if (con == true) {
+                window.location = url;
+            }
+        }
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+

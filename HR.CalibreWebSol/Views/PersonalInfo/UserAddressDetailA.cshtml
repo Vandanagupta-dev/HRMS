@@ -1,0 +1,357 @@
+﻿
+@{
+    ViewBag.Title = "UserAddressDetailA";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.ProfileInfo.UserAddressModel
+
+<div class="breadcrumbs" style="width:95%;">
+    <div class="col-sm-6">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Address Detail</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 right">
+        @if (!string.IsNullOrEmpty(Convert.ToString(@Session["ProfileViewBack"])))
+        {
+            <a style="cursor:pointer;color:blue;" href="@Session["ProfileViewBack"]">Back to search</a>
+        }
+    </div>   
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UserAddressDetailA", "PersonalInfo", FormMethod.Get))
+            {   <div class="row">
+                <div class="col-lg-12">
+                    <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                    <div class="col-12 col-md-4">
+                        @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @required = "", })
+                    </div>
+                    <div class="col col-md-2">
+                        <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                    </div>
+                    <div class="col-12 col-md-4 centerdiv_500">
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#AddBankDetailMD">Add New</button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="AddBankDetailMD" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Add Address Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("UserAddressDetailA", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form1" }))
+                {
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Employee</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control dd", @required = "", })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.EmpId, "Please Select Employee")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Address Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.AddressType, null, "--Select--", new { @class = "form-control dd", @required = "", })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Document</label></div>
+                            <div class="col-12 col-md-4">
+                                <input type="file" id="EduFile1" name="EduFile1" />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AddressType, "Please select address type")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Address</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.Address, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Address" })
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-10">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Address, "Please Enter Address")</small>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        &nbsp;
+                    </div>
+                        <div class="row">
+                            <div class="col-lg-12" id="SaveRow">
+                                <div class="col col-md-12 Center">
+                                    <input id="save" type="submit" class="btn btn-success" value="Save" />
+
+                                </div>
+                            </div>
+                        </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.AddressLists != null && Model.AddressLists.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr class="bg-warning">
+                                    <th class="Center" style="width:8%">S.No.</th>
+                                    <th class="Center" style="width:20%">Address Type</th>
+                                    <th class="Center" style="width:72%">Address</th>
+                                    <th class="Center" style="width:10%">Document </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.AddressLists)
+                                {
+                                    <tr>
+                                        <td class="Center">
+                                            @{ i = 1 + i;}
+                                            @i
+                                        </td>
+                                        <td>
+                                            @item.AddressType
+                                        </td>
+                                        <td>
+                                            <a class="Pointer" style="color:blue;" data-toggle="modal" data-target="#UpdateBankDetailMD" onclick="UpdateIt('@item.EmpId','@item.UpdateId','@item.AddressType','@item.Address')">@item.Address</a>
+                                        </td>
+                                        <td class="Center">
+                                            @if (item.RefDocument != null)
+                                            {
+                                                <a class="Pointer" href="@item.RefDocument" style="color:blue;" target="_blank">View</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="Pointer RemoveValidationErrorEdit" style="text-decoration:none;color:blue;" data-toggle="modal" data-target="#UploadDoc" onclick="UpdateFile(@item.UpdateId,@item.EmpId)">Upload</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    @Html.Partial("_NorecordAlertlPartial")
+                                                }
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="UpdateBankDetailMD" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Update Address Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("UserAddressDetailA", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form1" }))
+                {
+                    @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateid" })
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">User Name</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @id = "U_EmpId", @class = "form-control dd", @required = "", })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.EmpId, "Please Select User")</small>
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Address Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(x => x.AddressType, null, "--Select--", new { @id = "U_AddressType", @class = "form-control dd", @required = "", })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Document</label></div>
+                            <div class="col-12 col-md-4">
+                                <input type="file" id="EduFile" name="EduFile" />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AddressType, "Please Select Address Type")</small>
+                            </div>
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-4">
+
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Address</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.Address, "", new { @id = "U_Address", @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Address" })
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"></div>
+                            <div class="col-12 col-md-10">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.Address, "Please Enter Address")</small>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        &nbsp;
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12" id="SaveRow">
+                            <div class="col col-md-12 Center">
+                                <input id="Update" type="submit" class="btn btn-success" value="Update" />
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="UploadDoc" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document" style="width:50%;">
+        @using (Html.BeginForm("UploadAddressDocA", "PersonalInfo", FormMethod.Post, new { enctype = "multipart/form-data", @id = "Form1" }))
+        {@Html.ValidationSummary(true)
+
+            @Html.HiddenFor(m => m.UpdateId, new { id = "txtUpdateidnew" })
+            @Html.HiddenFor(m => m.EmpId, new { id = "EmpId1" })
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Upload Document</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col col-md-2"></div>
+                        <div class="col col-md-2"><label class="form-control-label">Select File</label></div>
+                        <div class="col-12 col-md-6">
+                            <input required type="file" name="EduFile" id="EduFile" accept="image/jpg,image/jpeg,image/gif,image/png,application/pdf," />
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-4"></div>
+                        <div class="col-12 col-md-6">
+                            <small class="form-text text-muted">@Html.ValidationMessage("EduFile", "Please Select File")</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function UpdateFile(Id,EmpId)
+        {
+            $("#txtUpdateidnew").val(Id)
+            $("#EmpId1").val(EmpId)
+        }
+
+    </script>
+    <script>
+        function UpdateIt(EMpId, UpdateId, AddressType,Address) {
+
+            $('#U_AddressType').val(AddressType);
+            $("#U_Address").val(Address);
+            $("#txtUpdateid").val(UpdateId);
+            $("#U_EmpId").val(EMpId);
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+        }
+    </script>
+
+
+}
+
+
+
+
+
+
+
+
+
+

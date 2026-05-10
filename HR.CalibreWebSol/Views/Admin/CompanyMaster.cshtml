@@ -1,0 +1,1313 @@
+﻿@{
+    ViewBag.Titlenew = "Company Master";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@{ int i = 0;}
+@model HRModel.CompanyModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Add / Update Company Detail</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("CompanyMaster", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-1"><label class="form-control-label">Status</label></div>
+                        <div class="col-12 col-md-2">
+                            @{
+                                var domainsList2 = new SelectList(new[] 
+                                {
+                                  new SelectListItem { Text = "Active", Value = "1" },
+                                  new SelectListItem { Text = "De-Active", Value = "2"},
+                                }, "Value", "Text", new { required = "" });
+                            }
+                            @Html.DropDownListFor(m => m.CompanyStatus, domainsList2, new { @data_val = false, @class = "form-control" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Company&nbsp;Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.CompanyNameSearch, "", new {  @class = "form-control", @placeholder = "Enter Company Name Here", @maxlength = "100" })
+                        </div>
+                        
+                        <div class="col-12 col-md-4 centerdiv_500">
+                            <input type="submit" class="btn btn-primary" name="Search" value="Search" />
+                            <input type="button" class="btn btn-success RemoveValidationErrorAdd" data-toggle="modal" data-target="#AddUser" value="Add New" id="btnAddNew"/>
+                        </div>
+
+                    </div>
+                </div>
+
+                                }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+
+        @if (Model.Search != null)
+        {
+            if (Model.GetCompanyDetails != null && Model.GetCompanyDetails.Count != 0)
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col-md-6">
+                            <span class="Pointer"></span>
+                        </div>
+                        <div class="col-md-6"  style="font-size:13px;">
+                            <div class="right" style="color:maroon">Click on Status to Change Status</div>
+                            <div class="right" style="color:maroon">Click on Company Name to Update</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning" style="font-size:13px;">
+                                            <th class="Center" style="width:8%" rowspan="2">S. No.</th>
+                                            <th style="width:22%" rowspan="2">
+                                                Company&nbsp;Name
+                                            </th>
+                                            <th style="width:15%">
+                                                GST No.
+                                            </th>
+                                            <th style="width:20%">
+                                                Mobile No.
+                                            </th>
+                                            <th style="width:25%" rowspan="2">
+                                                Address
+                                            </th>
+                                            <th style="width:10%" rowspan="2">
+                                                Status
+                                            </th>
+                                            <th style="width:10%" rowspan="2">
+                                                Action
+                                            </th>
+                                        </tr>
+                                        <tr class="bg-warning" style="font-size:13px;">
+
+                                            <th>
+                                                PAN
+                                            </th>
+                                            <th>
+                                                Email Id
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.GetCompanyDetails)
+                                        {
+                                            <tr style="font-size:12px;" class="bg-white">
+                                                <td class="Center" rowspan="2">
+                                                    @{ i = 1 + i;}
+                                                    @i
+
+                                                </td>
+                                                <td rowspan="2">
+                                                    <label id="Address_@item.Id" style="display:none;">@item.CompanyAddress</label>
+                                                    <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="UpdateEmp(@item.Id, '@item.Title','@item.CompanyName','@item.ComType','@item.MobileNo','@item.AlternateEmailId','@item.OfficialEmailId','@item.GSTNo','@item.PAN','@item.SateOfSupplyId')">@Html.Raw(@item.TitleName + " " + @item.CompanyName)</a>
+                                                </td>
+                                                <td class="Center">
+                                                    @item.GSTNo
+                                                </td>
+
+                                                <td class="Center">
+                                                    @if (@item.MobileNo != "0")
+                                                    {
+                                                        @item.MobileNo
+                                                    }
+                                                </td>
+                                                <td rowspan="2">
+                                                    @item.CompanyAddress
+                                                </td>
+
+                                                <td class="Center" rowspan="2">
+                                                    @if (item.IsActive == 1)
+                                                    {
+                                                        <a onclick="StatusChange(@item.Id,@item.IsActive)" class="Pointer" style="text-decoration:none;color:blue;">Active</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a onclick="StatusChange(@item.Id,@item.IsActive)" class="Pointer" style="text-decoration:none;color:orange;">In-Active</a>
+                                                    }
+
+                                                </td>
+                                                <td class="Center" rowspan="2">
+                                                    <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="UpdateAddress(@item.Id)">View&nbsp;/&nbsp;Edit&nbsp;Address</a>
+                                                    <a class="Pointer RemoveValidationErrorEdit" style="color:blue;" onclick="UpdateBank(@item.Id)">View&nbsp;/&nbsp;Edit&nbsp;Bank</a>
+                                                </td>
+                                            </tr>
+                                            <tr style="font-size:12px;" class="bg-white">
+                                                <td class="Center">
+                                                    @item.PAN
+                                                </td>
+                                                <td class="Center">
+                                                    @item.OfficialEmailId
+                                                </td>
+
+                                            </tr>
+                                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                                                    }
+
+                                                    else
+                                                    {
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-center">
+                                                                No record found
+                                                            </div>
+                                                        </div>
+                                                        }
+                                                    }
+
+    </div>
+</div>
+
+<div class="modal fade" id="AddUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("CompanyMaster", "Admin", FormMethod.Post, new { @id = "form3" }))
+        {@Html.ValidationSummary(true)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add Company Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Name</label></div>
+                            <div class="col-12 col-md-1">
+                                @Html.DropDownList("Title", null, "Select", new { @required = "", @class = "form-control", @style = "width:90px"})
+                            </div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.CompanyName, "", new { @required = "", @class = "form-control", @style = "60%", @placeholder = "Enter Name Here", @maxlength = "100",@minlength="5" })
+                                @Html.ValidationMessage("CompanyName", "Please enter Company Name.", new { @id = "CompanyNameMSg" })                         
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.ComType, null, "--Select--", new { @required = "", @class = "form-control", @id = "Gender_E" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Mobile No.</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.MobileNo, null, new { @class = "form-control", @placeholder = "91XXXXXXXX", @maxlength = "10", @minlength = "10", onkeypress = "return isNumber(event)" })
+                                @Html.ValidationMessage("MobileNo", "Please enter Mobile No.", new { @id = "MobileNoMSg" })    
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Official Email ID</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.OfficialEmailId, "", new { @class = "form-control", @placeholder = "example@calibrewebsol.com", @maxlength = "100", @minlength = "10", data_val = "false" })
+                                @Html.ValidationMessage("OfficialEmailId", "Please enter Official Email Id.", new { @id = "OfficialEmailIdMSg" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Personal Email ID</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.AlternateEmailId, "", new {  @class = "form-control", @placeholder = "example@abc.com", @maxlength = "100" , @minlength = "10", data_val = "false" })
+                                @Html.ValidationMessage("AlternateEmailId", "Please enter Personal Email Id.", new { @id = "AlternateEmailIdMSg" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.OfficialEmailId, "Please enter valid Email Id")</small>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AlternateEmailId, "Please enter valid Email Id")</small>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">GST No</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.GSTNo, "", new { @placeholder = "Enter GST No.", @class = "form-control", @maxlength = "15", onkeyup = "return toUpperGSTNo(this.id)" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">PAN</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.PAN, "", new { @placeholder = "Enter PAN", @class = "form-control", @maxlength = "10", @minlength = "10", onkeyup = "return toUpper1(this.id)" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"><label id="GSTNomsg1" style="color:#D95E84; display:block;"></label></small>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"><label id="pancardmsg1" style="color:#D95E84; display:block;"></label></small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Address</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.CompanyAddress, "", new { @placeholder = "Enter Company Addres", @class = "form-control", @maxlength = "200", @minlength = "10" })
+                                @Html.ValidationMessage("CompanyAddress", "Please enter Company Address.", new { @id = "CompanyAddressMSg" })              
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">State of Supply</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownList("SateOfSupplyId", null, "Select", new { @data_val = "false", @class = "form-control", @id = "SateOfSupplyId_A" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-secondary" value="Cancel" data-dismiss="modal" aria-label="Close" />
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnUpdate" />
+                            
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<a data-toggle="modal" data-target="#UpdateUser" id="UpdateUserId"></a>
+<div class="modal fade" id="UpdateUser" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("CompanyMaster", "Admin", FormMethod.Post, new { @id = "form31" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.UId)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Edit Company Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Name</label></div>
+                            <div class="col-12 col-md-1">
+                                @Html.DropDownList("Title", null, "Select", new { @id = "Title_E", @required = "", @class = "form-control", @style = "width:90px" })
+                            </div>
+                            <div class="col-12 col-md-9">
+                                @Html.TextBoxFor(m => m.CompanyName, "", new { @id = "CompanyName_E", @required = "", @class = "form-control", @style = "60%", @placeholder = "Enter Name Here", @maxlength = "100", @minlength = "5" })
+                                @Html.ValidationMessage("CompanyName_E", "Please enter Company Name.", new { @id = "CompanyName_EMSg" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Type</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownListFor(m => m.ComType, null, "--Select--", new { @required = "", @class = "form-control", @id = "ComType_E" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Mobile No.</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.MobileNo, null, new { @id = "MobileNo_E", @class = "form-control", @placeholder = "91XXXXXXXX", @maxlength = "10", @minlength = "10", onkeypress = "return isNumber(event)" })
+                                @Html.ValidationMessage("MobileNo_E", "Please enter Mobile No.", new { @id = "MobileNo_EMSg" })
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Official Email ID</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.OfficialEmailId, "", new { @id = "OfficialEmailId_E", @class = "form-control", @placeholder = "example@calibrewebsol.com", @maxlength = "100", @minlength = "10", data_val = "false" })
+                                @Html.ValidationMessage("OfficialEmailId_E", "Please enter Official Email Id.", new { @id = "OfficialEmailId_EMSg" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Personal Email ID</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.AlternateEmailId, "", new { @id = "AlternateEmailId_E", @class = "form-control", @placeholder = "example@abc.com", @maxlength = "100", @minlength = "10", data_val = "false" })
+                                @Html.ValidationMessage("AlternateEmailId_E", "Please enter Personal Email Id.", new { @id = "AlternateEmailId_EMSg" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.OfficialEmailId, "Please enter valid Email Id")</small>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AlternateEmailId, "Please enter valid Email Id")</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">GST No</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.GSTNo, "", new { @id = "GSTNo_E", @placeholder = "Enter GST No.", @class = "form-control", @maxlength = "15", onkeyup = "return toUpperGSTNoE(this.id)" })
+                            </div>                            
+                            <div class="col col-md-2"><label class="form-control-label">PAN</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.PAN, "", new { @id = "PAN_E", @placeholder = "Enter PAN", @class = "form-control", @maxlength = "10", @minlength = "10", onkeyup = "return toUpper(this.id)" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"><label id="GSTNomsg" style="color:#D95E84; display:block;"></label></small>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"><label id="pancardmsg" style="color:#D95E84; display:block;"></label></small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Address</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.CompanyAddress, "", new { @id = "CompanyAddress_E", @placeholder = "Enter Company Addres", @class = "form-control", @maxlength = "200", @minlength = "10" })
+                                @Html.ValidationMessage("CompanyAddress_E", "Please enter Company Address.", new { @id = "CompanyAddress_EMSg" })
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">State of Supply</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownList("SateOfSupplyId", null, "--Select--", new { @data_val = "false", @class = "form-control", @id = "SateOfSupplyId_E" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-secondary" value="Cancel" data-dismiss="modal" aria-label="Close" />
+                            <input type="submit" class="btn btn-success" value="Update" id="btnUpdate1" />
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#AddAddress" id="UpdateAdds"></a>
+<div class="modal fade" id="AddAddress" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("CompanyMastera", "Admin", FormMethod.Post, new { @id = "formAddress", onsubmit = "return AjaxAddressPost(this)" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m=>m.ACId)
+            @Html.HiddenFor(m => m.AUId)
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add Company Address Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">State Name</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownList("StateId", null, "--Select--", new { @class = "form-control" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">State of Supply</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.DropDownList("SateOfSupplyId", Enumerable.Empty<SelectListItem>(), "--Select--", new { @required = "", @class = "form-control", @id = "SateOfSupplyId_Add" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Mobile No.</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.MobileNo1, null, new { @class = "form-control", @placeholder = "91XXXXXXXX", @maxlength = "10", @minlength = "10", onkeypress = "return isNumber(event)" }) 
+                                @Html.ValidationMessage("MobileNo1", "Please enter Mobile No.", new { @id = "MobileNo1Msg" })                          
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">Official Email ID</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.OfficialEmailId1, "", new { @class = "form-control", @placeholder = "example@calibrewebsol.com", @maxlength = "100", @minlength = "10", data_val = "false" })  
+                                @Html.ValidationMessage("OfficialEmailId1", "Please enter Official Email Id.", new { @id = "OfficialEmailId1Msg" })
+                                           
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.OfficialEmailId1, "Please enter valid Email Id")</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">GST No</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.GSTNo1, "", new { @placeholder = "Enter GST No.", @class = "form-control", @maxlength = "15" ,onkeyup = "return toUpperGSTNo1(this.id)" })
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label">PAN</label></div>
+                            <div class="col-12 col-md-4">
+                                @Html.TextBoxFor(m => m.PAN1, "", new { @placeholder = "Enter PAN", @class = "form-control", @maxlength = "10", @minlength = "10", onkeyup = "return toUpper11(this.id)" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"><label id="GSTNo1omsg" style="color:#D95E84; display:block;"></label></small>
+                            </div>
+                            <div class="col col-md-2"><label class="form-control-label"></label></div>
+                            <div class="col-12 col-md-4">
+                                <small class="form-text text-muted"><label id="pancardmsg11" style="color:#D95E84; display:block;"></label></small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-2"><label class="form-control-label">Company Address</label></div>
+                            <div class="col-12 col-md-10">
+                                @Html.TextBoxFor(m => m.CompanyAddress1, "", new { @placeholder = "Enter Company Addres", @class = "form-control", @maxlength = "200", @minlength = "10" })
+                                @Html.ValidationMessage("CompanyAddress1", "Please enter Mobile No.", new { @id = "CompanyAddress1Msg" })
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-secondary" value="Cancel" data-dismiss="modal" aria-label="Close" />
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnaddress" />
+                            <input type="button" class="btn btn-secondary" value="Add New" id="btnaddressAddNew" />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    &nbsp;
+
+                </div>
+                <div class="row" id="divoldaddress" style="display:none;">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning" style="font-size:13px;">
+                                            <th class="Center" style="width:8%" rowspan="2">S. No.</th>
+                                            <th style="width:10%" rowspan="2">
+                                                State
+                                            </th>
+                                            <th style="width:30%" rowspan="2">
+                                                Address
+                                            </th>
+                                            <th style="width:15%">
+                                                GST No.
+                                            </th>
+                                            <th style="width:10%">
+                                                Mobile No.
+                                            </th>
+                                            <th style="width:10%" rowspan="2">
+                                                Action
+                                            </th>
+
+                                        </tr>
+                                        <tr class="bg-warning" style="font-size:13px;">
+
+                                            <th>
+                                                PAN
+                                            </th>
+                                            <th>
+                                                Email Id
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="oldbodytr"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class=showpopuploading style="display:none">Hide</div>
+                    <div class="loaderimgpopup_1" style="display:none" id="loader"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" id="Img1" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ViewPopupYesNo" id="btnyesnopopup"></a>
+<div id="ViewPopupYesNo" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Confirmation</h5>
+
+            </div>
+            <div class="modal-body">
+                @Html.HiddenFor(m => m.UId, new { @id = "txtdptid" })
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;" id="divmessage">
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-success" id="btnYes">
+                            YES
+                        </button>
+                        <button class="btn btn-danger" data-dismiss="modal">
+                            NO
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+<a data-toggle="modal" data-target="#ViewPopupYesNo1" id="btnyesnopopup1"></a>
+<div id="ViewPopupYesNo1" class="modal  fade" data-backdrop="false">
+    <div class="modal-dialog modal-lg Center" style="width:50%;" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title Center">Alert</h5>
+
+            </div>
+            <div class="modal-body">
+               
+                <div class="row">
+                    <div class="col col-md-12">
+                        <div style="text-align:center;font-weight:bold;color:red;" id="divmessage1">
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                </div>
+                <div class="row">
+
+                    <div class="col col-md-12" style="text-align:center">
+                        <button class="btn btn-danger" data-dismiss="modal">
+                            OK
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="text-align:center;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<a data-toggle="modal" data-target="#AddBank" id="UpdateBanks"></a>
+<div class="modal fade" id="AddBank" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("CompanyMasterBank", "Admin", FormMethod.Post, new { @id = "formBank", onsubmit = "return AjaxBankPost(this)" }))
+        {@Html.ValidationSummary(true)
+            @Html.HiddenFor(m => m.ACId, new { id = "Bank_ACId" })
+            @Html.HiddenFor(m => m.AUId, new { id = "Bank_AUId" })
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add Company Bank Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Account No</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.AccountNo, "", new { @placeholder = "Enter Account No", @required = "", @class = "form-control OnlyNumber", @maxlength = "16", @minlength = "6" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">IFSC Code</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.IFSCCode, "", new { @placeholder = "Enter IFSC Code", @required = "", @class = "form-control", @maxlength = "20", @minlength = "11" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.AccountNo, "Please Enter Account No.", new { @id = "AccountNo_msg" })</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.IFSCCode, "Please Enter IFSC Code", new { @id = "IFSCCode_msg" })</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Bank Name</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.BankName, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Bank Name" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Bank Address</label></div>
+                        <div class="col-12 col-md-4">
+                            @Html.TextBoxFor(m => m.BankAddress, "", new { @class = "form-control", @required = "", @maxlength = "100", @placeholder = "Enter Bank Address" })
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.BankName, "Please Enter Bank Name", new { @id = "BankName_msg" })</small>
+                        </div>
+                        <div class="col col-md-2"></div>
+                        <div class="col-12 col-md-4">
+                            <small class="form-text text-muted">@Html.ValidationMessageFor(m => m.BankAddress, "Please Enter Bank Address", new { @id = "BankAddress_msg" })</small>
+                        </div>
+                    </div>  
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Default</label></div>
+                        <div class="col-12 col-md-4">
+                            @{var DefaultList = new SelectList(new[] {
+                              new SelectListItem { Text = "Yes", Value = "1" },
+                              new SelectListItem { Text = "No", Value = "0" },
+                          }, "Value", "Text", new { });}
+                            @Html.DropDownListFor(model => model.IsDefault, DefaultList, null, new { @class = "form-control" })
+                        </div>
+                    </div>                 
+                    <div class="row">
+                        <div class="col-md-12 Center">
+                            <input type="submit" class="btn btn-secondary" value="Cancel" data-dismiss="modal" aria-label="Close" />
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnbank" />
+                            <input type="button" class="btn btn-secondary" value="Add New" id="btnbankAddNew" />
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    &nbsp;
+
+                </div>
+                <div class="row" id="divoldbank" style="display:none;">
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr class="bg-warning" style="font-size:13px;">
+                                            <th class="Center" style="width:8%" rowspan="2">S. No.</th>
+                                            <th style="width:30%">
+                                                Bank Name
+                                            </th>
+                                            <th style="width:20%">
+                                                Account No.	
+                                            </th>
+                                            <th style="width:10%">
+                                                IFSC Code
+                                            </th>
+                                            <th style="width:30%">
+                                                Address
+                                            </th>
+                                            <th style="width:5%">
+                                                Default
+                                            </th>
+                                            <th style="width:5%">
+                                                Action
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="oldbodytrbank"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class=showpopuploading style="display:none">Hide</div>
+                    <div class="loaderimgpopup_1" style="display:none" id="loader"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" id="Img1" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+<script>
+        function toUpper(PAN_E) {
+            document.getElementById(PAN_E).value = document.getElementById(PAN_E).value.toUpperCase();
+            return true;
+        }
+        function toUpper1(PAN) {
+            document.getElementById(PAN).value = document.getElementById(PAN).value.toUpperCase();
+            return true;
+        }
+        function toUpper11(PAN1) {
+            document.getElementById(PAN1).value = document.getElementById(PAN1).value.toUpperCase();
+            return true;
+        }
+</script>
+<script>
+    $('#PAN_E').on('keyup', function () {
+            var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test(this.value) && this.value.length;
+            $('#pancardmsg').html('' + (valid ? '' : 'Enter Valid PAN.'));
+    });
+    $('#PAN').on('keyup', function () {
+
+        var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test(this.value) && this.value.length;
+        $('#pancardmsg1').html('' + (valid ? '' : 'Enter Valid PAN.'));
+    });
+    $('#PAN1').on('keyup', function () {
+
+        var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test(this.value) && this.value.length;
+        $('#pancardmsg11').html('' + (valid ? '' : 'Enter Valid PAN.'));
+    });
+
+</script>
+<script>
+                        function isNumber(evt) {
+                            evt = (evt) ? evt : window.event;
+                            var charCode = (evt.which) ? evt.which : evt.keyCode;
+                            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                                return false;
+                            }
+                            return true;
+                        }
+
+</script>
+<script>
+    function UpdateEmp(UpdateId, Title, ComName, ComType, Mobileno, EmailId, OEmailId, GSTNO, PAN, SateOfSupplyId) {
+        $('#UId').val(UpdateId);
+        $("#Title_E").val(Title);
+        $('#CompanyName_E').val(ComName);
+        $("#ComType_E").val(ComType);
+        $('#MobileNo_E').val(Mobileno);
+        $("#AlternateEmailId_E").val(EmailId);
+        $('#OfficialEmailId_E').val(OEmailId);
+        $("#GSTNo_E").val(GSTNO);
+        $('#PAN_E').val(PAN);
+        $("#CompanyAddress_E").val($("#Address_" + UpdateId).text());
+        $("#SateOfSupplyId_E").val(SateOfSupplyId);
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+        $("#UpdateUserId")[0].click();
+
+    }
+</script>
+<script>
+    function StatusChange(id, Status) {
+        //alert(id);
+            var ab = "";
+            if (Status == 1)
+                ab = "Deactivate"
+            else
+                ab = "Activate"
+            $('#txtdptid').val(id);
+            $("#divmessage").html("Are you sure want to " + ab + "?");
+            $("#ViewPopupYesNo").show();
+            $('#btnyesnopopup')[0].click();
+         
+        }
+        $('#btnYes').click(function (e) {
+            
+            $("#ViewPopupYesNo").hide();
+            var Did = $('#txtdptid').val();
+            //alert(Did);
+            $.getJSON('/Admin/StatusChangeCompanynew?Id=' + Did, function (data) {
+                if(data== "ok")
+                {
+                    window.location.reload();
+                }
+                else
+                {
+                    $("#ViewPopupYesNo").hide();
+                    $("#divmessage").html("");
+                    $("#divmessage1").html(data);
+                    $("#ViewPopupYesNo1").show();
+                    $('#btnyesnopopup1')[0].click();
+                }
+            })
+
+
+        });
+</script>
+<script>  
+    function toUpperGSTNoE(GSTNo_E) {
+        document.getElementById(GSTNo_E).value = document.getElementById(GSTNo_E).value.toUpperCase();
+        return true;
+    }
+    function toUpperGSTNo(GSTNo) {
+        document.getElementById(GSTNo).value = document.getElementById(GSTNo).value.toUpperCase();
+        return true;
+    }
+    function toUpperGSTNo1(GSTNo1) {
+        document.getElementById(GSTNo1).value = document.getElementById(GSTNo1).value.toUpperCase();
+        return true;
+    }
+</script>
+    <script>
+        $('#GSTNo_E').on('keyup', function () {           
+            var valid = /^([0][1-9]|[1-2][0-9]|[3][0-5])([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[1-9a-zA-Z]{1}[0-9a-zA-Z]{1})+$/.test(this.value) && this.value.length;
+            $('#GSTNomsg').html('' + (valid ? '' : 'Enter Valid GST No.'));
+        });
+        $('#GSTNo').on('keyup', function () {
+            var valid = /^([0][1-9]|[1-2][0-9]|[3][0-5])([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[1-9a-zA-Z]{1}[0-9a-zA-Z]{1})+$/.test(this.value) && this.value.length;
+            $('#GSTNomsg1').html('' + (valid ? '' : 'Enter Valid GST No.'));
+        });
+        $('#GSTNo1').on('keyup', function () {
+            var valid = /^([0][1-9]|[1-2][0-9]|[3][0-5])([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[1-9a-zA-Z]{1}[0-9a-zA-Z]{1})+$/.test(this.value) && this.value.length;
+            $('#GSTNo1omsg').html('' + (valid ? '' : 'Enter Valid GST No.'));
+        });         
+    </script>
+    <script>
+        $("#StateId").change(function () {
+            $.getJSON('/Admin/GetStateIdBindDropDown?Stname=' + $("#StateId").val(), function (data) {
+                var items = '<option value="0">--Select--</option>';
+                $.each(data, function (i, result) {
+                    items += "<option value='" + result.Value + "'Selected>" + result.Text + "</option>";
+                });
+                $('#SateOfSupplyId_Add').html("");
+                $('#SateOfSupplyId_Add').html(items);
+            })
+        })
+    </script>
+    <script>
+        $("#btnaddress").click(function (e) {           
+            //if ($('#MobileNo1').val() == "") {
+            //    $("#MobileNo1Msg").removeClass("field-validation-valid");
+            //    $("#MobileNo1Msg").addClass("field-validation-error");
+            //    $("#MobileNo1Msg").html("Please enter Mobile No.");
+            //    e.preventDefault();
+            //}
+            if ($('#CompanyAddress1').val() == "") {
+                $("#CompanyAddress1Msg").removeClass("field-validation-valid");
+                $("#CompanyAddress1Msg").addClass("field-validation-error");
+                $("#CompanyAddress1Msg").html("Please enter Company Address.");
+                e.preventDefault();
+            }
+            //if ($('#OfficialEmailId1').val() == "") {
+            //    $("#OfficialEmailId1Msg").removeClass("field-validation-valid");
+            //    $("#OfficialEmailId1Msg").addClass("field-validation-error");
+            //    $("#OfficialEmailId1Msg").html("Please enter Official Email Id.");
+            //    e.preventDefault();
+            //}
+            if ($('#GSTNo1').val() != "") {
+                var valid = /^([0][1-9]|[1-2][0-9]|[3][0-5])([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[1-9a-zA-Z]{1}[0-9a-zA-Z]{1})+$/.test($('#GSTNo1').val()) && $('#GSTNo1').val().length;
+                if (valid=="")
+                {
+                    $("#GSTNo1omsg").removeClass("field-validation-valid");
+                    $("#GSTNo1omsg").addClass("field-validation-error");
+                    $("#GSTNo1omsg").html("Please enter GST No.");
+                    $('#GSTNo1').focus();
+                    e.preventDefault();
+                }
+            }
+            if ($('#PAN1').val() != "") {
+                var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test($('#PAN1').val()) && $('#PAN1').val().length;
+                if (valid == "") {
+                    $("#pancardmsg11").removeClass("field-validation-valid");
+                    $("#pancardmsg11").addClass("field-validation-error");
+                    $("#pancardmsg11").html("Please enter PAN.");
+                    $('#PAN1').focus();
+                    e.preventDefault();
+                }
+            }
+        })
+    </script>
+ <script>
+     $("#btnUpdate").click(function (e) {
+            if ($('#CompanyName').val() == "") {
+                $("#CompanyNameMSg").removeClass("field-validation-valid");
+                $("#CompanyNameMSg").addClass("field-validation-error");
+                $("#CompanyNameMSg").html("Please enter Company Name.");
+                e.preventDefault();
+            }
+            if ($('#CompanyAddress').val() == "") {
+                $("#CompanyAddressMSg").removeClass("field-validation-valid");
+                $("#CompanyAddressMSg").addClass("field-validation-error");
+                $("#CompanyAddressMSg").html("Please enter Company Address.");
+                e.preventDefault();
+            }
+            //if ($('#MobileNo').val() == "") {
+            //    $("#MobileNoMSg").removeClass("field-validation-valid");
+            //    $("#MobileNoMSg").addClass("field-validation-error");
+            //    $("#MobileNoMSg").html("Please enter Mobile No.");
+            //    e.preventDefault();
+            //}
+            //if ($('#OfficialEmailId').val() == "") {
+            //    $("#OfficialEmailIdMSg").removeClass("field-validation-valid");
+            //    $("#OfficialEmailIdMSg").addClass("field-validation-error");
+            //    $("#OfficialEmailIdMSg").html("Please enter Official Email Id.");
+            //    e.preventDefault();
+            //}
+            //if ($('#AlternateEmailId').val() == "") {
+            //    $("#AlternateEmailIdMSg").removeClass("field-validation-valid");
+            //    $("#AlternateEmailIdMSg").addClass("field-validation-error");
+            //    $("#AlternateEmailIdMSg").html("Please enter Personal Email Id.");
+            //    e.preventDefault();
+            //}
+            if ($('#GSTNo').val() != "") {
+                var valid = /^([0][1-9]|[1-2][0-9]|[3][0-5])([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[1-9a-zA-Z]{1}[0-9a-zA-Z]{1})+$/.test($('#GSTNo').val()) && $('#GSTNo').val().length;
+                if (valid == "") {
+                    $("#GSTNomsg1").removeClass("field-validation-valid");
+                    $("#GSTNomsg1").addClass("field-validation-error");
+                    $("#GSTNomsg1").html("Please enter GST No.");
+                    $('#GSTNo').focus();
+                    e.preventDefault();
+                }
+            }
+            if ($('#PAN').val() != "") {
+                var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test($('#PAN').val()) && $('#PAN').val().length;
+                if (valid == "") {
+                    $("#pancardmsg1").removeClass("field-validation-valid");
+                    $("#pancardmsg1").addClass("field-validation-error");
+                    $("#pancardmsg1").html("Please enter PAN.");
+                    $('#PAN').focus();
+                    e.preventDefault();
+                }
+            }
+        })
+</script>
+<script>
+    $("#btnUpdate1").click(function (e) {
+          if ($('#CompanyName_E').val() == "") {
+              $("#CompanyName_EMSg").removeClass("field-validation-valid");
+              $("#CompanyName_EMSg").addClass("field-validation-error");
+              $("#CompanyName_EMSg").html("Please enter Company Name.");
+                e.preventDefault();
+            }
+          if ($('#CompanyAddress_E').val() == "") {
+              $("#CompanyAddress_EMSg").removeClass("field-validation-valid");
+              $("#CompanyAddress_EMSg").addClass("field-validation-error");
+              $("#CompanyAddress_EMSg").html("Please enter Company Address.");
+                e.preventDefault();
+            }
+          //if ($('#MobileNo_E').val() == "") {
+          //    $("#MobileNo_EMSg").removeClass("field-validation-valid");
+          //    $("#MobileNo_EMSg").addClass("field-validation-error");
+          //    $("#MobileNo_EMSg").html("Please enter Mobile No.");
+          //      e.preventDefault();
+          //  }
+          //if ($('#OfficialEmailId_E').val() == "") {
+          //    $("#OfficialEmailId_EMSg").removeClass("field-validation-valid");
+          //    $("#OfficialEmailId_EMSg").addClass("field-validation-error");
+          //    $("#OfficialEmailId_EMSg").html("Please enter Official Email Id.");
+          //      e.preventDefault();
+          //  }
+          //if ($('#AlternateEmailId_E').val() == "") {
+          //    $("#AlternateEmailId_EMSg").removeClass("field-validation-valid");
+          //    $("#AlternateEmailId_EMSg").addClass("field-validation-error");
+          //    $("#AlternateEmailId_EMSg").html("Please enter Personal Email Id.");
+          //      e.preventDefault();
+          //  }
+          if ($('#GSTNo_E').val() != "") {
+              var valid = /^([0][1-9]|[1-2][0-9]|[3][0-5])([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[1-9a-zA-Z]{1}[0-9a-zA-Z]{1})+$/.test($('#GSTNo_E').val()) && $('#GSTNo_E').val().length;
+                if (valid == "") {
+                    $("#GSTNomsg").removeClass("field-validation-valid");
+                    $("#GSTNomsg").addClass("field-validation-error");
+                    $("#GSTNomsg").html("Enter Please enter GST No.");
+                    $('#GSTNo_E').focus();
+                    e.preventDefault();
+                }
+            }
+          if ($('#PAN_E').val() != "") {
+              var valid = /^([a-zA-Z]{5})(\d{4})([a-zA-Z]{1})$/.test($('#PAN_E').val()) && $('#PAN_E').val().length;
+                if (valid == "") {
+                    $("#pancardmsg").removeClass("field-validation-valid");
+                    $("#pancardmsg").addClass("field-validation-error");
+                    $("#pancardmsg").html("Please enter PAN.");
+                    $('#PAN_E').focus();
+                    e.preventDefault();
+                }
+            }
+        })
+</script>
+<script>
+    function AjaxAddressPost(formData) {
+            if ($("#" + $(formData).attr('id')).valid()) {
+                var Validation = "No";
+                $(".loaderimgpopup_1").show();
+
+                if (Validation == "No"){
+                    $(".loaderimgpopup_1").show();
+                    $.ajax({
+                        type: "POST",
+                        url: $(formData).attr('action'),
+                        data: new FormData(formData),
+                        dataType: "json",
+                        contentType: false,
+                        processData: false,
+                        success: function (data_1) {
+                           
+                            var items = "";
+                            $.getJSON('/Admin/GetCompanyAddress?Id=' + $("#ACId").val(), function (data) {
+                                $.each(data, function (i, result) {
+                                    items += "<tr style='font-size:12px;' class='bg-white'><td class='Center' rowspan='2'>" + (i + 1) + "</td>";
+                                    items += "<td rowspan='2'>" + result.StateName + "</td>";
+                                    items += "<td rowspan='2'><span id='SpId_" + result.AUId + "'></span>" + result.CompanyAddress + "</td><td class='Center'>" + result.GSTNo + "</td><td class='Center'>" + result.MobileNo + "</td>";
+                                    items += "<td class='Center' rowspan='2'><a class='Pointer RemoveValidationErrorEdit' style='color:blue;' onclick=UpdateOldAddress(" + result.AUId + ")>Edit</a></td></tr>";
+                                    items += "<tr style='font-size:12px;' class='bg-white'><td class='Center'>" + result.PAN + "</td><td class='Center'>" + result.OfficialEmailId + "</td></tr>";
+
+                                });
+                                $('#oldbodytr').html("");
+                                $('#oldbodytr').html(items);
+                                if (items != "") {
+                                    $('#divoldaddress').show();
+                                }
+                                else {
+                                    $('#divoldaddress').hide();
+                                }
+                                $(".loaderimgpopup_1").hide();
+                                alert(data_1.msg);
+                            })
+
+                        },
+                        error: function (jqXHR, exception) {
+                            $(".loaderimgpopup_1").hide();
+                            alert("Error Please try again.");
+                        }
+                    });
+                }
+            }
+             return false;
+        }
+    function UpdateAddress(UpdateId) {
+        $('#AUId').val(0);
+        $("#ACId").val(UpdateId);
+
+        $("#btnaddressAddNew").hide();
+        $("#CompanyAddress1").val("");
+        $('#StateId').val("");
+        var items = '<option value="0">--Select--</option>';
+        $('#SateOfSupplyId_Add').html("");
+        $('#SateOfSupplyId_Add').html(items);
+        $("#MobileNo1").val("");
+        $("#OfficialEmailId1").val("");
+        $("#GSTNo1").val("");
+        $("#PAN1").val("");
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+        var items = "";
+        $.getJSON('/Admin/GetCompanyAddress?Id=' + UpdateId, function (data) {
+            $.each(data, function (i, result) {
+                items += "<tr style='font-size:12px;' class='bg-white'><td class='Center' rowspan='2'>"+(i+1)+"</td>";
+                items +="<td rowspan='2'>"+result.StateName+"</td>";
+                items += "<td rowspan='2'><span id='SpId_" + result.AUId + "'></span>" + result.CompanyAddress + "</td><td class='Center'>" + result.GSTNo + "</td><td class='Center'>" + result.MobileNo + "</td>";
+                items += "<td class='Center' rowspan='2'><a class='Pointer RemoveValidationErrorEdit' style='color:blue;' onclick=UpdateOldAddress("+result.AUId+")>Edit</a></td></tr>";
+                items += "<tr style='font-size:12px;' class='bg-white'><td class='Center'>" + result.PAN + "</td><td class='Center'>" + result.OfficialEmailId + "</td></tr>";
+
+            });
+            $('#oldbodytr').html("");
+            $('#oldbodytr').html(items);
+            if (items != "")
+            {
+                $('#divoldaddress').show();
+            }
+            else
+            {
+                $('#divoldaddress').hide();
+            }
+            $("#UpdateAdds")[0].click();
+        })
+    }
+    function UpdateOldAddress(AUId) {
+        $('#AUId').val(AUId);
+        $("#btnaddressAddNew").show();
+        $.getJSON('/Admin/GetCompanyAddress1?Id=' + AUId, function (data) {
+            $.each(data, function (i, result) {
+                $("#ACId").val(result.CUId);
+                $("#CompanyAddress1").val(result.CompanyAddress);
+                $('#StateId').val(result.StateName);
+                $.getJSON('/Admin/GetStateIdBindDropDown?Stname=' + $("#StateId").val(), function (data1) {
+                    var items = '<option value="0">--Select--</option>';
+                    $.each(data1, function (i1, result1) {
+                        if(result1.StateId==result.Value)
+                        {
+                            items += "<option value='" + result1.Value + "' Selected>" + result1.Text + "</option>";
+                        }
+                        else
+                        {
+                            items += "<option value='" + result1.Value + "'>" + result1.Text + "</option>";
+                        }
+                    });
+                    $('#SateOfSupplyId_Add').html("");
+                    $('#SateOfSupplyId_Add').html(items);
+                })
+                $("#MobileNo1").val(result.MobileNo);
+                $("#OfficialEmailId1").val(result.OfficialEmailId);
+                $("#GSTNo1").val(result.GSTNo);
+                $("#PAN1").val(result.PAN);
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+            });
+
+        })
+    }
+    $("#btnaddressAddNew").click(function () {
+        $('#AUId').val(0);       
+        $("#btnaddressAddNew").hide();
+        $("#CompanyAddress1").val("");
+        $('#StateId').val("");
+        var items = '<option value="0">--Select--</option>';
+        $('#SateOfSupplyId_Add').html("");
+        $('#SateOfSupplyId_Add').html(items);
+        $("#MobileNo1").val("");
+        $("#OfficialEmailId1").val("");
+        $("#GSTNo1").val("");
+        $("#PAN1").val("");
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+    })
+</script>
+<script>
+    function AjaxBankPost(formData) {
+            if ($("#" + $(formData).attr('id')).valid()) {
+                var Validation = "No";
+                $(".loaderimgpopup_1").show();
+
+                if (Validation == "No"){
+                    $(".loaderimgpopup_1").show();
+                    $.ajax({
+                        type: "POST",
+                        url: $(formData).attr('action'),
+                        data: new FormData(formData),
+                        dataType: "json",
+                        contentType: false,
+                        processData: false,
+                        success: function (data_1) {
+
+                            var items = "";
+                            $.getJSON('/Admin/GetCompanyBank?Id=' + $("#Bank_ACId").val(), function (data) {
+                                $.each(data, function (i, result) {
+                                    items += "<tr style='font-size:12px;' class='bg-white'><td class='Center'>" + (i + 1) + "</td>";
+                                    items += "<td>" + result.BankName + "</td>";
+                                    items += "<td>" + result.AccountNo + "</td><td class='Center'>" + result.IFSCCode + "</td><td class='Center'>" + result.BankAddress + "</td><td class='Center'>" + (result.IsDefault==1?"Yes":"No") + "</td>";
+                                    items += "<td class='Center'><a class='Pointer RemoveValidationErrorEdit' style='color:blue;' onclick=UpdateOldBank(" + result.AUId + ")>Edit</a></td></tr>";
+
+                                });
+                                $('#oldbodytrbank').html("");
+                                $('#oldbodytrbank').html(items);
+                                if (items != "") {
+                                    $('#divoldbank').show();
+                                }
+                                else {
+                                    $('#divoldbank').hide();
+                                }
+                                $(".loaderimgpopup_1").hide();
+                                alert(data_1.msg);
+
+
+                                $('#Bank_AUId').val(0);
+                                $("#btnbankAddNew").hide();
+                                $("#AccountNo").val("");
+                                $('#IFSCCode').val("");
+                                $("#BankName").val("");
+                                $("#BankAddress").val("");
+                                $("#IsDefault").val(1);
+
+                            })
+
+                        },
+                        error: function (jqXHR, exception) {
+                            $(".loaderimgpopup_1").hide();
+                            alert("Error Please try again.");
+                        }
+                    });
+                }
+            }
+             return false;
+        }
+    function UpdateBank(UpdateId) {
+        $('#Bank_AUId').val(0);
+        $("#Bank_ACId").val(UpdateId);
+
+        $("#btnbankAddNew").hide();
+        $("#AccountNo").val("");
+        $('#IFSCCode').val("");
+        $("#BankName").val("");
+        $("#BankAddress").val("");
+        $("#IsDefault").val(1);
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+        var items = "";
+        $.getJSON('/Admin/GetCompanyBank?Id=' + $("#Bank_ACId").val(), function (data) {
+            $.each(data, function (i, result) {
+                items += "<tr style='font-size:12px;' class='bg-white'><td class='Center'>" + (i + 1) + "</td>";
+                items += "<td>" + result.BankName + "</td>";
+                items += "<td>" + result.AccountNo + "</td><td class='Center'>" + result.IFSCCode + "</td><td class='Center'>" + result.BankAddress + "</td><td class='Center'>" + (result.IsDefault==1?"Yes":"No") + "</td>";
+                items += "<td class='Center'><a class='Pointer RemoveValidationErrorEdit' style='color:blue;' onclick=UpdateOldBank(" + result.AUId + ")>Edit</a></td></tr>";
+
+            });
+            $('#oldbodytrbank').html("");
+            $('#oldbodytrbank').html(items);
+            if (items != "") {
+                $('#divoldbank').show();
+            }
+            else {
+                $('#divoldbank').hide();
+            }
+            $("#UpdateBanks")[0].click();
+        })
+    }
+    function UpdateOldBank(AUId) {
+        $('#Bank_AUId').val(AUId);
+        $("#btnbankAddNew").show();
+        $.getJSON('/Admin/GetCompanyBank1?Id=' + AUId, function (data) {
+            $.each(data, function (i, result) {
+                $("#ACId").val(result.CUId);
+                $("#AccountNo").val(result.AccountNo);
+                $('#IFSCCode').val(result.IFSCCode);
+                $("#BankName").val(result.BankName);
+                $("#BankAddress").val(result.BankAddress);
+                $("#IsDefault").val(result.IsDefault);
+                try { $(".SearchableDropdown").select2(); } catch (err) { }
+            });
+
+        })
+    }
+    $("#btnbankAddNew").click(function () {
+        $('#Bank_AUId').val(0);
+        $("#btnbankAddNew").hide();
+        $("#AccountNo").val("");
+        $('#IFSCCode').val("");
+        $("#BankName").val("");
+        $("#BankAddress").val("");
+        $("#IsDefault").val(1);
+        try { $(".SearchableDropdown").select2(); } catch (err) { }
+    })
+</script>
+}

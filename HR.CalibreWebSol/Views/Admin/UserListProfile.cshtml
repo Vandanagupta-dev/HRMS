@@ -1,0 +1,175 @@
+﻿
+@{
+    ViewBag.Title = "UserListProfile";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@{ int i = 0;}
+@model HRModel.ProfileInfo.EmpProfileModel
+@{ Session["ProfileBack"] = Request.Url.AbsoluteUri;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Employee Profile</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("UserListProfile", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Uesr Type</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(x => x.userType, null, new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col col-md-1"><label class="form-control-label">Status</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.DropDownListFor(x => x.Status, null, "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Uesr Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(x => x.EmpId, Enumerable.Empty<SelectListItem>(), "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+
+
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="col col-md-12 Center">
+                            <button type="submit" class="btn btn-primary" name="Search" value="Search">Search</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.EMpProfileLists != null && Model.EMpProfileLists.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center" style="width:8%;">S.No.</th>
+                                        <th class="Center" style="width:67%;">User Name</th>
+                                        <th class="Center" style="width:15%;">Joining Date</th>
+                                        <th class="Center" style="width:10%;"> Action </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int j = 0; j < Model.EMpProfileLists.Count; j++)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.EMpProfileLists[j].EmpName)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => modelItem.EMpProfileLists[j].JoiningDate)
+                                            </td>
+                                            <td class="Center">
+                                                <a style="cursor:pointer;color:blue;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("UserProfile", "Admin",new { @EmpId =Model.EMpProfileLists[j].EmpId})'">View</a>
+                                            </td>
+
+                                        </tr>
+                                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>                           }
+
+                                            else
+                                            {
+                                                @Html.Partial("_NorecordAlertlPartial")
+                                            }
+
+
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $("#userType").change(function () {
+            var userType = $("#userType").val();
+            var Status = $("#Status").val();
+            var EmpId = $("#EmpId").val();
+            //alert(SubModuleId);
+            if (userType != "" && Status != "") {
+                $.getJSON('/Admin/GetEMpListbyUserType?userType=' + userType + '&status=' + Status, function (data) {
+                    var items;
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+
+                    $('#EmpId').html("");
+                    $('#EmpId').html(items);
+                })
+            }
+            else {
+                //alert(SubModuleId);
+                var item1 = '<option value>--Select--</option>';
+                item1 += "<option value='2000'>Other</option>";
+                $('#EmpId').html("");
+                $('#EmpId').html(item1);
+            }
+
+        })
+        $("#Status").change(function () {
+            var userType = $("#userType").val();
+            var Status = $("#Status").val();
+            var EmpId = $("#EmpId").val();
+            //alert(SubModuleId);
+            if (userType != "" && Status != "") {
+                $.getJSON('/Admin/GetEMpListbyUserType?userType=' + userType + '&status=' + Status, function (data) {
+                    var items;
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Value + "'>" + result.Text + "</option>";
+                    });
+
+                    $('#EmpId').html("");
+                    $('#EmpId').html(items);
+                })
+            }
+            else {
+                //alert(SubModuleId);
+                var item1 = '<option value>--Select--</option>';
+                item1 += "<option value='2000'>Other</option>";
+                $('#EmpId').html("");
+                $('#EmpId').html(item1);
+            }
+
+        })
+    </script>
+}
+
+
+
+
+
+
+
+
+
+

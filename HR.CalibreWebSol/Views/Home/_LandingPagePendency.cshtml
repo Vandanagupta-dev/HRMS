@@ -1,0 +1,1396 @@
+﻿@model HRModel.Home.ModelLanding
+<div class="content mt-3" id="FetchingDataDivId1">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header" id="Link_For_You_Action" style="cursor:pointer;display:none;" onclick="$('#Link_For_You_Action').hide(); $('#Link_For_You_Action1').show(); $('#Div_For_You_Action').show();">
+                    <strong>For You Action</strong>
+                    <img src="~/images/down_arrow.png" style="float:right;" />
+                </div>
+                <div class="card-header" id="Link_For_You_Action1" style="cursor:pointer;" onclick="$('#Link_For_You_Action').show(); $('#Link_For_You_Action1').hide(); $('#Div_For_You_Action').hide();">
+                    <strong>For You Action</strong>
+                    <img src="~/images/up_arrow.png" style="float:right;" />
+                </div>
+
+                <div class="card-body card-block" id="Div_For_You_Action">
+                    @if (Convert.ToInt32(@ViewBag.PendingOuttimeCountA) > 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingOutTimeA", "Attendance")'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            (@ViewBag.PendingOuttimeCountA)
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Employee Pending OutTime</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (@Model.EmpId_AttendanceU > 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("AttendanceStatusByRM", "Attendance",new { @fromLanding =1})'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Mark Your Team Attendance</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (@Model.TodayWList > 0)
+                    {
+                        <a style="cursor:pointer;" href="@Url.Action("TodayWorkReport", "Report")">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            (@Model.TodayWList)
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Today Work List</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (@Model.EmpId_MonthlyPayOut > 0)
+                    {
+                        <a style="cursor:pointer;" href="@Url.Action("PendingEmpMonthAList", "Report")">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold font-xs small" style="font-size:11px;">Month Attendance for Approval</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (@ViewBag.LeaveCount != 0)
+                    {
+                        <a style="cursor:pointer;" data-toggle="modal" data-target="#LeveDetail">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            (@ViewBag.LeaveCount)
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Leave Approval</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.GetPendingUserApprovalLists != null && Model.GetPendingUserApprovalLists[0].PendingEmpCode != 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("EmpCodeApproval", "Admin",new { Search="Search",ApprovedId=2})'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.GetPendingUserApprovalLists[0].PendingEmpCode + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">User Code</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.GetPendingUserApprovalLists != null && Model.GetPendingUserApprovalLists[0].PendingUserDetail != 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("UserDetailApproval", "Admin",new { @EmpId =0 ,@ApprovedId = 2, @Search = "Search"})'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.GetPendingUserApprovalLists[0].PendingUserDetail + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold font-xs small" style="font-size:11px;">User Detail</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.GetPendingUserApprovalLists != null && Model.GetPendingUserApprovalLists[0].PendingBankDetail != 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("BankApproval", "Admin",new { @EmpId =0 ,@ApprovedId = 2, @Search = "Search"})'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.GetPendingUserApprovalLists[0].PendingBankDetail + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Bank Detail</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.GetPendingUserApprovalLists != null && Model.GetPendingUserApprovalLists[0].PendingOtherDetail != 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("OtherDetailApproval", "Admin",new { @EmpId =0 ,@ApprovedId = 2, @Search = "Search"})'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.GetPendingUserApprovalLists[0].PendingOtherDetail + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Other Detail</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.GetPendingUserApprovalLists != null && Model.GetPendingUserApprovalLists[0].PendingAddressDetail != 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("AddressApproval", "Admin",new { @EmpId =0 ,@ApprovedId = 2, @Search = "Search"})'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.GetPendingUserApprovalLists[0].PendingAddressDetail + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Address Detail</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.DocumentApprovalcount != 0)
+                    {
+                        <a style="cursor:pointer;" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("DocumentApproval", "Common")'">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.DocumentApprovalcount + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Document Approval</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if ((Model.IsL1ReviewPermision != 0 || Model.IsL2ReviewPermision != 0 || Model.IsReportingManager != 0) && Convert.ToInt32(Model.IsLavel1Review) > 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("L1Testing", "Common")'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.IsLavel1Review + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Task Pending for Review (L1)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.IsL2ReviewPermision != 0 && Convert.ToInt32(@Model.IsLavel2Review) > 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("L2Testing", "Common")'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.IsLavel2Review + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Task Pending for Review (L2)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.UserType == 3 && Model.AdminPendencyTaskList[0].PendingForLiveAcceptance != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForLiveAccept", "Common")'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingForLiveAcceptance + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Live Acceptance</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.UserType == 3 && (Model.AdminPendencyTaskList != null && Model.AdminPendencyTaskList[0].PendingForAcceptance != 0))
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForRepositoryAccept", "Common")'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingForAcceptance + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Repository Acceptance</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.IsSupport == 1 && Model.AdminPendencyTaskList[0].PendingForLiveAcceptance != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForLiveAccept", "Common")'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingForLiveAcceptance + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Live Acceptance</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (Model.IsSupport == 1 && (Model.AdminPendencyTaskList != null && Model.AdminPendencyTaskList[0].PendingForAcceptance != 0))
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForRepositoryAccept", "Common")'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingForAcceptance + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Repository Acceptance</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.AppCrashPendingCount != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("AppIssueReport", "Common",new { Status="Pending"})'" style="text-decoration:none">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + ViewBag.AppCrashPendingCount + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">App Crash</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("AdhocWorkReport", "Report")'" style="text-decoration:none;">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="p-0 clearfix">
+                                    <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                    <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                        &nbsp;
+                                    </div>
+                                    <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Adhoc Work Report</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    @if (ViewBag.pendingforPayment != null && ViewBag.pendingforPayment.TotalCount != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForPayment", "Admin")'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw(ViewBag.pendingforPayment.TotalCount + " - &#8377; " + ViewBag.pendingforPayment.TotalBalance)
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending For Payment</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.GetPendingPageForUploadingCountList != null && ViewBag.GetPendingPageForUploadingCountList != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PageForUploading", "Common",new { Status="Reject"})'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + ViewBag.GetPendingPageForUploadingCountList + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Page for Uploading (Reject)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.GetPendingPageForUploadingCountList_Admin != null && ViewBag.GetPendingPageForUploadingCountList_Admin != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PageForUploadingReply", "Common")'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @Html.Raw("(" + ViewBag.GetPendingPageForUploadingCountList_Admin + ")")
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Page for Uploading</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.MonthlyReportPendency != null && ViewBag.MonthlyReportPendency.CountData != 0)
+                    {
+                        if (Model.AdminUserId == 2)
+                        {
+                            <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("GenerateMonthlyReport", "Common", new { ApprovalStatus=1,MonthYear = ViewBag.MonthlyReportPendency.MonthYear })'" style="text-decoration:none;">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                @Html.Raw("(" + ViewBag.MonthlyReportPendency.CountData + ")")
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Monthly Report</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("GenerateMonthlyReport", "Common", new { MonthYear = ViewBag.MonthlyReportPendency.MonthYear })'" style="text-decoration:none;">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                @Html.Raw("&nbsp;")
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Monthly Report</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                    }
+                    @if (ViewBag.PageNamePendency != null && ViewBag.PageNamePendency != 0)
+                    {
+                        <a style="cursor:pointer;" href="@Url.Action("PageNamePendency", "Common")">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            (@ViewBag.PageNamePendency)
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Page Name Pendency</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.GetPendingActionCount != null && ViewBag.GetPendingActionCount != 0)
+                    {
+
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForActionTeamWork", "Common")'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @*@ViewBag.TeamWorkList*@
+
+                                            @Html.Raw("(" + ViewBag.GetPendingActionCount + ")")
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Work Submission - Pending for Review</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                    }
+
+                        @*@if (Model.AdminUserId == 1)
+            {*@
+
+                        @if (ViewBag.DashboardTeamWorkNotDoneCount != null && ViewBag.DashboardTeamWorkNotDoneCount != 0)
+                        {
+
+                            <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWorkNotDoneCount", "Common")'" style="text-decoration:none;">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                @*&nbsp;ViewBag.DashboardTeamWorkNotDoneCount*@
+                                                @Html.Raw("(" + ViewBag.DashboardTeamWorkNotDoneCount + ")")
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Work Submission - Pending</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        <!--if (ViewBag.DashboardTeamWorkRejectedCount != null && ViewBag.DashboardTeamWorkRejectedCount != 0)
+                        {
+                            <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWorkRejectedCount", "Common")'" style="text-decoration:none;">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">-->
+                                                @*&nbsp;ViewBag.DashboardTeamWorkNotDoneCount*@
+                                                <!--@Html.Raw("(" + ViewBag.DashboardTeamWorkRejectedCount + ")")
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Rejected</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+
+                        }-->
+                        @*}*@
+
+
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("UploadTenderDocs", "Tender",new { TenderType = 1 })'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" id="activeTenderCount" style="font-size:14px;">
+                                            @ViewBag.TeamWorkList
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;"> Active Tender</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("UploadTenderDocs", "Tender",new { TenderType = 0 })'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" id="inactiveTenderCount" style="font-size:14px;">
+                                            @ViewBag.TeamWorkList
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;"> Inactive Tender</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+
+
+
+                    </div>
+
+                @*<div class="card-header" id="Link_Pending_For_Action" style="cursor:pointer;" onclick="$('#Link_Pending_For_Action').show(); $('#Link_Pending_For_Action').hide(); $('#Div_Pending_For_Action').hide();">
+                        <strong>Pending For Action</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>*@
+            </div>
+            @*<div class="card">
+                    <div class="card-header" id="Link_Pending_For_Action" style="cursor:pointer;display:none;" onclick="$('#Link_Pending_For_Action').hide(); $('#Link_Pending_For_Action1').show(); $('#Div_Pending_For_Action').show();">
+                        <strong>Pending For Action</strong>
+                        <img src="~/images/down_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-header" id="Link_Pending_For_Action1" style="cursor:pointer;" onclick="$('#Link_Pending_For_Action').show(); $('#Link_Pending_For_Action1').hide(); $('#Div_Pending_For_Action').hide();">
+                        <strong>Pending For Action</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-body card-block" id="Div_Pending_For_Action">
+                        @if (ViewBag.TeamWorkList != null && ViewBag.TeamWorkList != 0)
+                        {
+                            <a style="cursor:pointer;" href="@Url.Action("PendingForActionTeamWork", "Common")">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                (@ViewBag.TeamWorkList)
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Team Work Pendency</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                    </div>
+
+
+
+                </div>*@
+        </div>
+    </div>
+
+    @if (Model.AdminUserId == 1)
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header" id="Link_AdminNewCalender" style="cursor:pointer;" onclick="LoadAdminCalendarData(this.id)">
+                        <strong>Calendar</strong>
+                        <img src="~/images/down_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-header" id="Link_AdminNewCalender1" style="cursor:pointer;display:none;" onclick="$('#Link_AdminNewCalender').show(); $('#Link_AdminNewCalender1').hide(); $('#DivAdminNewCalender').hide();">
+                        <strong>Calendar</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>
+                    <div id="DivAdminNewCalender">
+                        @Html.Partial("_AdminNewCalender")
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header" id="Link_Calendar" style="cursor:pointer;display:none;" onclick="$('#Link_Calendar').hide(); $('#Link_Calendar1').show(); $('#Div_Calendar').show();">
+                        <strong>Calendar</strong>
+                        <img src="~/images/down_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-header" id="Link_Calendar1" style="cursor:pointer;" onclick="$('#Link_Calendar').show(); $('#Link_Calendar1').hide(); $('#Div_Calendar').hide();">
+                        <strong>Calendar</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-body card-block" id="Div_Calendar">
+                        <div id="CalenderId">
+                            @Html.Partial("_UserCalender")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="AttendanceforthemonthDivId">
+            @Html.Partial("_Attendanceforthemonth")
+        </div>
+    }
+    @{ var TaskExists = "";}
+    @if (Model.UnAssignedTask != 0)
+    {
+        { TaskExists = "Yes"; }
+    }
+    @if (Model.UserType == 3)
+    {
+        if (Model.AdminPendencyTaskList[0].YetToStart != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    else if (Model.UserType == 1 || Model.UserType == 2)
+    {
+        if (Model.YetToStart != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    @if (Model.UserType == 3)
+    {
+        if (Model.AdminPendencyTaskList[0].InProgress != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    else if (Model.UserType == 1 || Model.UserType == 2)
+    {
+        if (Model.InrogressTask != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    @if (Model.UserType == 3)
+    {
+        if (Model.AdminPendencyTaskList[0].PendingForTesting != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    else if (Model.UserType == 1 || Model.UserType == 2)
+    {
+        if (Model.PendingForTesting != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    @if (Model.UserType == 3)
+    {
+        if (Model.AdminPendencyTaskList[0].PendingOfLive != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    else if (Model.UserType == 1 || Model.UserType == 2)
+    {
+        if (Model.PendingforLive != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    @if (Model.UserType == 3)
+    {
+        if (Model.AdminPendencyTaskList[0].PendingForRepository != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    else if (Model.UserType == 1 || Model.UserType == 2)
+    {
+        if (Model.PendingforRepository != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+        if (Model.RepositoryFail != 0)
+        {
+            { TaskExists = "Yes"; }
+        }
+    }
+    @if (TaskExists == "Yes")
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header" id="Link_Task_Detail" style="cursor:pointer;display:none;" onclick="$('#Link_Task_Detail').hide(); $('#Link_Task_Detail1').show(); $('#Div_Task_Detail').show();">
+                        <strong>Task Detail</strong>
+                        <img src="~/images/down_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-header" id="Link_Task_Detail1" style="cursor:pointer;" onclick="$('#Link_Task_Detail').show(); $('#Link_Task_Detail1').hide(); $('#Div_Task_Detail').hide();">
+                        <strong>Task Detail</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-body card-block" id="Div_Task_Detail">
+                        @if (Model.UnAssignedTask != 0)
+                        {
+                            <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PickTask", "Common")'" style="text-decoration:none">
+                                <div class="col-md-6 col-lg-3">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                @Model.UnAssignedTask
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">UnAssigned Task</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                        @if (Model.UserType == 3)
+                        {
+                            if (Model.AdminPendencyTaskList[0].YetToStart != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskReportForAdmin","Common", new {SearchType = 1 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-info p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-info mb-0 pt-3" style="font-size:14px;">
+                                                    @Html.Raw("(" + Model.AdminPendencyTaskList[0].YetToStart + ")")
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Yet to Start</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </a>
+                            }
+                        }
+                        else if (Model.UserType == 1 || Model.UserType == 2)
+                        {
+                            if (Model.YetToStart != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskmasterTemp", "Common", new { SelectEmpId = Model.EmpIdOnDailyWork, StatusSearch = 1 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                    @Model.YetToStart
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Yet to Start</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        }
+                        @if (Model.UserType == 3)
+                        {
+                            if (Model.AdminPendencyTaskList[0].InProgress != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskReportForAdmin","Common", new {SearchType = 2 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-info p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-info mb-0 pt-3" style="font-size:14px;">
+                                                    @Html.Raw("(" + Model.AdminPendencyTaskList[0].InProgress + ")")
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">In Progress</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </a>
+                            }
+                        }
+                        else if (Model.UserType == 1 || Model.UserType == 2)
+                        {
+                            if (Model.InrogressTask != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskmasterTemp", "Common", new { SelectEmpId = Model.EmpIdOnDailyWork, StatusId = 2 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                    @Model.InrogressTask
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:14px;">In Progress</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        }
+                        @if (Model.UserType == 3)
+                        {
+                            if (Model.AdminPendencyTaskList[0].PendingForTesting != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskReportForAdmin","Common", new {SearchType = 3 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-info p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-info mb-0 pt-3" style="font-size:14px;">
+                                                    @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingForTesting + ")")
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Testing</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </a>
+                            }
+                        }
+                        else if (Model.UserType == 1 || Model.UserType == 2)
+                        {
+                            if (Model.PendingForTesting != 0)
+                            {
+                                <a style="text-decoration:none" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForUploadTesting", "Common")'">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                    @Model.PendingForTesting
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Testing</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        }
+                        @if (Model.UserType == 3)
+                        {
+                            if (Model.AdminPendencyTaskList[0].PendingOfLive != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskReportForAdmin","Common", new {SearchType = 4 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-info p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-info mb-0 pt-3" style="font-size:14px;">
+                                                    @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingOfLive + ")")
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Live</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        }
+                        else if (Model.UserType == 1 || Model.UserType == 2)
+                        {
+                            if (Model.PendingforLive != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForSentLive","Common")'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                    @Model.PendingforLive
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Live</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        }
+                        @if (Model.UserType == 3)
+                        {
+                            if (Model.AdminPendencyTaskList[0].PendingForRepository != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TaskReportForAdmin","Common", new {SearchType = 5 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-info p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-info mb-0 pt-3" style="font-size:14px;">
+                                                    @Html.Raw("(" + Model.AdminPendencyTaskList[0].PendingForRepository + ")")
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Repository</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </a>
+                            }
+                        }
+                        else if (Model.UserType == 1 || Model.UserType == 2)
+                        {
+                            if (Model.PendingforRepository != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForRepository","Common", new {SearchType = 5 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                    @Model.PendingforRepository
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending for Repository</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                            if (Model.RepositoryFail != 0)
+                            {
+                                <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("PendingForRepository","Common", new {SearchType = 6 })'" style="text-decoration:none">
+                                    <div class="col-md-6 col-lg-3">
+                                        <div class="card">
+                                            <div class="p-0 clearfix">
+                                                <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                                <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                                    @Model.RepositoryFail
+                                                </div>
+                                                <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Fail Repository</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            }
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+
+
+    @*Tender Details*@
+    <!--<div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header" id="Link_Tender_Detail" style="cursor:pointer;display:none;" onclick="$('#Link_Tender_Detail').hide(); $('#Link_Tender_Detail1').show(); $('#Div_Tender_Detail').show();">
+                    <strong>Tender Details</strong>
+                    <img src="~/images/down_arrow.png" style="float:right;" />
+                </div>
+                <div class="card-header" id="Link_Tender_Detail1" style="cursor:pointer;" onclick="$('#Link_Tender_Detail').show(); $('#Link_Tender_Detail1').hide(); $('#Div_Tender_Detail').hide();">
+                    <strong>Tender Details</strong>
+                    <img src="~/images/up_arrow.png" style="float:right;" />
+                </div>
+                <div class="card-body card-block" id="Div_Tender_Detail">
+                    <div id="EventRow">
+                        <div class="row">-->
+
+                            <!-- Active Tender -->
+                            <!--<div class="col-md-6 col-lg-3">
+                                <a href="@Url.Action("UploadTenderDocs","Tender", new { TenderType = 1 })"
+                                   style="text-decoration:none">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+
+                                            <i class="fa fa-check bg-success p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-success mb-0 pt-3" id="activeTenderCount" style="font-size:14px;">
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">
+                                                Active Tender
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>-->
+
+                            <!-- Inactive Tender -->
+                            <!--<div class="col-md-6 col-lg-3">
+                                <a href="@Url.Action("UploadTenderDocs","Tender", new { TenderType = 0 })"
+                                   style="text-decoration:none">
+                                    <div class="card">
+                                        <div class="p-0 clearfix">
+                                            <i class="fa fa-times bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                            <div class="h5 text-danger mb-0 pt-3" id="inactiveTenderCount" style="font-size:14px;">
+       
+                                            </div>
+                                            <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">
+                                                Inactive Tender
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+    @if (Model.BirthDayList != null && Model.BirthDayList.Count != 0)
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header" id="Link_Events_Birthday" style="cursor:pointer;display:none;" onclick="$('#Link_Events_Birthday').hide(); $('#Link_Events_Birthday1').show(); $('#Div_Events_Birthday').show();">
+                        <strong>Events / Birthday</strong>
+                        <img src="~/images/down_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-header" id="Link_Events_Birthday1" style="cursor:pointer;" onclick="$('#Link_Events_Birthday').show(); $('#Link_Events_Birthday1').hide(); $('#Div_Events_Birthday').hide();">
+                        <strong>Events / Birthday</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-body card-block" id="Div_Events_Birthday">
+                        <div id="EventRow">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-condensed" style="font-size:12px">
+                                            <tr class="bg-light">
+                                                <th class="Center">
+                                                    Date
+                                                </th>
+                                                <th class="Center">
+                                                    Detail
+                                                </th>
+                                            </tr>
+                                            @foreach (var item in Model.BirthDayList)
+                                            {
+                                                <tr>
+                                                    <td class="Center">
+                                                        @item.BirthDate
+                                                    </td>
+                                                    <td>
+                                                        @item.EmpName
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (Model.AdminUserId == 1)
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header" id="Link_Calendar1" style="cursor:pointer;display:none;" onclick="$('#Link_Calendar1').hide(); $('#Link_Calendar11').show(); $('#Div_Calendar1').show();">
+                        <strong>Calendar</strong>
+                        <img src="~/images/down_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-header" id="Link_Calendar11" style="cursor:pointer;" onclick="$('#Link_Calendar1').show(); $('#Link_Calendar11').hide(); $('#Div_Calendar1').hide();">
+                        <strong>Calendar</strong>
+                        <img src="~/images/up_arrow.png" style="float:right;" />
+                    </div>
+                    <div class="card-body card-block" id="Div_Calendar1">
+                        <div id="CalenderId">
+                            @Html.Partial("_UserCalender")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<a data-toggle="modal" data-target="#LeveDetail" id="LeveDetail_ID"></a>
+<div class="modal fade" id="LeveDetail" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Leave Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("ApproveLeave", "Common", FormMethod.Post))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr class="bg-warning">
+                                            <th style="width:5%">
+                                                S.&nbsp;No
+                                            </th>
+                                            <th style="width:8%">
+                                                Leave For
+                                            </th>
+                                            <th style="width:15%">
+                                                Leave Type
+                                            </th>
+                                            <th style="width:15%">
+                                                Applied Date
+                                            </th>
+                                            <th style="width:10%">
+                                                Leave On Date
+                                            </th>
+                                            <th style="width:15%">
+                                                Applied By
+                                            </th>
+                                            <th style="width:20%">
+                                                Remark
+                                            </th>
+                                            <th style="min-width:115px">
+                                                Action
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.LeaveLists.Count != 0)
+                                        {
+                                            for (int i = 0; i < Model.LeaveLists.Count; i++)
+                                            {
+                                                <tr>
+                                                    <td>
+
+                                                        @(i + 1)
+                                                    </td>
+                                                    <td class="left">
+                                                        @Html.HiddenFor(m => Model.LeaveLists[i].LeaveId)
+                                                        @Model.LeaveLists[i].LeaveFor
+                                                    </td>
+                                                    <td class="left">
+                                                        @Model.LeaveLists[i].LeaveType
+                                                    </td>
+                                                    <td>
+                                                        @Model.LeaveLists[i].LeaveAppliedDate
+                                                    </td>
+                                                    <td>
+                                                        @Model.LeaveLists[i].LeaveOnDate
+                                                    </td>
+                                                    <td class="left">
+                                                        @Model.LeaveLists[i].LeaveAppliedBy
+                                                    </td>
+                                                    <td class="left">
+                                                        @Model.LeaveLists[i].Remark
+                                                    </td>
+                                                    <td>
+                                                        @Html.DropDownListFor(m => Model.LeaveLists[i].Action, (IEnumerable<SelectListItem>)ViewBag.Action, new { @class = "form-control", @style = "height:40px" })
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="AttendanceDetail" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Attendance Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @Html.Hidden("sendFlag")
+                @Html.Hidden("previousLocation")
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" style="margin:auto; width:100%">
+                                <thead id="headerattach">
+
+                                </thead>
+                                <tbody id="AttchComment"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <div class="loaderimgpopup" style="display:none" id="loader"><div class="loadingoverlay1"><div class="loadingoverlayContent1" style="text-align:center;"><img src="/images/loading.gif" id="Img1" alt="Processing..." style="height:250px;width:300px;"></div></div></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="UpdateDetail" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Map Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" style="margin:auto; width:100%">
+                                    @Html.Hidden("senddate")
+                                    <thead>
+                                        <tr class="bg-warning">
+                                            <th style="color:black;width:40%;text-align:center">
+                                                Employee Name
+                                            </th>
+                                            <th style="color:black;width:20%;text-align:center">
+                                                Action
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="AttchEmployeee"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#MapUnassign" id="MapUnassignId"></a>
+<div class="modal fade" id="MapUnassign" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Assign Location</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("MapUnassignEmployee", "Home", FormMethod.Post))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-2"><label for="text-input" class="form-control-label">Emp&nbsp;Name</label></div>
+                                <div class="col-md-4">
+                                    @Html.HiddenFor(x => x.EmpId_U)
+                                    @Html.DropDownListFor(m => m.EmpId, null, "--Select--", new { @disabled = "", @id = "EmpId_LocationUpdate", @class = "form-control", @required = "" })
+                                    @Html.ValidationMessageFor(model => model.EmpId, "Please Select Employee")
+                                </div>
+                                <div class="col-md-2"><label for="text-input" class="form-control-label">Location</label></div>
+                                <div class="col-md-4">
+                                    @Html.DropDownListFor(x => x.LocationId, null, "--Select--", new { @id = "EmpId_LocationUpdate", @class = "form-control", @required = "", })
+                                    @Html.ValidationMessageFor(model => model.LocationId, "Please Select Location")
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-2"><label for="text-input" class="form-control-label">From</label></div>
+                                <div class="col-md-4">
+                                    @Html.TextBoxFor(m => m.FromDate, new { @readonly = "", @id = "FromDate_LocationUpdate", @class = "form-control txt", @maxlength = "100", @placeholder = "Enter From Date" })
+                                    @Html.ValidationMessageFor(model => model.FromDate, "Please Select Location")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#OpenDateDetailPopup" id="OpenDateDetailPopupID"></a>
+<div class="modal fade" id="OpenDateDetailPopup" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Attendance Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div style="text-align:center;">
+                            <span id="Date_Popup"></span><br />
+                            <span id="WorlLocation_Popup"></span><br />
+                            <span id="InTime_Popup"></span><br />
+                            <span id="OutTime_Popup"></span><br />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    tr.sub {
+        display: none;
+    }
+
+    .CX {
+        width: 35px;
+    }
+
+        .CX span {
+            font-family: fantasy;
+            font-size: 25px;
+            display: block;
+            width: 100%;
+            cursor: pointer;
+            text-align: center;
+        }
+</style>
+<script>
+    $('#ExpendableItem span').click(function (e) {
+        //When Click On + sign
+        if ($(this).text() == '+') {
+            $(this).text('-');
+        }
+        else {
+            $(this).text('+');
+        }
+        $(this).closest('tr') // row of + sign
+            .next('tr') // next row of + sign
+            .toggle(); // if show then hide else show
+    });
+</script>
+<script>
+    $("#CommunicationDDlStatus").change(function () {
+        if ($("#CommunicationDDlStatus").val() == "0") {
+            $(".Communication_All_CSS").show();
+            $(".Communication_Pending_CSS").hide();
+        }
+        if ($("#CommunicationDDlStatus").val() == "1") {
+            $(".Communication_All_CSS").hide();
+            $(".Communication_Pending_CSS").show();
+        }
+    });
+    //for prnding action count
+    $(document).ready(function () {
+
+    $.ajax({
+        url: '@Url.Action("GetPendingActionCount", "Home")',
+        type: 'GET',
+        success: function (res) {
+            $('#pendingactionCount').text(res.PendingActionCount);
+        },
+        error: function () {
+            console.log("Error loading pending action count");
+        }
+    });
+
+});
+
+ //show count for tender detail
+$(document).ready(function () {
+    $.ajax({
+        url: '@Url.Action("GetTenderCount", "Home")',
+        type: 'GET',
+        success: function (res) {
+            debugger;
+            $('#activeTenderCount').text(res.ActiveTenderCount);
+            $('#inactiveTenderCount').text(res.InactiveTenderCount);
+        },
+        error: function () {
+            console.log("Error loading tender count");
+        }
+    });
+});
+
+
+
+</script>
+
+
+

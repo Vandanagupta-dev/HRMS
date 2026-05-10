@@ -1,0 +1,10 @@
+﻿@model HRModel.Admin.MenuAccessModel
+<div class="row">
+    @for (int ik = 0; ik < Model.RoleModelList.Count; ik++)
+    {
+        <div class="offset-3 col-md-7">
+            @Html.CheckBox("RoleModelList[" + ik + "].RoleId",new { @Value= @Model.RoleModelList[ik].RoleId }) <span>&nbsp;</span> @Model.RoleModelList[ik].RoleName
+        </div>
+    }
+</div>
+

@@ -1,0 +1,170 @@
+﻿
+@{
+    ViewBag.Title = "MaintainAPK";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.MApkModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Maintain Apk</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("MaintainAPK", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">App Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(m => m.ApkId, null, "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col-md-7 centerdiv_500">
+                            <button value="Search" class="btn btn-primary" id="searchOBId" name="search" type="submit">Search</button>
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#EditPopUp" value="addnew">
+                                Add New
+                            </button>
+                            
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.Apklist != null && Model.Apklist.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped" style="font-size:13px">
+                                <tr style="text-align:center;" class="bg-warning">
+                                    <th style="vertical-align:middle;">S. No.</th>
+                                    <th style="vertical-align:middle">App Name</th>
+                                    <th style="vertical-align:middle">Version No.</th>
+                                    <th style="vertical-align:middle">Create Date</th>
+                                    <th style="vertical-align:middle">Create By</th>
+                                    <th style="vertical-align:middle">Download</th>
+                                </tr>
+                                @{int i = 0;}
+                                @foreach (var item in Model.Apklist)
+                {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle;">
+                                            @{i = 1 + i;}
+                                            @i
+                                        </td>
+                                        <td class="left" style="vertical-align:middle;min-width:250px;max-width:250px">
+                                            @item.AppName
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle;">
+                                            @item.ApkVersion
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle;">
+                                            @item.CreateDate
+                                        </td>
+
+                                        <td class="left" style="vertical-align:middle;">
+                                            @item.CreateBy
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle;">
+                                            @if (item.ApkFile != "")
+                                            {
+                                                <a href="@item.ApkFile" target="_blank" download="download">Download</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                                            }
+                                            else
+                                            {
+                                                <div class="row">
+                                                    <div class="col-md-12 text-center">
+                                                        No record found
+                                                    </div>
+                                                </div>
+                                            }
+    </div>
+</div>
+
+<div class="modal fade" id="EditPopUp" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Apk</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("MaintainAPK", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+             
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">App Name</label></div>
+                            <div class="col-md-4">
+                                @Html.DropDownListFor(m => m.ApkId, null, "--Select--", new { @class = "form-control", @required = "" })
+                            </div>
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Version No</label></div>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(m => m.ApkVersion, new { @required = "", @maxlength = "7", @Value = "", @placeholder = "Enter Version No", @class = "form-control OnlyDecimal" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Apk File</label></div>
+                            <div class="col-md-4">
+                                <input type="file" name="fileUpload">
+                            </div>
+                          
+                        </div>
+                    </div>
+                    <div class="row">
+                        &nbsp;
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 Center">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <input type="submit" class="btn btn-success" onclick="" value="Submit" id="btnAdd" Text="Validate" />
+                        </div>
+                    </div>
+                    
+                </div>
+
+            }
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    
+}
+
+

@@ -1,0 +1,99 @@
+﻿@model HRModel.Common.MonthlyReportModel
+
+@if (Model.AttendanceDataPayList != null && Model.AttendanceDataPayList.Count != 0 && Model.AttendanceDataPayList[0].Name != null && Model.AttendanceDataPayList[0].Name != "")
+{
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="bg-warning" style="font-size:13px;">
+                                <th> S.No.</th>
+                                <th> Date of Work</th>
+                                <th> Name</th>
+                                <th>In Time Location</th>
+                                <th>In Time</th>
+                                <th> In Time Updation Date</th>
+                                <th>Out Time Location</th>
+                                <th>OutTime</th>
+                                <th style="width:6%">Shift Time</th>
+                                <th> Out Time Updation Date</th>
+                                <th>Time Spent</th>
+                              
+                                <th>Status</th>
+                                <th>Short Time</th>
+                                <th>Addtional Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="bg-white">
+                            @foreach (var item in Model.AttendanceDataPayList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                            {
+                                <tr class="bg-white" style="font-size:12px;">
+                                    <td class="Center" style="vertical-align:middle;">@item.Index</td>
+                                    <td style="vertical-align:middle;">@Html.Raw(item.Data.Date_of_Work)</td>
+                                    <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.Name)</td>
+                                    <td class="Center" style="vertical-align:middle;"> @item.Data.In_Time_Location </td>
+                                    <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.InTime)</td>
+                                    <td class="Center" style="vertical-align:middle;">@Html.Raw(@item.Data.In_Time_Updation_Date)</td>
+                                    <td class="Center" style="vertical-align:middle;">@item.Data.Out_Time_Location</td>
+                                    <td class="Center" style="vertical-align:middle;">@Html.Raw(item.Data.OutTime)</td>
+                                    <td class="Center" style="vertical-align:middle;">@item.Data.ShiftTiming</td>
+                                    <td class="Center" style="vertical-align:middle;">@Html.Raw(@item.Data.Out_Time_Updation_Date)</td>
+                                    <td class="Center" style="vertical-align:middle;">
+                                        @if (item.Data.Time_Spent != "00:00")
+                                        {
+                                            @Html.Raw(item.Data.Time_Spent)
+                                        }
+                                    </td>
+                                 
+                                    <td class="Center" style="vertical-align:middle;@(item.Data.Status2.Contains("Sunday")?"background-color:green": item.Data.Status2.Contains("Leave") ? "background-color:red" : item.Data.Status2.Contains("Second Saturday") ? "background-color:green" : item.Data.Status2.Contains("Holiday") ? "background-color:green" : "background-color:#fff")">
+                                    @if (item.Data.Status2 != null)
+                                    {                                        
+                                        if (item.Data.ActualTime_Spent != "00:00")
+                                        {
+                                            @Html.Raw(item.Data.ActualTime_Spent)<br />
+                                        }
+                                        @Html.Raw(@item.Data.Status2)
+                                    }
+                                    </td>
+                                    <td class="Center" style="vertical-align:middle;">
+                                        @if (item.Data.ShortTime != 0)
+                                        {
+                                            @Html.Raw(item.Data.ShortTime)
+                                        }
+                                    </td>
+                                    <td class="Center" style="vertical-align:middle;">
+                                    @if (item.Data.AddtionalTime != 0)
+                                    {
+                                        @Html.Raw(item.Data.AddtionalTime)
+                                    }
+                                    </td>
+                                </tr>
+                            }
+                            <tr class="bg-white" style="font-size:12px;">
+                                <td class="right" style="vertical-align:middle;" colspan="12">
+                                @Html.Raw("Additional Leave (Days) Time ") <b>@(Model.AttendanceDataPayList.Sum(x => x.ShortTime) - Model.AttendanceDataPayList.Sum(x => x.AddtionalTime))@Html.Raw(" min.")</b>
+                                <b>Total</b></td>                                
+                                <td class="Center" style="vertical-align:middle;">
+                                    @if (Model.AttendanceDataPayList.Sum(x=>x.ShortTime) != 0)
+                                    {
+                                        @Html.Raw(Model.AttendanceDataPayList.Sum(x => x.ShortTime))
+                                    }
+                                </td>
+                                <td class="Center" style="vertical-align:middle;">
+                                    @if (Model.AttendanceDataPayList.Sum(x => x.AddtionalTime) != 0)
+                                    {
+                                        @Html.Raw(Model.AttendanceDataPayList.Sum(x => x.AddtionalTime))
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-12 text-center">
+            No record found
+        </div>
+    </div>
+}

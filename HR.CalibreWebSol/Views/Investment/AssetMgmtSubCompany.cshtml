@@ -1,0 +1,197 @@
+﻿
+@model HRModel.AssetMgmtSubCompVM
+
+@{
+    ViewBag.Title = "Asset Management Sub Company";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Asset Management Sub Company</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success">@TempData["Msg"]</div>
+}
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+
+            @using (Html.BeginForm())
+            {
+                @Html.HiddenFor(m => m.AssetMgmtSubCompid_Pk)
+                @Html.ValidationSummary(true)
+                <div class="row" style="height:40px;">
+                    <div class="col-md-4">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Sub Company *</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(m => m.CompName, new { @class = "form-control", @required = "" })
+                                @Html.ValidationMessageFor(m => m.CompName)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Address</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(m => m.CompAdd, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Email</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(m => m.CompEmailId, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="row">
+                <div class="col-md-4">
+                    <label>Sub Company Name *</label>
+                    @Html.TextBoxFor(m => m.CompName, new { @class = "form-control", @required = "" })
+                    @Html.ValidationMessageFor(m => m.CompName)
+                </div>
+
+                <div class="col-md-4">
+                    <label>Address</label>
+                    @Html.TextBoxFor(m => m.CompAdd, new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4">
+                    <label>Email</label>
+                    @Html.TextBoxFor(m => m.CompEmailId, new { @class = "form-control" })
+                </div>
+            </div>*@
+
+                <hr />
+                <h5>Contact Persons</h5>
+
+                <table class="table table-bordered" id="contactTable">
+                    <thead class="bg-warning">
+                        <tr>
+                            <th>Contact Person</th>
+                            <th>Designation</th>
+                            <th>Mobile</th>
+                            <th style="width:10%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Contacts != null && Model.Contacts.Any())
+                        {
+                            for (int i = 0; i < Model.Contacts.Count; i++)
+                            {
+                                <tr>
+                                    @Html.HiddenFor(m => m.Contacts[i].AssetMgmtSubCompContactid_Pk)
+                                    <td>@Html.TextBoxFor(m => m.Contacts[i].ContactPerson, new { @class = "form-control" })</td>
+                                    <td>@Html.TextBoxFor(m => m.Contacts[i].ContactDesignation, new { @class = "form-control" })</td>
+                                    <td>@Html.TextBoxFor(m => m.Contacts[i].ContactMobile, new { @class = "form-control OnlyNumber", maxlength = "10" })</td>
+                                    <td class="Center">
+                                        <button type="button" class="btn btn-danger btn-sm" onclick="removeRow(this)">X</button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                <button type="button" class="btn btn-primary btn-sm" onclick="addRow()">+ Add Contact</button>
+
+                <div class="text-center mt-3">
+                    <input type="submit" value="Save" class="btn btn-success" />
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    @if (Model.SubCompanyList != null && Model.SubCompanyList.Any())
+    {
+        int i = 0;
+        <div class="card">
+            <div class="card-body">
+                <h4 class="text-center">Asset Management Sub Companies List</h4>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="bg-warning">
+                            <tr>
+                                <th style="width:8%" class="Center">S. No.</th>
+                                <th>Company Name</th>
+                                <th>Address</th>
+                                <th>Email</th>
+                                <th style="width:12%" class="Center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.SubCompanyList)
+                            {
+                                i++;
+                                <tr>
+                                    <td class="Center">@i</td>
+                                    <td>@item.CompName</td>
+                                    <td>@item.CompAdd</td>
+                                    <td>@item.CompEmailId</td>
+                                    <td class="Center">
+                                        <a href="@Url.Action("AssetMgmtSubCompany", new { id = item.AssetMgmtSubCompid_Pk })"
+                                           class="btn btn-sm btn-primary">
+                                            Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center">No record found</div>
+    }
+</div>
+
+<script>
+    function addRow() {
+        var index = $('#contactTable tbody tr').length;
+
+        var row = `
+        <tr>
+            <td><input class="form-control" name="Contacts[${index}].ContactPerson" /></td>
+            <td><input class="form-control" name="Contacts[${index}].ContactDesignation" /></td>
+            <td><input class="form-control OnlyNumber" maxlength="10" name="Contacts[${index}].ContactMobile" /></td>
+            <td class="Center">
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeRow(this)">X</button>
+            </td>
+        </tr>`;
+
+        $('#contactTable tbody').append(row);
+    }
+
+    function removeRow(btn) {
+        $(btn).closest('tr').remove();
+    }
+
+    setTimeout(function () {
+        var msg = document.getElementById("tempMsg");
+        if (msg) {
+            msg.style.transition = "opacity 0.5s ease";
+            msg.style.opacity = "0";
+            setTimeout(function () { msg.remove(); }, 500);
+        }
+    }, 3000);
+</script>

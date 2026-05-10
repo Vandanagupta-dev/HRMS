@@ -1,0 +1,560 @@
+﻿@model HRModel.Common.SalesBookModel
+    <div class="content mt-3" style="font-size: 10px!important;">
+        <div class="animated fadeIn" id="DivUpdationForm">   
+                @using (Ajax.BeginForm("UpdateSalesBook", "Common",
+                            new AjaxOptions
+                            {
+                                OnSuccess = "OnSuccess",
+                                OnFailure = "OnFailure",
+                                LoadingElementId = "loaderimgpopup",
+                                InsertionMode = InsertionMode.InsertAfter,
+                            }, new { enctype = "multipart/form-data", id = "UpdationForm1" }))
+                {
+                @Html.HiddenFor(m => m.SaleBookId)
+                    <div id="AjaxResult">
+                        
+                    </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">Date</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.SalesDate_Txt, new { @placeholder = "dd/mm/yyyy", @required = "required", @class = "form-control TxtSlt", @style = "width:100%;" })
+                            @Html.ValidationMessageFor(x => x.SalesDate_Txt, "Please enter Date", new { @id = "SalesDate_TxtMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">Client</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.HiddenFor(model => model.ClientId, new { style = "width:0px;height:0px;" })
+                            @Html.TextBoxFor(model => model.ClientDetail, new { data_val = false, @class = "form-control TxtSlt", onkeypress = "getvalue(0);", onchange = "getvalue1(0);" })
+                            @Html.ValidationMessageFor(model => model.ClientId, "Please select Client",new { @id= "ClientDetailMsg" })
+                            <span style="font-size: 9px;color:blue;">(Enter minimum 3 characters to search)</span>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">HSN Code</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.HSN_Code, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;" })
+                            @Html.ValidationMessageFor(x => x.HSN_Code, "Please enter HSN Code", new { @id = "HSN_CodeMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">Bill No.</label>
+                        </div>
+                        <div class="col-md-5">
+                            @Html.TextBoxFor(m => m.BillNo, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;", placeholder = "YYYY-YY/99/##/999/99", Onblur = "fnChangeBillNo()" })
+                            @Html.ValidationMessageFor(x => x.BillNo, "Please enter Bill No.", new { @id = "BillNoMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">Order No</label>
+                        </div>
+                        <div class="col-md-5">
+                            @Html.DropDownList("OrderNo", Enumerable.Empty<SelectListItem>(), "--Select One--", new { @class = "form-control TxtSlt", style = "width:100%;" })
+                            @Html.ValidationMessageFor(x => x.OrderNo, "Please enter Order No", new { @id = "OrderNoMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">Cosolidate</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.ConsolidateBillNo, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "6", onkeypress = "return isNumber(event)" })
+                            @Html.ValidationMessageFor(x => x.ConsolidateBillNo, "Please enter Cosolidate Bill No.", new { @id = "ConsolidateBillNoMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">For The Year</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.ForTheYearBillNo, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "6", onkeypress = "return isNumber(event)" })
+                            @Html.ValidationMessageFor(x => x.ForTheYearBillNo, "Please enter For The Year Bill No.", new { @id = "ForTheYearBillNoMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">Reporting</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.ReportingBillNo, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;" })
+                            @Html.ValidationMessageFor(x => x.ReportingBillNo, "Please enter Reporting Bill No.", new { @id = "ReportingBillNoMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">Base Amount</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.BaseAmount, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnBaseAmount()" })
+                            @Html.ValidationMessageFor(x => x.BaseAmount, "Please enter Base Amount", new { @id = "BaseAmountMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">State of Supply</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.DropDownList("SateOfSupplyId", null,"--Select One--", new { @class = "form-control TxtSlt", style = "width:100%;" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">% Tax IGST</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.IGST_Tax, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnIGST_Tax()" })
+                            @Html.ValidationMessageFor(x => x.IGST_Tax, "Please enter % Tax IGST", new { @id = "IGST_TaxMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">% Tax CGST</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.CGST_Tax, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCGST_Tax()" })
+                            @Html.ValidationMessageFor(x => x.CGST_Tax, "Please enter % Tax CGST", new { @id = "CGST_TaxMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">% Tax SGST</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.SGST_Tax, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSGST_Tax()" })
+                            @Html.ValidationMessageFor(x => x.SGST_Tax, "Please enter % Tax SGST", new { @id = "SGST_TaxMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">IGST Amount</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.IGST_Amount, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnIGST_Amount()" })
+                            @Html.ValidationMessageFor(x => x.IGST_Amount, "Please enter IGST Amount", new { @id = "IGST_AmountMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">CGST Amount</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.CGST_Amount, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnCGST_Amount()" })
+                            @Html.ValidationMessageFor(x => x.CGST_Amount, "Please enter CGST Amount", new { @id = "CGST_AmountMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">SGST Amount</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.SGST_Amount, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "16", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSGST_Amount()" })
+                            @Html.ValidationMessageFor(x => x.SGST_Amount, "Please enter SGST Amount", new { @id = "SGST_AmountMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <label class="form-control-label">Total</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.TotalAmount, new { @required = "", @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "16", onkeypress = "return isDecimalNumber(event)" })
+                            @Html.ValidationMessageFor(x => x.TotalAmount, "Please enter Total Amount", new { @id = "TotalAmountMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">Quantity Type</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.DropDownList("QuantityTypeId", null, "--Select One--", new { @class = "form-control TxtSlt", style = "width:100%;" })
+                            @Html.ValidationMessageFor(x => x.QuantityTypeId, "Please select Quantity Type", new { @id = "QuantityTypeIdMsg" })
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-control-label">Quantity</label>
+                        </div>
+                        <div class="col-md-3">
+                            @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control TxtSlt", @style = "width:100%;", maxlength = "16", onkeypress = "return isDecimalNumber(event)" })
+                            @Html.ValidationMessageFor(x => x.Quantity, "Please enter Quantity", new { @id = "QuantityMsg" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="text-align:center;display:block;">
+                    <button type="submit" class="btn btn-primary" name="btnsearch" value="Submit" id="SubmitBtnID">
+                        Submit
+                    </button>
+                    <button type="submit" class="btn btn-primary" name="btnsearch" value="SubmitClose" id="SubmitBtnID1">
+                        Submit & Close
+                    </button>
+                    <div class=showpopuploading style="display:none">Show</div>
+                </div>
+            }
+        </div>
+    </div>
+<script type="text/javascript">
+        $(document).ready(function () {
+            $("#SalesDate_Txt").inputmask("dd/mm/yyyy");
+            $("#BillNo").inputmask({ "mask": "9999-99/99/##/999/99" });
+        });
+        function isDecimalNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode == 46 || charCode == 48 || charCode == 49 || charCode == 50 || charCode == 51 || charCode == 52 || charCode == 53 || charCode == 54 || charCode == 55 || charCode == 56 || charCode == 57)
+                return true;
+            return false;
+        }
+        function isNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+        $('.TxtSlt').keypress(function (e) {
+            var id = $(this).attr('id');
+            $("#" + id + "Msg").html("");
+        })
+        $('#SubmitBtnID,#SubmitBtnID1').click(function (e) {
+            $("#DivUpdationForm .field-validation-error").addClass("field-validation-valid");
+            $("#DivUpdationForm .field-validation-valid").removeClass("field-validation-error");
+            if ($('#SalesDate_Txt').val() == "") {
+                $("#SalesDate_TxtMsg").removeClass("field-validation-valid");
+                $("#SalesDate_TxtMsg").addClass("field-validation-error");
+                $("#SalesDate_TxtMsg").html("Please enter Date");
+                e.preventDefault();
+            }
+            else
+            {
+                var ObjVal1 = $('#SalesDate_Txt').val();
+                var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+                var patternArray = ObjVal1.match(pancardPattern);
+                if (patternArray == null) {
+                    $("#SalesDate_TxtMsg").removeClass("field-validation-valid");
+                    $("#SalesDate_TxtMsg").addClass("field-validation-error");
+                    $("#SalesDate_TxtMsg").html("Date should be in dd/mm/yyyy format.");
+                    e.preventDefault();
+                }
+            }
+            if ($('#ClientId').val() == "") {
+                $("#ClientDetailMsg").removeClass("field-validation-valid");
+                $("#ClientDetailMsg").addClass("field-validation-error");
+                $("#ClientDetailMsg").html("Please select Client");
+                e.preventDefault();
+            }            
+            if ($('#HSN_Code').val() == "") {
+                $("#HSN_CodeMsg").removeClass("field-validation-valid");
+                $("#HSN_CodeMsg").addClass("field-validation-error");
+                $("#HSN_CodeMsg").html("Please enter HSN Code");
+                e.preventDefault();
+            }            
+            if ($('#BillNo').val() == "") {
+                $("#BillNoMsg").removeClass("field-validation-valid");
+                $("#BillNoMsg").addClass("field-validation-error");
+                $("#BillNoMsg").html("Please enter Bill No.");
+                e.preventDefault();
+            }
+            else
+            {
+                var find_1 = '_';
+                var re_1 = new RegExp(find_1, 'g');
+                var find_2 = '-';
+                var re_2 = new RegExp(find_2, 'g');
+                var find_3 = '/';
+                var re_3 = new RegExp(find_3, 'g');
+                if($('#BillNo').val().replace(re_1, "").replace(re_2, "").replace(re_3, "").length!=15)
+                {
+                    $("#BillNoMsg").removeClass("field-validation-valid");
+                    $("#BillNoMsg").addClass("field-validation-error");
+                    $("#BillNoMsg").html("Please enter valid Bill No.");
+                    e.preventDefault();
+                }
+            }
+            if ($('#ConsolidateBillNo').val() == "") {
+                $("#ConsolidateBillNoMsg").removeClass("field-validation-valid");
+                $("#ConsolidateBillNoMsg").addClass("field-validation-error");
+                $("#ConsolidateBillNoMsg").html("Please enter Cosolidate");
+                e.preventDefault();
+            }            
+            if ($('#ForTheYearBillNo').val() == "") {
+                $("#ForTheYearBillNoMsg").removeClass("field-validation-valid");
+                $("#ForTheYearBillNoMsg").addClass("field-validation-error");
+                $("#ForTheYearBillNoMsg").html("Please enter For The Year");
+                e.preventDefault();
+            }            
+            if ($('#ReportingBillNo').val() == "") {
+                $("#ReportingBillNoMsg").removeClass("field-validation-valid");
+                $("#ReportingBillNoMsg").addClass("field-validation-error");
+                $("#ReportingBillNoMsg").html("Please enter Reporting");
+                e.preventDefault();
+            }            
+            if ($('#BaseAmount').val() == "") {
+                $("#BaseAmountMsg").removeClass("field-validation-valid");
+                $("#BaseAmountMsg").addClass("field-validation-error");
+                $("#BaseAmountMsg").html("Please enter Base Amount");
+                e.preventDefault();
+            }            
+            if ($('#TotalAmount').val() == "") {
+                $("#TotalAmountMsg").removeClass("field-validation-valid");
+                $("#TotalAmountMsg").addClass("field-validation-error");
+                $("#TotalAmountMsg").html("Please enter Total Amount");
+                e.preventDefault();
+            }
+            if ($('#QuantityTypeId').val() == "" && $('#Quantity').val() != "") {
+                $("#QuantityTypeIdMsg").removeClass("field-validation-valid");
+                $("#QuantityTypeIdMsg").addClass("field-validation-error");
+                $("#QuantityTypeIdMsg").html("Please select Quantity Type");
+                e.preventDefault();
+            }
+            if ($('#QuantityTypeId').val() != "" && $('#Quantity').val() == "") {
+                $("#QuantityMsg").removeClass("field-validation-valid");
+                $("#QuantityMsg").addClass("field-validation-error");
+                $("#QuantityMsg").html("Please enter Quantity");
+                e.preventDefault();
+            }
+        });
+        function fnIGST_Tax() {            
+            var BaseAmount = 0; IGST_Tax = 0; IGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            IGST_Tax = parseFloat($("#IGST_Tax").val() == "" ? "0" : $("#IGST_Tax").val());
+            IGST_Amount = (BaseAmount * IGST_Tax) / 100;
+            $('#IGST_Amount').val((IGST_Amount == 0 ? "" : (parseFloat(IGST_Amount).toFixed(2) == "NaN" ? "" : parseFloat(IGST_Amount).toFixed(2))));
+
+            fnBaseAmount();
+        }
+        function fnCGST_Tax() {
+            var BaseAmount = 0; CGST_Tax = 0; CGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            CGST_Tax = parseFloat($("#CGST_Tax").val() == "" ? "0" : $("#CGST_Tax").val());
+            CGST_Amount = (BaseAmount * CGST_Tax) / 100;
+            $('#CGST_Amount').val((CGST_Amount == 0 ? "" : (parseFloat(CGST_Amount).toFixed(2) == "NaN" ? "" : parseFloat(CGST_Amount).toFixed(2))));
+
+            fnBaseAmount();
+        }
+        function fnSGST_Tax() {
+            var BaseAmount = 0; SGST_Tax = 0; SGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            SGST_Tax = parseFloat($("#SGST_Tax").val() == "" ? "0" : $("#SGST_Tax").val());
+            SGST_Amount = (BaseAmount * SGST_Tax) / 100;
+            $('#SGST_Amount').val((SGST_Amount == 0 ? "" : (parseFloat(SGST_Amount).toFixed(2) == "NaN" ? "" : parseFloat(SGST_Amount).toFixed(2))));
+
+            fnBaseAmount();
+        }
+        function fnBaseAmount() {
+            var BaseAmount = 0; IGST_Tax = 0; IGST_Amount = 0; CGST_Tax = 0; CGST_Amount = 0; SGST_Tax = 0; SGST_Amount = 0; TotalAmount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+
+            IGST_Tax = parseFloat($("#IGST_Tax").val() == "" ? "0" : $("#IGST_Tax").val());
+            IGST_Amount = (BaseAmount * IGST_Tax) / 100;
+
+            CGST_Tax = parseFloat($("#CGST_Tax").val() == "" ? "0" : $("#CGST_Tax").val());
+            CGST_Amount = (BaseAmount * CGST_Tax) / 100;
+
+            SGST_Tax = parseFloat($("#SGST_Tax").val() == "" ? "0" : $("#SGST_Tax").val());
+            SGST_Amount = (BaseAmount * SGST_Tax) / 100;
+
+            TotalAmount = BaseAmount + IGST_Amount + CGST_Amount + SGST_Amount;
+            $('#TotalAmount').val((TotalAmount == 0 ? "" : (parseFloat(TotalAmount).toFixed(2) == "NaN" ? "" : parseFloat(TotalAmount).toFixed(2))));
+            if($('#TotalAmount').val()!="")
+            {
+                $("#TotalAmountMsg").html("");
+            }
+        }
+        function fnCGST_Tax() {
+
+            var BaseAmount = 0; CGST_Tax = 0; CGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            CGST_Tax = parseFloat($("#CGST_Tax").val() == "" ? "0" : $("#CGST_Tax").val());
+            CGST_Amount = (BaseAmount * CGST_Tax) / 100;
+            $('#CGST_Amount').val((CGST_Amount == 0 ? "" : (parseFloat(CGST_Amount).toFixed(2) == "NaN" ? "" : parseFloat(CGST_Amount).toFixed(2))));
+
+            $('#SGST_Tax').val($('#CGST_Tax').val());
+            $('#SGST_Amount').val($('#CGST_Amount').val());
+            fnBaseAmount();
+        }
+        function fnChangeBillNo() {
+            var find_1 = '_';
+            var re_1 = new RegExp(find_1, 'g');
+            var find_2 = '-';
+            var re_2 = new RegExp(find_2, 'g');
+            var find_3 = '/';
+            var re_3 = new RegExp(find_3, 'g');
+            if ($('#BillNo').val().replace(re_1, "").replace(re_2, "").replace(re_3, "").length == 15) {
+                var BillNo = $('#BillNo').val();
+                var ConsolidateBillNo = BillNo.substring(14, 17);
+                var ForTheYearBillNo = BillNo.substring(18, 20);
+                var ReportingBillNo = BillNo.substring(14, 20);
+                $('#ConsolidateBillNo').val(ConsolidateBillNo);
+                $('#ForTheYearBillNo').val(ForTheYearBillNo);
+                $('#ReportingBillNo').val(ReportingBillNo);
+
+                $("#ConsolidateBillNoMsg").html("");
+                $("#ForTheYearBillNoMsg").html("");
+                $("#ReportingBillNoMsg").html("");
+            }            
+        }
+        function fnIGST_Amount() {
+            debugger;
+            var BaseAmount = 0; IGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            IGST_Amount = parseFloat($("#IGST_Amount").val() == "" ? "0" : $("#IGST_Amount").val());
+            var TotalAmount = parseFloat(BaseAmount) + parseFloat(IGST_Amount);
+            $('#TotalAmount').val((TotalAmount == 0 ? "" : (parseFloat(TotalAmount).toFixed(2) == "NaN" ? "" : parseFloat(TotalAmount).toFixed(2))));
+
+        }
+        function fnCGST_Amount() {
+            var BaseAmount = 0; CGST_Amount = 0; SGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            CGST_Amount = parseFloat($("#CGST_Amount").val() == "" ? "0" : $("#CGST_Amount").val());
+            SGST_Amount = parseFloat($("#SGST_Amount").val() == "" ? "0" : $("#SGST_Amount").val());
+            var TotalAmount = parseFloat(BaseAmount) + parseFloat(CGST_Amount) + parseFloat(SGST_Amount);
+            $('#TotalAmount').val((TotalAmount == 0 ? "" : (parseFloat(TotalAmount).toFixed(2) == "NaN" ? "" : parseFloat(TotalAmount).toFixed(2))));
+        }
+        function fnSGST_Amount() {
+            var BaseAmount = 0; CGST_Amount = 0; SGST_Amount = 0;
+            BaseAmount = parseFloat($("#BaseAmount").val() == "" ? "0" : $("#BaseAmount").val());
+            CGST_Amount = parseFloat($("#CGST_Amount").val() == "" ? "0" : $("#CGST_Amount").val());
+            SGST_Amount = parseFloat($("#SGST_Amount").val() == "" ? "0" : $("#SGST_Amount").val());
+            var TotalAmount = parseFloat(BaseAmount) + parseFloat(CGST_Amount) + parseFloat(SGST_Amount);
+            $('#TotalAmount').val((TotalAmount == 0 ? "" : (parseFloat(TotalAmount).toFixed(2) == "NaN" ? "" : parseFloat(TotalAmount).toFixed(2))));
+        }
+</script>
+<script type="text/javascript">
+    function OnSuccess(response) {
+        $("#BillNoMsg").html("");
+        $("#SalesDate_TxtMsg").html("");        
+        if (response.MsgType == "BillNoExists") {
+            $("#BillNoMsg").removeClass("field-validation-valid");
+            $("#BillNoMsg").addClass("field-validation-error");
+            $("#BillNoMsg").html("Bill No Already exists.");
+            $(".loaderimgpopup").hide();
+        }
+        if (response.MsgType == "Future_SalesDate") {
+            $("#SalesDate_TxtMsg").removeClass("field-validation-valid");
+            $("#SalesDate_TxtMsg").addClass("field-validation-error");
+            $("#SalesDate_TxtMsg").html("Future date not allowed.");
+            $(".loaderimgpopup").hide();
+        }
+        if (response.MsgType == "ClientZero") {
+            $("#ClientId").val("");
+            $("#ClientDetail").text("");
+            $("#ClientDetailMsg").removeClass("field-validation-valid");
+            $("#ClientDetailMsg").addClass("field-validation-error");
+            $("#ClientDetailMsg").html("Please select Client.");
+            $(".loaderimgpopup").hide();
+        }
+        if (response.MsgType == "Success") {
+            if (response.BtnType == "SubmitClose") {
+                window.location = response.URL;
+            }
+            else
+            {
+                $("#DivUpdationForm .field-validation-error").addClass("field-validation-valid");
+                $("#DivUpdationForm .field-validation-valid").removeClass("field-validation-error");
+                $("#ClientDetail").val("");
+                $("#ClientId").val("");
+                $("#HSN_Code").val("");
+                $("#BillNo").val("");
+                $("#ConsolidateBillNo").val("");
+                $("#ForTheYearBillNo").val("");
+                $("#ReportingBillNo").val("");
+                $("#BaseAmount").val("");
+                $("#SateOfSupplyId").val("");
+                $("#IGST_Tax").val("");
+                $("#CGST_Tax").val("");
+                $("#SGST_Tax").val("");
+                $("#TotalAmount").val("");
+                $("#QuantityTypeId").val("");
+                $("#Quantity").val("");
+                $("#OrderNo").val("");
+
+                $("#IGST_Tax").attr("disabled", "disabled");
+                $("#IGST_Amount").attr("disabled", "disabled");
+                $("#CGST_Tax").attr("disabled", "disabled");
+                $("#CGST_Amount").attr("disabled", "disabled");
+                $("#SGST_Tax").attr("disabled", "disabled");
+                $("#SGST_Amount").attr("disabled", "disabled");
+
+                $(".loaderimgpopup").hide();
+                alert("Update Successfully");
+            }
+        }
+    }
+    function OnFailure(response) {
+        alert("Error occured.");
+    }
+</script>
+<script>
+    $('#ClientDetail').autocomplete(
+                      {
+                          source: '@Url.Action("AutoCompleteClient", "Common")',
+                          select: function (event, ui) {
+                              if (ui.item) {
+
+
+                                  $('#ClientId').val(ui.item.id);
+
+                              }
+                          },
+                          minLength: 3
+                      });
+    function getvalue(id) {
+        $("#ClientId").val("");
+        $("#ClientDetail").text("");
+    }
+    function getvalue1(id) {
+        if ($("#ClientDetail").val() == "") {
+            $("#ClientId").val("");
+        }
+    }
+</script>
+<script>
+    function changeddl()
+    {
+        if ($("#SateOfSupplyId").val() == "") {
+
+            $("#IGST_Tax").attr("disabled", "disabled");
+            $("#IGST_Amount").attr("disabled", "disabled");
+            $("#CGST_Tax").attr("disabled", "disabled");
+            $("#CGST_Amount").attr("disabled", "disabled");
+            $("#SGST_Tax").attr("disabled", "disabled");
+            $("#SGST_Amount").attr("disabled", "disabled");
+
+            $("#IGST_Tax").val("");
+            $("#IGST_Amount").val("");
+
+            $("#CGST_Tax").val("");
+            $("#CGST_Amount").val("");
+            $("#SGST_Tax").val("");
+            $("#SGST_Amount").val("");
+        }
+        else if ($("#SateOfSupplyId").val() == "1") {
+            $("#IGST_Tax").attr("disabled", "disabled");
+            $("#IGST_Amount").attr("disabled", "disabled");
+
+            $("#CGST_Tax").removeAttr("disabled");
+            $("#CGST_Amount").removeAttr("disabled");
+            $("#SGST_Tax").removeAttr("disabled");
+            $("#SGST_Amount").removeAttr("disabled");
+
+            $("#IGST_Tax").val("");
+            $("#IGST_Amount").val("");
+        }
+        else {
+            $("#CGST_Tax").attr("disabled", "disabled");
+            $("#CGST_Amount").attr("disabled", "disabled");
+            $("#SGST_Tax").attr("disabled", "disabled");
+            $("#SGST_Amount").attr("disabled", "disabled");
+
+            $("#IGST_Tax").removeAttr("disabled");
+            $("#IGST_Amount").removeAttr("disabled");
+
+            $("#CGST_Tax").val("");
+            $("#CGST_Amount").val("");
+            $("#SGST_Tax").val("");
+            $("#SGST_Amount").val("");
+        }
+    }
+    changeddl();
+    $("#SateOfSupplyId").change(function () {
+        changeddl();
+    })
+</script>

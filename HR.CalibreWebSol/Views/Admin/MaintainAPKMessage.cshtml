@@ -1,0 +1,297 @@
+﻿@{
+    ViewBag.Title = "MaintainAPKMessage";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+@model HRModel.ApkMessageModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Welcome Message For APK</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("MaintainAPKMessage", "Admin", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">App Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(m => m.AppIdName, null, "--Select--", new { @class = "form-control", @data_val = false })
+                        </div>
+                        <div class="col-md-7">
+                            <button value="Search" class="btn btn-primary" id="searchOBId" name="search" type="submit">Search</button>
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#EditPopUp" value="addnew">
+                                Add New
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.ApkMessageList != null && Model.ApkMessageList.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped" style="font-size:13px">
+                                <tr style="text-align:center;" class="bg-warning">
+                                    <th>S. No.</th>
+                                    <th>App Name</th>
+                                    <th>Message</th>
+                                    <th>IsRestriction</th>
+                                    <th>Version No.</th>
+                                    <th>Validity Date</th>
+                                    <th>Create Date</th>
+                                    <th>Create By</th>
+                                    <th>Disable</th>
+
+                                </tr>
+                                @{int i = 0;}
+                                @foreach (var item in Model.ApkMessageList)
+                                {
+                                    { i = 1 + i; }
+                                    <tr>
+                                        <td style="text-align:center;width:3px;">
+
+                                            @i
+                                        </td>
+                                        <td style="text-align:left;width:15px;">
+                                            @item.AppName
+                                        </td>
+                                        <td style="text-align:left;width:40px;">
+                                            @item.AppMessage
+                                        </td>
+                                        <td style="text-align:center;width:5px;">
+                                            @if (@item.IsRestriction == 0)
+                                            {
+                                                @Html.Raw("No")
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("Yes")
+                                            }
+                                        </td>
+                                        <td style="text-align:center;width:7px;">
+                                            @item.VersionNo
+                                        </td>
+                                        <td style="text-align:center;width:10px;">
+                                            @item.ValidityDate
+                                        </td>
+                                        <td style="text-align:center;width:10px;">
+                                            @item.CreateDate
+                                        </td>
+                                        <td style="text-align:center; width:10px;">
+                                            @item.CreateBy
+                                        </td>
+                                        <td style="text-align:center; width:10px;">
+                                            @if (Model.ApkMessageList[i - 1].DisableStatus == 0)
+                                            {
+                                                <a href="javascript:void(0)" onclick="StatusForDisable(@Model.ApkMessageList[i-1].Id,@Model.ApkMessageList[i-1].DisableStatus)">
+                                                    <span style="color:blue">@Html.Raw("No")</span>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span style="color:grey">@Html.Raw("Yes")</span>
+                                            }
+
+                                        </td>
+
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    No record found
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="EditPopUp" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New App Message</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("MaintainAPKMessage", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">App Name</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.AppIdName, null, "--Select--", new { @class = "form-control", required = "required", @id = "AppIdName_New" })
+                        </div>
+                        <div class="col-md-2"><label class="form-control-label">Validity Date</label></div>
+                        <div class="col-md-4">
+                            <label style="display:none;" id="ValidityDateID">@Convert.ToDateTime(DateTime.Now).ToString("dd/MM/yyyy")</label>
+                            @Html.TextBoxFor(model => model.FillDate, new { @class = "form-control", maxlength = "10", @placeholder = "dd/mm/yyyy", @id = "FillDate_Date" })
+                            @Html.ValidationMessageFor(x => x.FillDate, "Please enter Date", new { @id = "FillDate_Date_1" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label class="form-control-label">Restriction</label></div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(m => m.IsRestriction, null, new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-2"><label class="form-control-label">Check Version No?</label></div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(m => m.IsVersionNo, null, new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-4" style="display:none;" id="Box_Version">
+                            <div class="col-md-2" style="width:150px;"><label class="form-control-label">Version</label></div>
+                            <div class="col-md-8" style="padding-left: 85px;">
+                                @Html.DropDownListFor(m => m.ApkVersion, null, new { @class = "form-control", @required = "", @style = "width:150px" })
+                                <small>@Html.ValidationMessageFor(x => x.ApkVersion, "Please Select Version No.", new { @id = "ApkVersion_1" })</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-lg-2"><label class="form-control-label">Message</label></div>
+                        <div class="col-md-10" style="height:42px;">
+                            @Html.TextBoxFor(model => model.AppMessage, new { @class = "form-control", required = "" })
+                            @Html.ValidationMessageFor(x => x.AppMessage, "Please enter Message", new { @id = "AppMessage_TxtMsg" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        &nbsp;
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12" style="text-align:center">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnSubmit" Text="Validate" />
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#FillDate_Date").inputmask("dd/mm/yyyy");
+        });
+    </script>
+    <script>
+        $("#btnSubmit").click(function (e) {
+            debugger;
+
+            var Check = "Ok"
+            var ObjVal1 = $('#FillDate_Date').val();
+            var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+            var patternArray = ObjVal1.match(pancardPattern);
+
+            var now = new Date($('#ValidityDateID').text().split("/")[2], $('#ValidityDateID').text().split("/")[1] - 1, $('#ValidityDateID').text().split("/")[0]);
+            var RDate = new Date($('#FillDate_Date').val().split("/")[2], $('#FillDate_Date').val().split("/")[1] - 1, $('#FillDate_Date').val().split("/")[0]);
+            var dt1 = Date.parse(now),
+                dt2 = Date.parse(RDate);
+
+            if (dt2 < dt1) {
+                $("#FillDate_Date_1").removeClass("field-validation-valid");
+                $("#FillDate_Date_1").addClass("field-validation-error");
+                $("#FillDate_Date_1").html("Validity Date must be Current Date or Future Date");
+                Check = "no";
+            }
+
+            if ($("#IsVersionNo").val() == "Yes")
+            {
+                if ($("#ApkVersion").val() == "") {
+                    $("#ApkVersion_1").removeClass("field-validation-valid");
+                    $("#ApkVersion_1").addClass("field-validation-error");
+                    $("#ApkVersion_1").html("Version no is not valid");
+                    Check = "no";
+                }
+            }
+
+            if (Check == "no")
+            {
+                e.preventDefault();
+            }
+            else
+            {
+                return true;
+            }
+
+            e.preventDefault();
+
+        })
+    </script>
+    <script>
+        $(function () {
+            $('#IsVersionNo').change(function () {
+                if ($('#IsVersionNo').val() == "1") {
+                    $("#Box_Version").show();
+                }
+                else {
+                    $("#Box_Version").hide();
+                }
+            });
+        });
+    </script>
+    <script>
+        $("#AppIdName_New").change(function () {
+            debugger;
+            var Da = $("#AppIdName_New").val();
+            if (Da != "") {
+                $.getJSON('/Admin/GetVersoinNo?AppIdName_New=' + Da, function (data) {
+                    var items = '<option value>--Select--</option>';
+                    $.each(data, function (i, result) {
+                        items += "<option value='" + result.Text + "'>" + result.Text + "</option>";
+                    });
+                    $('#ApkVersion').html("");
+                    $('#ApkVersion').html(items);
+                })
+            }
+            else {
+                var item1 = '<option value>--Select--</option>';
+                $('#ApkVersion').html("");
+                $('#ApkVersion').html(item1);
+            }
+        })
+    </script>
+    <script>
+        function StatusForDisable(Id, MessStatus) {
+            var url = "/Admin/DisableForStatus?Id=" + Id + "&DisableStatus=" + MessStatus + "";
+            var con = confirm("Do you want to Disable!");
+            if (con == true) {
+                window.location = url;
+            }
+        }
+    </script>
+
+
+}
+
+
+
+
+
+

@@ -1,0 +1,286 @@
+﻿@model HRModel.AppIssueReport
+@{
+    ViewBag.Title = "AppIssueReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>App Issue Report</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("AppIssueReport", "Common", FormMethod.Get, new { @id = "form1" }))
+            {
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">App Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.TextBoxFor(m => m.AppName, "", new { @id = "DocType", @class = "form-control", @placeholder = "Type here to search", style = "width:100%;", maxlength = "100" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Status</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(model => model.Status, new List<SelectListItem>
+
+                 {
+                     new SelectListItem { Text = "Pending", Value = "Pending" },
+                new SelectListItem { Text = "Close", Value = "Close"},
+                 }, "--Select--", new { @class = "form-control dd", @style = "width: 100%;", id = "searchStatus" })
+                        </div>
+                        <div class="col-md-2 centerdiv_500">
+                            <button value="Search" class="btn btn-primary" id="searchOBId" name="search" type="submit">Search</button>
+                        </div>
+                    </div>
+                    
+                    
+
+                </div>
+
+                
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.AppIssueReportList != null && Model.AppIssueReportList.Count != 0)
+        {
+            
+                <div class="row">                    
+                    <div class="col-lg-12">
+                        <div class="card-body">
+                            <div style="text-align:right;padding-right:15px;">
+                                <a onclick="ExportToExcel('GridFormatId_1', 'AppCrashReport');" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>
+                                <a id="PdfFileDownload" href="#" target="_blank" download></a>
+                                @*<a onclick="tableToExcel('GridFormatId', 'App Crash Report')" style="cursor:pointer;"><img src="~/images/excel.png" height="25" /></a>*@
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped" style="font-size:13px;">
+                                    <tr style="text-align:center;" class="bg-warning">
+                                        <th style="vertical-align:middle;">S.No.</th>
+                                        <th style="vertical-align:middle;min-width:300px;max-width:250px">Issue Description</th>
+                                        <th style="vertical-align:middle">Device Id / Mobile No</th>
+                                        <th style="vertical-align:middle">App Name</th>
+                                        <th style="vertical-align:middle">Create Date</th>
+                                        <th style="vertical-align:middle">Status</th>
+                                        <th style="vertical-align:middle">Remark</th>
+                                        <th style="vertical-align:middle">Action</th>
+
+                                    </tr>
+                                    @foreach (var item in Model.AppIssueReportList.Select((x,y)=>new { Data=x,Index=y+1}))
+                                    {
+                                        <tr>
+                                            <td class="Center" style="vertical-align:middle;">
+                                                @item.Index
+                                            </td>
+                                            <td class="left" style="vertical-align:middle;min-width:250px;max-width:250px;word-wrap:break-word">
+                                                @item.Data.IssueDescription
+                                            </td>
+
+                                            <td class="Center" style="vertical-align:middle;">
+                                                <span style="border-bottom:1px solid black">@item.Data.DeviceID</span><br />
+                                                @item.Data.PhoneNo
+                                            </td>
+
+                                            <td class="Center" style="vertical-align:middle;">
+                                                @item.Data.AppName <br />
+                                                Version No - @item.Data.AppVersionNo<br />
+                                                Page Name - @item.Data.PageName
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle;">
+                                                @if (@item.Data.UpdateDate != null)
+                                                {
+                                                    <span style="border-bottom:1px solid black">@item.Data.CreateDate</span><br />
+                                                    @item.Data.UpdateDate
+                                                }
+                                                else
+                                                {
+                                                    @item.Data.CreateDate
+                                                }
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle;">
+                                                @item.Data.Status
+                                            </td>
+                                            <td class="left" style="vertical-align:middle;">
+                                                @item.Data.UpdateRemark
+                                                @if (@item.Data.UpdateBy != null)
+                                                {
+                                                    <span>by</span> <b>@item.Data.UpdateBy</b>
+                                                }
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle;">
+                                                <a class="Pointer" style="text-decoration:none;color:blue" data-toggle="modal" data-target="#EditPopUp" onclick="GetotherDetail(@item.Data.Id,'@item.Data.Status')">Update</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </table>
+                                <div id="GridFormatId_1" style="display:none;">
+                                    <table id="GridFormatId" class="table table-bordered table-striped" style="font-size:13px;" border="1">
+                                        <tr style="text-align:center;" class="bg-warning">
+                                            <th style="vertical-align:middle;">S.No.</th>
+                                            <th style="vertical-align:middle;">Issue Description</th>
+                                            <th style="vertical-align:middle">Device Id</th>
+                                            <th style="vertical-align:middle">Mobile No</th>
+                                            <th style="vertical-align:middle">App Name</th>
+                                            <th style="vertical-align:middle">Version No</th>
+                                            <th style="vertical-align:middle">Page Name</th>
+                                            <th style="vertical-align:middle">Create Date</th>
+                                            <th style="vertical-align:middle">Status</th>
+                                            <th style="vertical-align:middle">Update Date</th>
+                                            <th style="vertical-align:middle">Remark</th>
+                                            <th style="vertical-align:middle">Action By</th>
+
+                                        </tr>
+                                        @foreach (var item in Model.AppIssueReportList.Select((x, y) => new { Data = x, Index = y + 1 }))
+                                        {
+                                            <tr>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Index
+                                                </td>
+                                                <td class="left" style="vertical-align:middle;min-width:250px;max-width:250px;word-wrap:break-word">
+                                                    @item.Data.IssueDescription
+                                                </td>
+
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    <span style="border-bottom:1px solid black">@item.Data.DeviceID</span>
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Data.PhoneNo
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Data.AppName
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Data.AppVersionNo
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Data.PageName
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Data.CreateDate
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @item.Data.Status
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @if (@item.Data.UpdateDate != null)
+                                                    {
+                                                        @item.Data.UpdateDate
+                                                    }
+                                                </td>
+                                                <td class="left" style="vertical-align:middle;">
+                                                    @item.Data.UpdateRemark
+                                                </td>
+                                                <td class="Center" style="vertical-align:middle;">
+                                                    @if (@item.Data.UpdateBy != null)
+                                                    {
+                                                        <b>@item.Data.UpdateBy</b>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </div>                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                                            }
+                                            else
+                                            {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+
+<div class="modal fade" id="EditPopUp" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Issue Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("AppIssueReport", "Common", FormMethod.Post))
+            {@Html.ValidationSummary(true)
+                @Html.HiddenFor(x => x.Id, new { @id = "Hid" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Status</label></div>
+                            <div class="col-md-10">
+                                @Html.DropDownListFor(model => model.Status, new List<SelectListItem>
+
+                 {
+                     new SelectListItem { Text = "Pending", Value = "Pending" },
+                new SelectListItem { Text = "Close", Value = "Close"},
+                 }, new { @class = "form-control dd", @style = "width: 100%;", id = "addStatus" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-2"><label for="text-input" class="form-control-label">Remarks</label></div>
+                            <div class="col-md-10">
+                                @Html.TextAreaFor(m => m.UpdateRemark, new { @id = "AddUpdateRemark", @required = "", @maxlength = "200", @placeholder = "Enter Remark", @class = "form-control dd" })
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-10">
+                                @Html.ValidationMessageFor(m => m.UpdateRemark, "Please Enter remark", new { @id = "msgDocType" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        &nbsp;
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 Center">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <input type="submit" class="btn btn-success" onclick="" value="Submit" id="btnAdd" Text="Validate" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        &nbsp;
+                    </div>
+                    <div id="RemarkBody" class="text-center">
+                        <img src="~/images/loadg.gif" height="100" width="200" /> Loding Comment...
+                    </div>
+                </div>
+                
+            }
+            <div class="modal-footer">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function GetotherDetail(Id, status) {
+
+            $(".field-validation-error").addClass("field-validation-valid").removeClass("field-validation-error")
+            $("#txtModuleName").removeClass("input-validation-error");
+            $("#Hid").val(Id);
+            $("#addStatus").val(status);
+            $("#RemarkBody").load('/Common/GetIssueComment?Id=' + Id)
+
+            try { $(".SearchableDropdown").select2(); } catch (err) { }
+        }
+
+    </script>
+
+}

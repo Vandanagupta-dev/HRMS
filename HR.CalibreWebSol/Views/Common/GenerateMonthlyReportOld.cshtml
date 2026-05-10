@@ -1,0 +1,1081 @@
+﻿@model HRModel.Common.MonthlyReportModel
+@{
+    ViewBag.Title = "GenerateMonthlyReportOld";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Monthly Report-Old</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    hr {
+        margin-top: unset !important;
+        margin-bottom: unset !important;
+        margin-left: -5px !important;
+        margin-right: -5px !important;
+    }
+
+    .table td, .table th {
+        padding: 5px 5px !important;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("GenerateMonthlyReportOld", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    @if (Model.Admin == 1)
+                    {
+                        <div class="col-md-1"><label for="text-input" class="form-control-label">Status</label></div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(x => x.ApprovalStatus, null, "--Select--", new { @class = "form-control", @required = "", id = "TxtApprovalStatus" })
+                        </div>
+                    }
+                    else
+                    {
+                        @Html.HiddenFor(x => x.ApprovalStatus)
+                    }
+
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Period</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.MonthYear, null, "--Select--", new { @class = "form-control", @required = "", })
+                    </div>
+                    @if (Model.Admin == 1)
+                    {
+                        <div class="col-md-1"><label for="text-input" class="form-control-label">Employee</label></div>
+                        <div class="col-md-2">
+                            @Html.DropDownListFor(x => x.EmpId, null, "--Select--", new { @class = "form-control", @required = "", id = "TxtEmpId" })
+                        </div>
+                    }
+                    else
+                    {
+                        @Html.HiddenFor(x => x.EmpId)
+                    }
+
+                    <div class="col-md-3 centerdiv_500">
+                        <button type="submit" class="btn btn-sm btn-primary" id="SearchDetail">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@if (Model.MonthYear != null)
+{
+    <div style="font-size:11px;">
+        <div class="col-md-12">
+            @using (Html.BeginForm("GenerateMonthlyReport", "Common", FormMethod.Post, new { @id = "MainFormID" }))
+            {
+                @Html.HiddenFor(x => x.EmpId, new { @id = "TxtInnerEmpId" })
+                @Html.HiddenFor(x => x.PeriodFrom)
+                @Html.HiddenFor(x => x.PeriodTo)
+                @Html.HiddenFor(x => x.MonthYear, new { @id = "TxtInnerMonthYear" })
+                @Html.HiddenFor(x => x.NewSystem)
+                if (Model.NewSystem == 0)
+                {
+                    <div style="text-align:right;">
+                        <a style="cursor:pointer;color:blue;text-decoration:underline;" onclick="ShowAttendanceReport(@Model.EmpId,'@Model.PeriodFrom','@Model.PeriodTo')">Atendance Report</a>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <a style="cursor:pointer;color:blue;text-decoration:underline;" onclick="ShowWorkReport(@Model.EmpId,'@Model.PeriodFrom','@Model.PeriodTo')">Work Report</a>
+                    </div>
+                }
+                <table class="table table-bordered" style="width:100%">
+                    <tr class="bg-warning">
+                        <th style="width:100%;" colspan="6">
+                            Monthly Report: Period @Model.PeriodFrom to @Model.PeriodTo for Employee @Model.EmpName
+                            @if (Model.HistoryCount != 0 && Model.NewSystem == 0)
+                            {
+                                <span style="color:blue;text-decoration:underline;float:right;cursor:pointer;" onclick="ViewHistory(@Model.ID)">History</span>
+                            }
+                        </th>
+                    </tr>
+                    @if (Model.NewSystem == 0)
+                    {
+                        <tr>
+                            <td>
+                                Total Days in Month
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TotalDaysInMonth, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Sunday / Holiday (Days)
+                            </td>
+                            <td>
+                                <span class="form-control" style="background-color: #e9ecef;">@Html.Raw(Model.SundayHoliday)</span>
+                                @Html.HiddenFor(model => model.SundayHoliday)
+                            </td>
+                            <td>
+                                Previous Month Performance
+                            </td>
+                            <td>
+                                @Html.HiddenFor(model => model.Pre_Performance)
+                                @{ var Pre_Performance = Model.Pre_Performance;
+                                    if (Pre_Performance != "0")
+                                    {
+                                        Pre_Performance += "&nbsp;&nbsp;<a data-toggle='modal' style='color:blue;cursor:pointer;' data-target='#PerformanceAnalysisPopup'>Click here to view</a>";
+                                    }
+                                }
+                                @if (Model.Pre_Performance == "-1")
+                                {
+                                    @Html.Raw("<span class='form-control' style='background-color: #e9ecef;'>Applicable from Next Month&nbsp;&nbsp;<a data-toggle='modal' style='color:blue;cursor:pointer;' data-target='#PerformanceAnalysisPopup'>Click here to view</a></span>")
+                                }
+                                else
+                                {
+                                    <span class="form-control" style="background-color: #e9ecef;">@Html.Raw(Pre_Performance)</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Present Days (as per time)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.PresentDay, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Leave (In Days)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.Leave, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Not Updated
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.NotUpdated, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Total Time Required (min.)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TotalTimeRequired, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Time Presense (min.) (as per time)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TimePresense, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Yet to Update (min.)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.YetToUpdate, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Additional Time (min.)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.AdditionalTime, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Additional Leave (Days)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.AdditionalLeave, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Present in Holiday (Days)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.HoliDayPresentDay, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Leave Details
+                            </th>
+                        </tr>
+                        <tr>
+                            <td colspan="6">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tr>
+                                        <td>
+                                            Opening Balance
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.OpeningBalance, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Extra Leave
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.ExtraLeave, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Leave Taken
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.LeaveTaken, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Additional Day/Leave
+                                        </td>
+                                        <td>
+                                            @if (Model.Admin == 1)
+                                            {
+                                                @Html.TextBoxFor(model => model.AdditionalDay, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnBaseAmount()", @style = "min-width:100px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.AdditionalDay, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                            }
+                                        </td>
+                                        <td>
+                                            Leave Earn
+                                        </td>
+                                        <td>
+                                            @if (Model.Admin == 1)
+                                            {
+                                                @Html.TextBoxFor(model => model.LeaveEarn, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnBaseAmount()", @style = "min-width:100px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.LeaveEarn, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                            }
+                                        </td>
+                                        <td>
+                                            LWP
+                                        </td>
+                                        <td>
+                                            @if (Model.Admin == 1)
+                                            {
+                                                @Html.TextBoxFor(model => model.LWP, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnLWPAmount()", @style = "min-width:100px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.LWP, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                            }
+                                        </td>
+                                        <td>
+                                            Closing Balance
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.ClosingBalance, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Working
+                            </th>
+                        </tr>
+                        <tr>
+                            <td>
+                                No. of Task
+                            </td>
+                            <td colspan="2">
+                                @Html.TextBoxFor(model => model.NoOfTask, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Time Estimated (min.)
+                            </td>
+                            <td colspan="2">
+                                @Html.TextBoxFor(model => model.TimeEstimated, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Actual Time Spent (min.)
+                            </td>
+                            <td colspan="2">
+                                @Html.TextBoxFor(model => model.ActualTimeSpent, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Performance (%)
+                            </td>
+                            <td colspan="2">
+                                @Html.TextBoxFor(model => model.Performance, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td>
+                                Total Days in Month
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TotalDaysInMonth, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Sunday
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.Sunday, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                @Html.HiddenFor(model => model.SundayHoliday)
+                            </td>
+                            <td>
+                                Company Holiday
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.Company_Holiday, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Holiday (Days) Allowed
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.Holiday_Allowed, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                No of Days Present
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.PresentDay, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Total Time Required (min.)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TotalTimeRequired, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Time Presence (min.)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TimePresense, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Additional Time Given (min.)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.AdditionalTime, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Leave Details
+                            </th>
+                        </tr>
+                        <tr>
+                            <td colspan="6">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tr>
+                                        <td>
+                                            Opening Balance
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.OpeningBalance, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Extra Leave
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.ExtraLeave, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Leave (In Days)
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.Leave, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Short Attendance (Days)
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.AdditionalLeave, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            Leave Taken
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.LeaveTaken, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Additional Leave allowed
+                                        </td>
+                                        <td>
+                                            @if (Model.Admin == 1)
+                                            {
+                                                @Html.TextBoxFor(model => model.AdditionalDay, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnLeaveDuringMonth()", @style = "min-width:100px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.AdditionalDay, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                            }
+                                        </td>
+                                        <td>
+                                            Leave earned
+                                        </td>
+                                        <td>
+                                            @if (Model.Admin == 1)
+                                            {
+                                                @Html.TextBoxFor(model => model.LeaveEarn, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber_1(event)", Onblur = "fnLeaveDuringMonth()", @style = "min-width:100px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.LeaveEarn, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                            }
+                                        </td>
+                                        <td>
+                                            Leave taken during the month
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.LeaveTakenDuringMonth, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                        <td>
+                                            LWP
+                                        </td>
+                                        <td>
+                                            @if (Model.Admin == 1)
+                                            {
+                                                @Html.TextBoxFor(model => model.LWP, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnLWPAmount()", @style = "min-width:100px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextBoxFor(model => model.LWP, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                            }
+                                        </td>
+                                        <td>
+                                            Closing Balance
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.ClosingBalance, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Work Performance
+                            </th>
+                        </tr>
+                        <tr>
+                            <td>
+                                % Last Month
+                            </td>
+                            <td>
+                                @Html.HiddenFor(model => model.Pre_Performance)
+                                @{ var Pre_Performance = Model.Pre_Performance;
+                                    if (Pre_Performance != "0")
+                                    {
+                                        Pre_Performance += "&nbsp;&nbsp;<a data-toggle='modal' style='color:blue;cursor:pointer;' data-target='#PerformanceAnalysisPopup'>Click here to view</a>";
+                                    }
+                                }
+                                @if (Model.Pre_Performance == "-1")
+                                {
+                                    @Html.Raw("<span class='form-control' style='background-color: #e9ecef;'>Applicable from Next Month&nbsp;&nbsp;<a data-toggle='modal' style='color:blue;cursor:pointer;' data-target='#PerformanceAnalysisPopup'>Click here to view</a></span>")
+                                }
+                                else
+                                {
+                                    <span class="form-control" style="background-color: #e9ecef;">@Html.Raw(Pre_Performance)</span>
+                                }
+                            </td>
+                            <td>
+                                No. of Day
+                            </td>
+                            <td>
+                                @if (Model.Admin == 1)
+                                {
+                                    @Html.TextBoxFor(model => model.PresentDayForTask, new { data_val = false, @class = "form-control", maxlength = "5", onkeypress = "return isDecimalNumber(event)", Onblur = "fnPresentDayPerformance()", @style = "min-width:100px;" })
+                                }
+                                else
+                                {
+                                    @Html.TextBoxFor(model => model.PresentDayForTask, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                }
+                            </td>
+                            <td>
+                                Time should be spent on Task (in min)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.PresentDayForTask_Time, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                No. of Task completed
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.NoOfTask, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Time required to complete the task (in min)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.TimeEstimated, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                            <td>
+                                Actual Time spent on Task (in min)
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.ActualTimeSpent, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                % Performance
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(model => model.Performance, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.NewSystem == 0)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                Significant Achievement / Contribution
+                                @if (!string.IsNullOrEmpty(Model.Old_SignificantAchievement))
+                                {
+                                    <span id="Lbl_History_1" style="display:none;">@Model.Old_SignificantAchievement</span>
+                                    <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Significant Achievement / Contribution',1)">Old</span>
+                                }
+                                <br />
+                                @if (Model.Admin != 1)
+                                {
+                                    @Html.TextAreaFor(model => model.SignificantAchievement, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                }
+                                else
+                                {
+                                    @Html.TextAreaFor(model => model.SignificantAchievement, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                }
+                            </td>
+                        </tr>
+                    }
+                    <tr class="bg-warning">
+                        <th style="width:100%;text-align:center;" colspan="6">
+                            <span style="float:left;">Performance</span>
+                            @if (Model.NewSystem == 1 && (Model.ReviewList != null && Model.ReviewList.Count != 0))
+                            {
+                                <span style="color:blue;text-decoration:underline;cursor:pointer;" onclick="ShowHistory()">History</span>
+                            }
+                        </th>
+                    </tr>
+                    @if (Model.NewSystem == 0)
+                    {
+                        <tr>
+                            <td style="width:100%;" colspan="6">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tr>
+                                        <td>
+                                            &nbsp;
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <b>Goal</b>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <b>Achievement against Goal</b>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <b>Managers Comments</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Performance Measure 1
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure1_Goal))
+                                            {
+                                                <span id="Lbl_History_2" style="display:none;">@Model.Old_PerformanceMeasure1_Goal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 1',2)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure1_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure1_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure1_AgainstGoal))
+                                            {
+                                                <span id="Lbl_History_3" style="display:none;">@Model.Old_PerformanceMeasure1_AgainstGoal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 1',3)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure1_AgainstGoal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure1_AgainstGoal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure1_Manager))
+                                            {
+                                                <span id="Lbl_History_4" style="display:none;">@Model.Old_PerformanceMeasure1_Manager</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 1',4)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure1_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure1_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Performance Measure 2
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure2_Goal))
+                                            {
+                                                <span id="Lbl_History_5" style="display:none;">@Model.Old_PerformanceMeasure2_Goal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 2',5)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure2_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure2_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure2_AgainstGoal))
+                                            {
+                                                <span id="Lbl_History_6" style="display:none;">@Model.Old_PerformanceMeasure2_AgainstGoal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 2',6)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure2_AgainstGoal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure2_AgainstGoal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure2_Manager))
+                                            {
+                                                <span id="Lbl_History_7" style="display:none;">@Model.Old_PerformanceMeasure2_Manager</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 2',7)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure2_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure2_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Performance Measure 3
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure3_Goal))
+                                            {
+                                                <span id="Lbl_History_8" style="display:none;">@Model.Old_PerformanceMeasure3_Goal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 3',8)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure3_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure3_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure3_AgainstGoal))
+                                            {
+                                                <span id="Lbl_History_9" style="display:none;">@Model.Old_PerformanceMeasure3_AgainstGoal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 3',9)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure3_AgainstGoal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure3_AgainstGoal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_PerformanceMeasure3_Manager))
+                                            {
+                                                <span id="Lbl_History_10" style="display:none;">@Model.Old_PerformanceMeasure3_Manager</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Performance Measure 3',10)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure3_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.PerformanceMeasure3_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Comments
+                                        </td>
+                                        <td colspan="2">
+                                            @if (!string.IsNullOrEmpty(Model.Old_Comments_Goal))
+                                            {
+                                                <span id="Lbl_History_11" style="display:none;">@Model.Old_Comments_Goal</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Comments',11)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.Comments_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.Comments_Goal, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(Model.Old_Comments_Manager))
+                                            {
+                                                <span id="Lbl_History_12" style="display:none;">@Model.Old_Comments_Manager</span>
+                                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Comments',12)">Old</span>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("&nbsp;")
+                                            }
+                                            @if (Model.Admin != 1)
+                                            {
+                                                @Html.TextAreaFor(model => model.Comments_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                            }
+                                            else
+                                            {
+                                                @Html.TextAreaFor(model => model.Comments_Manager, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                            }
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.NewSystem == 1)
+                    {
+                        if (Model.ReviewList != null && Model.ReviewList.Count != 0)
+                        {
+                            <tr id="TR_ReviewListID" style="display:none;">
+                                <td style="width:100%;" colspan="6">
+                                    <table class="table table-bordered">
+                                        <tr class="bg-warning">
+                                            <th style="vertical-align:middle;" colspan="2">
+                                                @Model.ReviewList[0].EmpUpdateBy
+                                            </th>
+                                            <th style="vertical-align:middle;" colspan="2">
+                                                @Model.ReviewList[0].AdminUpdateBy
+                                            </th>
+                                        </tr>
+                                        <tr class="bg-warning">
+                                            <th style="vertical-align:middle;width:40%;">
+                                                Remarks
+                                            </th>
+                                            <th style="vertical-align:middle;width:10%;">
+                                                Update On
+                                            </th>
+                                            <th style="vertical-align:middle;width:40%;">
+                                                Remarks
+                                            </th>
+                                            <th style="vertical-align:middle;width:10%;">
+                                                Update On
+                                            </th>
+                                        </tr>
+                                        @foreach (var item in Model.ReviewList)
+                                        {
+                                            <tr>
+                                                <td style="text-align:left;">
+                                                    @item.EmpRemarks
+                                                </td>
+                                                <td style="text-align:center;">
+                                                    @item.EmpUpdateOn
+                                                </td>
+                                                <td style="text-align:left;">
+                                                    @item.AdminRemarks
+                                                </td>
+                                                <td style="text-align:center;">
+                                                    @item.AdminUpdateOn
+                                                </td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    <tr>
+                        <td colspan="3">
+                            Comments
+                            @if (!string.IsNullOrEmpty(Model.Old_DeveloperComments))
+                            {
+                                <span id="Lbl_History_13" style="display:none;">@Model.Old_DeveloperComments</span>
+                                if (Model.NewSystem == 0)
+                                {
+                                    <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Comments',13)">Old</span>
+                                }
+                            }
+                            <br />
+                            @if (Model.Admin != 1)
+                            {
+                                @Html.TextAreaFor(model => model.DeveloperComments, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                            }
+                            else
+                            {
+                                @Html.TextAreaFor(model => model.DeveloperComments, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                            }
+                        </td>
+                        <td colspan="3">
+                            Manager Comments
+                            @if (!string.IsNullOrEmpty(Model.Old_ManagerComments))
+                            {
+                                <span id="Lbl_History_14" style="display:none;">@Model.Old_ManagerComments</span>
+                                <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Manager Comments',14)">Old</span>
+                            }
+                            <br />
+                            @if (Model.Admin != 1)
+                            {
+                                @Html.TextAreaFor(model => model.ManagerComments, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                            }
+                            else
+                            {
+                                @Html.TextAreaFor(model => model.ManagerComments, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Overall Rating
+                        </td>
+                        <td colspan="5">
+                            @if (Model.Admin != 1)
+                            {
+                                @Html.TextBoxFor(model => model.OverAllRatting, new { data_val = false, @class = "form-control", @readonly = "readonly" })
+                            }
+                            else
+                            {
+                                var OverAllRatting_List = new SelectList(new[] { new SelectListItem { Text = "--Select--"},new SelectListItem { Text = "Exceed Expectation", Value = "Exceed Expectation" },new SelectListItem { Text = "Meet Expectation", Value = "Meet Expectation"},
+ new SelectListItem { Text = "Need Improvement", Value = "Need Improvement"},new SelectListItem { Text = "Poor", Value = "Poor"}}, "Value", "Text", new { data_val = false, required = "" });
+        @Html.DropDownListFor(model => model.OverAllRatting, OverAllRatting_List, new { data_val = false, @class = "form-control" })
+    }
+                        </td>
+                    </tr>
+                </table>
+                <table class="table table-bordered" style="width:100%">
+                    <tr class="bg-warning">
+                        <th style="width:100%;text-align:left;" colspan="6">
+                            Salary Detail
+                        </th>
+                    </tr>
+                    <tr>
+                        <td style="width:100%;" colspan="6">
+                            <table class="table table-bordered" style="width:100%">
+                                <tr>
+                                    <td>
+                                        Salary Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextBoxFor(model => model.Salary, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.Salary, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+                                    <td>
+                                        Reimbursement Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextBoxFor(model => model.Reimbursement, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.Reimbursement, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+                                    <td>
+                                        Deduction Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextBoxFor(model => model.Deduction, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.Deduction, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+
+                                    <td>
+                                        LWP Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1 && Model.NewSystem == 0)
+                                        {
+                                            @Html.TextBoxFor(model => model.LWPAmount, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.LWPAmount, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        PF Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextBoxFor(model => model.PF, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.PF, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+                                    <td>
+                                        ESIC Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextBoxFor(model => model.ESIC, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.ESIC, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+                                    <td>
+                                        TDS Amount
+                                    </td>
+                                    <td>
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextBoxFor(model => model.TDS, new { data_val = false, @class = "form-control", maxlength = "12", onkeypress = "return isDecimalNumber(event)", Onblur = "fnSalaryAmount()", @style = "min-width:100px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.TDS, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                        }
+                                    </td>
+                                    <td>
+                                        NetPayable Amount
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.NetPayable, new { data_val = false, @class = "form-control", @readonly = "readonly", @style = "min-width:100px;" })
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Comments
+                                        @if (!string.IsNullOrEmpty(Model.Old_SalaryComment))
+                                        {
+                                            <span id="Lbl_History_15" style="display:none;">@Model.Old_SalaryComment</span>
+                                            <span style="color:red;text-decoration:underline;cursor:pointer;" onclick="ViewHistory1('Comments',15)">Old</span>
+                                        }
+                                    </td>
+                                    <td colspan="7">
+                                        @if (Model.Admin == 1)
+                                        {
+                                            @Html.TextAreaFor(model => model.SalaryComment, new { data_val = false, @class = "form-control", @style = "height:150px;" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextAreaFor(model => model.SalaryComment, new { data_val = false, @class = "form-control", @style = "height:150px;", @readonly = "readonly" })
+                                        }
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <div style="text-align:center;">
+                    @*@if (Model.ForUpdation == "")
+                    {
+                        <input type="hidden" name="btnSubmit" id="btnSubmit" />
+                        if (Model.Admin == 1)
+                        {
+                            <button id="BtnAdminSubmit" type="submit" class="btn btn-success" value="AdminApprove">Submit and Approve</button>
+                            <button id="BtnAdminSubmit1" type="submit" class="btn btn-success" value="Admin">Submit & Sent for Acceptance/Clarification</button>
+                        }
+                        else
+                        {
+                            <button id="BtnEmpSubmit" type="submit" class="btn btn-success" value="Employee">Submit</button>
+                        }
+                    }*@
+                </div>
+            }
+        </div>
+    </div>
+}

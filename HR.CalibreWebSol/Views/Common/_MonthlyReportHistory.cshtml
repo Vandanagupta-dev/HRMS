@@ -1,0 +1,377 @@
+﻿@model HRModel.Common.MonthlyReportModel
+
+<div style="font-size:11px;">
+    <div class="col-md-12">
+        @foreach (var item in Model.MonthlyReportHistory.Select((x, y) => new { Data = x, Index = y + 1 }))
+        {
+            <div>
+                <table class="table table-bordered" style="width:100%">
+                    <tr class="bg-warning">
+                        <th style="width:100%;cursor:pointer;" colspan="6"  id="Link_For_You_Action_@item.Index" onclick="$('#Link_For_You_Action_'+@item.Index).hide(); $('#Link_For_You_Action1_'+@item.Index).show(); $('#DivReportID_'+@item.Index).show();">
+                            Monthly Report: Period @item.Data.PeriodFrom to @item.Data.PeriodTo for Employee @item.Data.EmpName
+                            <img src="~/images/down_arrow.png" style="float:right;" />
+                        </th>
+                        <th style="width:100%;cursor:pointer;display:none;" colspan="6"  id="Link_For_You_Action1_@item.Index" onclick="$('#Link_For_You_Action_'+@item.Index).show(); $('#Link_For_You_Action1_'+@item.Index).hide(); $('#DivReportID_'+@item.Index).hide();">
+                            Monthly Report: Period @item.Data.PeriodFrom to @item.Data.PeriodTo for Employee @item.Data.EmpName
+                            <img src="~/images/up_arrow.png" style="float:right;" />
+                        </th>
+                    </tr>
+                </table>
+                <div id="DivReportID_@item.Index" style="display:none;">
+                    <table class="table table-bordered" style="width:100%">
+                        <tr>
+                            <td>
+                                Total Days in Month
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.TotalDaysInMonth)</span>
+                            </td>
+                            <td>
+                                Sunday / Holiday (Days)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.SundayHoliday)</span>
+                            </td>
+                            <td>
+                                Previous Month Performance
+                            </td>
+                            <td>
+                                @{ var Pre_Performance = item.Data.Pre_Performance;
+                                }
+                                @if (item.Data.Pre_Performance == "-1")
+                                {
+                                    @Html.Raw("<span>Applicable from Next Month</span>")
+                                }
+                                else
+                                {
+                                    <span>@Html.Raw(Pre_Performance)</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Present Days (as per time)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.PresentDay)</span>
+                            </td>
+                            <td>
+                                Leave (In Days)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.Leave)</span>
+                            </td>
+                            <td>
+                                Not Updated
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.NotUpdated)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Total Time Required (min.)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.TotalTimeRequired)</span>
+                            </td>
+                            <td>
+                                Time Presense (min.) (as per time)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.TimePresense)</span>
+                            </td>
+                            <td>
+                                Yet to Update (min.)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.YetToUpdate)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Additional Time (min.)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.AdditionalTime)</span>
+                            </td>
+                            <td>
+                                Additional Leave (Days)
+                            </td>
+                            <td>
+                                <span>@Html.Raw(item.Data.AdditionalLeave)</span>
+                            </td>
+                            <td colspan="2">
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </td>
+                        </tr>
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Leave Details
+                            </th>
+                        </tr>
+                        <tr>
+                            <td colspan="6">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tr>
+                                        <td>
+                                            Opening Balance
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.OpeningBalance)</span>
+                                        </td>
+                                        <td>
+                                            Extra Leave
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.ExtraLeave)</span>
+                                        </td>
+                                        <td>
+                                            Leave Taken
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.LeaveTaken)</span>
+                                        </td>
+                                        <td>
+                                            Additional Day
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.AdditionalDay)</span>
+                                        </td>
+                                        <td>
+                                            Leave Earn
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.LeaveEarn)</span>
+                                        </td>
+                                        <td>
+                                            LWP
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.LWP)</span>
+                                        </td>
+                                        <td>
+                                            Closing Balance
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.ClosingBalance)</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Working
+                            </th>
+                        </tr>
+                        <tr>
+                            <td>
+                                No. of Task
+                            </td>
+                            <td colspan="2">
+                                <span>@Html.Raw(item.Data.NoOfTask)</span>
+                            </td>
+                            <td>
+                                Time Estimated (min.)
+                            </td>
+                            <td colspan="2">
+                                <span>@Html.Raw(item.Data.TimeEstimated)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Actual Time Spent (min.)
+                            </td>
+                            <td colspan="2">
+                                <span>@Html.Raw(item.Data.ActualTimeSpent)</span>
+                            </td>
+                            <td>
+                                Performance (%)
+                            </td>
+                            <td colspan="2">
+                                <span>@Html.Raw(item.Data.Performance)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6">
+                                Significant Achievement / Contribution<br />
+                                <span>@Html.Raw(item.Data.SignificantAchievement)</span>
+                            </td>
+                        </tr>
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Performance
+                            </th>
+                        </tr>
+                        <tr>
+                            <td style="width:100%;" colspan="6">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tr>
+                                        <td>
+                                            &nbsp;
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <b>Goal</b>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <b>Achievement against Goal</b>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <b>Managers Comments</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Performance Measure 1
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure1_Goal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure1_AgainstGoal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure1_Manager)</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Performance Measure 2
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure2_Goal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure2_AgainstGoal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure2_Manager)</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Performance Measure 3
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure3_Goal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure3_AgainstGoal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PerformanceMeasure3_Manager)</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Comments
+                                        </td>
+                                        <td colspan="2">
+                                            <span>@Html.Raw(item.Data.Comments_Goal)</span>
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.Comments_Manager)</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                Comments<br />
+                                <span>@Html.Raw(item.Data.DeveloperComments)</span>
+                            </td>
+                            <td colspan="3">
+                                Manager Comments<br />
+                                <span>@Html.Raw(item.Data.ManagerComments)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Overall Rating
+                            </td>
+                            <td colspan="5">
+                                <span>@Html.Raw(item.Data.OverAllRatting)</span>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="table table-bordered" style="width:100%">
+                        <tr class="bg-warning">
+                            <th style="width:100%;text-align:left;" colspan="6">
+                                Salary Detail
+                            </th>
+                        </tr>
+                        <tr>
+                            <td style="width:100%;" colspan="6">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tr>
+                                        <td>
+                                            Salary Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.Salary)</span>
+                                        </td>
+                                        <td>
+                                            Reimbursement Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.Reimbursement)</span>
+                                        </td>
+                                        <td>
+                                            Deduction Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.Deduction)</span>
+                                        </td>
+
+                                        <td>
+                                            LWP Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.LWPAmount)</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            PF Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.PF)</span>
+                                        </td>
+                                        <td>
+                                            ESIC Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.ESIC)</span>
+                                        </td>
+                                        <td>
+                                            TDS Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.TDS)</span>
+                                        </td>
+                                        <td>
+                                            NetPayable Amount
+                                        </td>
+                                        <td>
+                                            <span>@Html.Raw(item.Data.NetPayable)</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Comments
+                                        </td>
+                                        <td colspan="7">
+                                            <span>@Html.Raw(item.Data.SalaryComment)</span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>

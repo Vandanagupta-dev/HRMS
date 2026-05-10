@@ -1,0 +1,667 @@
+@model HRModel.Common.TicketModel
+@{
+    ViewBag.Title = "TicketMaster";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int count = 0;
+}
+<style>
+    .table hr {
+        margin-top: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+</style>
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Communication</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("TicketMaster", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label">Status</label></div>
+                    <div class="col-md-2">
+                        @Html.DropDownListFor(x => x.Status, null, "--All--", new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-3 centerdiv_500">
+                        <button type="submit" class="btn btn-sm btn-primary" id="searchTask">
+                            Search
+                        </button>
+                        <button type="button" class="btn btn-sm btn-success" onclick="AddNew()">
+                            Add New
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.TicketDataList != null && Model.TicketDataList.Count != 0)
+        {
+            <div class="animated fadeIn">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="font-size:13px">
+                                <tr class="bg-warning">
+                                    <th style="vertical-align:middle;width:5%">
+                                        S.&nbsp;No.
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        ID&nbsp;-&nbsp;Status
+                                        <hr />
+                                        Project&nbsp;/&nbsp;Request From
+                                    </th>
+                                    <th style="vertical-align:middle;width:10%">
+                                        Communication Mode&nbsp;-&nbsp;Time
+                                    </th>
+
+                                    <th style="vertical-align:middle;width:20%">
+                                        Submitter Detail
+                                    </th>
+                                    <th style="vertical-align:middle;width:25%">
+                                        Subject
+                                        <hr />
+                                        Description
+                                    </th>
+
+                                    <th style="vertical-align:middle;width:10%">
+                                        Attachment<hr />Assign
+                                    </th>
+
+                                    <th style="vertical-align:middle;width:20%">
+                                        Reply
+                                    </th>
+                                </tr>
+                                @foreach (var item in Model.TicketDataList)
+                {
+                                    <tr>
+                                        <td class="Center" style="vertical-align:middle">
+
+                                            @{ count = count + 1;}
+                                            @count
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.TicketId&nbsp;-&nbsp;
+                                            @if (item.Status == "Close")
+                                            {
+                                                <a onclick="TicketReOpen(@item.TicketId)" style="text-decoration:none;cursor:pointer;color:blue;">
+                                                    @item.Status
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                @item.Status
+                                            }
+                                            <hr />
+                                            @if (item.ProjectName != item.RequestFrom)
+                                            {
+                                                @Html.Raw(item.ProjectName+" / "+ item.RequestFrom)
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw(item.ProjectName)
+                                            }
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @item.CommunicationMode&nbsp;-&nbsp;@item.CommunicationTime
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @if (!string.IsNullOrEmpty(item.UserName))
+                                            {
+                                                @Html.Raw(item.UserName)
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("-")
+                                            }
+                                            <hr />
+                                            @if (!string.IsNullOrEmpty(item.EmailID))
+                                            {
+                                                @Html.Raw(item.EmailID)
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("-")
+                                            }
+                                            <hr />
+                                            @if (!string.IsNullOrEmpty(item.MobileNo))
+                                            {
+                                                @Html.Raw(item.MobileNo)
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("-")
+                                            }
+                                            <hr />
+                                            @if (!string.IsNullOrEmpty(item.OfficeName))
+                                            {
+                                                @Html.Raw(item.OfficeName)
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("-")
+                                            }
+                                        </td>
+                                        <td style="vertical-align:middle;word-break:break-word;text-align:justify;">
+                                            @if (!string.IsNullOrEmpty(item.Subject))
+                                            {
+                                                @Html.Raw(item.Subject)
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("-")
+                                            }
+                                            <hr />
+                                            @item.Description
+                                            <hr />
+                                            @item.CreateBy
+                                        </td>
+                                        <td style="vertical-align:middle;text-align:center;">
+                                            @if (!string.IsNullOrEmpty(item.Attachment))
+                                            {
+                                                List<string> AttachmentList = new List<string>();
+                                                if (!string.IsNullOrEmpty(item.Attachment))
+                                                {
+                                                    string[] S_Attachment = item.Attachment.Split(',');
+                                                    foreach (string Attachment in S_Attachment)
+                                                    {
+                                                        AttachmentList.Add(Attachment);
+                                                    }
+                                                }
+                                                if (AttachmentList.Count == 1)
+                                                {
+                                                    string AttachmentPath = HR.DBService.PhysicalFilePath.ActualPathName + HR.DBService.PhysicalFilePath.Folder_Ticket + "\\" + AttachmentList[0];
+                                                    @Html.Raw("<a href=" + AttachmentPath + " style='color:blue;' target='_blank'>View</a>")
+                                                }
+                                                else
+                                                {
+                                                    <a style="color:blue;cursor:pointer;" onclick="ShowMultipleFile(@item.TicketId)">
+                                                        View (Multiple)
+                                                    </a>
+                                                    <div id="MultipleFileDivId_@item.TicketId" style="display:none;">
+                                                        @for (int x = 0; x <= AttachmentList.Count - 1; x++)
+                                                        {
+                                                            string AttachmentPath = HR.DBService.PhysicalFilePath.ActualPathName + HR.DBService.PhysicalFilePath.Folder_Ticket + "\\" + AttachmentList[x];
+                                                            @Html.Raw("<a href=" + AttachmentPath + " style='color:blue;' target='_blank'>View " + (x + 1) + "</a>&nbsp;&nbsp;&nbsp;")
+                                                        }
+                                                    </div>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("No Attachment")
+                                            }
+                                            <hr />
+                                            <a onclick="ReAssign(@item.TicketId,@item.AssignId)" style="text-decoration:none;cursor:pointer;color:blue">
+                                                @item.AssignEmployee
+                                            </a>
+                                        </td>
+                                        <td style="vertical-align:middle">
+                                            @item.LastReply&nbsp;
+                                            @if (item.LastReply != "")
+                                            {
+                                                <a onclick="MoreReply(@item.TicketId)" style="text-decoration:none;cursor:pointer;color:blue" class="pull-right">more..</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+    </div>
+</div>
+<a data-toggle="modal" data-target="#AddNewTask" id="AddNewTaskId"></a>
+<div class="modal fade" id="AddNewTask" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" id="DivUpdationForm">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Add</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("TicketMaster", "Common", FormMethod.Post, new { enctype = "multipart/form-data", id = "UpdationForm1" }))
+            {
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Communication Mode</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.CommunicationModeId, null, "--Select--", new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.CommunicationModeId, "Please Select Communication Mode")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Project</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.ProjectId, null, "--Select--", new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.ProjectId, "Please Select Project")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Request From</label></div>
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(m => m.RequestFromId, null, "--Select--", new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.RequestFromId, "Please Select Request From")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Name</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @placeholder = "Enter Name" })
+                            @Html.ValidationMessageFor(x => x.UserName, "Please Enter Name")
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Email ID</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.EmailID, new { @class = "form-control", @placeholder = "Enter Email ID" })
+                            @Html.ValidationMessageFor(x => x.EmailID, "Please Enter Email ID", new { @id = "EmailIDMsg" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Mobile No</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.MobileNo, new { @class = "form-control", @placeholder = "Enter Mobile No", maxlength = "10", onkeypress = "return isNumber(event)" })
+                            @Html.ValidationMessageFor(x => x.MobileNo, "Please Enter Mobile No", new { @id = "MobileNoMsg" })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Office</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.OfficeName, new { @class = "form-control", @placeholder = "Enter Office Name" })
+                            @Html.ValidationMessageFor(x => x.OfficeName, "Please Enter Office Name")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Communication Time</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.CommunicationTime, new { @class = "form-control", placeholder = "dd/mm/yyyy hh:mm (time 24 Hours)" })
+                            @Html.ValidationMessageFor(x => x.CommunicationTime, "Please Enter Communication Time", new { @id = "CommunicationTimeMsg" })
+                        </div>
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Attachment</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBox("Attachment1", null, new { @type = "file", @class = "form-control", @onchange = "return ValidateExtension()", id = "ExcelToUpload", multiple = "multiple" })
+                            <span style="color:maroon;">Use Ctrl Key to select multiple file</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Subject</label></div>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Subject, new { @class = "form-control", @placeholder = "Enter Subject" })
+                            @Html.ValidationMessageFor(x => x.Subject, "Please Enter Subject")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Description</label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.Description, new { @required = "", @class = "form-control", @placeholder = "Enter description" })
+                            @Html.ValidationMessageFor(x => x.Description, "Please Enter description")
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Assign To</label></div>
+                        <div class="col-md-10">
+                            @Html.DropDownList("AssignId", null, new { @required = "", @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.AssignId, "Please Select Assign To")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-target="#MoreReplyShow" data-toggle="modal" id="MoreReplyShowId"></a>
+<div class="modal fade" id="MoreReplyShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Reply Detail</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="MoreReplyId">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a data-target="#ReOpenPopup" data-toggle="modal" id="ReOpenPopupId"></a>
+<div class="modal fade" id="ReOpenPopup" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" id="DivUpdationForm1">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Re Open</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("TicketMasterReopen", "Common", FormMethod.Post, new { enctype = "multipart/form-data", id = "UpdationForm2" }))
+            {
+                @Html.HiddenFor(m => m.TicketId, new { @id = "Reopen_TicketId" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Communication Time</label></div>
+                        <div class="col-md-4">
+                            @Html.TextBoxFor(m => m.CommunicationTime, new { @required = "", @class = "form-control", placeholder = "dd/mm/yyyy hh:mm (time 24 Hours)", id = "CommunicationTime1" })
+                            @Html.ValidationMessageFor(x => x.CommunicationTime, "Please Enter Communication Time", new { @id = "CommunicationTime1Msg" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Description</label></div>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(m => m.Description, new { @required = "", @class = "form-control", @placeholder = "Enter description", id = "Description1" })
+                            @Html.ValidationMessageFor(x => x.Description, "Please Enter description")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd1">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-toggle="modal" data-target="#ReAssignPopup" id="ReAssignPopupID"></a>
+<div class="modal fade" id="ReAssignPopup" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" id="DivUpdationForm">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Re Assign</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            @using (Html.BeginForm("TicketMasterReAssign", "Common", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.TicketId, new { @id = "ReAssignTicketId" })
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2"><label for="text-input" class="form-control-label">Team</label></div>
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(x => x.AssignId, new SelectList(string.Empty), "--Select One--", new { @required = "", @class = "form-control", id = "ReAssignId" })
+                            @Html.ValidationMessageFor(x => x.AssignId, "Please select team member")
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="btnModuleAdd">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<a data-target="#AttachmentListShow" data-toggle="modal" id="AttachmentListShowId"></a>
+<div class="modal fade" id="AttachmentListShow" tabindex="-1" role="dialog" aria-labelledby="largeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="largeModalLabel">Attachment</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="AttachmentListDivId" style="text-align:center;">
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script src="~/Scripts/Inputmask.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#CommunicationTime").inputmask({ "mask": "99/99/9999 99:99" });
+            $("#CommunicationTime1").inputmask({ "mask": "99/99/9999 99:99" });
+        });
+        function ValidateExtension() {
+            var allowedFiles = ['.exe','.cshtml','.sql'];
+            var fileUpload = document.getElementById("ExcelToUpload");
+            var regex = new RegExp("([a-zA-Z0-9\s_\\.\-:])+(" + allowedFiles.join('|') + ")$");
+            if (regex.test(fileUpload.value.toLowerCase())) {
+                var msg = "Please check the file / document. It is invalid format.";
+                alert(msg)
+                $("#ExcelToUpload").val("");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <script>
+        function AddNew()
+        {
+            $(".loaderimgmain").show();
+            $.ajax({
+                type: "GET",
+                url: '/Common/GetCurrentCommunicationTime',
+                data: {  },
+                dataType: "json",
+                success: function (data) {
+                    $("#DivUpdationForm .field-validation-error").addClass("field-validation-valid");
+                    $("#DivUpdationForm .field-validation-valid").removeClass("field-validation-error");
+                    $("#DivUpdationForm .input-validation-error").addClass("valid");
+                    $("#DivUpdationForm .valid").removeClass("input-validation-error");
+                    $("#CommunicationModeId").val("");
+                    $("#ProjectId").val("");
+                    $("#UserName").val("");
+                    $("#EmailID").val("");
+                    $("#MobileNo").val("");
+                    $("#OfficeName").val("");
+                    $("#CommunicationTime").val(data.CommunicationTime);
+                    $("#ExcelToUpload").val("");
+                    $("#Subject").val("");
+                    $("#Description").val("");
+                    $("#AddNewTaskId")[0].click();
+                    $(".loaderimgmain").hide();
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgmain").hide();
+                    alert("Error occured.");
+                }
+            });
+        }
+    </script>
+    <script type="text/javascript">
+        function isNumber(evt) {
+            var e = event || evt; // for trans-browser compatibility
+            var charCode = e.which || e.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+
+                return false;
+            }
+            return true;
+        }
+
+        $('#btnModuleAdd').click(function (e) {
+            if ($("#UpdationForm1").valid()) {
+                var ValidationMsg = "";
+                $("#DivUpdationForm .field-validation-error").addClass("field-validation-valid");
+                $("#DivUpdationForm .field-validation-valid").removeClass("field-validation-error");
+                if ($('#MobileNo').val() != "") {
+                    if ($('#MobileNo').val().length != 10) {
+                        $("#MobileNoMsg").removeClass("field-validation-valid");
+                        $("#MobileNoMsg").addClass("field-validation-error");
+                        $("#MobileNoMsg").html("Mobile No should be in 10 digit.");
+                        ValidationMsg = "Yes";
+                        e.preventDefault();
+                    }
+                }
+                if ($('#EmailID').val() != "") {
+                    var regex = /^([a-zA-Z0-9_.+-])+\@@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+                    if (!regex.test($('#EmailID').val())) {
+                        $("#EmailIDMsg").removeClass("field-validation-valid");
+                        $("#EmailIDMsg").addClass("field-validation-error");
+                        $("#EmailIDMsg").html("Email Id not valid.");
+                        ValidationMsg = "Yes";
+                        e.preventDefault();
+                    }
+                }
+                if (ValidationMsg == "") {
+                    $(".loaderimgpopup").show();
+                    e.preventDefault();
+                    $.ajax({
+                        type: "GET",
+                        url: '/Common/CheckValidationTicketMaster',
+                        data: { MobileNo: $('#MobileNo').val(), CommunicationTime: $('#CommunicationTime').val() },
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.MsgType == "MobileNo") {
+                                $("#MobileNoMsg").removeClass("field-validation-valid");
+                                $("#MobileNoMsg").addClass("field-validation-error");
+                                $("#MobileNoMsg").html("Mobile No not valid");
+                                $(".loaderimgpopup").hide();
+                            }
+                            if (data.MsgType == "CommunicationTime") {
+                                $("#CommunicationTimeMsg").removeClass("field-validation-valid");
+                                $("#CommunicationTimeMsg").addClass("field-validation-error");
+                                $("#CommunicationTimeMsg").html("Communication Time not valid.");
+                                $(".loaderimgpopup").hide();
+                            }
+                            if (data.MsgType == "Success") {
+                                $(".loaderimgpopup").hide();
+                                $("#UpdationForm1").submit();
+                            }
+                        },
+                        error: function (jqXHR, exception) {
+                            $(".loaderimgpopup").hide();
+                            alert("Error occured.");
+                        }
+                    });
+                }
+            }
+        });
+        $('#btnModuleAdd1').click(function (e) {
+            if ($("#UpdationForm2").valid()) {
+                var ValidationMsg = "";
+                $("#DivUpdationForm1 .field-validation-error").addClass("field-validation-valid");
+                $("#DivUpdationForm1 .field-validation-valid").removeClass("field-validation-error");
+                if (ValidationMsg == "") {
+                    $(".loaderimgpopup").show();
+                    e.preventDefault();
+                    $.ajax({
+                        type: "GET",
+                        url: '/Common/CheckValidationTicketReopenMaster',
+                        data: { TicketId: $('#Reopen_TicketId').val(), CommunicationTime: $('#CommunicationTime1').val() },
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.MsgType == "CommunicationTime") {
+                                $("#CommunicationTime1Msg").removeClass("field-validation-valid");
+                                $("#CommunicationTime1Msg").addClass("field-validation-error");
+                                $("#CommunicationTime1Msg").html("Communication Time not valid.");
+                                $(".loaderimgpopup").hide();
+                            }
+                            if (data.MsgType == "Success") {
+                                $("#UpdationForm2").submit();
+                            }
+                        },
+                        error: function (jqXHR, exception) {
+                            $(".loaderimgpopup").hide();
+                            alert("Error occured.");
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+    <script>
+        function MoreReply(TicketId) {
+            $('.loaderimgmain').show();
+            $("#MoreReplyId").load('/Common/GetTicketReply?TicketId=' + TicketId, function (data) {
+                $('.loaderimgmain').hide();
+                $("#MoreReplyShowId")[0].click();
+            });
+        }
+        function TicketReOpen(TicketId) {
+            $(".loaderimgpopup").show();
+            $.ajax({
+                type: "GET",
+                url: '/Common/GetCurrentCommunicationTime',
+                data: {  },
+                dataType: "json",
+                success: function (data) {
+                    $("#DivUpdationForm1 .field-validation-error").addClass("field-validation-valid");
+                    $("#DivUpdationForm1 .field-validation-valid").removeClass("field-validation-error");
+                    $("#DivUpdationForm1 .input-validation-error").addClass("valid");
+                    $("#DivUpdationForm1 .valid").removeClass("input-validation-error");
+
+                    $("#CommunicationTime1").val(data.CommunicationTime);
+                    $("#Description1").val("");
+                    $("#Reopen_TicketId").val(TicketId);
+                    $("#ReOpenPopupId")[0].click();
+                    $(".loaderimgpopup").hide();
+                },
+                error: function (jqXHR, exception) {
+                    $(".loaderimgpopup").hide();
+                    alert("Error occured.");
+                }
+            });
+        }
+        function ReAssign(TicketId,AssignId)
+        {
+            $("#ReAssignTicketId").val(TicketId);
+            $('.loaderimgmain').show();
+            var options = {};
+            options.url = "/Common/GetTeamListForReAssign";
+            options.type = "Post";
+            options.data = JSON.stringify({ AssignId: AssignId });
+            options.dataType = "json";
+            options.contentType = "application/json";
+            options.success = function (data) {
+                var items = '<option value="">--Select One--</option>';
+                $.each(data.DataList, function (i, ofc) {
+                    items += "<option value='" + ofc.Value + "'>" + ofc.Text + "</option>";
+                })
+
+                $('#ReAssignId').html(items);
+                $('.loaderimgmain').hide();
+                $('#ReAssignPopupID')[0].click();
+            };
+            options.error = function () { alert("Error retrieving!"); };
+            $.ajax(options);
+        }
+    </script>
+    <script>
+        function ShowMultipleFile(TicketId)
+        {
+            $("#AttachmentListDivId").html($("#MultipleFileDivId_" + TicketId).html());
+            $("#AttachmentListShowId")[0].click();
+        }
+    </script>
+}

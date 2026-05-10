@@ -1,0 +1,249 @@
+﻿@model HRModel.Common.MonthEndAttendanceReportModel
+@{
+    ViewBag.Title = "SentAttendanceReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    int id = 0;
+    int sno = 0;
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Monthly Attendance Report</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        @if (Model.MonthEndAttendanceReportDataList.Count != 0)
+        {
+            using (Html.BeginForm("SentAttendanceReport", "Common", FormMethod.Post))
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="margin-bottom:0px!important">
+                                <tr class="bg-success">
+                                    <td style="color:white">
+                                        Total Day - @Model.TotalDay
+                                    </td>
+                                    <td style="color:white">
+                                        Full Day - @Model.FullDay
+                                    </td>
+                                    <td style="color:white">
+                                        Half Day - @Model.HalfDay
+                                    </td>
+                                    <td style="color:white">
+                                        Absent - @Model.Absent
+                                    </td>
+                                    <td style="color:white">
+                                        Holiday - @Model.Holiday
+                                    </td>
+                                    <td style="color:white">
+                                        Leave - @Model.Leave
+                                    </td>
+                                    <td style="color:white">
+                                        Sunday - @Model.Sunday
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" style="font-size:12px">
+
+                                <tr class="bg-warning">
+                                    <th style="width:3%">
+                                        S.No
+                                    </th>
+                                    <th>
+                                        Work Date
+                                    </th>
+                                    <th>
+                                        In Time
+                                    </th>
+                                    <th style="width:20%">
+                                        InTime Location /  GPS Location
+                                    </th>
+                                    <th>
+                                        Out Time
+                                    </th>
+                                    <th style="width:20%">
+                                        OutTime GPS Location
+                                    </th>
+                                    <th>
+                                        Time Spent
+                                    </th>
+                                    <th>
+                                        System Status
+                                    </th>
+                                    <th>
+                                        Status by RM
+                                    </th>
+                                    @if (@Model.MonthEndAttendanceReportDataList[1].StatusByAdmin != null)
+                                    {
+                                        <th>
+                                            Status by Admin
+                                        </th>
+                                    }
+                                    @if (@Model.MonthEndAttendanceReportDataList[1].StatusByAdmin == null)
+                                    {
+                                        <th>
+                                            Status By Employee
+                                        </th>
+                                    }
+
+
+                                </tr>
+                                @for (int i = 0; i < Model.MonthEndAttendanceReportDataList.Count; i++)
+                                {
+
+                                    <tr>
+                                        <td class="text-center" style="vertical-align:middle">
+                                            @{id = id + 1; }
+                                            @id
+                                            @Html.HiddenFor(m => Model.MonthEndAttendanceReportDataList[i].ReportId)
+                                        </td>
+                                        <td class="Center" style="vertical-align:middle">
+                                            @if (Model.MonthEndAttendanceReportDataList[i].IsMultipleInTime > 1)
+                                            {
+                                                <a class="Pointer" style="text-decoration:none" onclick="OpenDetail('@Model.MonthEndAttendanceReportDataList[i].WorkDate',@Model.MonthEndAttendanceReportDataList[i].EmpId)">@Model.MonthEndAttendanceReportDataList[i].WorkDate</a>
+                                            }
+                                            else
+                                            {
+                                                @Model.MonthEndAttendanceReportDataList[i].WorkDate
+                                            }
+
+
+                                        </td>
+                                        @if (Model.MonthEndAttendanceReportDataList[i].StatusByRM == "Sunday" && string.IsNullOrEmpty(Model.MonthEndAttendanceReportDataList[i].FirstInTime))
+                                        {
+                                            <td colspan="8" class="bg-success text-center Bold text-danger">
+                                                Sunday
+                                                @Html.HiddenFor(m => Model.MonthEndAttendanceReportDataList[i].StatusByEmp)
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="Center" style="vertical-align:middle">
+                                                @Model.MonthEndAttendanceReportDataList[i].FirstInTime
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(Model.MonthEndAttendanceReportDataList[i].Location))
+                                                {
+                                                    <span><b>@Model.MonthEndAttendanceReportDataList[i].Location</b> / @Model.MonthEndAttendanceReportDataList[i].InTimeGPSLocation</span>
+                                                }
+
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle">
+                                                @Model.MonthEndAttendanceReportDataList[i].LastOutTime
+                                            </td>
+                                            <td>
+                                                @Model.MonthEndAttendanceReportDataList[i].OutTimeGPSLocation
+                                            </td>
+                                            <td class="Center" style="vertical-align:middle">
+                                                @Model.MonthEndAttendanceReportDataList[i].TimeSpent
+                                            </td>
+                                            <td style="vertical-align:middle">
+                                                @Model.MonthEndAttendanceReportDataList[i].SystemStatus
+                                            </td>
+                                            <td style="vertical-align:middle">
+                                                @Model.MonthEndAttendanceReportDataList[i].StatusByRM
+                                            </td>
+                                            if (@Model.MonthEndAttendanceReportDataList[1].StatusByAdmin != null)
+                                            {
+                                                <td style="vertical-align:middle">
+                                                    @Model.MonthEndAttendanceReportDataList[i].StatusByAdmin
+                                                </td>
+                                            }
+                                            else
+                                            {
+
+
+                                                <td style="vertical-align:middle">
+
+
+                                                    @Html.DropDownListFor(m => Model.MonthEndAttendanceReportDataList[i].StatusByEmp, new SelectList(ViewBag.StatusByEmp, "Value", "Text", Model.MonthEndAttendanceReportDataList[i].StatusByEmp)
+, "--Select--", new
+{
+    @Class = "form-control"
+})
+                                                </td>
+                                            }
+                                        }
+
+                                    </tr>
+                                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                                                if (Model.CommentDataList.Any())
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-bordered table-hover">
+                                                                    <tr class="bg-warning">
+                                                                        <th>
+                                                                            S.No.
+                                                                        </th>
+                                                                        <th>
+                                                                            Comment
+                                                                        </th>
+                                                                        <th>
+                                                                            Comment By
+                                                                        </th>
+                                                                    </tr>
+                                                                    @foreach (var item in Model.CommentDataList)
+                                                                    {
+                                                                        <tr>
+                                                                            <td class="Center">
+                                                                                @{sno = sno + 1;}
+                                                                                @sno
+                                                                            </td>
+                                                                            <td style="width:50%">
+                                                                                @item.Comment
+                                                                            </td>
+                                                                            <td>
+                                                                                @item.CommnetBy<span>(@item.CommnetByPerson)</span> <span>on</span> @item.CommentDate
+                                                                            </td>
+                                                                        </tr>
+                                                                                    }
+                                                                </table>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                                                    }
+                                                                                    if (Model.IsSentToRM != 1)
+                                                                                    {
+                                                    <div class="row">
+                                                        <div class="col-md-12">
+                                                            <div class="col-md-1">
+                                                                Comment
+                                                            </div>
+                                                            <div class="col-md-11">
+                                                                @Html.TextAreaFor(m => m.Comment, new { @required = "", @placeholder = "Enter Comment", @class = "form-control" })
+                                                                @Html.ValidationMessageFor(x => x.Comment, "Please Enter Comment")
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                                                    
+                                                                                    <div class="row">
+                                                                                        <div class="col-md-12 Center">
+                                                                                            <input type="submit" class="btn btn-success" value="Sent To Reporting Manager" />
+                                                                                        </div>
+                                                                                    </div>
+                                                                                   
+                                                        }
+                                                    }
+                                                }
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

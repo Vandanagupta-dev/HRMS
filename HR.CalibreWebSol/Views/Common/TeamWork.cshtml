@@ -1,0 +1,366 @@
+﻿@model HRModel.Common.TeamWorkModel
+
+@{
+    ViewBag.Title = "TeamWork";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@{ int i = 0;}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard Team Work</h1>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header" id="Link_Pending_For_Action" style="cursor:pointer;display:none;" onclick="$('#Link_Pending_For_Action').hide(); $('#Link_Pending_For_Action1').show(); $('#Div_Pending_For_Action').show();">
+                <strong>Team Work</strong>
+                <img src="~/images/down_arrow.png" style="float:right;" />
+            </div>
+            <div class="card-header" id="Link_Pending_For_Action1" style="cursor:pointer;" onclick="$('#Link_Pending_For_Action').show(); $('#Link_Pending_For_Action1').hide(); $('#Div_Pending_For_Action').hide();">
+                <strong>Team Work</strong>
+                <img src="~/images/up_arrow.png" style="float:right;" />
+            </div>
+            @if (Model.TeamWorkCountList != null)
+            {
+            <div class="card-body card-block" id="Div_Pending_For_Action">
+                @if (ViewBag.UploadCount != 0)
+                {
+                    <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { StatusId = 1 })'" style="text-decoration:none;">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="p-0 clearfix">
+                                    <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                    <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                        @ViewBag.UploadCount
+                                        &nbsp;
+                                    </div>
+                                    <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Upload</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                }
+
+                @if (ViewBag.NotUploadCount != 0)
+                {
+                    <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { StatusId = 2 })'" style="text-decoration:none;">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="p-0 clearfix">
+                                    <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                    <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                        @ViewBag.NotUploadCount
+                                        &nbsp;
+                                    </div>
+                                    <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Not Upload</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                }
+                @if (ViewBag.PendingCount != 0)
+                {
+                    <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { StatusId = 3 })'" style="text-decoration:none;">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="p-0 clearfix">
+                                    <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                    <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                        @ViewBag.PendingCount
+                                        &nbsp;
+                                    </div>
+                                    <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending For Review</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                }
+                @if (ViewBag.RejectCount != 0)
+                {
+                    <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { StatusId = 4 })'" style="text-decoration:none;">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card">
+                                <div class="p-0 clearfix">
+                                    <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                    <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                        @ViewBag.RejectCount
+                                        &nbsp;
+                                    </div>
+                                    <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Rejected</div>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                }
+                </div>
+            }
+        </div>
+    </div>
+
+
+    @if (Model.Admin == 1)
+    {
+        
+
+        <div class="col-lg-12">
+            <div class="card">
+              
+                <div class="card-header" id="Link_For_You_Action" style="cursor: pointer; display: none;" onclick="$('#Link_For_You_Action').hide(); $('#Link_For_You_Action1').show(); $('#Div_Pending_For_Action1').show();">
+                    <strong>All Team Work</strong>
+                    <img src="~/images/down_arrow.png" style="float:right;" />
+                </div>
+
+                <!-- Up arrow header: By default hidden -->
+                <div class="card-header" id="Link_For_You_Action1" style="cursor:pointer;" onclick="$('#Link_For_You_Action').show(); $('#Link_For_You_Action1').hide(); $('#Div_Pending_For_Action1').hide();">
+                    <strong>All Team Work</strong>
+                    <img src="~/images/up_arrow.png" style="float:right;" />
+                </div>
+
+                <!-- Body: By default hidden -->
+                <div class="card-body card-block" id="Div_Pending_For_Action1" @*style="display:none;"*@>
+                    <!-- Your content here -->
+                    @if (ViewBag.UploadCountt != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { Adminstatus = 1 })'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @ViewBag.UploadCountt
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Upload</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.NotUploadCountt != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { Adminstatus = 2 })'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @ViewBag.NotUploadCountt
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Not Upload</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.PendingCountt != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { Adminstatus = 3 })'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @ViewBag.PendingCountt
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Pending For Review</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (ViewBag.RejectCountt != 0)
+                    {
+                        <a href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("TeamWork", "Common", new { Adminstatus = 4 })'" style="text-decoration:none;">
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card">
+                                    <div class="p-0 clearfix">
+                                        <i class="fa fa-bell bg-danger p-4 font-2xl mr-3 float-left text-light"></i>
+                                        <div class="h5 text-danger mb-0 pt-3" style="font-size:14px;">
+                                            @ViewBag.RejectCountt
+                                            &nbsp;
+                                        </div>
+                                        <div class="text-muted text-uppercase font-weight-bold" style="font-size:11px;">Rejected</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    </div>
+            </div>
+        </div>
+
+
+
+    }
+
+</div>
+        <div id="bodySection">
+            @using (Html.BeginForm("TeamWork", "Common", FormMethod.Get))
+            {
+                if ((Model.TeamWorkList != null && Model.TeamWorkList.Count != 0))
+                {
+
+                    if (Model.TeamWorkList != null && Model.TeamWorkList.Count != 0)
+                    {
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="card-body" style="margin-top: -50px;">
+                                    <div>
+                                        <h5>
+                                            Details
+                                        </h5>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped">
+                                            <thead>
+                                                <tr class="bg-warning" style="font-size:13px;">
+                                                    <th style="width:5%">S. No.</th>
+                                                    <th width="8%">Project Date</th>
+                                                    <th width="13%"> Submitter </th>
+                                                    <th width="13%"> Assigned To </th>
+                                                    <th width="28%"> Description </th>
+                                                    <th width="10%"> Document </th>
+                                                    <th width="10%"> Status </th>
+                                                    <th width="14%"> Reply </th>
+                                                    <th width="10%"> Last Updated On </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    var distinctList = Model.TeamWorkList.Select(x => new
+                                                    {
+                                                        x.TeamWorkId_Pk,
+                                                        x.ProjectId_fk,
+                                                        x.ProjectName,
+                                                        x.AssignName,
+                                                        x.TaskId,
+                                                        x.LinkURL,
+                                                        x.WorkDesc,
+                                                        x.WorkStatus,
+                                                        x.Reply,
+                                                        x.CreateBy_Fk,
+                                                        x.Submitter,
+                                                        x.CreateDate,
+                                                        x.UpdateDate,
+
+                                                    })
+                                                        .Distinct()
+                                                        .OrderByDescending(c => c.TeamWorkId_Pk)
+                                                        .ToList();
+                                                }
+
+                                                @{int Sno1 = 0; }
+                                                @{int WkId = 0; }
+                                                @for (int index = 0; index < distinctList.Count; index++)
+                                                {
+                                                    var item = distinctList[index];
+
+                                                    { WkId = distinctList[index].TeamWorkId_Pk; }
+                                                    {
+                                                        <tr class="details-row" data-index="@index" font-size:12px;">
+                                                            <td class="text-center">@((index + 1))</td>
+                                                            <td class="text-center">
+                                                                @(distinctList[index].CreateDate)
+                                                            </td>
+                                                            <td>
+                                                                @distinctList[index].Submitter
+                                                            </td>
+                                                            <td>
+                                                                @distinctList[index].AssignName
+                                                            </td>
+                                                            <td style="width:25%; word-break: break-all;">
+                                                                @distinctList[index].WorkDesc
+                                                            </td>
+                                                            <td>
+                                                                @foreach (var s in Model.TeamWorkList.Where(z => z.TeamWorkId_Pk == WkId).Select(x => new { x.TeamWorkId_Pk, x.Document }).Distinct().OrderBy(d => d.Document))
+                                                                {
+
+                                                                    { Sno1 = Sno1 + 1; }
+                                                                    if (!string.IsNullOrEmpty(s.Document))
+                                                                    {
+
+                                                                        <a href="@Url.Action("DownloadFile", "Common", new { fileName = s.Document })" target="_blank" style="color: blue; text-align:center">
+                                                                            @*Document + @Sno1*@
+                                                                            @Html.Raw(s.Document)
+                                                                        </a>
+                                                                        <br />
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span>No File</span>
+                                                                    }
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @Model.TeamWorkList[index].WorkStatusss
+
+                                                            </td>
+                                                            <td style="width:14%; word-break: break-all;">
+                                                                @distinctList[index].Reply
+                                                            </td>
+                                                            <td class="text-center">
+                                                                @(Model.TeamWorkList[index].UpdateDate)
+
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+
+                    else
+                    {
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                No record found
+                            </div>
+                        </div>
+                    }
+
+                }
+            }
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        @*<script>
+            $(function () {
+                $('.btn-details').on('click', function (e) {
+                    e.preventDefault();
+
+                    var index = $(this).data('index');
+
+                    $('#table2Container').show();        // Show the container
+                    $('.details-row').hide();            // Hide all rows
+                    $('.details-row[data-index="' + index + '"]').show();  // Show clicked row only
+                });
+            });
+        </script>
+        <script>
+            $(function () {
+                // Shared click event for all detail links
+                $('.view-details-trigger').on('click', function (e) {
+                    e.preventDefault();
+
+                    var index = $(this).data('index');
+
+                    $('#table2Container').show(); // Show the details section
+                    $('.details-row').hide(); // Hide all rows
+                    $('.details-row[data-index="' + index + '"]').show(); // Show only the selected row
+                });
+            });
+        </script>*@
+

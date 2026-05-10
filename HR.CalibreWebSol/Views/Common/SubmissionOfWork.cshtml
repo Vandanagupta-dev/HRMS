@@ -1,0 +1,96 @@
+﻿@model HRModel.Common.SubmissionOfWorkModel
+@{
+    ViewBag.Title = "SubmissionOfWork";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Submission Of Work</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("SubmissionOfWork", "Common", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="row mb-3">
+                    <div class="col-md-1">
+                        <label class="form-control-label">Project</label>
+                    </div>
+                    <div class="col-12 col-md-3 mb-md-0">
+                        @Html.DropDownListFor(model => model.ProjectId_fk, ViewBag.ProjectId as SelectList, "--Select One--",
+                            new { @class = "form-control" })
+                        @Html.ValidationMessage("ProjectId_fk", "Please select Project", new { @id = "ProjectId_fk", @class = "text-danger" })
+                    </div>
+
+                    <div class="col-12 col-md-1">
+                        <label class="form-control-label">Assign To</label>
+                    </div>
+                    <div class="col-12 col-md-2  mb-md-0">
+                        @Html.DropDownListFor(model => model.AssignUserId_fk, ViewBag.UserId as SelectList, "--Select One--",
+                            new { @class = "form-control" })
+                        @Html.ValidationMessage("AssignUserId_fk", "Please select User", new { @id = "AssignUserId_fk", @class = "text-danger" })
+                    </div>
+
+                    <div class="col-12 col-md-1">
+                        <label class="form-control-label">Task ID</label>
+                    </div>
+                    <div class="col-12 col-md-1">
+                        @Html.TextBoxFor(x => x.TaskId, new { @class = "form-control", @placeholder = "Enter task Id", autocomplete = "off", @maxlength = "10", onkeypress = "javascript:return isNumber(event)" })
+                    </div>
+                </div>
+                    
+                <div class="row mb-3">
+                    <div class="col-12 col-md-1">
+                        <label class="form-control-label">URL</label>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        @Html.TextBoxFor(x => x.LinkURL, new { @class = "form-control", @placeholder = "Enter URL", autocomplete = "off", @maxlength = "250" })
+                    </div>
+                    <div class="col-12 col-md-1">
+                        <label class="form-control-label">Description</label>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        @Html.TextBoxFor(x => x.WorkDesc, new { @class = "form-control", @placeholder = "Enter description", autocomplete = "off", @maxlength = "250" })
+                        @Html.ValidationMessageFor(x => x.WorkDesc, "Please write Description", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-12 col-md-1">
+                        <label class="form-control-label">Upload File</label>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <input type="file" class="form-control" id="WorkFile" name="WorkFiles" multiple/>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+<script src="~/Scripts/jquery-ui-1.8.24.js"></script>
+
+<script>
+     function isNumber(evt) {
+         var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+         if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57))
+             return false;
+
+         return true;
+     }
+</script>
+

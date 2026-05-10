@@ -1,0 +1,625 @@
+﻿@model HRModel.Common.SalesBookModel
+@using System.Globalization;
+@{CultureInfo cultureInfo = new CultureInfo("hi-IN");}
+<div class="table-responsive">
+    @if (Model.SearchReportType == 0)
+    {
+        <table id="bootstrap-data-table" class="table table-striped table-bordered" style="background-color:white">
+            <thead>
+                <tr class="bg-warning">
+                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                    <th style="text-align:center;width:10%;">Date</th>
+                    <th style="text-align:center;width:5%;">Bill&nbsp;No.</th>
+                    <th style="text-align:center;width:25%;">Client</th>
+                    <th style="text-align:center;width:5%;">Base&nbsp;Amount</th>
+                    <th style="text-align:center;width:5%;">% Tax IGST</th>
+                    <th style="text-align:center;width:5%;">% Tax CGST</th>
+                    <th style="text-align:center;width:5%;">% Tax SGST</th>
+                    <th style="text-align:center;width:5%;">IGST Amount</th>
+                    <th style="text-align:center;width:5%;">CGST Amount</th>
+                    <th style="text-align:center;width:5%;">SGST Amount</th>
+                    <th style="text-align:center;width:5%;">Total</th>
+                    <th style="text-align:center;width:5%;">GST Total</th>
+                    <th style="text-align:center;width:5%;">HSN Code</th>
+                    <th style="text-align:center;width:5%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.SalesBookDetailsList.OrderBy(x => x.ReportingBillNo).Select((x, j) => new { Data = x, Index = j + 1 }))
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @item.Index
+                        </td>
+                        <td style="text-align:center;">
+                            @item.Data.SalesDate_Txt
+                        </td>
+                        <td style="text-align:center;">
+                            @item.Data.ReportingBillNo
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.ClientDetail
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.BaseAmount) != 0)
+                            {
+                                @(item.Data.BaseAmount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.IGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.CGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.SGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.IGST_Amount) != 0)
+                            {
+                                @(item.Data.IGST_Amount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.CGST_Amount) != 0)
+                            {
+                                @(item.Data.CGST_Amount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.SGST_Amount) != 0)
+                            {
+                                @(item.Data.SGST_Amount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.TotalAmount) != 0)
+                            {
+                                @(item.Data.TotalAmount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.IGST_Amount) + Convert.ToDecimal(item.Data.CGST_Amount) + Convert.ToDecimal(item.Data.SGST_Amount) != 0)
+                            {
+                                @((Convert.ToDecimal(item.Data.IGST_Amount) + Convert.ToDecimal(item.Data.CGST_Amount) + Convert.ToDecimal(item.Data.SGST_Amount)).ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.HSN_Code
+                        </td>
+                        <td style="text-align:center;">
+                            <a style="cursor:pointer;color:blue;" onclick="OpenPopupForUpdate(@item.Data.SaleBookId)">
+                                @Html.Raw("Update")
+                            </a>
+                        </td>
+                    </tr>
+                }
+                @if (Model.SalesBookDetailsList.Count() > 1)
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("<b>TOTAL</b>")
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.BaseAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.BaseAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.IGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.IGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.CGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.CGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.SGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.IGST_Amount)) + Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.CGST_Amount)) + Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @((Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.IGST_Amount)) + Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.CGST_Amount)) + Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.SGST_Amount))).ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:left;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (Model.SearchReportType == 1)
+    {
+        <table id="bootstrap-data-table" class="table table-striped table-bordered" style="background-color:white">
+            <thead>
+                <tr class="bg-warning">
+                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                    <th style="text-align:center;width:15%;">HSN Code</th>
+                    <th style="text-align:center;width:10%;">Base&nbsp;Amount</th>
+                    <th style="text-align:center;width:10%;">% Tax IGST</th>
+                    <th style="text-align:center;width:10%;">% Tax CGST</th>
+                    <th style="text-align:center;width:10%;">% Tax SGST</th>
+                    <th style="text-align:center;width:10%;">IGST Amount</th>
+                    <th style="text-align:center;width:10%;">CGST Amount</th>
+                    <th style="text-align:center;width:10%;">SGST Amount</th>
+                    <th style="text-align:center;width:10%;">Quantity</th>
+                    <th style="text-align:center;width:10%;">Total</th>
+                    <th style="text-align:center;width:10%;">GST Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ var HSN_Code_SalesBookDetailsList = Model.SalesBookDetailsList.Select(x =>
+     new { x.HSN_Code, x.TotalPer }).Distinct().ToList(); }
+                @foreach (var item in HSN_Code_SalesBookDetailsList.Select((x, j) => new { Data = x, Index = j + 1 }))
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @item.Index
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.HSN_Code
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.BaseAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.BaseAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code && x.IGST_Tax != null).Select(x => x.IGST_Tax).FirstOrDefault()
+                        </td>
+                        <td style="text-align:right;">
+                            @Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code && x.CGST_Tax != null).Select(x => x.CGST_Tax).FirstOrDefault()
+                        </td>
+                        <td style="text-align:right;">
+                            @Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code && x.SGST_Tax != null).Select(x => x.SGST_Tax).FirstOrDefault()
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.IGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.IGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.CGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.CGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.SGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.Quantity)) != 0)
+                            {
+                                @Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code && x.QuantityType != null).Select(x => x.QuantityType).FirstOrDefault()@Html.Raw("&nbsp;-&nbsp;")
+
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.Quantity).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.HSN_Code == item.Data.HSN_Code).Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.SalesBookDetailsList.Count() > 1)
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("<b>TOTAL</b>")<b></b>
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.BaseAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.BaseAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.IGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.IGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.CGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.CGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.SGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.Quantity)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.Quantity).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+                    }
+    @if (Model.SearchReportType == 2)
+    {
+        <table id="bootstrap-data-table" class="table table-striped table-bordered" style="background-color:white">
+            <thead>
+                <tr class="bg-warning">
+                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                    <th style="text-align:center;width:5%;">Date</th>
+                    <th style="text-align:center;width:5%;">HSN Code</th>
+                    <th style="text-align:center;width:10%;">GST No.</th>
+                    <th style="text-align:center;width:5%;">Bill&nbsp;No.</th>
+                    <th style="text-align:center;width:30%;">Client</th>
+                    <th style="text-align:center;width:5%;">Base&nbsp;Amount</th>
+                    <th style="text-align:center;width:5%;">% Tax IGST</th>
+                    <th style="text-align:center;width:5%;">% Tax CGST</th>
+                    <th style="text-align:center;width:5%;">% Tax SGST</th>
+                    <th style="text-align:center;width:5%;">IGST Amount</th>
+                    <th style="text-align:center;width:5%;">CGST Amount</th>
+                    <th style="text-align:center;width:5%;">SGST Amount</th>
+                    <th style="text-align:center;width:5%;">Total</th>
+                    <th style="text-align:center;width:5%;">GST Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.SalesBookDetailsList.Where(x => x.GSTNo != "").OrderBy(x => x.ReportingBillNo).Select((x, j) => new { Data = x, Index = j + 1 }))
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @item.Index
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.SalesDate_Txt
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.HSN_Code
+                        </td>
+                        <td style="text-align:center;">
+                            @item.Data.GSTNo
+                        </td>
+                        <td style="text-align:center;">
+                            @item.Data.ReportingBillNo
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.ClientDetail
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.BaseAmount) != 0)
+                            {
+                                @(item.Data.BaseAmount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.IGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.CGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.SGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.IGST_Amount) != 0)
+                            {
+                                @(item.Data.IGST_Amount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.CGST_Amount) != 0)
+                            {
+                                @(item.Data.CGST_Amount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.SGST_Amount) != 0)
+                            {
+                                @(item.Data.SGST_Amount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(item.Data.TotalAmount) != 0)
+                            {
+                                @(item.Data.TotalAmount.Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal((item.Data.IGST_Amount == null ? 0 : item.Data.IGST_Amount) + (item.Data.CGST_Amount == null ? 0 : item.Data.CGST_Amount) + (item.Data.SGST_Amount == null ? 0 : item.Data.SGST_Amount)) != 0)
+                            {
+                                @(((item.Data.IGST_Amount == null ? 0 : item.Data.IGST_Amount) + (item.Data.CGST_Amount == null ? 0 : item.Data.CGST_Amount) + (item.Data.SGST_Amount == null ? 0 : item.Data.SGST_Amount)).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Count() > 1)
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:left;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:left;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("<b>TOTAL</b>")<b></b>
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.BaseAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.BaseAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.IGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.IGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.CGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.CGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.SGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo != "").Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (Model.SearchReportType == 3)
+    {
+        <table id="bootstrap-data-table" class="table table-striped table-bordered" style="background-color:white">
+            <thead>
+                <tr class="bg-warning">
+                    <th style="text-align:center;width:5%;">S.&nbsp;No.</th>
+                    <th style="text-align:center;width:15%;">State of Supply</th>
+                    <th style="text-align:center;width:10%;">Base&nbsp;Amount</th>
+                    <th style="text-align:center;width:10%;">% Tax IGST</th>
+                    <th style="text-align:center;width:10%;">% Tax CGST</th>
+                    <th style="text-align:center;width:10%;">% Tax SGST</th>
+                    <th style="text-align:center;width:10%;">% Tax Total</th>
+                    <th style="text-align:center;width:10%;">IGST Amount</th>
+                    <th style="text-align:center;width:10%;">CGST Amount</th>
+                    <th style="text-align:center;width:10%;">SGST Amount</th>
+                    <th style="text-align:center;width:10%;">Total</th>
+                    <th style="text-align:center;width:10%;">GST Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ var SalesBookDetails_List = Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Select(x => new { x.SateOfSupply, x.IGST_Tax, x.CGST_Tax, x.SGST_Tax, x.TotalPer }).Distinct().ToList(); }
+                @foreach (var item in SalesBookDetails_List.Select((x, j) => new { Data = x, Index = j + 1 }))
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @item.Index
+                        </td>
+                        <td style="text-align:left;">
+                            @item.Data.SateOfSupply
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.BaseAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.BaseAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.IGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.CGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.SGST_Tax
+                        </td>
+                        <td style="text-align:right;">
+                            @item.Data.TotalPer
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.IGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.IGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.CGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.CGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.SGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "" && x.SateOfSupply == item.Data.SateOfSupply && x.TotalPer == item.Data.TotalPer).Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Count() > 1)
+                {
+                    <tr>
+                        <td style="text-align:center;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("<b>TOTAL</b>")<b></b>
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.BaseAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.BaseAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @Html.Raw("&nbsp;")
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.IGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.IGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.CGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.CGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.SGST_Amount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.SGST_Amount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            @if (Convert.ToDecimal(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount)) != 0)
+                            {
+                                @(Model.SalesBookDetailsList.Where(x => x.GSTNo == "").Select(x => new { TotalAmount = (x.IGST_Amount == null ? 0 : x.IGST_Amount) + (x.CGST_Amount == null ? 0 : x.CGST_Amount) + (x.SGST_Amount == null ? 0 : x.SGST_Amount) }).Sum(x => x.TotalAmount).Value.ToString("C", cultureInfo).Replace("₹", "").Trim())
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+                    }
+</div>

@@ -1,0 +1,311 @@
+﻿@model HRModel.Common.WorkRewportModel
+@{
+    ViewBag.Title = "WorkReport";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";   
+}
+@{ int i = 0;}
+<style>
+    .hr3{
+        height: -5px;
+    width: -12%;
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+    }
+</style>
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Work Report</h1>                
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("WorkReport", "Common", FormMethod.Get))
+            {
+                <div class="row">
+                    <div class="col-md-1"><label for="text-input" class="form-control-label" >Module</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(m => m.ModuleId, null, "--All--", new { @class = "form-control", @id = "ModuleId_U_S", @data_val = false, })                     
+                    </div>
+                    <div class="col-md-1"><label for="text-input" class="form-control-label" style="width: 87px;margin-left: -14px;">Sub Module</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(m => m.SubModuleId, null, "--All--", new { @class = "form-control", @id = "SubModuleId_U_S", @data_val = "false", })
+                    </div>
+                    <div class="col-md-1"><label for="text-input" class="form-control-label" style="width: 87px;margin-left: -22px;">Page Name</label></div>
+                    <div class="col-md-3">
+                        @Html.DropDownListFor(m => m.PageNameId, null, "--All--", new {@class = "form-control", @id = "PageNameId_U_S", @data_val = "false", })
+                    </div>                                      
+                </div>
+                <div class="row">
+                    <div class="col-md-1">
+                        <label for="text-input" class="form-control-label" style="width: 87px;">Date From</label>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(m => m.SearchDataFrom, new { @class = "form-control" })
+                        @Html.ValidationMessage("SearchDataFrom", "Please enter Date", new { @id = "DateFromMsg" })
+                    </div>
+                    <div class="col-md-1">
+                        <label for="text-input" class="form-control-label">To</label>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(m => m.SearchDateTo, new { @class = "form-control" })
+                        @Html.ValidationMessage("SearchDateTo", "Please enter Date", new { @id = "TomMsg" })
+                    </div>
+                    <div class="col col-md-1"><label class="form-control-label" style="width:  110px;margin-left: -22px;">Team&nbsp;Member</label></div>
+                    <div class="col-12 col-md-3">
+                        @if (ViewBag.isAdmin == 1)
+                        {
+                            @Html.DropDownList("EmpId", null, "--All--", new { @class = "form-control", @id = "EmpId_I_D", @data_val = false, })
+                        }
+                        else
+                        {
+                            @Html.HiddenFor(x => x.EmpId,new { @Value= ViewBag.EmpId1 })
+                            @Html.DropDownList("EmpId", null, "--All--", new { @class = "form-control", @id = "EmpId_I_D1", @data_val = false, @disabled = "disabled" })                           
+                        }                      
+                    </div>                   
+                </div>
+                <div class="row">
+                    <div class="col-md-12 centerdiv_500 Center">
+                        <button type="submit" class="btn btn-primary " name="BtnSearch" value="Search" id="searchIDBtn">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.WorkReportOfUserLIst != null && Model.WorkReportOfUserLIst.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning">
+                                        <th class="Center">S.&nbsp;No.</th>
+                                        <th class="Center">Module Name</th>
+                                        <th class="Center">Sub Module Name</th>
+                                        <th class="Center">Page Name</th>
+                                        <th class="Center">Number of Task Id</th>
+                                        <th class="Center">
+                                            Expected Time <hr class="hr3"/>Actual Time
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.WorkReportOfUserLIst)
+                                    {
+                                        <tr>
+                                            <td class="Center">
+                                                @{ i = 1 + i;}
+                                                @i
+                                            </td>
+                                            <td class="Center">
+                                                @item.ModuleName
+                                            </td>
+                                            <td class="Center">
+                                                @item.SubModuleName
+                                            </td>
+                                            <td class="Center">
+                                                @item.PageName
+                                            </td>
+                                            <td class="Center">
+                                                <a style="cursor:pointer;color:blue" onclick="ShowWorkReportEmp(@item.ModuleId,'@item.SubModuleId','@item.PageNameId')">@item.TaskCount</a>
+                                            </td>
+                                            <td class="Center">
+                                                @item.ExpectedTimeInMinute<hr class="hr3" />@item.ActulaTime                                           
+                                            </td>
+                                        </tr>
+                                       }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        if(Model.BtnSearch == "Search")
+                                                        {
+                                                            <div class="row">
+                                                                <div class="col-md-12 text-center">
+                                                                    No record found
+                                                                </div>
+                                                            </div>
+                                                        }
+
+                                                    }
+    </div>
+</div>
+<a data-toggle="modal" data-target="#WorkPopupNew" id="WorkPopupNewID" data-backdrop="static"></a>
+<div class="modal fade" id="WorkPopupNew" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mediumModalLabel">Work Report</h5>
+                <button type="button" class="close" onclick="fnCloseModel1()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="bodySection">
+                    <div class="content mt-3" id="DivReportWorkListEmp">
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="fnCloseModel1()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+<script type="text/javascript">
+    $("#SearchDataFrom").inputmask("dd/mm/yyyy");
+    $("#SearchDateTo").inputmask("dd/mm/yyyy");
+</script>
+
+
+<script>
+
+    function fnCloseModel1() {          
+        $("#WorkPopupNew").modal("hide");
+        window.location.reload();       
+    }
+
+        
+        $("#ModuleId_U_S").change(function () {
+            var ModuleId = $("#ModuleId_U_S").val()
+            $.getJSON('/Common/GetSubModule?ModuleId=' + ModuleId, function (data) {
+                var List = "<option value='0'>--All--</option>"
+                $.each(data, function (i, Value) {
+                    List += "<option value=" + Value.Value + ">" + Value.Text + "</option>"
+                })
+                $("#SubModuleId_U_S").html("");
+                $("#SubModuleId_U_S").html(List);
+            })
+        });
+</script>
+<script>
+    $("#SubModuleId_U_S").change(function () {
+        var SubModuleId = $("#SubModuleId_U_S").val()
+        $.getJSON('/Common/GetPageName?SubModuleId=' + SubModuleId, function (data) {
+            var List = "<option value='0'>--All--</option>"
+                $.each(data, function (i, Value) {
+                    List += "<option value=" + Value.Value + ">" + Value.Text + "</option>"
+                })
+                $("#PageNameId_U_S").html("");
+                $("#PageNameId_U_S").html(List);
+            })
+        });
+</script>
+<script>
+        function ShowWorkReportEmp(ModuleId, SubModuleId, PageNameId) {
+            $('.loaderimgmain').show();
+            $("#DivReportWorkListEmp").load('/Common/GetReportWorkListTeamMeber?MduleId=' + ModuleId + '&SubMduleId=' + SubModuleId + '&PaNameId=' + PageNameId + '&Datefrom=' + $("#SearchDataFrom").val() + '&Dateto=' + $("#SearchDateTo").val(), function (data) {
+                $('#WorkPopupNewID')[0].click();
+                $('.loaderimgmain').hide();
+            });
+        }
+</script>
+<script>
+$("#searchIDBtn").click(function (e) {  
+    $("#DateFromMsg").html("");
+    var validation = "No";
+    if ($('#SearchDataFrom').val() == "") {
+        $("#DateFromMsg").removeClass("field-validation-valid");
+        $("#DateFromMsg").addClass("field-validation-error");
+        $("#DateFromMsg").html("Please enter Date");
+        validation = "Yes";
+        e.preventDefault();
+    }
+    else {
+        var ObjVal1 = $('#SearchDataFrom').val();
+        var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+        var patternArray = ObjVal1.match(pancardPattern);
+        if (patternArray == null) {
+            $("#DateFromMsg").removeClass("field-validation-valid");
+            $("#DateFromMsg").addClass("field-validation-error");
+            $("#DateFromMsg").html("Date should be in dd/mm/yyyy format.");
+            validation = "Yes";
+            e.preventDefault();
+        }
+
+    }
+    $("#TomMsg").html("");
+    var validation = "No";
+    if ($('#SearchDateTo').val() == "") {
+        $("#TomMsg").removeClass("field-validation-valid");
+        $("#TomMsg").addClass("field-validation-error");
+        $("#TomMsg").html("Please enter Date");
+        validation = "Yes";
+        e.preventDefault();
+    }
+    else {
+        var ObjVal1 = $('#SearchDateTo').val();
+        var pancardPattern = /^(?:(?:31(\/|-|\.)(?:0?[13578]|1[02]))\1|(?:(?:29|30)(\/|-|\.)(?:0?[1,3-9]|1[0-2])\2))(?:(?:1[6-9]|[2-9]\d)?\d{2})$|^(?:29(\/|-|\.)0?2\3(?:(?:(?:1[6-9]|[2-9]\d)?(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))$|^(?:0?[1-9]|1\d|2[0-8])(\/|-|\.)(?:(?:0?[1-9])|(?:1[0-2]))\4(?:(?:1[6-9]|[2-9]\d)?\d{2})$/;
+        var patternArray = ObjVal1.match(pancardPattern);
+        if (patternArray == null) {
+            $("#TomMsg").removeClass("field-validation-valid");
+            $("#TomMsg").addClass("field-validation-error");
+            $("#TomMsg").html("Date should be in dd/mm/yyyy format.");
+            validation = "Yes";
+            e.preventDefault();
+        }
+        else {
+            var dfrom_1 = $('#SearchDataFrom').val();
+            var dfrom_2 = dfrom_1.split("/");
+            var dfrom = Date.parse(dfrom_2[2] + "-" + dfrom_2[1] + "-" + dfrom_2[0]);
+
+            var dto_1 = $('#SearchDateTo').val();
+            var dto_2 = dto_1.split("/");
+            var dto = Date.parse(dto_2[2] + "-" + dto_2[1] + "-" + dto_2[0]);
+
+            if (dto < dfrom) {
+                $("#TomMsg").removeClass("field-validation-valid");
+               $("#TomMsg").addClass("field-validation-error");             
+                $("#TomMsg").html("End date must be after start date.");
+                validation = "Yes";
+                e.preventDefault();
+            }
+        }
+    }
+
+});
+</script>
+<script>
+    $("#SearchDataFrom").change(function () {       
+        $.getJSON('/Common/GetWorkEmpBindDropdown?Dtefrom=' + $("#SearchDataFrom").val() + '&Dteto=' + $("#SearchDateTo").val(), function (data) {
+            var items = '<option value="0">--All--</option>';
+            $.each(data, function (i, result) {
+                items += "<option value='" + result.EmpId + "'>" + result.EmpName + "</option>";
+            });
+            $('#EmpId_I_D').html("");
+            $('#EmpId_I_D').html(items);
+        })
+    })
+    $("#SearchDateTo").change(function () {      
+        $.getJSON('/Common/GetWorkEmpBindDropdown?EmpID=' + $("#SearchDataFrom").val() + '&Dteto=' + $("#SearchDateTo").val(), function (data) {
+            var items = '<option value="0">--All--</option>';
+            $.each(data, function (i, result) {
+                items += "<option value='" + result.EmpId + "'>" + result.EmpName + "</option>";
+            });
+            $('#EmpId_I_D').html("");
+            $('#EmpId_I_D').html(items);
+        })
+    })
+</script>
+}

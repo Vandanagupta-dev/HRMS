@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="221f090040344d8da1da181e647a37d6" Name="Diagram1" ZoomLevel="36">
+        <EntityTypeShape EntityType="HRDataModel.OtherInfo_CategoryMaster" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfo_CategoryMasterHistory" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfo_SubTypeMaster" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfo_SubTypeMasterHistory" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfo_TypeMaster" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfo_TypeMasterHistory" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfoMaster" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.OtherInfoMasterHistory" Width="1.5" PointX="6.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_AccountHeadMaster" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_AccountHeadTypeMaster" Width="1.5" PointX="2.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_AppCrashReport" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_AppNameMaster" Width="1.5" PointX="4.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_AttendanceDetail" Width="1.5" PointX="8.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_AttendanceTimeSpentDetail" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_AutoTask" Width="1.5" PointX="10.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_BirthDay_Images" Width="1.5" PointX="10.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ClaimDetail" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CompanyAddressDetail" Width="1.5" PointX="2.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CompanyAddressHistory" Width="1.5" PointX="4.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CompanyBankDetail" Width="1.5" PointX="10.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CompanyBankDetailHistory" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CompanyDetail" Width="1.5" PointX="12.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CompanyDetailHistory" Width="1.5" PointX="12.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ContactUs" Width="1.5" PointX="6.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_CrashReportRemark" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DailyWorkCommentBox" Width="1.5" PointX="14.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DailyWorkDataHistory" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DailyWorkDataReject" Width="1.5" PointX="8.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DepartmentMaster" Width="1.5" PointX="16.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DepartmentMasterHistory" Width="1.5" PointX="16.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DesignationMaster" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DesignationMasterHistory" Width="1.5" PointX="2.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Detailsof_PaymentDetails" Width="1.5" PointX="4.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentCategory" Width="1.5" PointX="14.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentDetail" Width="1.5" PointX="16.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentDetailHistory" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentName" Width="1.5" PointX="18.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentName_Old" Width="1.5" PointX="18.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentNameCenter" Width="1.5" PointX="10.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentType" Width="1.5" PointX="18.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentTypeHistory" Width="1.5" PointX="18.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EducationDetail" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EducationDetailHistory" Width="1.5" PointX="20.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EducationTypeMaster" Width="1.5" PointX="20.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EducationTypeMasterHistory" Width="1.5" PointX="20.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmpId_CTC" Width="1.5" PointX="20.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmpId_CTC_History" Width="1.5" PointX="0.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeDocumentCenter" Width="1.5" PointX="12.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeDocumetCheck" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeEmploymentService" Width="1.5" PointX="2.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeEmploymentServiceHistory" Width="1.5" PointX="22.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeFamilyDetail" Width="1.5" PointX="4.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeFamilyDetailHistory" Width="1.5" PointX="22.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeHolidayMaster_D" Width="1.5" PointX="22.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeWorkExperience" Width="1.5" PointX="18.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmployeeWorkExperienceHistory" Width="1.5" PointX="22.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EmpResignationDetail" Width="1.5" PointX="14.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_EventMaster" Width="1.5" PointX="24.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ExpensePurchase" Width="1.5" PointX="24.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ExpensePurchaseDetail" Width="1.5" PointX="6.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ExtraPayment" Width="1.5" PointX="24.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_FailTask" Width="1.5" PointX="8.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTR2B2B" Width="1.5" PointX="24.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTR2B2BA" Width="1.5" PointX="24.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTR2CDNR" Width="1.5" PointX="26.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTR2CDNRA" Width="1.5" PointX="26.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTR2TDS" Width="1.5" PointX="10.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTR2TDSA" Width="1.5" PointX="26.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTRLINKDETAILS" Width="1.5" PointX="20.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_GSTRTypeMaster" Width="1.5" PointX="26.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_HolidayType" Width="1.5" PointX="28.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Hr_VersioningData" Width="1.5" PointX="28.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ImportantDoc" Width="1.5" PointX="28.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_InTimeOutTimeRules" Width="1.5" PointX="12.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_IntimeRestriction" Width="1.5" PointX="14.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_L1ReviewAccess" Width="1.5" PointX="28.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LeaveMaster" Width="1.5" PointX="28.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LeaveMasterHistory" Width="1.5" PointX="22.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LoginCount" Width="1.5" PointX="28.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LoginMaster" Width="1.5" PointX="0.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LoginMasterHistory" Width="1.5" PointX="2.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LoginUesrType" Width="1.5" PointX="16.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_LoginUesrTypeHistory" Width="1.5" PointX="24.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MaintainAPK" Width="1.5" PointX="26.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MaintainAPKMessage" Width="1.5" PointX="28.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MannulRestrictTimeDetail" Width="1.5" PointX="30.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MenuMaster" Width="1.5" PointX="30.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MenuMaster_Old" Width="1.5" PointX="4.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ModuleMaster" Width="1.5" PointX="6.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MonthEndAttendanceReport" Width="1.5" PointX="30.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MonthEndAttendanceReportComment" Width="1.5" PointX="30.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MonthEndAttendanceReportStaus" Width="1.5" PointX="30.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_MonthlyReportReview" Width="1.5" PointX="8.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MonthlyReportTask" Width="1.5" PointX="10.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_NotificationLog" Width="1.5" PointX="12.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Offset" Width="1.5" PointX="32.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_OpeningBalanceMaster" Width="1.5" PointX="32.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OPTDetail" Width="1.5" PointX="32.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OrderBook" Width="1.5" PointX="32.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Orderbook_Document" Width="1.5" PointX="14.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OtherDetailType" Width="1.5" PointX="16.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OtherDetailTypeHistory" Width="1.5" PointX="22.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OTP_CareerContact" Width="1.5" PointX="24.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PageErrorLog" Width="1.5" PointX="26.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_PageForUploading" Width="1.5" PointX="34.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_PageNameMaster" Width="1.5" PointX="34.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_PageNameMasterHistory" Width="1.5" PointX="34.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_PasswordChangedHistory" Width="1.5" PointX="34.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Payment" Width="1.5" PointX="18.75" PointY="34.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Payment_Outstanding" Width="1.5" PointX="34.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PendingLive" Width="1.5" PointX="34.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PendingRepository" Width="1.5" PointX="34.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PeriodMaster" Width="1.5" PointX="32.75" PointY="34.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PeriodMasterHistory" Width="1.5" PointX="34.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ProfileChangeHistory" Width="1.5" PointX="0.75" PointY="35.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_ProjectAssignMaster" Width="1.5" PointX="2.75" PointY="35.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_ProjectAssignMasterHistory" Width="1.5" PointX="4.75" PointY="35.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_ProjectCommentsMaster" Width="1.5" PointX="36.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_ProjectMaster" Width="1.5" PointX="36.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_ProjectMasterHistory" Width="1.5" PointX="6.75" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_QualificationMaster" Width="1.5" PointX="36.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_QualificationMasterHistory" Width="1.5" PointX="8.75" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_QuantityType" Width="1.5" PointX="10.75" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_Receipt_Outstanding" Width="1.5" PointX="36.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ReceiptMaster" Width="1.5" PointX="36.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_RestrictionRegion" Width="1.5" PointX="36.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_RoleMapping" Width="1.5" PointX="36.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_RoleMappingHistory" Width="1.5" PointX="28.75" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_RoleMaster" Width="1.5" PointX="36.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_RulesBreakByAdmin" Width="1.5" PointX="36.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SalaryDescription" Width="1.5" PointX="12.75" PointY="37.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SalaryMasterForWages" Width="1.5" PointX="14.75" PointY="37.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SalaryMasterForWages_History" Width="1.5" PointX="20.75" PointY="37.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SaleBook" Width="1.5" PointX="22.75" PointY="37.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SateOfSupply" Width="1.5" PointX="24.75" PointY="37.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Sendmail_For_WagesRegister" Width="1.5" PointX="38.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ShiftTiming" Width="1.5" PointX="38.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SmsDetails" Width="1.5" PointX="38.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SubDocumentType" Width="1.5" PointX="38.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SubDocumentTypeHistory" Width="1.5" PointX="38.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SubModuleMaster" Width="1.5" PointX="38.75" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_SubSubDocumentType" Width="1.5" PointX="30.75" PointY="38.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TaskDocument" Width="1.5" PointX="32.75" PointY="38.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TaskRepositoryDetail" Width="1.5" PointX="38.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TaskTypeMaster" Width="1.5" PointX="34.75" PointY="38.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TaskTypeMasterHistory" Width="1.5" PointX="36.75" PointY="38.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_tbl_Career" Width="1.5" PointX="38.75" PointY="38.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TempEmployeeLocation" Width="1.5" PointX="0.75" PointY="39.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketCommunicationMaintainEmail" Width="1.5" PointX="2.75" PointY="39.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketCommunicationModeMaster" Width="1.5" PointX="16.75" PointY="39.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketCommunicationModeMasterHistory" Width="1.5" PointX="40.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketDetail" Width="1.5" PointX="40.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketDetailHistory" Width="1.5" PointX="8.75" PointY="40.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketProjectMaster" Width="1.5" PointX="40.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketProjectMasterHistory" Width="1.5" PointX="10.75" PointY="40.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketReOpenHistory" Width="1.5" PointX="40.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketReply" Width="1.5" PointX="40.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_TicketReplyHistory" Width="1.5" PointX="40.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UnAssignTask" Width="1.5" PointX="26.75" PointY="40.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UnAssignTaskHistory" Width="1.5" PointX="40.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_EmailCredential" Width="1.5" PointX="40.75" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_EmailCredentialHistory" Width="1.5" PointX="40.75" PointY="37.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_PhysicalPath" Width="1.5" PointX="4.75" PointY="41.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_PhysicalPathHistory" Width="1.5" PointX="42.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_SMSCredential" Width="1.5" PointX="42.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_SMSCredentialHistory" Width="1.5" PointX="42.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_SMSTemplate" Width="1.5" PointX="42.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_User_SMSTemplateHistory" Width="1.5" PointX="42.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserAddressDetail" Width="1.5" PointX="42.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserAddressDetailHistory" Width="1.5" PointX="42.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserBankDetail" Width="1.5" PointX="28.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserBankDetailHistory" Width="1.5" PointX="30.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserDetail" Width="1.5" PointX="32.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserDetailMaster" Width="1.5" PointX="42.75" PointY="33.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserDocumetCheck" Width="1.5" PointX="34.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserFamilyDetail" Width="1.5" PointX="36.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserFamilyDetailHistory" Width="1.5" PointX="38.75" PointY="42.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserHolidayMaster" Width="1.5" PointX="0.75" PointY="43.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserHolidayMasterHistory" Width="1.5" PointX="12.75" PointY="43.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserMontAttendanceDeatil" Width="1.5" PointX="14.75" PointY="43.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserMontAttendanceDeatilHistory" Width="1.5" PointX="16.75" PointY="43.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserMonthAttendanceDeatil" Width="1.5" PointX="18.75" PointY="43.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserMonthAttendanceDeatilHistory" Width="1.5" PointX="44.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserOtherDetail" Width="1.5" PointX="2.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_UserOtherDetailHistory" Width="1.5" PointX="4.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_UserPIN" Width="1.5" PointX="44.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_UserPINHistory" Width="1.5" PointX="44.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_WagesRegister" Width="1.5" PointX="44.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_WorkLocationMaster" Width="1.5" PointX="20.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_WRPaymentDetail" Width="1.5" PointX="22.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_API_AuthenticationData" Width="1.5" PointX="44.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ChangeInTimeOuttime_History" Width="1.5" PointX="24.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DocumentType_OB" Width="1.5" PointX="44.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ExpensePurchareDetail" Width="1.5" PointX="44.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_HistoryProjectDocumentation" Width="1.5" PointX="44.75" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MenuAccessMaster" Width="1.5" PointX="44.75" PointY="40.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_MenuAccessMaster_Old" Width="1.5" PointX="40.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OtherWebsiteEmpId" Width="1.5" PointX="42.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ProjectDocumentation" Width="1.5" PointX="44.75" PointY="44.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_ProjectDocumentation_Document" Width="1.5" PointX="46.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_OrderBook_2" Width="1.5" PointX="47.375" PointY="3.75" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_HolidayMaster" Width="1.5" PointX="35.375" PointY="46.75" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_HolidayMasterHistory" Width="1.5" PointX="7.375" PointY="47.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_Account_ClientId" Width="1.5" PointX="47.375" PointY="8.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_AssetMgmtComp" Width="1.5" PointX="9.375" PointY="47.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_CompSecurityData" Width="1.5" PointX="47.375" PointY="12.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_CompSecurityData_History" Width="1.5" PointX="47.375" PointY="16.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_Transaction" Width="1.5" PointX="47.375" PointY="21.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Master_State" Width="1.5" PointX="47.375" PointY="28.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Master_TenderPortal" Width="1.5" PointX="47.375" PointY="32.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Master_TenderStatus" Width="1.5" PointX="47.375" PointY="36.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_TenderReview" Width="1.5" PointX="47.375" PointY="47.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_WorkStatus" Width="1.5" PointX="27.375" PointY="48.75" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_StateMasterHistory" Width="1.5" PointX="29.375" PointY="48.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_DailyReportCheckList" Width="1.5" PointX="39.375" PointY="48.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_JDTMMapping" Width="1.5" PointX="41.375" PointY="48.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_JobDescription" Width="1.5" PointX="43.375" PointY="48.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_TMDailyReport_History" Width="1.5" PointX="0.75" PointY="49.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PotentialTenderReview" Width="1.5" PointX="3.375" PointY="49.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_PotentialTenderReviewDocs" Width="1.5" PointX="47.375" PointY="39.75" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_WagesRegister_History" Width="1.5" PointX="49.375" PointY="8.75" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_DailyWorkData" Width="1.5" PointX="13.375" PointY="49.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_Account_ClientId_History" Width="1.5" PointX="49.375" PointY="17.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_AssetManagementCompany" Width="1.5" PointX="19.375" PointY="49.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_AssetManagementCompany_History" Width="1.5" PointX="21.375" PointY="49.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_AssetMgmtSubComp" Width="1.5" PointX="49.375" PointY="22.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_InvestType" Width="1.5" PointX="49.375" PointY="26.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_SecurityType" Width="1.5" PointX="49.375" PointY="29.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_AssetMgmtSubCompContact" Width="1.5" PointX="49.375" PointY="33.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Invest_AssetMgmtSubCompContact_History" Width="1.5" PointX="49.375" PointY="37.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Master_Ledger" Width="1.5" PointX="49.375" PointY="42.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_Master_LedgerGroup" Width="1.5" PointX="49.375" PointY="45.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_MonthlyReportMaster" Width="1.5" PointX="49.375" PointY="48.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_MonthlyReportMasterHistory" Width="1.5" PointX="15.375" PointY="50.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_TMDailyReportTemp" Width="1.5" PointX="35.375" PointY="50.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_TeamWorkDetails" Width="1.5" PointX="23.375" PointY="49.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_TeamWorkHistory" Width="1.5" PointX="51.375" PointY="4.75" />
+        <EntityTypeShape EntityType="HRDataModel.Tbl_TMDailyReport" Width="1.5" PointX="5.375" PointY="51.75" />
+        <EntityTypeShape EntityType="HRDataModel.tbl_StateMaster" Width="1.5" PointX="49.375" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

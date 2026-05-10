@@ -1,0 +1,164 @@
+﻿@model HRModel.JDReportVM.DailyReportPageViewModel
+
+@{
+    ViewBag.Title = "Daily Report Check List";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    var editItem = ViewBag.EditItem as HRModel.JDReportVM.DailyReportCheckViewModel;
+}
+
+<div class="breadcrumbs mb-2">
+
+    <h5>@(editItem != null ? "Edit Checklist " : "Add New Checklist ")</h5>
+</div>
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-success text-center">@TempData["Msg"]</div>
+}
+
+
+<!-- ===== Add/Edit Form ===== -->
+<div class="card p-3 mb-3 shadow-sm">
+
+    @using (Html.BeginForm("SaveDailyReport", "JDReport", FormMethod.Post))
+    {
+        if (editItem != null)
+        {
+            <input type="hidden" name="DailyRepChListId_Pk" value="@editItem.DailyRepChListId_Pk" />
+        }
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-2 d-flex align-items-center">
+                <label class="me-2 mb-0" style="width: 150px;">Job Description</label>
+                @Html.DropDownList("JobDescId_fk",
+                    new SelectList(Model.JobDescList, "JobDescId_Pk", "JDHeading", editItem?.JobDescId_fk ?? Model.SelectedJobDescId),
+                    "-- Select Job --",
+                    new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="col-md-6 mb-2 d-flex align-items-center">
+                <label class="me-2 mb-0" style="width: 150px;">Activity</label>
+                <input type="text" name="Activity" class="form-control" value="@(editItem?.Activity)" required />
+            </div>
+
+            <div class="col-md-3 mb-2 d-flex align-items-center">
+                <label class="me-2 mb-0" style="width: 100px;">Status</label>
+                @Html.DropDownList("Status", new SelectList(new[] { "Yes", "No" }, editItem?.Status),
+                    "--Select--", new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="col-md-3 mb-2 d-flex align-items-center">
+                <label class="me-2 mb-0" style="width: 100px;">Number</label>
+                @Html.DropDownList("Number", new SelectList(new[] { "Yes", "No" }, editItem?.Number),
+                    "--Select--", new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="col-md-3 mb-2 d-flex align-items-center">
+                <label class="me-2 mb-0" style="width: 100px;">Any Other</label>
+                @Html.DropDownList("AnyOther", new SelectList(new[] { "Yes", "No" }, editItem?.AnyOther),
+                    "--Select--", new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="col-md-3 mb-2 d-flex align-items-center">
+                <label class="me-2 mb-0" style="width: 100px;">Time Spent</label>
+                @Html.DropDownList("TimeSpent", new SelectList(new[] { "Yes", "No" }, editItem?.TimeSpent),
+                    "--Select--", new { @class = "form-control", required = "required" })
+            </div>
+        </div>
+
+        @*<div class="row">
+                <div class="col-md-6 mb-2">
+                    <label>Job Description</label>
+                    @Html.DropDownList("JobDescId_fk",
+                        new SelectList(Model.JobDescList, "JobDescId_Pk", "JDHeading", editItem?.JobDescId_fk ?? Model.SelectedJobDescId),
+                        "-- Select Job --",
+                        new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="col-md-6 mb-2">
+                    <label>Activity</label>
+                    <input type="text" name="Activity" class="form-control" value="@(editItem?.Activity)" required />
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label>Status</label>
+                    @Html.DropDownList("Status", new SelectList(new[] { "Yes", "No" }, editItem?.Status),
+                        "--Select--", new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label>Number</label>
+                    @Html.DropDownList("Number", new SelectList(new[] { "Yes", "No" }, editItem?.Number),
+                        "--Select--", new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label>Any Other</label>
+                    @Html.DropDownList("AnyOther", new SelectList(new[] { "Yes", "No" }, editItem?.AnyOther),
+                        "--Select--", new { @class = "form-control", required = "required" })
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <label>Time Spent</label>
+                    @Html.DropDownList("TimeSpent", new SelectList(new[] { "Yes", "No" }, editItem?.TimeSpent),
+                        "--Select--", new { @class = "form-control", required = "required" })
+                </div>
+            </div>*@
+
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-success px-4">
+                @(editItem != null ? "Update" : "Add")
+            </button>
+            @if (editItem != null)
+            {
+                <a href="@Url.Action("DailyReportCheckList", "JDReport", new { jobDescId = Model.SelectedJobDescId })"
+                   class="btn btn-secondary ml-2">Cancel</a>
+            }
+        </div>
+    }
+
+</div>
+
+<!-- ===== Table ===== -->
+<div class="card p-3 shadow-sm">
+    <table class="table table-bordered table-hover text-center">
+        <thead style="background-color:#b5aa8c;color:white;">
+            <tr>
+                <th>S. No</th>
+                <th>Job Description</th>
+                <th>Activity</th>
+                <th>Status</th>
+                <th>Number</th>
+                <th>Any Other</th>
+                <th>Time Spent</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.CheckList != null && Model.CheckList.Any())
+            {
+                int i = 1;
+                foreach (var item in Model.CheckList)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td style="text-align:left">@item.JobDescHeading</td>
+                        <td style="text-align:left">@item.Activity</td>
+                        <td>@item.Status</td>
+                        <td>@item.Number</td>
+                        <td>@item.AnyOther</td>
+                        <td>@item.TimeSpent</td>
+                        <td>
+                            <a href="@Url.Action("DailyReportCheckList", new { jobDescId = item.JobDescId_fk, editId = item.DailyRepChListId_Pk })"
+                               class="btn btn-sm btn-outline-primary">Edit</a>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            }
+            else
+            {
+                <tr><td colspan="8" class="text-muted">No records found</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

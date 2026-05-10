@@ -1,0 +1,294 @@
+﻿
+@{
+    ViewBag.Title = "EmpResignation";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@{ int i = 0;}
+@model HRModel.UpdateEmpResignationModel
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Update Employee Resignation</h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body card-block">
+            @using (Html.BeginForm("EmpResignation", "Admin", FormMethod.Get))
+            { 
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col col-md-2"><label class="form-control-label">Emp&nbsp;Name</label></div>
+                        <div class="col-12 col-md-3">
+                            @Html.DropDownListFor(m => m.EmpId, null, "--All--", new { @data_val = "false", @class = "form-control" })
+                        </div>
+                        <div class="col col-md-2"><label class="form-control-label">Emp Code</label></div>
+                        <div class="col-12 col-md-2">
+                            @Html.TextBoxFor(m => m.EmpCode, "", new { @placeholder = "Enter Emp Code to Search", @data_val = "false", @class = "form-control", @maxlength = "10" })
+                        </div>
+                        <div class="col-12 col-md-3 centerdiv_500">
+                            <input type="submit" class="btn btn-primary" value="Search" />
+                            <input type="button" value="Add New" class="btn btn-success RemoveValidationErrorAdd" data-toggle="modal" data-target="#AddData" />
+                        </div>
+                    </div>
+                    
+
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.ResignationList!=null && Model.ResignationList.Count != 0)
+        {
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr class="bg-warning" style="font-size:13px;">
+                                        <th>
+                                            S. No
+                                        </th>
+                                        <th>
+                                            Emp. Code
+                                        </th>
+                                        <th>
+                                            Emp. Name
+                                        </th>
+                                        <th>
+                                            Joining Date
+                                        </th>
+                                        <th>
+                                            Joining As per letter
+                                        </th>
+                                        <th>
+                                            Date of Resignation
+                                        </th>
+                                        <th>
+                                            Date of Relieving
+                                        </th>
+                                        <th>
+                                            Date of Relieving as per letter
+                                        </th>
+                                        <th>
+                                            Status
+                                        </th>
+                                        <th>
+                                            Notice Period
+                                        </th>
+                                        <th>
+                                            Total Exp.
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.ResignationList)
+                {
+                                        <tr style="font-size:12px;">
+                                            <td class="text-center">
+                                                @{i = i + 1; }
+                                                @i
+                                            </td>
+                                            <td>
+                                                @item.EmpCode
+                                            </td>
+                                            <td>
+                                                @item.EmpName
+                                                @*<a style="text-decoration:none" class="Pointer" href="javascript:$('.loaderimgmain').show(); window.location='@Url.Action("EmployeeAllDetail", "Admin",new {EmpId = @item.EmpId })'">@item.EmpName</a>*@
+                                            </td>
+                                            <td class="text-center">
+                                                @item.JoiningDate
+                                            </td>
+                                            <td class="text-center">
+                                                @item.JoiningDateAsPerLetter
+                                            </td>
+                                            <td class="text-center">
+                                                @item.ResignationDate
+                                            </td>
+                                            <td class="text-center">
+                                                @item.RelievingDate
+                                            </td>
+                                            <td class="text-center">
+                                                @item.RelievingDateAsPerLetter
+                                            </td>
+                                            <td class="text-center">
+                                                @item.Status
+                                            </td>
+                                            <td class="text-left">
+                                                @item.NoticePeriodDuration
+                                            </td>
+                                            <td class="text-left">
+                                                @item.Duration
+                                            </td>
+                                        </tr>
+                                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+                                                }
+
+                                                else
+                                                {
+                                                    <div class="row">
+                                                        <div class="col-md-12 text-center">
+                                                            No record found
+                                                        </div>
+                                                    </div>
+                                                }
+
+
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="AddData" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        @using (Html.BeginForm("EmpResignation", "Admin", FormMethod.Post))
+        {@Html.ValidationSummary(true)
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediumModalLabel">Add Resignation Detail</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Employee Name</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.EmpIdAdd, null, "--Select--", new { @class = "form-control dd", @required = "" })
+                            </div>
+                            
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                              @Html.ValidationMessageFor(m => m.EmpId, "Please Select Employee")
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Date of Resignation</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(x => x.DateOfResignation, "", new { @class = "form-control", @required = "", @placeholder = "Enter Date of Resignation" })
+                            </div>
+                            <div class="col col-md-3"><label class="form-control-label">Relieving Date</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(x => x.RelievingDate, null, new { @placeholder = "Enter Relieving Date", @class = "form-control", @required = "" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                @Html.ValidationMessageFor(m => m.DateOfResignation, "Please Enter Date of Resignation")
+                            </div>
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                @Html.ValidationMessageFor(m => m.RelievingDate, "Please Enter Relieving Date")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"><label class="form-control-label">Relieving Date Asper Letter</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.TextBoxFor(x => x.RelievingDateAsPerLetter, null, new { @placeholder = "Enter Relieving Date Asper Letter", @class = "form-control OnlyDecimal", @required = "" })
+                            </div>
+                            <div class="col col-md-3"><label class="form-control-label">Status</label></div>
+                            <div class="col-12 col-md-3">
+                                @Html.DropDownListFor(x => x.Status, null, "--Select--", new { @placeholder = "Enter Amount", @class = "form-control dd", @required = "" })
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                @Html.ValidationMessageFor(m => m.RelievingDateAsPerLetter, "Please Enter Relieving Date Asper Letter")
+                            </div>
+                            <div class="col col-md-3"></div>
+                            <div class="col-12 col-md-3">
+                                @Html.ValidationMessageFor(m => m.Status, "Please Select Status")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col col-md-12 Center">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                            <input type="submit" class="btn btn-success" value="Submit" id="btnupload" />
+                        </div>
+                    
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Inputmask.js"></script>
+<script type="text/javascript">
+        $(document).ready(function () {
+            $("#RelievingDateAsPerLetter").inputmask("dd/mm/yyyy");
+            $("#DateOfResignation").inputmask("dd/mm/yyyy");
+            $("#RelievingDate").inputmask("dd/mm/yyyy");
+        })
+
+</script>
+@*<script>
+        $("#EmpIdAdd").change(function (e) {
+            var EmpId = $("#EmpIdAdd").val();
+            if(EmpId != "")
+            {
+                $.getJSON('/Admin/CheckUserAccessDetailForUpdateResignation?EmpId=' + EmpId, function (data) {
+
+                    if(data == false)
+                    {
+                        $("#DivertSection").show()
+                        $("#DetailSection").hide()
+                    }
+                    else {
+                        $("#DetailSection").show()
+                        $("#DivertSection").hide()
+                    }
+
+                })
+            }
+
+        })
+</script>*@
+}
+
+
+
+
+
+
+
+

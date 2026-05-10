@@ -1,0 +1,395 @@
+﻿@model HRModel.Home.ModelLanding
+@{
+    ViewBag.Title = "CommunicationPendency";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="breadcrumbs">
+    <div class="col-sm-12">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Communication Pendency</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="bodySection">
+    <div class="content mt-3">
+        @if (Model.GetPendingTicketCountList != null && Model.GetPendingTicketCountList.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body card-block" id="Div_CommunicationPendency">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" style="font-size:13px">
+                                    <tr class="bg-warning">
+                                        @foreach (var item1 in Model.GetPendingTicketCountList.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                        {
+                                            <th style="vertical-align:middle;">
+                                                @item1.ProjectName
+                                            </th>
+                                        }
+                                        @foreach (var item1 in Model.GetPendingTicketCountList.Where(x => x.ProjectId == 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                        {
+                                            <th style="vertical-align:middle;">
+                                                @item1.ProjectName
+                                            </th>
+                                        }
+                                    </tr>
+                                    <tr>
+                                        @foreach (var item in Model.GetPendingTicketCountList.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                        {
+                                            <td class="Center" style="vertical-align:middle;@(item.ProjectId == 0 ? "text-align:right;" : "")">
+                                                @{var PendingCount3 = Model.GetPendingTicketCountList.Where(x => x.AssignId != 0).Where(x => x.ProjectId == item.ProjectId && x.Status == "Open").Sum(x => x.PendingCount);}
+                                                @if (PendingCount3 != 0)
+                                                {
+                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Open"})'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                        @PendingCount3
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<span style='color:red;'>0</span>")
+                                                }
+                                                /
+                                                @{var PendingCount4 = Model.GetPendingTicketCountList.Where(x => x.AssignId != 0).Where(x => x.ProjectId == item.ProjectId && x.Status == "In Progress").Sum(x => x.PendingCount);}
+                                                @if (PendingCount4 != 0)
+                                                {
+                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "In Progress" })'" style="text-decoration:none;cursor:pointer;color:orange;">
+                                                        @PendingCount4
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<span style='color:orange;'>0</span>")
+                                                }
+                                            </td>
+                                                    }
+                                        <td class="Center" style="vertical-align:middle;">
+                                            @{var PendingCount5 = Model.GetPendingTicketCountList.Where(x => x.AssignId != 0).Sum(x => x.PendingCount);}
+                                            @if (PendingCount5 != 0)
+                                            {
+                                                <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { SearchStatus= "" })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                    @PendingCount5
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("<span style='color:red;'>0</span>")
+                                            }
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.GetPendingTicketCountList_Admin != null && Model.GetPendingTicketCountList_Admin.Count != 0)
+        {
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <strong>Communication</strong>
+                        </div>
+                        <div class="card-body card-block" id="Div_Communication">
+                            <div class="table-responsive">
+                                <div style="text-align:right;">
+                                    <div class="text-right" style="color:blue;display:inline-block;"><b>Status: </b></div>
+                                    @{var Active_List = new SelectList(new[] { new SelectListItem { Text = "All", Value = "0" }, new SelectListItem { Text = "Open", Value = "1" } }, "Value", "Text");}
+                                    @Html.DropDownList("CommunicationDDlStatus", Active_List, new { @class = "form-control", @style = "width:150px;display:inline-block;" })
+                                    <div class="text-right" style="color:blue;display:inline-block;">click on ‘+’ sign to view Team wise.</div>
+                                </div>
+                                <table class="table table-bordered" style="font-size:13px">
+                                    <tr class="bg-warning">
+                                        <th style="vertical-align:middle;width:5%;">
+                                            &nbsp;
+                                        </th>
+                                        @foreach (var item1 in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                        {
+                                            <th style="vertical-align:middle;width:10%;">
+                                                @item1.ProjectName
+                                            </th>
+                                        }
+                                        @foreach (var item1 in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId == 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                        {
+                                            <th style="vertical-align:middle;width:5%;">
+                                                @item1.ProjectName
+                                            </th>
+                                        }
+                                    </tr>
+                                    <tr>
+                                        <td class="CX" id="ExpendableItem"><span>+</span></td>
+                                        @foreach (var item in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                        {
+                                            <td class="Center" style="vertical-align:middle;@(item.ProjectId == 0 ? "text-align:right;" : "")">
+                                                @{var PendingCount5 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.ProjectId == item.ProjectId && x.Status == "Open").Sum(x => x.PendingCount);}
+                                                @if (PendingCount5 != 0)
+                                                {
+                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Open", AllPendency = 1, SearchAssignId = 0 })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                        @PendingCount5
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<span style='color:red;'>0</span>")
+                                                }
+                                                /
+                                                @{var PendingCount6 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.ProjectId == item.ProjectId && x.Status == "In Progress").Sum(x => x.PendingCount);}
+                                                @if (PendingCount6 != 0)
+                                                {
+                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "In Progress", AllPendency = 1, SearchAssignId = 0 })'" style="text-decoration:none;cursor:pointer;color:orange;">
+                                                        @PendingCount6
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<span style='color:orange;'>0</span>")
+                                                }
+                                                /
+                                                @{var PendingCount7 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.ProjectId == item.ProjectId && x.Status == "Close").Sum(x => x.PendingCount);}
+                                                @if (PendingCount7 != 0)
+                                                {
+                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketHistory", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Close", AllPendency = 1, SearchAssignId = 0, BtnSearch = "Search" })'" style="text-decoration:none;cursor:pointer;color:green;">
+                                                        @PendingCount7
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<span style='color:green;'>0</span>")
+                                                }
+                                            </td>
+                                                    }
+                                        <td class="Center" style="vertical-align:middle;">
+                                            @{var PendingCount8 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0 && x.Status != "Close").Sum(x => x.PendingCount);}
+                                            @if (PendingCount8 != 0)
+                                            {
+                                                <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { SearchStatus= "", AllPendency = 1, SearchAssignId = 0 })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                    @PendingCount8
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw("<span style='color:red;'>0</span>")
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr class="sub">
+                                        <td colspan="@(Convert.ToInt32(Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().Count())+2)">
+                                            <table class="table table-bordered" style="font-size:13px">
+                                                <tr class="bg-warning">
+                                                    <th style="vertical-align:middle;width:5%;">
+                                                        S.&nbsp;No.
+                                                    </th>
+                                                    <th style="vertical-align:middle;width:10%;">
+                                                        Team
+                                                    </th>
+                                                    @foreach (var item1 in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                                    {
+                                                        <th style="vertical-align:middle;width:10%;">
+                                                            @item1.ProjectName
+                                                        </th>
+                                                    }
+                                                    @foreach (var item1 in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId == 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                                    {
+                                                        <th style="vertical-align:middle;width:5%;">
+                                                            @item1.ProjectName
+                                                        </th>
+                                                    }
+                                                </tr>
+                                                @foreach (var item1 in Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Select(x => new { x.AssignId, x.AssignEmployee }).Distinct().ToList().Select((x, j) => new { Data = x, Index = j + 1 }))
+                                                {
+                                                    <tr class="Communication_All_CSS">
+                                                        <td class="Center" style="vertical-align:middle;">
+                                                            @item1.Index
+                                                        </td>
+                                                        <td class="left" style="vertical-align:middle;">
+                                                            @item1.Data.AssignEmployee
+                                                        </td>
+                                                        @foreach (var item in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                                        {
+                                                            <td class="Center" style="vertical-align:middle;@(item.ProjectId == 0 ? "text-align:right;" : "")">
+                                                                @{var PendingCount1 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.AssignId == item1.Data.AssignId && x.ProjectId == item.ProjectId && x.Status == "Open").Select(x => x.PendingCount).FirstOrDefault();}
+                                                                @if (PendingCount1 != 0)
+                                                                {
+                                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Open", AllPendency = 1, SearchAssignId = item1.Data.AssignId })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                                        @PendingCount1
+                                                                    </a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.Raw("<span style='color:red;'>0</span>")
+                                                                }
+                                                                /
+                                                                @{var PendingCount2 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.AssignId == item1.Data.AssignId && x.ProjectId == item.ProjectId && x.Status == "In Progress").Select(x => x.PendingCount).FirstOrDefault();}
+                                                                @if (PendingCount2 != 0)
+                                                                {
+                                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "In Progress", AllPendency = 1, SearchAssignId = item1.Data.AssignId })'" style="text-decoration:none;cursor:pointer;color:orange;">
+                                                                        @PendingCount2
+                                                                    </a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.Raw("<span style='color:orange;'>0</span>")
+                                                                }
+                                                                /
+                                                                @{var PendingCount3 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.AssignId == item1.Data.AssignId && x.ProjectId == item.ProjectId && x.Status == "Close").Select(x => x.PendingCount).FirstOrDefault();}
+                                                                @if (PendingCount3 != 0)
+                                                                {
+                                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketHistory", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Close", AllPendency = 1, SearchAssignId = item1.Data.AssignId,BtnSearch="Search" })'" style="text-decoration:none;cursor:pointer;color:green;">
+                                                                        @PendingCount3
+                                                                    </a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.Raw("<span style='color:green;'>0</span>")
+                                                                }
+                                                            </td>
+                                                                    }
+                                                        <td class="Center" style="vertical-align:middle;">
+                                                            @{var PendingCount4 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0 && x.Status != "Close").Where(x => x.AssignId == item1.Data.AssignId).Sum(x => x.PendingCount);}
+                                                            @if (PendingCount4 != 0)
+                                                            {
+                                                                <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { SearchStatus= "", AllPendency = 1, SearchAssignId = item1.Data.AssignId })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                                    @PendingCount4
+                                                                </a>
+                                                            }
+                                                            else
+                                                            {
+                                                                @Html.Raw("<span style='color:red;'>0</span>")
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                                }
+                                                @{ int SNo1 = 0;}
+                                                @foreach (var item1 in Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Select(x => new { x.AssignId, x.AssignEmployee }).Distinct().ToList().Select((x, j) => new { Data = x, Index = j + 1 }))
+                                                {
+                                                    { SNo1 += 1; }
+                                                    var PendingCount4 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0 && x.Status != "Close").Where(x => x.AssignId == item1.Data.AssignId).Sum(x => x.PendingCount);
+                                                    if (PendingCount4 != 0)
+                                                    {
+                                                        <tr class="Communication_Pending_CSS">
+                                                            <td class="Center" style="vertical-align:middle;">
+                                                                @SNo1
+                                                            </td>
+                                                            <td class="left" style="vertical-align:middle;">
+                                                                @item1.Data.AssignEmployee
+                                                            </td>
+                                                            @foreach (var item in Model.GetPendingTicketCountList_Admin.Where(x => x.ProjectId != 0).Select(x => new { x.ProjectId, x.ProjectName }).Distinct().OrderBy(x => x.ProjectName).ToList())
+                                                            {
+                                                                <td class="Center" style="vertical-align:middle;@(item.ProjectId == 0 ? "text-align:right;" : "")">
+                                                                    @{var PendingCount1 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.AssignId == item1.Data.AssignId && x.ProjectId == item.ProjectId && x.Status == "Open").Select(x => x.PendingCount).FirstOrDefault();}
+                                                                    @if (PendingCount1 != 0)
+                                                                    {
+                                                                        <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Open", AllPendency = 1, SearchAssignId = item1.Data.AssignId })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                                            @PendingCount1
+                                                                        </a>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @Html.Raw("<span style='color:red;'>0</span>")
+                                                                    }
+                                                                    /
+                                                                    @{var PendingCount2 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.AssignId == item1.Data.AssignId && x.ProjectId == item.ProjectId && x.Status == "In Progress").Select(x => x.PendingCount).FirstOrDefault();}
+                                                                    @if (PendingCount2 != 0)
+                                                                    {
+                                                                        <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { ProjectId= item.ProjectId,SearchStatus= "In Progress", AllPendency = 1, SearchAssignId = item1.Data.AssignId })'" style="text-decoration:none;cursor:pointer;color:orange;">
+                                                                            @PendingCount2
+                                                                        </a>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @Html.Raw("<span style='color:orange;'>0</span>")
+                                                                    }
+                                                                    /
+                                                                    @{var PendingCount3 = Model.GetPendingTicketCountList_Admin.Where(x => x.AssignId != 0).Where(x => x.AssignId == item1.Data.AssignId && x.ProjectId == item.ProjectId && x.Status == "Close").Select(x => x.PendingCount).FirstOrDefault();}
+                                                                    @if (PendingCount3 != 0)
+                                                                    {
+                                                                        <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketHistory", "Common",new { ProjectId= item.ProjectId,SearchStatus= "Close", AllPendency = 1, SearchAssignId = item1.Data.AssignId,BtnSearch="Search" })'" style="text-decoration:none;cursor:pointer;color:green;">
+                                                                            @PendingCount3
+                                                                        </a>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        @Html.Raw("<span style='color:green;'>0</span>")
+                                                                    }
+                                                                </td>
+                                                                        }
+                                                            <td class="Center" style="vertical-align:middle;">
+                                                                @if (PendingCount4 != 0)
+                                                                {
+                                                                    <a href="javascript:$('.loaderimgpopup').show(); window.location='@Url.Action("TicketReply", "Common",new { SearchStatus= "", AllPendency = 1, SearchAssignId = item1.Data.AssignId })'" style="text-decoration:none;cursor:pointer;color:red;">
+                                                                        @PendingCount4
+                                                                    </a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    @Html.Raw("<span style='color:red;'>0</span>")
+                                                                }
+                                                            </td>
+                                                        </tr>
+                                                                            }
+                                                                        }
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                                                        }
+    </div>
+</div>
+
+<style>
+    tr.sub {
+        display: none;
+    }
+
+    .CX {
+        width: 35px;
+    }
+
+        .CX span {
+            font-family: fantasy;
+            font-size: 25px;
+            display: block;
+            width: 100%;
+            cursor: pointer;
+            text-align: center;
+        }
+</style>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+   <script>
+            $('#ExpendableItem span').click(function (e) {
+                //When Click On + sign
+                if ($(this).text() == '+') {
+                    $(this).text('-');
+                }
+                else {
+                    $(this).text('+');
+                }
+                $(this).closest('tr') // row of + sign
+                .next('tr') // next row of + sign
+                .toggle(); // if show then hide else show
+            });
+</script>
+<script>
+    $("#CommunicationDDlStatus").change(function () {
+        if ($("#CommunicationDDlStatus").val() == "0") {
+            $(".Communication_All_CSS").show();
+            $(".Communication_Pending_CSS").hide();
+        }
+        if ($("#CommunicationDDlStatus").val() == "1") {
+            $(".Communication_All_CSS").hide();
+            $(".Communication_Pending_CSS").show();
+        }
+    });
+</script>
+}
